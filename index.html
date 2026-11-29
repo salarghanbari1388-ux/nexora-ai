@@ -17,19 +17,11 @@
   --font:"Vazirmatn","IRANSansX",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
 }
 
-/* ═══ THEMES ═══ */
-body[data-theme="gold"]{
-  --accent:#d4af37; --accent-2:#f3d786; --glow:rgba(212,175,55,.15); --bg-glow:rgba(212,175,55,.05);
-}
-body[data-theme="cyber"]{
-  --accent:#00f3ff; --accent-2:#00aaff; --glow:rgba(0,243,255,.15); --bg-glow:rgba(0,243,255,.05);
-}
-body[data-theme="crimson"]{
-  --accent:#ff3366; --accent-2:#ff6699; --glow:rgba(255,51,102,.15); --bg-glow:rgba(255,51,102,.05);
-}
-body[data-theme="emerald"]{
-  --accent:#00ff88; --accent-2:#33ffaa; --glow:rgba(0,255,136,.15); --bg-glow:rgba(0,255,136,.05);
-}
+/* ═══ THEMES (Horizontal selectable) ═══ */
+body[data-theme="gold"]{ --accent:#d4af37; --accent-2:#f3d786; --glow:rgba(212,175,55,.15); --bg-glow:rgba(212,175,55,.05); }
+body[data-theme="cyber"]{ --accent:#00f3ff; --accent-2:#00aaff; --glow:rgba(0,243,255,.15); --bg-glow:rgba(0,243,255,.05); }
+body[data-theme="crimson"]{ --accent:#ff3366; --accent-2:#ff6699; --glow:rgba(255,51,102,.15); --bg-glow:rgba(255,51,102,.05); }
+body[data-theme="emerald"]{ --accent:#00ff88; --accent-2:#33ffaa; --glow:rgba(0,255,136,.15); --bg-glow:rgba(0,255,136,.05); }
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100%}
@@ -110,12 +102,7 @@ h1,h2,h3,h4,p{margin:0}
   border:1px solid rgba(255,128,128,.2);color:#ffb0b0;font-size:12.5px;
   line-height:1.7;margin-bottom:16px;animation:cardIn .25s ease both}
 .auth-foot{margin-top:28px;text-align:center;font-size:11.5px;color:var(--text-3);
-  letter-spacing:.1em;display:flex;align-items:center;justify-content:center;gap:8px}
-/* Secret Dot */
-.secret-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);
-  opacity:.2;cursor:pointer;transition:opacity .3s, box-shadow .3s;display:inline-block;
-  border:1px solid rgba(255,255,255,.2)}
-.secret-dot:hover{opacity:.9;box-shadow:0 0 15px var(--accent)}
+  letter-spacing:.1em;display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
 
 /* ════ BUTTONS ════ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -172,7 +159,7 @@ h1,h2,h3,h4,p{margin:0}
   text-align:center;transition:.25s;cursor:pointer}
 .logout-link:hover{background:rgba(255,100,100,.1);color:var(--err)}
 .version{font-size:10px;color:var(--text-3);text-align:center;letter-spacing:.1em;
-  padding:6px;position:relative;display:flex;align-items:center;justify-content:center;gap:6px}
+  padding:6px;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
 
 /* Mobile */
 .mobile-top{display:none}
@@ -436,9 +423,10 @@ h1,h2,h3,h4,p{margin:0}
       <div class="auth-error" id="authError" hidden></div>
       <button type="submit" class="btn btn-primary btn-block" id="authSubmit">ورود به حساب</button>
     </form>
-    <div class="auth-foot" id="authFoot">
+    <!-- Admin Trigger Hit Area (Hidden) -->
+    <div class="auth-foot" id="authFoot" style="position:relative">
+      <span id="adminHitArea" style="position:absolute; inset:0; cursor:default; z-index:10;"></span>
       © NEXORA AI · v2.0
-      <span class="secret-dot" id="loginSecretDot" title=""></span>
     </div>
   </div>
 </div>
@@ -473,9 +461,8 @@ h1,h2,h3,h4,p{margin:0}
         </div>
       </div>
       <button class="logout-link" id="logoutBtn" type="button">خروج از حساب</button>
-      <div class="version" id="versionTrigger">
+      <div class="version" id="versionTrigger" title="">
         v2.0.0
-        <span class="secret-dot" id="secretDot" aria-hidden="true"></span>
       </div>
     </div>
   </aside>
@@ -556,13 +543,26 @@ const DB = {
 };
 
 async function sha256(text) {
+  if (!crypto.subtle) {
+    // Fallback for environments where crypto.subtle is unavailable
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1>>>16), 2246822507) ^ Math.imul(h2 ^ (h2>>>13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2>>>16), 2246822507) ^ Math.imul(h1 ^ (h1>>>13), 3266489909);
+    return (h2>>>0).toString(16).padStart(8,0) + (h1>>>0).toString(16).padStart(8,0);
+  }
   const buf = new TextEncoder().encode(text);
   const hash = await crypto.subtle.digest("SHA-256", buf);
   return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 function genSalt() {
   const arr = new Uint8Array(16);
-  crypto.getRandomValues(arr);
+  if (crypto.getRandomValues) crypto.getRandomValues(arr);
+  else for (let i=0; i<16; i++) arr[i] = Math.floor(Math.random()*256);
   return Array.from(arr).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 async function hashPassword(pw, salt) { return await sha256("nexora::v2::" + salt + "::" + pw); }
@@ -618,7 +618,7 @@ function closeGenericModal() { closeModal("genericModal"); }
 
 const Auth = {
   currentUser() {
-    if (!DB.data.session) return null;
+    if (!DB.data || !DB.data.session) return null;
     const u = DB.data.users.find(x => x.id === DB.data.session.userId);
     if (!u) { DB.data.session = null; DB.save(); return null; }
     if (u.blocked) return null;
@@ -679,8 +679,6 @@ const Auth = {
 };
 
 const Admin = {
-  secretClicks: 0,
-  secretTimer: null,
   isLoggedIn() {
     const s = DB.data.adminSession;
     if (!s) return false;
@@ -695,17 +693,6 @@ const Admin = {
     if (!ADMIN_HASH) await initAdminHash();
     const hash = await sha256("nexora::admin::v2::" + pw);
     return hash === ADMIN_HASH;
-  },
-  registerSecretClick(onThreshold) {
-    this.secretClicks++;
-    if (this.secretClicks === 5) toast("در حال باز کردن دسترسی مدیریت...", "success");
-    clearTimeout(this.secretTimer);
-    this.secretTimer = setTimeout(() => { this.secretClicks = 0; }, 2500); // 2.5s window per click
-    if (this.secretClicks >= 10) {
-      this.secretClicks = 0;
-      clearTimeout(this.secretTimer);
-      onThreshold();
-    }
   },
   stats() {
     const now = Date.now();
@@ -880,7 +867,7 @@ const Consultant = {
     const currentMonth = now.getMonth();
     const currentYear = now.getFullYear();
     
-    const txs = Data.userTransactions(userId, 0); // all txs
+    const txs = Data.userTransactions(userId, 0);
     const prods = Data.userProducts(userId);
     
     let income = 0, expense = 0;
@@ -914,7 +901,7 @@ const Consultant = {
     const amounts = this.parseAmounts(text);
     const ctx = this.getContext(userId);
 
-    // 1. Buy/Sell Analysis (two numbers)
+    // 1. Buy/Sell Analysis
     if (amounts.length >= 2 && (text.includes("خرید") || text.includes("فروش") || text.includes("قیمت") || text.includes("سود"))) {
       const buy = amounts[0];
       const sell = amounts[1];
@@ -938,11 +925,15 @@ const Consultant = {
       }
     }
 
-    // 2. Percentage calculation (e.g., "10 درصد از درآمدم")
+    // 2. Percentage calculation
     if (text.includes("درصد") || text.includes("%")) {
       const pctMatch = text.match(/(\d+)\s*(درصد|%)/);
-      if (pctMatch && amounts.length === 0) {
+      if (pctMatch) {
         const pct = parseInt(pctMatch[1], 10);
+        if (amounts.length > 0) {
+          const base = amounts[0];
+          return `💡 ${pct} درصد از ${fmtMoney(base)} برابر است با: ${fmtMoney(Math.round(base * (pct/100)))}`;
+        }
         if (text.includes("درآمد")) {
           return `💡 ${pct} درصد از کل درآمد شما برابر است با: **${fmtMoney(Math.round(ctx.income * (pct/100)))}**\n\n(کل درآمد ثبت‌شده: ${fmtMoney(ctx.income)})`;
         }
@@ -972,7 +963,7 @@ const Consultant = {
       return `🔍 بزرگترین درآمد شما:\n\n• مبلغ: ${fmtMoney(ctx.maxIncome)}\n• بابت: ${esc(ctx.maxIncomeTx.category || ctx.maxIncomeTx.description || "نامشخص")}\n• تاریخ: ${fmtDate(ctx.maxIncomeTx.createdAt)}`;
     }
 
-    // 6. Check specific expense category (e.g., "اجاره")
+    // 6. Check specific expense category
     const categories = ["اجاره", "حقوق", "خرید", "حمل و نقل", "قبض", "مالیات"];
     for (let cat of categories) {
       if (text.includes(cat) && (text.includes("چقدر") || text.includes("هزینه") || text.includes("خرج"))) {
@@ -1569,12 +1560,12 @@ function renderSettings(container, user) {
     <div class="page-head"><div><h1 class="page-title">تنظیمات</h1><p class="page-sub">شخصی‌سازی برنامه</p></div></div>
     
     <div class="card glass">
-      <h3 class="card-title">🎨 تم رنگی برنامه</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin-top:16px">
-        <div class="theme-opt" data-theme="gold" style="background:#d4af37;height:60px;border-radius:12px;cursor:pointer;border:2px solid ${currentTheme === 'gold' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#050505;font-weight:700">Gold</div>
-        <div class="theme-opt" data-theme="cyber" style="background:#00f3ff;height:60px;border-radius:12px;cursor:pointer;border:2px solid ${currentTheme === 'cyber' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#050505;font-weight:700">Cyber</div>
-        <div class="theme-opt" data-theme="crimson" style="background:#ff3366;height:60px;border-radius:12px;cursor:pointer;border:2px solid ${currentTheme === 'crimson' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">Crimson</div>
-        <div class="theme-opt" data-theme="emerald" style="background:#00ff88;height:60px;border-radius:12px;cursor:pointer;border:2px solid ${currentTheme === 'emerald' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#050505;font-weight:700">Emerald</div>
+      <h3 class="card-title">🎨 تم رنگی برنامه (افقی)</h3>
+      <div style="display:flex;flex-direction:row;gap:12px;overflow-x:auto;padding-bottom:12px;margin-top:16px;">
+        <div class="theme-opt" data-theme="gold" style="min-width:110px;background:#d4af37;height:60px;border-radius:12px;cursor:pointer;border:3px solid ${currentTheme === 'gold' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#050505;font-weight:800;font-size:14px;flex-shrink:0;transition:transform .2s">Gold</div>
+        <div class="theme-opt" data-theme="cyber" style="min-width:110px;background:#00f3ff;height:60px;border-radius:12px;cursor:pointer;border:3px solid ${currentTheme === 'cyber' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#050505;font-weight:800;font-size:14px;flex-shrink:0;transition:transform .2s">Cyber</div>
+        <div class="theme-opt" data-theme="crimson" style="min-width:110px;background:#ff3366;height:60px;border-radius:12px;cursor:pointer;border:3px solid ${currentTheme === 'crimson' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;flex-shrink:0;transition:transform .2s">Crimson</div>
+        <div class="theme-opt" data-theme="emerald" style="min-width:110px;background:#00ff88;height:60px;border-radius:12px;cursor:pointer;border:3px solid ${currentTheme === 'emerald' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#050505;font-weight:800;font-size:14px;flex-shrink:0;transition:transform .2s">Emerald</div>
       </div>
     </div>
 
@@ -1664,7 +1655,7 @@ function renderAdmin(container, user) {
           <table class="data-table">
             <thead><tr><th>کاربر</th><th>سطح</th><th>رسید</th><th>عملیات</th></tr></thead>
             <tbody>
-              ${pendingSubs.map(s => `<tr><td class="name-cell">${esc(s.user.name)}</td>
+              ${pendingSubs.map(s => `<tr><td class="name-cell">${esc(s.user ? s.user.name : "کاربر حذف شده")}</td>
                 <td><span class="badge badge-${s.tier}">${esc(s.tier)}</span></td>
                 <td><img src="${s.receipt}" class="receipt-thumb" data-view="${s.id}"></td>
                 <td><div class="actions"><button class="tiny-btn ok" data-approve="${s.id}">تأیید</button><button class="tiny-btn danger" data-reject="${s.id}">رد</button></div></td></tr>`).join("")}
@@ -1768,10 +1759,15 @@ async function handleAdminSubmit() {
     const ok = await Admin.verifyPassword(pw);
     if (!ok) { $("#adminError").textContent = "رمز اشتباه است"; $("#adminError").hidden = false; $("#adminPassword").value = ""; submitBtn.disabled = false; submitBtn.textContent = "ورود"; return; }
     Admin.setSession(); closeModal("adminModal"); toast("به پنل مدیریت خوش آمدید", "success");
-    if (!Auth.isLoggedIn()) { $("#authScreen").hidden = true; $("#appShell").hidden = false; }
+    
+    if (!Auth.isLoggedIn()) {
+      $("#authScreen").hidden = true;
+      $("#appShell").hidden = false;
+    }
+    
     navigate("admin");
   } catch (err) {
-    $("#adminError").textContent = "خطا"; $("#adminError").hidden = false; submitBtn.disabled = false; submitBtn.textContent = "ورود";
+    console.error(err); $("#adminError").textContent = "خطای سیستمی"; $("#adminError").hidden = false; submitBtn.disabled = false; submitBtn.textContent = "ورود";
   }
 }
 
@@ -1785,25 +1781,58 @@ async function bootstrap() {
     $$(".auth-tab").forEach(t => t.addEventListener("click", () => setAuthMode(t.dataset.mode)));
     $("#authForm").addEventListener("submit", handleAuthSubmit);
     
+    // Logout from sidebar
     $("#logoutBtn").addEventListener("click", () => {
       if (!confirm("از حساب خارج می‌شوید؟")) return;
-      Auth.logout(); $("#appShell").hidden = true; $("#authScreen").hidden = false; setAuthMode("login"); toast("خارج شدید");
+      Auth.logout(); 
+      Admin.clearSession(); // Also clear admin session
+      $("#appShell").hidden = true; $("#authScreen").hidden = false; setAuthMode("login"); toast("خارج شدید");
     });
+    // Logout from mobile top
     $("#mobileLogout").addEventListener("click", () => {
       if (!confirm("از حساب خارج می‌شوید؟")) return;
-      Auth.logout(); $("#appShell").hidden = true; $("#authScreen").hidden = false; setAuthMode("login"); toast("خارج شدید");
+      Auth.logout(); 
+      Admin.clearSession();
+      $("#appShell").hidden = true; $("#authScreen").hidden = false; setAuthMode("login"); toast("خارج شدید");
     });
 
-    // Secret Click logic
-    const triggerSecret = () => Admin.registerSecretClick(() => openAdminLogin());
-    $("#loginSecretDot").addEventListener("click", triggerSecret);
-    $("#secretDot").addEventListener("click", (e) => { e.stopPropagation(); triggerSecret(); });
+    // Admin Triggers
+    let adminClicks = 0;
+    let adminClickTimer = null;
+    const adminHitArea = $("#adminHitArea");
+    if (adminHitArea) {
+      adminHitArea.addEventListener("click", () => {
+        adminClicks++;
+        clearTimeout(adminClickTimer);
+        adminClickTimer = setTimeout(() => { adminClicks = 0; }, 2000);
+        if (adminClicks === 10) toast("5 کلیک دیگر...", "success");
+        if (adminClicks >= 20) {
+          adminClicks = 0;
+          openAdminLogin();
+        }
+      });
+    }
 
-    // Keyboard shortcut for admin (type "admin" in email field)
-    $("#authEmail").addEventListener("input", (e) => {
-      if (e.target.value.toLowerCase() === "admin") { openAdminLogin(); e.target.value = ""; }
+    let versionClicks = 0;
+    let versionTimer = null;
+    $("#versionTrigger").addEventListener("click", () => {
+      versionClicks++;
+      clearTimeout(versionTimer);
+      versionTimer = setTimeout(() => { versionClicks = 0; }, 2000);
+      if (versionClicks >= 20) {
+        versionClicks = 0;
+        openAdminLogin();
+      }
     });
 
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key === "A") {
+        e.preventDefault();
+        openAdminLogin();
+      }
+    });
+
+    // Admin Modal Actions
     $("#adminSubmit").addEventListener("click", handleAdminSubmit);
     $("#adminPassword").addEventListener("keydown", (e) => { if (e.key === "Enter") handleAdminSubmit(); });
     $("#adminCancel").addEventListener("click", () => closeModal("adminModal"));
@@ -1816,7 +1845,9 @@ async function bootstrap() {
     else { $("#authScreen").hidden = false; setAuthMode("login"); }
   } catch (err) {
     console.error("Bootstrap error:", err);
-    document.body.innerHTML = '<div style="padding:40px;text-align:center;color:#ff8080;font-family:sans-serif">خطا در راه‌اندازی. صفحه را رفرش کنید.</div>';
+    $("#authScreen").hidden = false;
+    $("#authError").textContent = "خطا در راه‌اندازی برنامه: " + (err.message || "ناشناخته");
+    $("#authError").hidden = false;
   }
 }
 
@@ -1824,4 +1855,4 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 else bootstrap();
 </script>
 </body>
-          </html>
+  </html>
