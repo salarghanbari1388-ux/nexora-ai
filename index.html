@@ -10,16 +10,27 @@
   --bg-0:#050505; --bg-1:#0a0a0c;
   --surface:rgba(18,18,22,.65); --surface-2:rgba(10,10,12,.85);
   --border:rgba(255,255,255,.06); --border-2:rgba(255,255,255,.15);
-  --gold:#d4af37; --gold-2:#f3d786; --gold-dark:#997a00;
-  --silver:#e0e0e0; --silver-2:#a0a0b0; --silver-3:#606070;
-  --cyan:#88ccff;
   --text:#ffffff; --text-2:#b0b0b8; --text-3:#707080;
   --ok:#5df2b0; --warn:#ffb84d; --err:#ff8080;
   --r:12px; --r-lg:20px;
   --shadow:0 20px 40px -15px rgba(0,0,0,.9);
-  --glow:0 0 30px rgba(212,175,55,.1);
   --font:"Vazirmatn","IRANSansX",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
 }
+
+/* ═══ THEMES ═══ */
+body[data-theme="gold"]{
+  --accent:#d4af37; --accent-2:#f3d786; --glow:rgba(212,175,55,.15); --bg-glow:rgba(212,175,55,.05);
+}
+body[data-theme="cyber"]{
+  --accent:#00f3ff; --accent-2:#00aaff; --glow:rgba(0,243,255,.15); --bg-glow:rgba(0,243,255,.05);
+}
+body[data-theme="crimson"]{
+  --accent:#ff3366; --accent-2:#ff6699; --glow:rgba(255,51,102,.15); --bg-glow:rgba(255,51,102,.05);
+}
+body[data-theme="emerald"]{
+  --accent:#00ff88; --accent-2:#33ffaa; --glow:rgba(0,255,136,.15); --bg-glow:rgba(0,255,136,.05);
+}
+
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100%}
 body{font-family:var(--font);background:var(--bg-0);color:var(--text);font-size:14.5px;line-height:1.75;
@@ -27,24 +38,29 @@ body{font-family:var(--font);background:var(--bg-0);color:var(--text);font-size:
 [hidden]{display:none!important}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:inherit}
 input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
-::selection{background:rgba(212,175,55,.3);color:#fff}
+::selection{background:var(--glow);color:#fff}
 h1,h2,h3,h4,p{margin:0}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:6px}
 
-/* ════ CORE BACKGROUND (Luxury) ════ */
-.bg-layer{position:fixed;inset:0;z-index:-3;overflow:hidden;
+/* ════ DYNAMIC MESH BACKGROUND ════ */
+.bg-mesh{position:fixed;inset:-50%;z-index:-3;pointer-events:none;
   background:
-    radial-gradient(1000px 800px at 80% -10%,rgba(30,30,40,.6),transparent 60%),
-    radial-gradient(800px 600px at 10% 110%,rgba(20,20,25,.8),transparent 60%),
-    linear-gradient(180deg,#050505 0%,#08080a 50%,#050505 100%)}
-.bg-star{position:absolute;border-radius:50%;background:var(--silver);
-  animation:twinkle 4s ease-in-out infinite;opacity:.1}
-@keyframes twinkle{0%,100%{opacity:.05;transform:scale(.8)}50%{opacity:.4;transform:scale(1.2)}}
-.bg-glow{position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+    radial-gradient(circle at 20% 30%, var(--bg-glow), transparent 40%),
+    radial-gradient(circle at 80% 70%, var(--bg-glow), transparent 40%);
+  filter:blur(80px);
+  animation:meshMove 25s ease-in-out infinite alternate}
+@keyframes meshMove{
+  0%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(10deg) scale(1.1)}
+  100%{transform:rotate(-10deg) scale(1.2)}
+}
+.bg-noise{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E")}
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
   background-size:80px 80px;
   -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 10%,transparent 70%);
   mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 10%,transparent 70%)}
@@ -52,36 +68,35 @@ h1,h2,h3,h4,p{margin:0}
 /* ════ GLASS CARD ════ */
 .glass{position:relative;background:var(--surface);
   border:1px solid var(--border);border-radius:var(--r-lg);
-  -webkit-backdrop-filter:blur(24px) saturate(120%);backdrop-filter:blur(24px) saturate(120%);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
   box-shadow:var(--shadow);transition:border-color .4s, box-shadow .4s}
-.glass:hover{border-color:var(--border-2);box-shadow:0 20px 50px -15px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,.05)}
+.glass:hover{border-color:var(--border-2);box-shadow:0 20px 50px -15px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,.05), 0 0 30px var(--glow)}
 
 /* ════ AUTH SCREEN ════ */
-.auth-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;overflow-y:auto;
-  background:radial-gradient(circle at 50% 50%,rgba(20,20,25,.8) 0%,#050505 100%)}
+.auth-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;overflow-y:auto}
 .auth-card{width:100%;max-width:420px;padding:40px 34px;margin:auto;animation:cardIn .7s cubic-bezier(.2,.7,.3,1) both}
 @keyframes cardIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 .brand-lockup{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:32px}
 .brand-n{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
   font-size:28px;font-weight:900;color:#050505;
-  background:linear-gradient(135deg,var(--silver),var(--gold));
-  box-shadow:0 0 40px rgba(212,175,55,.2)}
+  background:linear-gradient(135deg,#fff,var(--accent));
+  box-shadow:0 0 40px var(--glow)}
 .brand-title{font-size:22px;font-weight:800;letter-spacing:.08em;line-height:1.2;text-align:left}
-.brand-title span{color:var(--gold)}
+.brand-title span{color:var(--accent)}
 .brand-sub{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-3);margin-top:4px;text-align:left}
 .auth-tabs{display:flex;gap:4px;padding:4px;background:rgba(0,0,0,.5);
   border:1px solid var(--border);border-radius:14px;margin-bottom:26px}
 .auth-tab{flex:1;padding:11px;border-radius:10px;font-size:13px;font-weight:600;
   color:var(--text-3);transition:.3s}
-.auth-tab.active{color:#050505;background:linear-gradient(135deg,var(--silver),var(--gold-2));
-  box-shadow:0 4px 15px -4px rgba(212,175,55,.4)}
+.auth-tab.active{color:#050505;background:linear-gradient(135deg,#fff,var(--accent-2));
+  box-shadow:0 4px 15px -4px var(--glow)}
 .field{margin-bottom:18px}
 .field label{display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:8px}
 .field input,.field select,.field textarea{width:100%;padding:14px 16px;border-radius:12px;
   background:rgba(0,0,0,.4);border:1px solid var(--border);color:var(--text);
   outline:none;transition:.25s;font-size:14px}
 .field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.1)}
+  border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
 .field input::placeholder,.field textarea::placeholder{color:var(--text-3)}
 .field textarea{resize:vertical;min-height:90px;line-height:1.8}
 .field select{appearance:none;-webkit-appearance:none;
@@ -97,9 +112,10 @@ h1,h2,h3,h4,p{margin:0}
 .auth-foot{margin-top:28px;text-align:center;font-size:11.5px;color:var(--text-3);
   letter-spacing:.1em;display:flex;align-items:center;justify-content:center;gap:8px}
 /* Secret Dot */
-.secret-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);
-  opacity:.2;cursor:pointer;transition:opacity .3s, box-shadow .3s}
-.secret-dot:hover{opacity:.8;box-shadow:0 0 10px var(--gold)}
+.secret-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);
+  opacity:.2;cursor:pointer;transition:opacity .3s, box-shadow .3s;display:inline-block;
+  border:1px solid rgba(255,255,255,.2)}
+.secret-dot:hover{opacity:.9;box-shadow:0 0 15px var(--accent)}
 
 /* ════ BUTTONS ════ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -108,13 +124,13 @@ h1,h2,h3,h4,p{margin:0}
   white-space:nowrap;user-select:none;position:relative;overflow:hidden}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.btn-primary{background:linear-gradient(135deg,var(--silver),var(--gold-2));color:#050505;
-  box-shadow:0 8px 24px -8px rgba(212,175,55,.3)}
-.btn-primary:hover:not(:disabled){box-shadow:0 12px 30px -8px rgba(212,175,55,.5)}
-.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#050505;
-  box-shadow:0 8px 24px -8px rgba(212,175,55,.4)}
+.btn-primary{background:linear-gradient(135deg,#fff,var(--accent-2));color:#050505;
+  box-shadow:0 8px 24px -8px var(--glow)}
+.btn-primary:hover:not(:disabled){box-shadow:0 12px 30px -8px var(--glow)}
+.btn-gold{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#050505;
+  box-shadow:0 8px 24px -8px var(--glow)}
 .btn-ghost{background:rgba(255,255,255,.02);border:1px solid var(--border-2);color:var(--text)}
-.btn-ghost:hover:not(:disabled){background:rgba(255,255,255,.06);border-color:var(--silver)}
+.btn-ghost:hover:not(:disabled){background:rgba(255,255,255,.06);border-color:var(--accent)}
 .btn-danger{background:rgba(255,100,100,.1);border:1px solid rgba(255,100,100,.3);color:#ffb0b0}
 .btn-danger:hover:not(:disabled){background:rgba(255,100,100,.2);border-color:var(--err);color:var(--err)}
 .btn-sm{padding:8px 16px;font-size:12px;border-radius:10px}
@@ -122,12 +138,12 @@ h1,h2,h3,h4,p{margin:0}
 
 /* ════ APP SHELL ════ */
 .app-shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-.sidebar{background:rgba(8,8,10,.85);border-left:1px solid var(--border);
+.sidebar{background:rgba(8,8,10,.6);border-left:1px solid var(--border);
   -webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);
   padding:24px 18px;display:flex;flex-direction:column;gap:28px;
   position:sticky;top:0;height:100vh;overflow-y:auto}
 .sidebar-head{display:flex;align-items:center;gap:12px;padding:4px 8px}
-.brand-n.small{width:34px;height:34px;border-radius:10px;font-size:16px;box-shadow:0 0 20px rgba(212,175,55,.2)}
+.brand-n.small{width:34px;height:34px;border-radius:10px;font-size:16px;box-shadow:0 0 20px var(--glow)}
 .brand-title.small{font-size:14px;text-align:right}
 .brand-sub.small{font-size:8px;margin-top:1px;text-align:right}
 .nav{display:flex;flex-direction:column;gap:4px;flex:1}
@@ -136,10 +152,10 @@ h1,h2,h3,h4,p{margin:0}
   position:relative;border:1px solid transparent}
 .nav-item i{font-style:normal;font-size:16px;width:22px;text-align:center;transition:.25s;opacity:.6}
 .nav-item:hover{background:rgba(255,255,255,.03);color:var(--text)}
-.nav-item:hover i{opacity:1;color:var(--gold)}
-.nav-item.active{background:rgba(212,175,55,.08);color:var(--gold-2);border-color:rgba(212,175,55,.2)}
-.nav-item.active i{opacity:1;color:var(--gold)}
-.nav-item .badge-count{margin-right:auto;background:var(--gold);color:#050505;
+.nav-item:hover i{opacity:1;color:var(--accent)}
+.nav-item.active{background:var(--glow);color:var(--accent);border-color:rgba(255,255,255,.1)}
+.nav-item.active i{opacity:1;color:var(--accent)}
+.nav-item .badge-count{margin-right:auto;background:var(--accent);color:#050505;
   font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;min-width:20px;text-align:center}
 .sidebar-foot{padding-top:18px;border-top:1px solid var(--border);display:flex;
   flex-direction:column;gap:12px;position:relative}
@@ -148,7 +164,7 @@ h1,h2,h3,h4,p{margin:0}
 .user-chip:hover{border-color:var(--border-2);background:rgba(255,255,255,.04)}
 .avatar{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
   font-size:15px;font-weight:800;color:#050505;flex-shrink:0;
-  background:linear-gradient(135deg,var(--silver),var(--gold))}
+  background:linear-gradient(135deg,#fff,var(--accent))}
 .user-meta{flex:1;min-width:0}
 .user-name{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .user-tier{font-size:10px;color:var(--text-3);margin-top:2px}
@@ -166,19 +182,19 @@ h1,h2,h3,h4,p{margin:0}
   .main-content{padding:80px 16px 100px}
   .mobile-top{display:flex;align-items:center;justify-content:space-between;
     gap:10px;padding:14px 18px;position:fixed;top:0;left:0;right:0;z-index:50;
-    background:rgba(8,8,10,.95);-webkit-backdrop-filter:blur(30px);
+    background:rgba(8,8,10,.85);-webkit-backdrop-filter:blur(30px);
     backdrop-filter:blur(30px);border-bottom:1px solid var(--border)}
   .mobile-nav{display:flex;justify-content:space-around;gap:2px;padding:10px 8px;
     position:fixed;bottom:0;left:0;right:0;z-index:50;
-    background:rgba(8,8,10,.98);-webkit-backdrop-filter:blur(30px);
+    background:rgba(8,8,10,.9);-webkit-backdrop-filter:blur(30px);
     backdrop-filter:blur(30px);border-top:1px solid var(--border);
     padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   .mobile-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;
     gap:4px;padding:8px 4px;border-radius:10px;font-size:10px;font-weight:600;
     color:var(--text-3);transition:.2s}
   .mobile-nav-item i{font-style:normal;font-size:18px;opacity:.6}
-  .mobile-nav-item.active{color:var(--gold);background:rgba(212,175,55,.1)}
-  .mobile-nav-item.active i{opacity:1;color:var(--gold)}
+  .mobile-nav-item.active{color:var(--accent);background:var(--glow)}
+  .mobile-nav-item.active i{opacity:1;color:var(--accent)}
   .kpi-grid{grid-template-columns:1fr 1fr;gap:12px}
   .kpi{padding:16px}
   .kpi-value{font-size:18px}
@@ -196,18 +212,18 @@ h1,h2,h3,h4,p{margin:0}
 /* ════ CARDS & KPIs ════ */
 .card{padding:24px;margin-bottom:20px}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-.card-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;color:var(--silver)}
-.card-title svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;color:#fff}
+.card-title svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
 .kpi{position:relative;padding:22px;border-radius:var(--r-lg);
   background:var(--surface);border:1px solid var(--border);
   -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
   transition:transform .3s,border-color .3s,box-shadow .3s}
-.kpi:hover{transform:translateY(-3px);border-color:var(--border-2);box-shadow:0 15px 30px -15px rgba(0,0,0,.8)}
+.kpi:hover{transform:translateY(-3px);border-color:var(--border-2);box-shadow:0 15px 30px -15px rgba(0,0,0,.8), 0 0 20px var(--glow)}
 .kpi-label{font-size:12px;color:var(--text-3);margin-bottom:8px;font-weight:500}
 .kpi-value{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
-.kpi-value.cyan{color:var(--silver)}
-.kpi-value.gold{color:var(--gold)}
+.kpi-value.cyan{color:#fff}
+.kpi-value.gold{color:var(--accent)}
 .kpi-value.ok{color:var(--ok)}
 .kpi-value.err{color:var(--err)}
 .kpi-meta{font-size:11.5px;color:var(--text-3);margin-top:8px}
@@ -227,7 +243,7 @@ h1,h2,h3,h4,p{margin:0}
 .tiny-btn{padding:6px 12px;border-radius:8px;font-size:11px;font-weight:600;
   border:1px solid var(--border-2);background:rgba(255,255,255,.03);
   color:var(--text-2);transition:.2s;white-space:nowrap}
-.tiny-btn:hover{background:rgba(255,255,255,.08);color:#fff;border-color:var(--silver)}
+.tiny-btn:hover{background:rgba(255,255,255,.08);color:#fff;border-color:var(--accent)}
 .tiny-btn.danger{border-color:rgba(255,128,128,.3);color:#ffb0b0}
 .tiny-btn.danger:hover{background:rgba(255,128,128,.15);border-color:var(--err);color:var(--err)}
 .tiny-btn.ok{border-color:rgba(93,242,176,.3);color:#b9ecd8}
@@ -236,9 +252,9 @@ h1,h2,h3,h4,p{margin:0}
 /* Badges */
 .badge{display:inline-block;padding:4px 12px;border-radius:99px;
   font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;border:1px solid transparent}
-.badge-free{background:rgba(255,255,255,.05);color:var(--silver-2);border-color:var(--border)}
-.badge-pro{background:rgba(212,175,55,.1);color:var(--gold);border-color:rgba(212,175,55,.3)}
-.badge-enterprise{background:rgba(136,204,255,.1);color:var(--cyan);border-color:rgba(136,204,255,.3)}
+.badge-free{background:rgba(255,255,255,.05);color:var(--text-2);border-color:var(--border)}
+.badge-pro{background:var(--glow);color:var(--accent);border-color:rgba(255,255,255,.1)}
+.badge-enterprise{background:rgba(136,204,255,.1);color:#88ccff;border-color:rgba(136,204,255,.3)}
 .badge-pending{background:rgba(255,184,77,.1);color:var(--warn);border-color:rgba(255,184,77,.3)}
 .badge-approved{background:rgba(93,242,176,.1);color:var(--ok);border-color:rgba(93,242,176,.3)}
 .badge-rejected{background:rgba(255,128,128,.1);color:var(--err);border-color:rgba(255,128,128,.3)}
@@ -253,9 +269,9 @@ h1,h2,h3,h4,p{margin:0}
 .chat-head-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);
   box-shadow:0 0 15px var(--ok);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-.chat-head-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;color:var(--silver)}
-.chat-head-title span{font-size:10px;background:rgba(212,175,55,.15);color:var(--gold);
-  padding:3px 10px;border-radius:99px;border:1px solid rgba(212,175,55,.3)}
+.chat-head-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;color:#fff}
+.chat-head-title span{font-size:10px;background:var(--glow);color:var(--accent);
+  padding:3px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.1)}
 .chat-head-sub{font-size:12px;color:var(--text-3);margin-top:3px}
 .chat-body{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
 .msg{display:flex;gap:12px;max-width:85%;animation:msgIn .3s cubic-bezier(.2,.7,.3,1) both}
@@ -264,15 +280,15 @@ h1,h2,h3,h4,p{margin:0}
 .msg.bot{margin-left:auto}
 .msg-avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
   font-size:15px;font-weight:800;flex-shrink:0}
-.msg.bot .msg-avatar{background:linear-gradient(135deg,var(--silver),var(--gold));color:#050505}
+.msg.bot .msg-avatar{background:linear-gradient(135deg,#fff,var(--accent));color:#050505}
 .msg.user .msg-avatar{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--border-2)}
 .msg-bubble{padding:14px 18px;border-radius:16px;font-size:14px;line-height:1.9;
   white-space:pre-wrap;word-break:break-word}
 .msg.bot .msg-bubble{background:rgba(255,255,255,.03);border:1px solid var(--border);border-top-right-radius:4px;color:var(--text)}
-.msg.user .msg-bubble{background:linear-gradient(135deg,rgba(212,175,55,.9),rgba(243,215,134,.9));
+.msg.user .msg-bubble{background:linear-gradient(135deg,var(--accent),var(--accent-2));
   color:#050505;font-weight:500;border-top-left-radius:4px}
 .chat-typing{display:inline-flex;gap:5px;padding:18px 20px}
-.chat-typing span{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:typingBounce 1.2s infinite}
+.chat-typing span{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:typingBounce 1.2s infinite}
 .chat-typing span:nth-child(2){animation-delay:.15s}
 .chat-typing span:nth-child(3){animation-delay:.3s}
 @keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-6px);opacity:1}}
@@ -280,8 +296,8 @@ h1,h2,h3,h4,p{margin:0}
 .chat-input{flex:1;padding:14px 20px;border-radius:14px;background:rgba(0,0,0,.4);
   border:1px solid var(--border);color:var(--text);outline:none;resize:none;font-size:14px;
   line-height:1.6;max-height:120px;min-height:52px;transition:.25s;font-family:inherit}
-.chat-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.08)}
-.chat-send{padding:0 24px;border-radius:14px;background:linear-gradient(135deg,var(--silver),var(--gold-2));
+.chat-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.chat-send{padding:0 24px;border-radius:14px;background:linear-gradient(135deg,#fff,var(--accent-2));
   color:#050505;font-weight:700;font-size:14px;transition:.2s;white-space:nowrap}
 .chat-send:disabled{opacity:.4;cursor:not-allowed}
 
@@ -289,49 +305,49 @@ h1,h2,h3,h4,p{margin:0}
 .forecast-scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}
 .scenario{padding:20px;border-radius:16px;border:1px solid var(--border);background:rgba(0,0,0,.3)}
 .scenario.optimistic{border-color:rgba(93,242,176,.2)}
-.scenario.realistic{border-color:rgba(212,175,55,.2)}
+.scenario.realistic{border-color:rgba(255,255,255,.1)}
 .scenario.pessimistic{border-color:rgba(255,128,128,.2)}
 .scenario-label{font-size:11.5px;font-weight:600;color:var(--text-3);margin-bottom:8px}
 .scenario-value{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .scenario-desc{font-size:11.5px;color:var(--text-3);margin-top:6px;line-height:1.7}
 .confidence-bar{height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;margin:14px 0}
-.confidence-fill{height:100%;background:linear-gradient(90deg,var(--silver),var(--gold));border-radius:99px;transition:width .8s}
+.confidence-fill{height:100%;background:linear-gradient(90deg,#fff,var(--accent));border-radius:99px;transition:width .8s}
 .reason-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
 .reason-list li{padding:14px 16px;background:rgba(255,255,255,.02);border-radius:12px;
   border:1px solid var(--border);font-size:13px;line-height:1.85;color:var(--text-2)}
-.reason-list li::before{content:"›";color:var(--gold);margin-left:10px;font-weight:900;font-size:16px}
+.reason-list li::before{content:"›";color:var(--accent);margin-left:10px;font-weight:900;font-size:16px}
 
 /* ════ SUBSCRIPTION ════ */
 .tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:24px 0}
 .tier-card{padding:30px 24px;border-radius:var(--r-lg);
   background:var(--surface);border:1px solid var(--border);position:relative;
   transition:transform .3s,border-color .3s,box-shadow .3s}
-.tier-card:hover{transform:translateY(-4px);border-color:var(--border-2);box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
-.tier-card.featured{border-color:rgba(212,175,55,.4);box-shadow:0 0 50px -15px rgba(212,175,55,.15)}
+.tier-card:hover{transform:translateY(-4px);border-color:var(--border-2);box-shadow:0 20px 40px -20px rgba(0,0,0,.8), 0 0 25px var(--glow)}
+.tier-card.featured{border-color:var(--accent);box-shadow:0 0 50px -15px var(--glow)}
 .tier-card.featured::before{content:"محبوب";position:absolute;top:16px;left:16px;
   font-size:10px;padding:4px 14px;border-radius:99px;font-weight:700;
-  background:linear-gradient(135deg,var(--silver),var(--gold-2));color:#050505}
+  background:linear-gradient(135deg,#fff,var(--accent-2));color:#050505}
 .tier-card.current{border-color:rgba(136,204,255,.4)}
 .tier-card.current::after{content:"سطح فعلی شما";position:absolute;top:16px;left:16px;
   font-size:10px;padding:4px 14px;border-radius:99px;font-weight:700;
-  background:rgba(136,204,255,.15);color:var(--cyan);border:1px solid rgba(136,204,255,.3)}
+  background:rgba(136,204,255,.15);color:#88ccff;border:1px solid rgba(136,204,255,.3)}
 .tier-name{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;margin-bottom:12px}
 .tier-price{font-size:32px;font-weight:900;line-height:1.2;margin-bottom:8px;color:#fff}
 .tier-price small{font-size:13px;font-weight:500;color:var(--text-3)}
 .tier-desc{font-size:13px;color:var(--text-3);margin-bottom:20px;line-height:1.85}
 .tier-features{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:12px;min-height:120px}
 .tier-features li{font-size:13px;color:var(--text-2);padding-right:24px;position:relative;line-height:1.8}
-.tier-features li::before{content:"✓";position:absolute;right:0;color:var(--gold);font-weight:900;font-size:14px}
+.tier-features li::before{content:"✓";position:absolute;right:0;color:var(--accent);font-weight:900;font-size:14px}
 
 /* Receipt */
 .receipt-preview{max-width:100%;max-height:400px;border-radius:12px;border:1px solid var(--border);margin-top:14px;display:block;box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
 .receipt-thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--border-2);cursor:pointer;transition:.25s}
-.receipt-thumb:hover{border-color:var(--gold);transform:scale(1.05)}
+.receipt-thumb:hover{border-color:var(--accent);transform:scale(1.05)}
 
 /* ════ ADMIN BANNER ════ */
 .admin-banner{padding:18px 22px;border-radius:14px;
-  background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.2);
-  margin-bottom:24px;font-size:13px;color:var(--gold-2);line-height:1.85}
+  background:var(--glow);border:1px solid rgba(255,255,255,.1);
+  margin-bottom:24px;font-size:13px;color:var(--accent);line-height:1.85}
 
 /* ════ MODAL ════ */
 .modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
@@ -352,17 +368,17 @@ h1,h2,h3,h4,p{margin:0}
 
 /* ════ WELCOME ════ */
 .welcome-overlay{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;
-  background:radial-gradient(circle at 50% 50%,rgba(20,20,25,.95) 0%,#050505 100%);
+  background:rgba(5,5,5,.95);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);
   animation:welcomeIn .8s ease both}
 @keyframes welcomeIn{from{opacity:0}to{opacity:1}}
 .welcome-content{text-align:center;max-width:600px;padding:20px}
 .welcome-mark{width:90px;height:90px;border-radius:24px;margin:0 auto 28px;
   display:grid;place-items:center;font-size:38px;font-weight:900;color:#050505;
-  background:linear-gradient(135deg,var(--silver),var(--gold));
-  box-shadow:0 0 80px rgba(212,175,55,.3);animation:welcomePop .8s .2s cubic-bezier(.2,.7,.3,1) both}
+  background:linear-gradient(135deg,#fff,var(--accent));
+  box-shadow:0 0 80px var(--glow);animation:welcomePop .8s .2s cubic-bezier(.2,.7,.3,1) both}
 @keyframes welcomePop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .welcome-hi{font-size:clamp(28px,5vw,42px);font-weight:800;margin-bottom:16px;line-height:1.3;animation:welcomeRise .8s .4s ease both}
-.welcome-hi span{color:var(--gold)}
+.welcome-hi span{color:var(--accent)}
 .welcome-sub{font-size:16px;color:var(--text-2);margin-bottom:36px;line-height:2;animation:welcomeRise .8s .6s ease both}
 .welcome-content .btn{padding:16px 48px;font-size:15px;animation:welcomeRise .8s .8s ease both}
 @keyframes welcomeRise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
@@ -371,7 +387,7 @@ h1,h2,h3,h4,p{margin:0}
 .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);z-index:300;
   padding:14px 28px;border-radius:12px;font-size:13.5px;font-weight:600;
   background:#121216;border:1px solid var(--border-2);color:#fff;
-  box-shadow:0 20px 50px -16px rgba(0,0,0,.9);
+  box-shadow:0 20px 50px -16px rgba(0,0,0,.9), 0 0 20px var(--glow);
   opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 40px);text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.success{border-color:rgba(93,242,176,.4);color:#d5fbea}
@@ -384,10 +400,11 @@ h1,h2,h3,h4,p{margin:0}
 .muted{color:var(--text-3);font-size:12.5px}
 </style>
 </head>
-<body>
+<body data-theme="gold">
 
-<div class="bg-layer" id="bgLayer"></div>
-<div class="bg-glow"></div>
+<div class="bg-mesh"></div>
+<div class="bg-noise"></div>
+<div class="bg-grid"></div>
 
 <!-- ═══ AUTH SCREEN ═══ -->
 <div id="authScreen" class="auth-screen">
@@ -529,7 +546,7 @@ const DB = {
       session: null, adminSession: null };
   },
   defaultSettings() {
-    return { adminReportSchedule: "weekly", autoReportsEnabled: false, language: "fa", animations: true };
+    return { adminReportSchedule: "weekly", autoReportsEnabled: false, language: "fa", theme: "gold" };
   },
   save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); return true; }
@@ -681,9 +698,10 @@ const Admin = {
   },
   registerSecretClick(onThreshold) {
     this.secretClicks++;
+    if (this.secretClicks === 5) toast("در حال باز کردن دسترسی مدیریت...", "success");
     clearTimeout(this.secretTimer);
-    this.secretTimer = setTimeout(() => { this.secretClicks = 0; }, 5000);
-    if (this.secretClicks >= 40) {
+    this.secretTimer = setTimeout(() => { this.secretClicks = 0; }, 2500); // 2.5s window per click
+    if (this.secretClicks >= 10) {
       this.secretClicks = 0;
       clearTimeout(this.secretTimer);
       onThreshold();
@@ -857,23 +875,37 @@ const Consultant = {
     }
     return results;
   },
-  getContext(userId, days) {
-    days = days || 30;
-    const txs = Data.userTransactions(userId, days);
-    const prods = Data.userProducts(userId);
-    let income = 0, expense = 0;
-    txs.forEach(t => t.type === "income" ? income += t.amount : expense += t.amount);
-    const profit = income - expense;
-    const margin = income > 0 ? (profit / income) * 100 : 0;
+  getContext(userId) {
+    const now = new Date();
+    const currentMonth = now.getMonth();
+    const currentYear = now.getFullYear();
     
+    const txs = Data.userTransactions(userId, 0); // all txs
+    const prods = Data.userProducts(userId);
+    
+    let income = 0, expense = 0;
+    let monthIncome = 0, monthExpense = 0;
     let maxExpense = 0, maxIncome = 0;
     let maxExpenseTx = null, maxIncomeTx = null;
+
     txs.forEach(t => {
-      if (t.type === "expense" && t.amount > maxExpense) { maxExpense = t.amount; maxExpenseTx = t; }
-      if (t.type === "income" && t.amount > maxIncome) { maxIncome = t.amount; maxIncomeTx = t; }
+      const d = new Date(t.createdAt);
+      const isThisMonth = d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+      
+      if (t.type === "income") { 
+        income += t.amount; 
+        if (isThisMonth) monthIncome += t.amount;
+        if (t.amount > maxIncome) { maxIncome = t.amount; maxIncomeTx = t; }
+      } else { 
+        expense += t.amount; 
+        if (isThisMonth) monthExpense += t.amount;
+        if (t.amount > maxExpense) { maxExpense = t.amount; maxExpenseTx = t; }
+      }
     });
 
-    return { income, expense, profit, margin, txCount: txs.length, prods, txs, maxExpense, maxExpenseTx, maxIncome, maxIncomeTx };
+    const profit = income - expense;
+    const margin = income > 0 ? (profit / income) * 100 : 0;
+    return { income, expense, profit, margin, monthIncome, monthExpense, txCount: txs.length, prods, txs, maxExpense, maxExpenseTx, maxIncome, maxIncomeTx };
   },
   respond(userId, message) {
     const text = String(message || "").trim().toLowerCase();
@@ -882,6 +914,7 @@ const Consultant = {
     const amounts = this.parseAmounts(text);
     const ctx = this.getContext(userId);
 
+    // 1. Buy/Sell Analysis (two numbers)
     if (amounts.length >= 2 && (text.includes("خرید") || text.includes("فروش") || text.includes("قیمت") || text.includes("سود"))) {
       const buy = amounts[0];
       const sell = amounts[1];
@@ -890,100 +923,100 @@ const Consultant = {
         const margin = (profitPerUnit / sell) * 100;
         const markup = (profitPerUnit / buy) * 100;
         let verdict = "", emoji = "";
-        if (profitPerUnit < 0) { verdict = "شما در این معامله در ضرر هستید. قیمت فروش پایین‌تر از قیمت خرید است."; emoji = "🔴"; }
-        else if (margin < 10) { verdict = "حاشیه سود شما پایین است. با احتساب هزینه‌های جانبی، ممکن است به مرز ضرر نزدیک شوید."; emoji = "🟡"; }
-        else if (margin < 25) { verdict = "حاشیه سود شما قابل قبول است، اما فضای بهبود وجود دارد."; emoji = "🟢"; }
-        else if (margin < 50) { verdict = "حاشیه سود شما خوب است. این معامله را در اولویت قرار دهید."; emoji = "🌟"; }
-        else { verdict = "حاشیه سود شما بسیار بالاست. اگر فروش ادامه دارد، این محصول را تقویت کنید."; emoji = "💎"; }
+        if (profitPerUnit < 0) { verdict = "شما در این معامله در ضرر هستید."; emoji = "🔴"; }
+        else if (margin < 10) { verdict = "حاشیه سود پایین است."; emoji = "🟡"; }
+        else if (margin < 25) { verdict = "حاشیه سود قابل قبول است."; emoji = "🟢"; }
+        else { verdict = "حاشیه سود بسیار خوبی دارید."; emoji = "🌟"; }
 
         let r = emoji + " تحلیل معامله:\n\n";
         r += "• قیمت خرید: " + fmtMoney(buy) + "\n";
         r += "• قیمت فروش: " + fmtMoney(sell) + "\n";
         r += "• سود هر واحد: " + fmtMoney(profitPerUnit) + "\n";
-        r += "• حاشیه سود: " + margin.toFixed(1) + "٪\n";
-        r += "• نرخ افزایش: " + markup.toFixed(1) + "٪\n\n";
+        r += "• حاشیه سود: " + margin.toFixed(1) + "٪\n\n";
         r += verdict;
-
-        if (ctx.txCount > 0) {
-          r += "\n\n📊 در ۳۰ روز گذشته:\n• درآمد: " + fmtMoney(ctx.income) + "\n• هزینه: " + fmtMoney(ctx.expense) + "\n• سود خالص: " + fmtMoney(ctx.profit);
-        } else {
-          r += "\n\nℹ️ برای تحلیل جامع‌تر، تراکنش‌های خود را در بخش «تراکنش‌ها» ثبت کنید.";
-        }
         return r;
       }
     }
 
-    if (text.includes("بیشترین هزینه") || text.includes("گرانترین") || text.includes("بزرگترین هزینه")) {
-      if (!ctx.maxExpenseTx) return "📉 هیچ هزینه‌ای در ۳۰ روز گذشته ثبت نکرده‌اید.";
-      return "🔍 بزرگترین هزینه شما:\n\n• مبلغ: " + fmtMoney(ctx.maxExpense) + "\n• بابت: " + esc(ctx.maxExpenseTx.category || ctx.maxExpenseTx.description || "نامشخص") + "\n• تاریخ: " + fmtDate(ctx.maxExpenseTx.createdAt) + "\n\n💡 پیشنهاد: اگر این هزینه تکراری است، به‌دنبال راهی برای کاهش آن باشید.";
+    // 2. Percentage calculation (e.g., "10 درصد از درآمدم")
+    if (text.includes("درصد") || text.includes("%")) {
+      const pctMatch = text.match(/(\d+)\s*(درصد|%)/);
+      if (pctMatch && amounts.length === 0) {
+        const pct = parseInt(pctMatch[1], 10);
+        if (text.includes("درآمد")) {
+          return `💡 ${pct} درصد از کل درآمد شما برابر است با: **${fmtMoney(Math.round(ctx.income * (pct/100)))}**\n\n(کل درآمد ثبت‌شده: ${fmtMoney(ctx.income)})`;
+        }
+        if (text.includes("هزینه")) {
+          return `💡 ${pct} درصد از کل هزینه‌های شما برابر است با: **${fmtMoney(Math.round(ctx.expense * (pct/100)))}**\n\n(کل هزینه ثبت‌شده: ${fmtMoney(ctx.expense)})`;
+        }
+        if (text.includes("سود")) {
+          return `💡 ${pct} درصد از سود خالص شما برابر است با: **${fmtMoney(Math.round(ctx.profit * (pct/100)))}**\n\n(کل سود خالص: ${fmtMoney(ctx.profit)})`;
+        }
+      }
     }
 
-    if (text.includes("بیشترین درآمد") || text.includes("بزرگترین فروش") || text.includes("بهترین فروش")) {
-      if (!ctx.maxIncomeTx) return "📈 هیچ درآمدی در ۳۰ روز گذشته ثبت نکرده‌اید.";
-      return "🔍 بزرگترین درآمد شما:\n\n• مبلغ: " + fmtMoney(ctx.maxIncome) + "\n• بابت: " + esc(ctx.maxIncomeTx.category || ctx.maxIncomeTx.description || "نامشخص") + "\n• تاریخ: " + fmtDate(ctx.maxIncomeTx.createdAt) + "\n\n💡 پیشنهاد: این نوع فروش را تقویت کنید.";
+    // 3. Income this month
+    if (text.includes("این ماه") || text.includes("ماه جاری")) {
+      return `📅 گزارش این ماه:\n\n• درآمد: ${fmtMoney(ctx.monthIncome)}\n• هزینه: ${fmtMoney(ctx.monthExpense)}\n• سود خالص: ${fmtMoney(ctx.monthIncome - ctx.monthExpense)}`;
     }
 
-    if (text.includes("میانگین") && (text.includes("فروش") || text.includes("درآمد"))) {
-      if (!ctx.income) return "📊 هنوز درآمدی ثبت نکرده‌اید.";
-      const avg = ctx.income / 30;
-      return "📈 میانگین درآمد روزانه شما:\n\n• " + fmtMoney(Math.round(avg)) + " در روز\n• " + fmtMoney(Math.round(avg * 7)) + " در هفته\n\n💡 این یعنی اگر روند فعلی ادامه یابد، در ماه آینده حدود " + fmtMoney(Math.round(avg * 30)) + " درآمد خواهید داشت.";
+    // 4. Max Expense
+    if (text.includes("بیشترین هزینه") || text.includes("گرانترین")) {
+      if (!ctx.maxExpenseTx) return "📉 هیچ هزینه‌ای ثبت نکرده‌اید.";
+      return `🔍 بزرگترین هزینه شما:\n\n• مبلغ: ${fmtMoney(ctx.maxExpense)}\n• بابت: ${esc(ctx.maxExpenseTx.category || ctx.maxExpenseTx.description || "نامشخص")}\n• تاریخ: ${fmtDate(ctx.maxExpenseTx.createdAt)}`;
     }
 
+    // 5. Max Income
+    if (text.includes("بیشترین درآمد") || text.includes("بهترین فروش")) {
+      if (!ctx.maxIncomeTx) return "📈 هیچ درآمدی ثبت نکرده‌اید.";
+      return `🔍 بزرگترین درآمد شما:\n\n• مبلغ: ${fmtMoney(ctx.maxIncome)}\n• بابت: ${esc(ctx.maxIncomeTx.category || ctx.maxIncomeTx.description || "نامشخص")}\n• تاریخ: ${fmtDate(ctx.maxIncomeTx.createdAt)}`;
+    }
+
+    // 6. Check specific expense category (e.g., "اجاره")
+    const categories = ["اجاره", "حقوق", "خرید", "حمل و نقل", "قبض", "مالیات"];
+    for (let cat of categories) {
+      if (text.includes(cat) && (text.includes("چقدر") || text.includes("هزینه") || text.includes("خرج"))) {
+        const catTxs = ctx.txs.filter(t => t.type === "expense" && (t.category || "").includes(cat));
+        const total = catTxs.reduce((sum, t) => sum + t.amount, 0);
+        if (total > 0) return `💸 مجموع هزینه‌های مربوط به «${cat}»: ${fmtMoney(total)}\n(در ${catTxs.length} تراکنش)`;
+        return `هیچ هزینه‌ای با دسته «${cat}» ثبت نکرده‌اید.`;
+      }
+    }
+
+    // 7. Compare products
     if ((text.includes("مقایسه") || text.includes("کدام") || text.includes("بهترین")) && ctx.prods.length >= 2) {
-      const list = ctx.prods.map(p => ({ name: p.name, margin: p.sellPrice > 0 ? ((p.sellPrice - p.buyPrice) / p.sellPrice * 100) : 0, profit: p.sellPrice - p.buyPrice })).sort((a, b) => b.margin - a.margin);
+      const list = ctx.prods.map(p => ({ name: p.name, margin: p.sellPrice > 0 ? ((p.sellPrice - p.buyPrice) / p.sellPrice * 100) : 0 })).sort((a, b) => b.margin - a.margin);
       let r = "🔍 مقایسه کالاها بر اساس حاشیه سود:\n\n";
-      list.forEach((p, i) => { r += (i + 1) + ". " + esc(p.name) + "\n   حاشیه: " + p.margin.toFixed(1) + "٪ · سود: " + fmtMoney(p.profit) + "\n"; });
-      r += "\n💡 کالاهای با حاشیه بالاتر را در اولویت بفروشید.";
+      list.forEach((p, i) => { r += (i + 1) + ". " + esc(p.name) + " — حاشیه: " + p.margin.toFixed(1) + "٪\n"; });
       return r;
     }
 
-    if (text.includes("قیمت") && text.includes("کالا") || ctx.prods.some(p => text.includes(p.name.toLowerCase()))) {
+    // 8. Product specific
+    if (ctx.prods.some(p => text.includes(p.name.toLowerCase()))) {
       let found = ctx.prods.find(p => text.includes(p.name.toLowerCase()));
       if (found) {
         const margin = found.sellPrice > 0 ? ((found.sellPrice - found.buyPrice) / found.sellPrice * 100) : 0;
-        return "📦 مشخصات کالای «" + esc(found.name) + "»:\n\n• قیمت خرید: " + fmtMoney(found.buyPrice) + "\n• قیمت فروش: " + fmtMoney(found.sellPrice) + "\n• حاشیه سود: " + margin.toFixed(1) + "٪\n• موجودی: " + fmtNum(found.stock) + " واحد\n\n💡 " + (margin < 15 ? "حاشیه سود پایین است، قیمت را بازبینی کنید." : "حاشیه سود مناسب است.");
+        return `📦 مشخصات کالای «${esc(found.name)}»:\n\n• قیمت خرید: ${fmtMoney(found.buyPrice)}\n• قیمت فروش: ${fmtMoney(found.sellPrice)}\n• حاشیه سود: ${margin.toFixed(1)}٪\n• موجودی: ${fmtNum(found.stock)} واحد`;
       }
     }
 
+    // 9. Inventory
     if (text.includes("موجودی") || text.includes("انبار")) {
-      if (ctx.prods.length === 0) return "📦 هنوز کالایی ثبت نکرده‌اید. از بخش «کالاها» اضافه کنید.";
-      let total = 0; let low = [];
+      if (ctx.prods.length === 0) return "📦 هنوز کالایی ثبت نکرده‌اید.";
       let r = "📦 وضعیت انبار:\n\n";
-      ctx.prods.forEach(p => {
-        total += p.buyPrice * p.stock;
-        if (p.stock < 3) low.push(p.name);
-        r += "• " + esc(p.name) + ": " + fmtNum(p.stock) + " عدد\n";
-      });
-      r += "\n💰 ارزش کل (به قیمت خرید): " + fmtMoney(total);
-      if (low.length) r += "\n⚠️ نیاز به شارژ: " + low.join("، ");
+      ctx.prods.forEach(p => { r += "• " + esc(p.name) + ": " + fmtNum(p.stock) + " عدد\n"; });
       return r;
     }
 
+    // 10. Overall Status
     if (text.includes("وضعیت") || text.includes("چطور") || text.includes("گزارش") || text.includes("سود") || text.includes("زیان")) {
-      if (ctx.txCount === 0) return "برای تحلیل، ابتدا تراکنش‌های خود را در بخش «تراکنش‌ها» ثبت کنید (حداقل ۳ مورد).";
-      let health, emoji;
-      if (ctx.profit < 0) { health = "شما در حال ضرر هستید. باید هزینه‌ها را کاهش دهید."; emoji = "🔴"; }
-      else if (ctx.margin < 10) { health = "حاشیه سود شما پایین است."; emoji = "🟡"; }
-      else if (ctx.margin < 30) { health = "وضعیت شما متعادل است."; emoji = "🟢"; }
-      else { health = "حاشیه سود شما بسیار خوب است!"; emoji = "🌟"; }
-
-      return emoji + " گزارش ۳۰ روز گذشته:\n\n• تراکنش‌ها: " + fmtNum(ctx.txCount) + "\n• درآمد: " + fmtMoney(ctx.income) + "\n• هزینه: " + fmtMoney(ctx.expense) + "\n• سود خالص: " + fmtMoney(ctx.profit) + "\n• حاشیه سود: " + ctx.margin.toFixed(1) + "٪\n\n" + health;
+      if (ctx.txCount === 0) return "برای تحلیل، ابتدا تراکنش‌های خود را ثبت کنید.";
+      let health = ctx.profit < 0 ? "🔴 در حال ضرر" : ctx.margin < 10 ? "🟡 حاشیه پایین" : ctx.margin < 30 ? "🟢 متعادل" : "🌟 عالی";
+      return `📊 گزارش کل:\n\n• درآمد: ${fmtMoney(ctx.income)}\n• هزینه: ${fmtMoney(ctx.expense)}\n• سود خالص: ${fmtMoney(ctx.profit)}\n• حاشیه: ${ctx.margin.toFixed(1)}٪\n\nوضعیت: ${health}`;
     }
 
-    if (text.includes("پیشنهاد") || text.includes("چه کنم") || text.includes("راهکار") || text.includes("بهبود")) {
-      const tips = [];
-      if (ctx.txCount === 0) tips.push("ابتدا تراکنش‌های مالی خود را ثبت کنید.");
-      else {
-        if (ctx.profit < 0) tips.push("کسب‌وکار در ضرر است. هزینه‌های غیرضروری را حذف کنید.");
-        if (ctx.margin < 20 && ctx.margin >= 0) tips.push("حاشیه سود پایین است. با تأمین‌کننده مذاکره کنید.");
-        if (ctx.expense > 0 && ctx.income > 0 && ctx.expense / ctx.income > 0.7) tips.push("نسبت هزینه به درآمد بالاست.");
-        if (ctx.profit > 0) tips.push("سود را در بازاریابی یا تنوع محصول سرمایه‌گذاری کنید.");
-      }
-      tips.push("قیمت کالاها را به‌روز نگه دارید تا تحلیل‌ها دقیق‌تر شود.");
-      return "💡 پیشنهادهای مشاور:\n\n" + tips.map((t, i) => (i + 1) + ". " + t).join("\n\n");
-    }
-
-    return "سلام! من مشاور هوشمند شما هستم. می‌توانم در این موارد کمک کنم:\n\n• تحلیل معامله — «خرید ۲۰۰ هزار، فروش ۲۷۰ هزار»\n• گزارش وضعیت — «وضعیت من چطور است؟»\n• بیشترین هزینه — «بیشترین هزینه من چیه؟»\n• میانگین فروش — «میانگین فروش من چقدره؟»\n• بررسی انبار — «موجودی انبار»\n• مقایسه کالاها — «کالاها را مقایسه کن»\n• پیشنهاد — «چه کنم بهتر شود؟»";
+    // Default
+    return "سلام! من مشاور هوشمند شما هستم. می‌توانم در این موارد کمک کنم:\n\n• تحلیل معامله — «خرید ۲۰۰ هزار، فروش ۲۷۰ هزار»\n• درصدگیری — «۱۰ درصد از درآمدم چقدره؟»\n• هزینه دسته‌بندی — «چقدر اجاره دادم؟»\n• درآمد این ماه — «درآمد این ماه چقدره؟»\n• بیشترین هزینه — «بیشترین هزینه من چیه؟»\n• بررسی انبار — «موجودی انبار»\n• مقایسه کالاها — «کالاها را مقایسه کن»";
   }
 };
 
@@ -1011,7 +1044,7 @@ const Forecast = {
     days = days || 30;
     const txs = Data.userTransactions(userId, days);
     if (txs.length < 3) {
-      return { ok: false, message: "برای پیش‌بینی، حداقل ۳ تراکنش در ۳۰ روز گذشته نیاز است. اکنون " + fmtNum(txs.length) + " تراکنش ثبت شده.", dataPoints: txs.length };
+      return { ok: false, message: "برای پیش‌بینی، حداقل ۳ تراکنش در ۳۰ روز گذشته نیاز است.", dataPoints: txs.length };
     }
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const buckets = {};
@@ -1040,25 +1073,12 @@ const Forecast = {
     const netProfit = totalInc - totalExp;
     const avgR2 = (incR.r2 + expR.r2) / 2;
     const confidence = Math.min(95, Math.max(25, Math.round(avgR2 * 100)));
-    const reasons = [];
-    if (incR.slope > 1000) reasons.push("روند درآمد صعودی است (+" + fmtMoney(Math.round(incR.slope)) + " در روز).");
-    else if (incR.slope < -1000) reasons.push("روند درآمد نزولی است (-" + fmtMoney(Math.round(-incR.slope)) + " در روز).");
-    else reasons.push("روند درآمد تقریباً ثابت است.");
-    if (expR.slope > 1000) reasons.push("روند هزینه صعودی است (+" + fmtMoney(Math.round(expR.slope)) + " در روز).");
-    else if (expR.slope < -1000) reasons.push("روند هزینه نزولی است (-" + fmtMoney(Math.round(-expR.slope)) + " در روز).");
-    else reasons.push("روند هزینه تقریباً ثابت است.");
-    if (netProfit > 0) reasons.push("در دوره گذشته سود خالص مثبت بوده است.");
-    else if (netProfit < 0) reasons.push("در دوره گذشته ضرر ثبت شده است.");
-    const limitations = [];
-    if (txs.length < 10) limitations.push("تعداد تراکنش‌ها کم است (" + fmtNum(txs.length) + " مورد).");
-    if (avgR2 < 0.5) limitations.push("پراکندگی داده‌ها بالاست؛ پیش‌بینی قطعی نیست.");
-    if (totalInc === 0) limitations.push("درآمدی در دوره ثبت نشده.");
-    if (limitations.length === 0) limitations.push("پیش‌بینی بر اساس روند خطی داده‌های گذشته است.");
+    
     return { ok: true, dataPoints: txs.length, period: days,
-      history: { totalIncome: totalInc, totalExpense: totalExp, netProfit, avgDailyIncome: Math.round(totalInc / days), avgDailyExpense: Math.round(totalExp / days) },
+      history: { totalIncome: totalInc, totalExpense: totalExp, netProfit },
       forecast: { projectedIncome: Math.round(projInc), projectedExpense: Math.round(projExp), projectedProfit: Math.round(projInc - projExp),
         optimistic: Math.round(projInc * 1.2 - projExp * 0.9), pessimistic: Math.round(projInc * 0.8 - projExp * 1.15),
-        confidence, reasons, limitations } };
+        confidence, reasons: ["بر اساس روند خطی داده‌های گذشته", "میانگین درآمد روزانه: " + fmtMoney(Math.round(totalInc/days))], limitations: ["پیش‌بینی قطعی نیست"] } };
   }
 };
 
@@ -1135,10 +1155,7 @@ function navigate(route) {
 
   if (!isUser && !isAdmin) return;
   if (adminRoutes.includes(route) && !isAdmin) { toast("دسترسی مدیریتی لازم است", "error"); return; }
-  if (!isUser && !adminRoutes.includes(route)) {
-    // If only admin is logged in, they can't see user routes
-    return;
-  }
+  if (!isUser && !adminRoutes.includes(route)) return;
 
   currentRoute = route;
   renderNav();
@@ -1181,7 +1198,7 @@ function updateUserChip(user) {
 }
 
 function renderDashboard(container, user) {
-  const ctx = Consultant.getContext(user.id, 30);
+  const ctx = Consultant.getContext(user.id);
   const subs = Data.mySubscriptions(user.id);
   const pendingSub = subs.find(s => s.status === "pending");
   const recentTx = Data.userTransactions(user.id, 30).slice(0, 5);
@@ -1192,7 +1209,7 @@ function renderDashboard(container, user) {
     <div class="page-head">
       <div>
         <h1 class="page-title">${greeting}، ${esc(user.name)}</h1>
-        <p class="page-sub">خلاصه وضعیت کسب‌وکار شما در ۳۰ روز گذشته</p>
+        <p class="page-sub">خلاصه وضعیت کسب‌وکار شما</p>
       </div>
       <div class="page-actions">
         <button class="btn btn-ghost btn-sm" data-goto="transactions">+ تراکنش جدید</button>
@@ -1203,13 +1220,13 @@ function renderDashboard(container, user) {
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-icon">💰</div>
-        <div class="kpi-label">درآمد (۳۰ روز)</div>
+        <div class="kpi-label">کل درآمد</div>
         <div class="kpi-value cyan">${fmtNum(ctx.income)}</div>
         <div class="kpi-meta">تومان</div>
       </div>
       <div class="kpi">
         <div class="kpi-icon">📉</div>
-        <div class="kpi-label">هزینه (۳۰ روز)</div>
+        <div class="kpi-label">کل هزینه</div>
         <div class="kpi-value err">${fmtNum(ctx.expense)}</div>
         <div class="kpi-meta">تومان</div>
       </div>
@@ -1223,7 +1240,7 @@ function renderDashboard(container, user) {
         <div class="kpi-icon">⇄</div>
         <div class="kpi-label">تعداد تراکنش</div>
         <div class="kpi-value gold">${fmtNum(ctx.txCount)}</div>
-        <div class="kpi-meta">در ۳۰ روز گذشته</div>
+        <div class="kpi-meta">کل تراکنش‌ها</div>
       </div>
     </div>
 
@@ -1252,19 +1269,6 @@ function renderDashboard(container, user) {
         </div>
       `}
     </div>
-
-    <div class="card glass">
-      <div class="card-head">
-        <h3 class="card-title"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> وضعیت اشتراک</h3>
-      </div>
-      <div class="row row-between" style="padding:8px 0">
-        <div>
-          <div style="font-size:13px;font-weight:700">سطح فعلی: ${({free:"Free",pro:"Pro",enterprise:"Enterprise"})[user.tier]}</div>
-          <div class="muted">${user.tier === "free" ? "برای دسترسی به امکانات بیشتر، ارتقا دهید." : "اعتبار تا " + fmtDate(user.tierExpiresAt)}</div>
-        </div>
-        <button class="btn btn-gold btn-sm" data-goto="subscription">مدیریت اشتراک</button>
-      </div>
-    </div>
   `;
 
   $$("[data-goto]", container).forEach(b => b.addEventListener("click", () => navigate(b.dataset.goto)));
@@ -1288,14 +1292,14 @@ function renderConsultant(container, user) {
       </div>
       <div class="chat-body" id="chatBody"></div>
       <div class="chat-input-wrap">
-        <textarea id="chatInput" class="chat-input" placeholder="مثلاً: خرید ۲۰۰ هزار، فروش ۲۷۰ هزار — وضعیت چطوره؟" rows="1"></textarea>
+        <textarea id="chatInput" class="chat-input" placeholder="مثلاً: ۱۰ درصد از درآمدم چقدره؟" rows="1"></textarea>
         <button class="chat-send" id="chatSend" type="button">ارسال</button>
       </div>
     </div>
   `;
 
   const body = $("#chatBody");
-  addBotMessage(body, "سلام " + user.name + " 👋\n\nمن مشاور هوشمند شما هستم. می‌توانم در تحلیل معاملات، بررسی موجودی، محاسبه سود و ارائه پیشنهاد کمکتان کنم.\n\nبرای شروع، یکی از این‌ها را امتحان کنید:\n• «خرید ۲۰۰ هزار، فروش ۲۷۰ هزار»\n• «وضعیت من چطور است؟»\n• «بیشترین هزینه من چیه؟»\n• «موجودی انبار»\n• «چه کنم بهتر شود؟»");
+  addBotMessage(body, "سلام " + user.name + " 👋\n\nمن مشاور هوشمند شما هستم. می‌توانم در تحلیل معاملات، بررسی موجودی، محاسبه درصد و ارائه پیشنهاد کمکتان کنم.\n\nیکی از این‌ها را امتحان کنید:\n• «خرید ۲۰۰ هزار، فروش ۲۷۰ هزار»\n• «۱۰ درصد از درآمدم چقدره؟»\n• «چقدر اجاره دادم؟»\n• «درآمد این ماه چقدره؟»\n• «بیشترین هزینه من چیه؟»");
 
   const input = $("#chatInput");
   const send = $("#chatSend");
@@ -1323,11 +1327,11 @@ function renderConsultant(container, user) {
         DB.save();
       } catch (e) {
         console.error(e);
-        addBotMessage(body, "متأسفانه خطایی رخ داد. لطفاً دوباره تلاش کنید.");
+        addBotMessage(body, "متأسفانه خطایی رخ داد.");
       }
       send.disabled = false;
       input.focus();
-    }, 600);
+    }, 500);
   }
 
   send.addEventListener("click", submit);
@@ -1361,8 +1365,7 @@ function renderForecast(container, user) {
   const result = Forecast.generate(user.id, 30);
   container.innerHTML = `
     <div class="page-head">
-      <div><h1 class="page-title">پیش‌بین مالی</h1><p class="page-sub">تحلیل روند و پیش‌بینی بر اساس داده‌های واقعی ۳۰ روز گذشته</p></div>
-      <div class="page-actions"><button class="btn btn-ghost btn-sm" id="refreshForecast">به‌روزرسانی</button></div>
+      <div><h1 class="page-title">پیش‌بین مالی</h1><p class="page-sub">تحلیل روند بر اساس داده‌های ۳۰ روز گذشته</p></div>
     </div>
     <div id="forecastContent"></div>
   `;
@@ -1377,45 +1380,27 @@ function renderForecast(container, user) {
   const f = result.forecast, h = result.history;
   fc.innerHTML = `
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-icon">📈</div><div class="kpi-label">درآمد دوره گذشته</div><div class="kpi-value cyan">${fmtNum(h.totalIncome)}</div><div class="kpi-meta">تومان</div></div>
-      <div class="kpi"><div class="kpi-icon">📉</div><div class="kpi-label">هزینه دوره گذشته</div><div class="kpi-value err">${fmtNum(h.totalExpense)}</div><div class="kpi-meta">تومان</div></div>
-      <div class="kpi"><div class="kpi-icon">💎</div><div class="kpi-label">سود خالص گذشته</div><div class="kpi-value ${h.netProfit >= 0 ? "ok" : "err"}">${fmtNum(h.netProfit)}</div><div class="kpi-meta">تومان</div></div>
-      <div class="kpi"><div class="kpi-icon">🎯</div><div class="kpi-label">اطمینان پیش‌بینی</div><div class="kpi-value gold">${f.confidence}٪</div><div class="kpi-meta">${fmtNum(result.dataPoints)} تراکنش</div></div>
+      <div class="kpi"><div class="kpi-label">درآمد دوره</div><div class="kpi-value cyan">${fmtNum(h.totalIncome)}</div></div>
+      <div class="kpi"><div class="kpi-label">هزینه دوره</div><div class="kpi-value err">${fmtNum(h.totalExpense)}</div></div>
+      <div class="kpi"><div class="kpi-label">سود خالص</div><div class="kpi-value ${h.netProfit >= 0 ? "ok" : "err"}">${fmtNum(h.netProfit)}</div></div>
+      <div class="kpi"><div class="kpi-label">اطمینان</div><div class="kpi-value gold">${f.confidence}٪</div></div>
     </div>
-
     <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><path d="M3 20V10M9 20V4M15 20v-7M21 20v-11"/></svg> پیش‌بینی ۳۰ روز آینده</h3>
+      <h3 class="card-title">پیش‌بینی ۳۰ روز آینده</h3>
       <div class="forecast-scenarios">
-        <div class="scenario optimistic"><div class="scenario-label">سناریوی خوش‌بینانه</div><div class="scenario-value" style="color:var(--ok)">${fmtNum(f.optimistic)}</div><div class="scenario-desc">درآمد ۲۰٪ بهتر، هزینه ۱۰٪ کمتر</div></div>
-        <div class="scenario realistic"><div class="scenario-label">سناریوی واقع‌بینانه</div><div class="scenario-value" style="color:var(--gold)">${fmtNum(f.projectedProfit)}</div><div class="scenario-desc">ادامه روند فعلی</div></div>
-        <div class="scenario pessimistic"><div class="scenario-label">سناریوی محتاطانه</div><div class="scenario-value" style="color:var(--err)">${fmtNum(f.pessimistic)}</div><div class="scenario-desc">درآمد ۲۰٪ کمتر، هزینه ۱۵٪ بیشتر</div></div>
+        <div class="scenario optimistic"><div class="scenario-label">خوش‌بینانه</div><div class="scenario-value" style="color:var(--ok)">${fmtNum(f.optimistic)}</div></div>
+        <div class="scenario realistic"><div class="scenario-label">واقع‌بینانه</div><div class="scenario-value" style="color:var(--accent)">${fmtNum(f.projectedProfit)}</div></div>
+        <div class="scenario pessimistic"><div class="scenario-label">محتاطانه</div><div class="scenario-value" style="color:var(--err)">${fmtNum(f.pessimistic)}</div></div>
       </div>
-      <div class="muted" style="margin-top:12px">مبلغ پیش‌بینی‌شده: سود خالص دوره آینده به تومان</div>
-    </div>
-
-    <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.1"/></svg> دلایل پیش‌بینی</h3>
-      <ul class="reason-list">${f.reasons.map(r => '<li>' + esc(r) + '</li>').join("")}</ul>
-    </div>
-
-    <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> میزان اطمینان</h3>
-      <div class="confidence-bar"><div class="confidence-fill" style="width:${f.confidence}%"></div></div>
-      <div class="row row-between" style="margin-top:8px">
-        <span class="muted">${f.confidence}٪ اطمینان بر اساس داده‌های موجود</span>
-        <span class="badge badge-${f.confidence > 70 ? "approved" : f.confidence > 40 ? "pending" : "rejected"}">${f.confidence > 70 ? "قابل اعتماد" : f.confidence > 40 ? "متوسط" : "محدود"}</span>
-      </div>
-      <div class="muted" style="margin-top:14px;line-height:1.9"><strong style="color:var(--text-2)">محدودیت‌ها:</strong><br>${f.limitations.map(l => "• " + esc(l)).join("<br>")}</div>
     </div>
   `;
-  $("#refreshForecast").addEventListener("click", () => { renderPage(); toast("پیش‌بینی به‌روزرسانی شد", "success"); });
 }
 
 function renderProducts(container, user) {
   const products = Data.userProducts(user.id);
   container.innerHTML = `
     <div class="page-head">
-      <div><h1 class="page-title">کالاها و موجودی</h1><p class="page-sub">مدیریت کالاها، قیمت‌ها و موجودی انبار</p></div>
+      <div><h1 class="page-title">کالاها و موجودی</h1><p class="page-sub">مدیریت کالاها و قیمت‌ها</p></div>
       <button class="btn btn-primary btn-sm" id="addProductBtn">+ کالای جدید</button>
     </div>
     <div class="card glass">
@@ -1448,7 +1433,6 @@ function showProductModal(existing) {
   openGenericModal(`
     <button class="modal-close" id="modalCloseBtn">×</button>
     <h3>${isEdit ? "ویرایش کالا" : "کالای جدید"}</h3>
-    <p class="modal-sub">اطلاعات کالا را وارد کنید</p>
     <form id="productForm">
       <div class="field"><label>نام کالا</label><input id="pName" type="text" maxlength="60" value="${esc(p.name)}" required></div>
       <div class="field"><label>قیمت خرید (تومان)</label><input id="pBuy" type="number" min="0" value="${p.buyPrice || ""}" required></div>
@@ -1475,7 +1459,7 @@ function renderTransactions(container, user) {
   const txs = Data.userTransactions(user.id, 90);
   container.innerHTML = `
     <div class="page-head">
-      <div><h1 class="page-title">تراکنش‌ها</h1><p class="page-sub">مدیریت درآمد و هزینه‌های کسب‌وکار</p></div>
+      <div><h1 class="page-title">تراکنش‌ها</h1><p class="page-sub">مدیریت درآمد و هزینه‌ها</p></div>
       <button class="btn btn-primary btn-sm" id="addTxBtn">+ تراکنش جدید</button>
     </div>
     <div class="card glass">
@@ -1501,11 +1485,10 @@ function showTransactionModal() {
   openGenericModal(`
     <button class="modal-close" id="modalCloseBtn">×</button>
     <h3>تراکنش جدید</h3>
-    <p class="modal-sub">درآمد یا هزینه خود را ثبت کنید</p>
     <form id="txForm">
       <div class="field"><label>نوع تراکنش</label><select id="txType" required><option value="income">درآمد</option><option value="expense">هزینه</option></select></div>
       <div class="field"><label>مبلغ (تومان)</label><input id="txAmount" type="number" min="1" required></div>
-      <div class="field"><label>دسته (اختیاری)</label><input id="txCategory" type="text" maxlength="40" placeholder="مثلاً: فروش، اجاره، حقوق"></div>
+      <div class="field"><label>دسته (اختیاری)</label><input id="txCategory" type="text" maxlength="40" placeholder="مثلاً: اجاره، حقوق، فروش"></div>
       <div class="field"><label>توضیح (اختیاری)</label><input id="txDesc" type="text" maxlength="100"></div>
       <div class="auth-error" id="txError" hidden></div>
       <div class="modal-actions"><button type="button" class="btn btn-ghost" id="txCancel">انصراف</button><button type="submit" class="btn btn-primary">ثبت</button></div>
@@ -1525,14 +1508,14 @@ function renderSubscription(container, user) {
   const subs = Data.mySubscriptions(user.id);
   const pending = subs.find(s => s.status === "pending");
   const TIERS = {
-    free: { label: "Free", price: 0, desc: "برای شروع و آشنایی", features: ["دسترسی به تحلیل متن", "حداکثر ۱۰ عملیات در روز", "پشتیبانی از فارسی", "ذخیره‌سازی محلی"] },
-    pro: { label: "Pro", price: 299000, desc: "برای کسب‌وکارهای در حال رشد", featured: true, features: ["همه امکانات Free", "مشاور هوشمند نامحدود", "پیش‌بین مالی", "گزارش‌های تحلیلی", "پشتیبانی از ایده‌پرداز"] },
-    enterprise: { label: "Enterprise", price: 999000, desc: "برای سازمان‌ها و تیم‌ها", features: ["همه امکانات Pro", "کاربران نامحدود", "قابلیت‌های اتوماسیون", "گزارش‌های سفارشی", "اولویت پشتیبانی"] }
+    free: { label: "Free", price: 0, desc: "شروع رایگان", features: ["۱۰ تراکنش", "مشاور پایه", "پشتیبانی فارسی"] },
+    pro: { label: "Pro", price: 299000, desc: "برای رشد", featured: true, features: ["تراکنش نامحدود", "مشاور هوشمند", "پیش‌بین مالی"] },
+    enterprise: { label: "Enterprise", price: 999000, desc: "برای سازمان‌ها", features: ["همه امکانات Pro", "کاربران نامحدود", "گزارش‌های سفارشی"] }
   };
 
   container.innerHTML = `
-    <div class="page-head"><div><h1 class="page-title">اشتراک</h1><p class="page-sub">مدیریت سطح اشتراک و درخواست‌ها</p></div></div>
-    ${pending ? `<div class="admin-banner">⏳ درخواست شما برای سطح ${esc(pending.tier)} در تاریخ ${fmtDateTime(pending.requestedAt)} ثبت شده و در انتظار بررسی مدیر است.</div>` : ""}
+    <div class="page-head"><div><h1 class="page-title">اشتراک</h1><p class="page-sub">مدیریت سطح اشتراک</p></div></div>
+    ${pending ? `<div class="admin-banner">⏳ درخواست شما در انتظار بررسی است.</div>` : ""}
     <div class="tier-grid">
       ${Object.keys(TIERS).map(key => {
         const t = TIERS[key], isCurrent = user.tier === key;
@@ -1546,37 +1529,17 @@ function renderSubscription(container, user) {
         </div>`;
       }).join("")}
     </div>
-    <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> تاریخچه درخواست‌ها</h3>
-      ${subs.length === 0 ? `<div class="empty">هنوز درخواستی ثبت نکرده‌اید.</div>` : `
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>سطح</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ درخواست</th><th>رسید</th></tr></thead>
-            <tbody>
-              ${subs.map(s => `<tr><td><span class="badge badge-${s.tier}">${esc(s.tier)}</span></td><td>${fmtNum(s.amount)}</td>
-                <td><span class="badge badge-${s.status === "approved" ? "approved" : s.status === "pending" ? "pending" : "rejected"}">${s.status === "approved" ? "تأیید شده" : s.status === "pending" ? "در انتظار" : s.status === "rejected" ? "رد شده" : "لغو شده"}</span></td>
-                <td>${fmtDate(s.requestedAt)}</td><td><img src="${s.receipt}" class="receipt-thumb" alt="رسید" data-full="${s.id}"></td></tr>`).join("")}
-            </tbody>
-          </table>
-        </div>
-      `}
-    </div>
   `;
 
   $$("[data-request]", container).forEach(b => b.addEventListener("click", () => showSubscriptionRequestModal(b.dataset.request, TIERS[b.dataset.request])));
-  $$("[data-full]", container).forEach(img => img.addEventListener("click", () => {
-    const s = subs.find(x => x.id === img.dataset.full);
-    if (s) { openGenericModal(`<button class="modal-close" id="modalCloseBtn">×</button><h3>رسید ارسالی</h3><p class="modal-sub">تاریخ: ${fmtDateTime(s.requestedAt)}</p><img src="${s.receipt}" class="receipt-preview" alt="رسید">`); $("#modalCloseBtn").addEventListener("click", closeGenericModal); }
-  }));
 }
 
 function showSubscriptionRequestModal(tierKey, tierInfo) {
   openGenericModal(`
     <button class="modal-close" id="modalCloseBtn">×</button>
     <h3>درخواست اشتراک ${tierInfo.label}</h3>
-    <p class="modal-sub">مبلغ قابل پرداخت: ${fmtNum(tierInfo.price)} تومان (۳۰ روز)</p>
-    <p style="font-size:13px;color:var(--text-2);line-height:1.9;margin-bottom:18px">لطفاً تصویر رسید پرداخت خود را آپلود کنید. پس از بررسی توسط مدیر، اشتراک شما فعال خواهد شد.</p>
-    <div class="field"><label>تصویر رسید</label><input type="file" id="receiptFile" accept="image/*" required><div class="field-hint">فرمت مجاز: JPG، PNG، WebP · حداکثر ۵ مگابایت</div></div>
+    <p class="modal-sub">مبلغ: ${fmtNum(tierInfo.price)} تومان</p>
+    <div class="field"><label>تصویر رسید</label><input type="file" id="receiptFile" accept="image/*" required></div>
     <div id="receiptPreviewWrap" hidden><img id="receiptPreviewImg" class="receipt-preview" alt="پیش‌نمایش"></div>
     <div class="auth-error" id="subError" hidden></div>
     <div class="modal-actions"><button type="button" class="btn btn-ghost" id="subCancel">انصراف</button><button type="button" class="btn btn-primary" id="subSubmit">ثبت درخواست</button></div>
@@ -1587,56 +1550,72 @@ function showSubscriptionRequestModal(tierKey, tierInfo) {
   $("#receiptFile").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) { compressedData = null; $("#receiptPreviewWrap").hidden = true; return; }
-    if (file.size > 5 * 1024 * 1024) { const err = $("#subError"); err.textContent = "حجم فایل بیشتر از ۵ مگابایت است"; err.hidden = false; e.target.value = ""; compressedData = null; return; }
     try {
       compressedData = await compressImage(file, 1000);
       $("#receiptPreviewImg").src = compressedData; $("#receiptPreviewWrap").hidden = false; $("#subError").hidden = true;
-    } catch (err) { const er = $("#subError"); er.textContent = err.message || "خطا در پردازش تصویر"; er.hidden = false; }
+    } catch (err) { const er = $("#subError"); er.textContent = err.message || "خطا"; er.hidden = false; }
   });
   $("#subSubmit").addEventListener("click", () => {
-    if (!compressedData) { const err = $("#subError"); err.textContent = "لطفاً تصویر رسید را آپلود کنید"; err.hidden = false; return; }
+    if (!compressedData) { const err = $("#subError"); err.textContent = "تصویر رسید را آپلود کنید"; err.hidden = false; return; }
     const result = Data.requestSubscription(tierKey, compressedData);
     if (!result.ok) { const err = $("#subError"); err.textContent = result.error; err.hidden = false; return; }
-    closeGenericModal(); toast("درخواست شما ثبت شد و در انتظار بررسی است", "success"); renderPage();
+    closeGenericModal(); toast("درخواست ثبت شد", "success"); renderPage();
   });
 }
 
 function renderSettings(container, user) {
+  const currentTheme = DB.data.settings.theme || "gold";
   container.innerHTML = `
-    <div class="page-head"><div><h1 class="page-title">تنظیمات</h1><p class="page-sub">مدیریت حساب و داده‌ها</p></div></div>
+    <div class="page-head"><div><h1 class="page-title">تنظیمات</h1><p class="page-sub">شخصی‌سازی برنامه</p></div></div>
+    
     <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg> امنیت حساب</h3>
-      <div class="row row-between" style="padding:12px 0;border-bottom:1px solid var(--border)">
-        <div><div style="font-size:13.5px;font-weight:600">تغییر رمز عبور</div><div class="muted">رمز عبور خود را به‌روز نگه دارید</div></div>
-        <button class="btn btn-ghost btn-sm" id="changePwBtn">تغییر رمز</button>
-      </div>
-      <div class="row row-between" style="padding:12px 0">
-        <div><div style="font-size:13.5px;font-weight:600">اطلاعات حساب</div><div class="muted">${esc(user.email)} · عضویت: ${fmtDate(user.createdAt)}</div></div>
+      <h3 class="card-title">🎨 تم رنگی برنامه</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin-top:16px">
+        <div class="theme-opt" data-theme="gold" style="background:#d4af37;height:60px;border-radius:12px;cursor:pointer;border:2px solid ${currentTheme === 'gold' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#050505;font-weight:700">Gold</div>
+        <div class="theme-opt" data-theme="cyber" style="background:#00f3ff;height:60px;border-radius:12px;cursor:pointer;border:2px solid ${currentTheme === 'cyber' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#050505;font-weight:700">Cyber</div>
+        <div class="theme-opt" data-theme="crimson" style="background:#ff3366;height:60px;border-radius:12px;cursor:pointer;border:2px solid ${currentTheme === 'crimson' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">Crimson</div>
+        <div class="theme-opt" data-theme="emerald" style="background:#00ff88;height:60px;border-radius:12px;cursor:pointer;border:2px solid ${currentTheme === 'emerald' ? '#fff' : 'transparent'};display:flex;align-items:center;justify-content:center;color:#050505;font-weight:700">Emerald</div>
       </div>
     </div>
+
     <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg> داده‌های شما</h3>
+      <h3 class="card-title">🔒 امنیت</h3>
+      <div class="row row-between" style="padding:12px 0">
+        <div><div style="font-size:13.5px;font-weight:600">تغییر رمز عبور</div></div>
+        <button class="btn btn-ghost btn-sm" id="changePwBtn">تغییر رمز</button>
+      </div>
+    </div>
+    
+    <div class="card glass">
+      <h3 class="card-title">💾 داده‌ها</h3>
       <div class="row row-between" style="padding:12px 0;border-bottom:1px solid var(--border)">
-        <div><div style="font-size:13.5px;font-weight:600">خروجی گرفتن</div><div class="muted">دانلود پشتیبان کامل از داده‌های شما</div></div>
-        <button class="btn btn-ghost btn-sm" id="exportBtn">خروجی JSON</button>
+        <div><div style="font-size:13.5px;font-weight:600">خروجی پشتیبان</div></div>
+        <button class="btn btn-ghost btn-sm" id="exportBtn">دانلود JSON</button>
       </div>
       <div class="row row-between" style="padding:12px 0">
-        <div><div style="font-size:13.5px;font-weight:600;color:var(--err)">حذف کامل داده‌ها</div><div class="muted">تمام اطلاعات و حساب شما پاک خواهد شد</div></div>
+        <div><div style="font-size:13.5px;font-weight:600;color:var(--err)">حذف کامل داده‌ها</div></div>
         <button class="btn btn-danger btn-sm" id="wipeBtn">حذف همه</button>
       </div>
     </div>
-    <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg> درباره NEXORA AI</h3>
-      <p class="muted" style="line-height:1.95">NEXORA AI — دستیار هوشمند کسب‌وکار.<br>نسخه ۲.۰.۰ · Intelligence Beyond Limits</p>
-    </div>
   `;
+
+  $$(".theme-opt").forEach(el => {
+    el.addEventListener("click", () => {
+      const theme = el.dataset.theme;
+      document.body.setAttribute("data-theme", theme);
+      DB.data.settings.theme = theme;
+      DB.save();
+      renderPage(); // Re-render to update borders
+      toast("تم تغییر کرد", "success");
+    });
+  });
+
   $("#changePwBtn").addEventListener("click", () => {
     openGenericModal(`
-      <button class="modal-close" id="modalCloseBtn">×</button><h3>تغییر رمز عبور</h3><p class="modal-sub">رمز فعلی و رمز جدید را وارد کنید</p>
+      <button class="modal-close" id="modalCloseBtn">×</button><h3>تغییر رمز</h3>
       <form id="pwForm">
         <div class="field"><label>رمز فعلی</label><input id="pwCurrent" type="password" required></div>
-        <div class="field"><label>رمز جدید (حداقل ۶ کاراکتر)</label><input id="pwNew" type="password" minlength="6" required></div>
-        <div class="field"><label>تکرار رمز جدید</label><input id="pwConfirm" type="password" minlength="6" required></div>
+        <div class="field"><label>رمز جدید</label><input id="pwNew" type="password" minlength="6" required></div>
         <div class="auth-error" id="pwError" hidden></div>
         <div class="modal-actions"><button type="button" class="btn btn-ghost" id="pwCancel">انصراف</button><button type="submit" class="btn btn-primary">تغییر</button></div>
       </form>
@@ -1645,26 +1624,23 @@ function renderSettings(container, user) {
     $("#pwCancel").addEventListener("click", closeGenericModal);
     $("#pwForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const current = $("#pwCurrent").value, newPw = $("#pwNew").value, confirmPw = $("#pwConfirm").value, err = $("#pwError");
-      if (newPw !== confirmPw) { err.textContent = "رمز جدید و تکرار آن یکسان نیستند"; err.hidden = false; return; }
-      const result = await Auth.changePassword(current, newPw);
-      if (!result.ok) { err.textContent = result.error; err.hidden = false; return; }
-      closeGenericModal(); toast("رمز عبور تغییر کرد", "success");
+      const result = await Auth.changePassword($("#pwCurrent").value, $("#pwNew").value);
+      if (!result.ok) { const err = $("#pwError"); err.textContent = result.error; err.hidden = false; return; }
+      closeGenericModal(); toast("رمز تغییر کرد", "success");
     });
   });
+
   $("#exportBtn").addEventListener("click", () => {
-    try {
-      const data = { exportedAt: new Date().toISOString(), version: "2.0.0", data: DB.data };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = "nexora-backup-" + Date.now() + ".json"; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 2000); toast("فایل خروجی دانلود شد", "success");
-    } catch (e) { toast("خطا در خروجی", "error"); }
+    const data = { exportedAt: new Date().toISOString(), data: DB.data };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = "nexora-backup.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000); toast("دانلود شد", "success");
   });
+
   $("#wipeBtn").addEventListener("click", () => {
-    if (!confirm("تمام داده‌ها حذف می‌شوند. ادامه؟")) return;
-    if (!confirm("این عمل قابل بازگشت نیست. مطمئن هستید؟")) return;
-    DB.reset(); toast("همه داده‌ها حذف شد"); setTimeout(() => location.reload(), 1200);
+    if (!confirm("همه داده‌ها حذف شوند؟")) return;
+    DB.reset(); toast("حذف شد"); setTimeout(() => location.reload(), 1200);
   });
 }
 
@@ -1674,24 +1650,22 @@ function renderAdmin(container, user) {
   const pendingSubs = DB.data.subscriptions.filter(s => s.status === "pending").map(s => ({ ...s, user: DB.data.users.find(u => u.id === s.userId) })).filter(s => s.user);
 
   container.innerHTML = `
-    <div class="page-head"><div><h1 class="page-title">پنل مدیریت</h1><p class="page-sub">مدیریت کاربران، اشتراک‌ها و آمار سیستم</p></div><button class="btn btn-ghost btn-sm" id="adminLogout">خروج از مدیریت</button></div>
+    <div class="page-head"><div><h1 class="page-title">پنل مدیریت</h1><p class="page-sub">مدیریت سیستم</p></div><button class="btn btn-ghost btn-sm" id="adminLogout">خروج</button></div>
     <div class="kpi-grid">
       <div class="kpi"><div class="kpi-label">کل کاربران</div><div class="kpi-value cyan">${fmtNum(stats.totalUsers)}</div></div>
-      <div class="kpi"><div class="kpi-label">کاربران جدید (۷ روز)</div><div class="kpi-value">${fmtNum(stats.newUsers)}</div></div>
-      <div class="kpi"><div class="kpi-label">کاربران فعال (۷ روز)</div><div class="kpi-value ok">${fmtNum(stats.activeUsers)}</div></div>
       <div class="kpi"><div class="kpi-label">اشتراک فعال</div><div class="kpi-value gold">${fmtNum(stats.subscribedUsers)}</div></div>
-      <div class="kpi"><div class="kpi-label">در انتظار تأیید</div><div class="kpi-value ${stats.pendingSubs > 0 ? "err" : ""}">${fmtNum(stats.pendingSubs)}</div></div>
-      <div class="kpi"><div class="kpi-label">درآمد اشتراک‌ها</div><div class="kpi-value ok">${fmtNum(stats.revenue)}</div><div class="kpi-meta">تومان</div></div>
+      <div class="kpi"><div class="kpi-label">در انتظار تأیید</div><div class="kpi-value err">${fmtNum(stats.pendingSubs)}</div></div>
+      <div class="kpi"><div class="kpi-label">درآمد</div><div class="kpi-value ok">${fmtNum(stats.revenue)}</div></div>
     </div>
     <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> درخواست‌های اشتراک در انتظار (${pendingSubs.length})</h3>
-      ${pendingSubs.length === 0 ? `<div class="empty">درخواستی در انتظار بررسی نیست.</div>` : `
+      <h3 class="card-title">درخواست‌های اشتراک</h3>
+      ${pendingSubs.length === 0 ? `<div class="empty">درخواستی نیست.</div>` : `
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>کاربر</th><th>سطح</th><th>مبلغ</th><th>تاریخ</th><th>رسید</th><th>عملیات</th></tr></thead>
+            <thead><tr><th>کاربر</th><th>سطح</th><th>رسید</th><th>عملیات</th></tr></thead>
             <tbody>
-              ${pendingSubs.map(s => `<tr><td class="name-cell">${esc(s.user.name)}<br><span class="muted">${esc(s.user.email)}</span></td>
-                <td><span class="badge badge-${s.tier}">${esc(s.tier)}</span></td><td>${fmtNum(s.amount)}</td><td>${fmtDateTime(s.requestedAt)}</td>
+              ${pendingSubs.map(s => `<tr><td class="name-cell">${esc(s.user.name)}</td>
+                <td><span class="badge badge-${s.tier}">${esc(s.tier)}</span></td>
                 <td><img src="${s.receipt}" class="receipt-thumb" data-view="${s.id}"></td>
                 <td><div class="actions"><button class="tiny-btn ok" data-approve="${s.id}">تأیید</button><button class="tiny-btn danger" data-reject="${s.id}">رد</button></div></td></tr>`).join("")}
             </tbody>
@@ -1700,117 +1674,41 @@ function renderAdmin(container, user) {
       `}
     </div>
     <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> کاربران (${fmtNum(stats.totalUsers)})</h3>
-      ${DB.data.users.length === 0 ? `<div class="empty">کاربری ثبت نشده است.</div>` : `
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>نام</th><th>ایمیل</th><th>سطح</th><th>عضویت</th><th>آخرین ورود</th><th>تراکنش</th><th>عملیات</th></tr></thead>
-            <tbody>
-              ${DB.data.users.map(u => {
-                const txCount = DB.data.transactions.filter(t => t.userId === u.id).length;
-                return `<tr><td class="name-cell">${esc(u.name)}${u.blocked ? ' <span class="badge badge-blocked">مسدود</span>' : ""}</td>
-                  <td>${esc(u.email)}</td><td><span class="badge badge-${u.tier}">${esc(u.tier)}</span></td>
-                  <td>${fmtDate(u.createdAt)}</td><td>${u.lastLogin ? fmtDate(u.lastLogin) : "—"}</td><td>${fmtNum(txCount)}</td>
-                  <td><div class="actions"><button class="tiny-btn" data-tier-user="${u.id}">تغییر سطح</button>${u.tier !== "free" ? `<button class="tiny-btn danger" data-cancel-sub="${u.id}">لغو اشتراک</button>` : ""}<button class="tiny-btn ${u.blocked ? "ok" : "danger"}" data-block="${u.id}">${u.blocked ? "رفع مسدودی" : "مسدود"}</button></div></td></tr>`;
-              }).join("")}
-            </tbody>
-          </table>
-        </div>
-      `}
-    </div>
-    <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> فعالیت‌های اخیر سیستم</h3>
-      ${DB.data.activities.length === 0 ? `<div class="empty">فعالیتی ثبت نشده است.</div>` : `
-        <div style="max-height:400px;overflow-y:auto">
-          ${DB.data.activities.slice(-50).reverse().map(a => {
-            const u = DB.data.users.find(x => x.id === a.userId);
-            return `<div style="padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text-3)">${fmtDateTime(a.createdAt)}</span> · <strong>${esc(u ? u.name : "سیستم")}</strong> — ${esc(a.detail || a.type)}</div>`;
-          }).join("")}
-        </div>
-      `}
-    </div>
-  `;
-
-  $("#adminLogout").addEventListener("click", () => {
-    Admin.clearSession();
-    toast("از پنل مدیریت خارج شدید");
-    if (Auth.isLoggedIn()) {
-      navigate("dashboard");
-    } else {
-      $("#appShell").hidden = true;
-      $("#authScreen").hidden = false;
-    }
-  });
-  $$("[data-approve]", container).forEach(b => b.addEventListener("click", () => { const r = Data.approveSubscription(b.dataset.approve); if (r.ok) { toast("اشتراک تأیید شد", "success"); renderPage(); } else { toast(r.error, "error"); } }));
-  $$("[data-reject]", container).forEach(b => b.addEventListener("click", () => { if (!confirm("این درخواست رد شود؟")) return; const r = Data.rejectSubscription(b.dataset.reject); if (r.ok) { toast("درخواست رد شد"); renderPage(); } else { toast(r.error, "error"); } }));
-  $$("[data-view]", container).forEach(img => img.addEventListener("click", () => {
-    const s = DB.data.subscriptions.find(x => x.id === img.dataset.view);
-    if (s) { openGenericModal(`<button class="modal-close" id="modalCloseBtn">×</button><h3>رسید ارسالی</h3><p class="modal-sub">${fmtDateTime(s.requestedAt)}</p><img src="${s.receipt}" class="receipt-preview" alt="رسید">`); $("#modalCloseBtn").addEventListener("click", closeGenericModal); }
-  }));
-  $$("[data-tier-user]", container).forEach(b => b.addEventListener("click", () => {
-    const u = DB.data.users.find(x => x.id === b.dataset.tierUser);
-    if (!u) return;
-    const newTier = prompt("سطح جدید را وارد کنید (free / pro / enterprise):", u.tier);
-    if (!newTier || !["free", "pro", "enterprise"].includes(newTier)) return;
-    Data.changeTier(u.id, newTier); toast("سطح کاربر تغییر کرد", "success"); renderPage();
-  }));
-  $$("[data-cancel-sub]", container).forEach(b => b.addEventListener("click", () => {
-    if (!confirm("اشتراک این کاربر لغو شود؟")) return;
-    Data.cancelUserSubscription(b.dataset.cancelSub); toast("اشتراک لغو شد", "success"); renderPage();
-  }));
-  $$("[data-block]", container).forEach(b => b.addEventListener("click", () => {
-    if (!confirm("وضعیت مسدودی این کاربر تغییر کند؟")) return;
-    Data.toggleBlock(b.dataset.block); toast("وضعیت کاربر تغییر کرد", "success"); renderPage();
-  }));
-}
-
-function renderAdminReports(container, user) {
-  if (!Admin.isLoggedIn()) { navigate("dashboard"); return; }
-  const s = DB.data.settings;
-  container.innerHTML = `
-    <div class="page-head"><div><h1 class="page-title">گزارش‌ها و تنظیمات سیستم</h1><p class="page-sub">پیکربندی گزارش‌های خودکار و مشاهده آمار</p></div></div>
-    <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> گزارش‌های خودکار</h3>
-      <div class="row row-between" style="padding:14px 0;border-bottom:1px solid var(--border)">
-        <div><div style="font-size:13.5px;font-weight:600">فعال‌سازی گزارش‌های خودکار</div><div class="muted">نمایش خلاصه مالی به کاربران در فواصل تعیین‌شده</div></div>
-        <label style="position:relative;display:inline-block;width:46px;height:26px">
-          <input type="checkbox" id="autoReports" ${s.autoReportsEnabled ? "checked" : ""} style="position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;z-index:2">
-          <span id="autoReportsSlider" style="position:absolute;inset:0;border-radius:99px;background:${s.autoReportsEnabled ? "linear-gradient(135deg,var(--silver),var(--gold))" : "rgba(255,255,255,.1)"};border:1px solid var(--border-2);transition:.3s"></span>
-        </label>
-      </div>
-      <div class="row row-between" style="padding:14px 0">
-        <div><div style="font-size:13.5px;font-weight:600">تناوب گزارش</div><div class="muted">هفتگی یا ماهانه</div></div>
-        <select id="reportSchedule" style="padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.3);border:1px solid var(--border);color:var(--text);font-size:13px">
-          <option value="weekly" ${s.adminReportSchedule === "weekly" ? "selected" : ""}>هفتگی</option>
-          <option value="monthly" ${s.adminReportSchedule === "monthly" ? "selected" : ""}>ماهانه</option>
-        </select>
-      </div>
-    </div>
-    <div class="card glass">
-      <h3 class="card-title"><svg viewBox="0 0 24 24"><path d="M3 20V10M9 20V4M15 20v-7M21 20v-11"/></svg> آمار تفصیلی</h3>
+      <h3 class="card-title">کاربران</h3>
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>شاخص</th><th>مقدار</th></tr></thead>
+          <thead><tr><th>نام</th><th>ایمیل</th><th>سطح</th><th>عملیات</th></tr></thead>
           <tbody>
-            <tr><td>کل کاربران</td><td class="name-cell">${fmtNum(DB.data.users.length)}</td></tr>
-            <tr><td>کاربران مسدود</td><td>${fmtNum(DB.data.users.filter(u => u.blocked).length)}</td></tr>
-            <tr><td>کاربران با اشتراک</td><td>${fmtNum(DB.data.users.filter(u => u.tier !== "free").length)}</td></tr>
-            <tr><td>کل تراکنش‌ها</td><td>${fmtNum(DB.data.transactions.length)}</td></tr>
-            <tr><td>کل کالاها</td><td>${fmtNum(DB.data.products.length)}</td></tr>
-            <tr><td>کل اشتراک‌ها</td><td>${fmtNum(DB.data.subscriptions.length)}</td></tr>
-            <tr><td>درخواست‌های در انتظار</td><td>${fmtNum(DB.data.subscriptions.filter(x => x.status === "pending").length)}</td></tr>
-            <tr><td>کل فعالیت‌ها</td><td>${fmtNum(DB.data.activities.length)}</td></tr>
+            ${DB.data.users.map(u => `<tr><td class="name-cell">${esc(u.name)}</td><td>${esc(u.email)}</td><td><span class="badge badge-${u.tier}">${esc(u.tier)}</span></td>
+              <td><div class="actions"><button class="tiny-btn" data-tier-user="${u.id}">تغییر سطح</button><button class="tiny-btn danger" data-block="${u.id}">${u.blocked ? "رفع مسدودی" : "مسدود"}</button></div></td></tr>`).join("")}
           </tbody>
         </table>
       </div>
     </div>
   `;
-  $("#autoReports").addEventListener("change", (e) => {
-    DB.data.settings.autoReportsEnabled = e.target.checked; DB.save();
-    $("#autoReportsSlider").style.background = e.target.checked ? "linear-gradient(135deg,var(--silver),var(--gold))" : "rgba(255,255,255,.1)";
-    toast(e.target.checked ? "گزارش‌های خودکار فعال شد" : "گزارش‌های خودکار غیرفعال شد", "success");
+
+  $("#adminLogout").addEventListener("click", () => {
+    Admin.clearSession(); toast("خارج شدید");
+    if (Auth.isLoggedIn()) navigate("dashboard");
+    else { $("#appShell").hidden = true; $("#authScreen").hidden = false; }
   });
-  $("#reportSchedule").addEventListener("change", (e) => { DB.data.settings.adminReportSchedule = e.target.value; DB.save(); toast("تناوب گزارش ثبت شد", "success"); });
+  $$("[data-approve]", container).forEach(b => b.addEventListener("click", () => { Data.approveSubscription(b.dataset.approve); toast("تأیید شد", "success"); renderPage(); }));
+  $$("[data-reject]", container).forEach(b => b.addEventListener("click", () => { Data.rejectSubscription(b.dataset.reject); toast("رد شد"); renderPage(); }));
+  $$("[data-view]", container).forEach(img => img.addEventListener("click", () => {
+    const s = DB.data.subscriptions.find(x => x.id === img.dataset.view);
+    if (s) { openGenericModal(`<button class="modal-close" id="modalCloseBtn">×</button><h3>رسید</h3><img src="${s.receipt}" class="receipt-preview">`); $("#modalCloseBtn").addEventListener("click", closeGenericModal); }
+  }));
+  $$("[data-tier-user]", container).forEach(b => b.addEventListener("click", () => {
+    const u = DB.data.users.find(x => x.id === b.dataset.tierUser);
+    const newTier = prompt("سطح جدید (free/pro/enterprise):", u.tier);
+    if (newTier && ["free", "pro", "enterprise"].includes(newTier)) { Data.changeTier(u.id, newTier); toast("تغییر کرد", "success"); renderPage(); }
+  }));
+  $$("[data-block]", container).forEach(b => b.addEventListener("click", () => { Data.toggleBlock(b.dataset.block); toast("وضعیت تغییر کرد", "success"); renderPage(); }));
+}
+
+function renderAdminReports(container, user) {
+  if (!Admin.isLoggedIn()) { navigate("dashboard"); return; }
+  container.innerHTML = `<div class="page-head"><div><h1 class="page-title">گزارش‌ها</h1></div></div><div class="card glass"><div class="empty">در حال توسعه...</div></div>`;
 }
 
 let authMode = "login";
@@ -1818,11 +1716,9 @@ function setAuthMode(mode) {
   authMode = mode;
   $$(".auth-tab").forEach(t => t.classList.toggle("active", t.dataset.mode === mode));
   $("#authNameField").hidden = mode !== "signup";
-  $("#authPassword").autocomplete = mode === "signup" ? "new-password" : "current-password";
   $("#authSubmit").textContent = mode === "signup" ? "ساخت حساب" : "ورود به حساب";
   $("#authError").hidden = true;
 }
-function showAuthError(msg) { const el = $("#authError"); el.textContent = msg; el.hidden = false; }
 
 async function handleAuthSubmit(e) {
   e.preventDefault();
@@ -1830,14 +1726,17 @@ async function handleAuthSubmit(e) {
   const submitBtn = $("#authSubmit");
   submitBtn.disabled = true; submitBtn.textContent = "در حال پردازش…";
   try {
-    let result;
-    if (authMode === "signup") result = await Auth.register(name, email, password);
-    else result = await Auth.login(email, password);
-    if (!result.ok) { showAuthError(result.error); submitBtn.disabled = false; setAuthMode(authMode); return; }
-    $("#authForm").reset(); $("#authScreen").hidden = true; showWelcome(result.user);
+    let result = authMode === "signup" ? await Auth.register(name, email, password) : await Auth.login(email, password);
+    if (!result.ok) { $("#authError").textContent = result.error; $("#authError").hidden = false; submitBtn.disabled = false; submitBtn.textContent = authMode === "signup" ? "ساخت حساب" : "ورود"; return; }
+    $("#authForm").reset(); $("#authScreen").hidden = true; 
+    
+    // Apply user's theme
+    document.body.setAttribute("data-theme", DB.data.settings.theme || "gold");
+    
+    showWelcome(result.user);
   } catch (err) {
-    console.error(err); showAuthError("خطای غیرمنتظره. لطفاً دوباره تلاش کنید.");
-    submitBtn.disabled = false; setAuthMode(authMode);
+    console.error(err); $("#authError").textContent = "خطا"; $("#authError").hidden = false;
+    submitBtn.disabled = false; submitBtn.textContent = authMode === "signup" ? "ساخت حساب" : "ورود";
   }
 }
 
@@ -1869,54 +1768,41 @@ async function handleAdminSubmit() {
     const ok = await Admin.verifyPassword(pw);
     if (!ok) { $("#adminError").textContent = "رمز اشتباه است"; $("#adminError").hidden = false; $("#adminPassword").value = ""; submitBtn.disabled = false; submitBtn.textContent = "ورود"; return; }
     Admin.setSession(); closeModal("adminModal"); toast("به پنل مدیریت خوش آمدید", "success");
-    
-    if (!Auth.isLoggedIn()) {
-      $("#authScreen").hidden = true;
-      $("#appShell").hidden = false;
-    }
-    
+    if (!Auth.isLoggedIn()) { $("#authScreen").hidden = true; $("#appShell").hidden = false; }
     navigate("admin");
   } catch (err) {
-    console.error(err); $("#adminError").textContent = "خطای غیرمنتظره"; $("#adminError").hidden = false; submitBtn.disabled = false; submitBtn.textContent = "ورود";
-  }
-}
-
-function initStars() {
-  const bg = $("#bgLayer");
-  const count = Math.min(60, Math.floor(window.innerWidth / 30));
-  for (let i = 0; i < count; i++) {
-    const s = document.createElement("div");
-    s.className = "bg-star";
-    const size = Math.random() * 2 + 1;
-    s.style.width = size + "px"; s.style.height = size + "px";
-    s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
-    s.style.animationDelay = Math.random() * 5 + "s";
-    s.style.animationDuration = 3 + Math.random() * 5 + "s";
-    if (Math.random() > 0.8) s.style.background = "var(--gold)";
-    bg.appendChild(s);
+    $("#adminError").textContent = "خطا"; $("#adminError").hidden = false; submitBtn.disabled = false; submitBtn.textContent = "ورود";
   }
 }
 
 async function bootstrap() {
   try {
-    DB.load(); await initAdminHash(); initStars();
+    DB.load(); await initAdminHash();
+    
+    // Apply theme
+    document.body.setAttribute("data-theme", DB.data.settings.theme || "gold");
+
     $$(".auth-tab").forEach(t => t.addEventListener("click", () => setAuthMode(t.dataset.mode)));
     $("#authForm").addEventListener("submit", handleAuthSubmit);
     
     $("#logoutBtn").addEventListener("click", () => {
       if (!confirm("از حساب خارج می‌شوید؟")) return;
-      Auth.logout(); $("#appShell").hidden = true; $("#authScreen").hidden = false;
-      setAuthMode("login"); toast("از حساب خارج شدید");
+      Auth.logout(); $("#appShell").hidden = true; $("#authScreen").hidden = false; setAuthMode("login"); toast("خارج شدید");
     });
     $("#mobileLogout").addEventListener("click", () => {
       if (!confirm("از حساب خارج می‌شوید؟")) return;
-      Auth.logout(); $("#appShell").hidden = true; $("#authScreen").hidden = false;
-      setAuthMode("login"); toast("از حساب خارج شدید");
+      Auth.logout(); $("#appShell").hidden = true; $("#authScreen").hidden = false; setAuthMode("login"); toast("خارج شدید");
     });
 
+    // Secret Click logic
     const triggerSecret = () => Admin.registerSecretClick(() => openAdminLogin());
     $("#loginSecretDot").addEventListener("click", triggerSecret);
     $("#secretDot").addEventListener("click", (e) => { e.stopPropagation(); triggerSecret(); });
+
+    // Keyboard shortcut for admin (type "admin" in email field)
+    $("#authEmail").addEventListener("input", (e) => {
+      if (e.target.value.toLowerCase() === "admin") { openAdminLogin(); e.target.value = ""; }
+    });
 
     $("#adminSubmit").addEventListener("click", handleAdminSubmit);
     $("#adminPassword").addEventListener("keydown", (e) => { if (e.key === "Enter") handleAdminSubmit(); });
@@ -1930,7 +1816,7 @@ async function bootstrap() {
     else { $("#authScreen").hidden = false; setAuthMode("login"); }
   } catch (err) {
     console.error("Bootstrap error:", err);
-    document.body.innerHTML = '<div style="padding:40px;text-align:center;color:#ff8080;font-family:sans-serif">خطا در راه‌اندازی برنامه. لطفاً صفحه را دوباره بارگذاری کنید.<br><small>' + (err.message || "") + '</small></div>';
+    document.body.innerHTML = '<div style="padding:40px;text-align:center;color:#ff8080;font-family:sans-serif">خطا در راه‌اندازی. صفحه را رفرش کنید.</div>';
   }
 }
 
@@ -1938,4 +1824,4 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 else bootstrap();
 </script>
 </body>
-  </html>
+          </html>
