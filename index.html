@@ -329,7 +329,8 @@ body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
     <button class="admin-tab" data-tab="logs">گزارش‌ها</button>
     <button class="admin-tab" data-tab="settings">تنظیمات</button>
   </div>
-  <div class="ad<script>
+  <div class="admin-body" id="adminBody"></div>
+  </div><script>
 /* ============ Utilities ============ */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -849,8 +850,7 @@ function studyHelp(raw){
     return { agent:'STUDY', text:'◉ فیزیک را با سه سؤال شروع کنید: چه اتفاقی می‌افتد؟ چرا؟ چگونه پیش‌بینی کنیم؟\n\nموضوع دقیق‌تر (مکانیک، الکتریسیته، نور) را بگویید.' };
   }
   return { agent:'STUDY', text:`◉ روش یادگیری پیشنهادی:\n۱. تعریف کوتاه بنویسید.\n۲. یک مثال ساده پیدا کنید.\n۳. با صدای بلند توضیح دهید (تکنیک فاینمن).\n۴. از خودتان سؤال بپرسید.\n۵. مرور کوتاه در ۲۴ ساعت بعد.\n\nموضوع دقیق‌تر را بگویید تا توضیح اختصاصی بدهم.` };
-}min-body" id="adminBody"></div>
-  </div>/* ============ UI ============ */
+}/* ============ UI ============ */
 let selectedAgent = 'CORE';
 let logoClicks = 0, logoTimer = null;
 let isTyping = false;
