@@ -1,2179 +1,1685 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0e1a">
-<title>NEXORA AI — Intelligence Beyond Limits</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXORA NOVA — The Next Generation of Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0e1a;--bg2:#0d1424;--surface:rgba(20,28,45,.65);--surface-solid:#121a2b;
-  --border:rgba(232,176,74,.12);--border-2:rgba(232,176,74,.35);
-  --amber:#e8b04a;--amber-2:#f5d190;--teal:#4ee0c8;--teal-2:#7ff0dc;
-  --text:#e8ecf5;--text-2:#a0aac0;--text-3:#5d6880;
-  --ok:#4ee0a0;--warn:#f0b443;--err:#ff6677;
-  --radius:14px;--radius-lg:20px;
-  --font:"Vazirmatn","IRANSansX",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --shadow:0 24px 48px -20px rgba(0,0,0,.95);
-  --glow:0 0 24px rgba(232,176,74,.18);
+  --bg:#05060a;
+  --surface:rgba(22,24,38,.62);
+  --surface-2:rgba(34,36,56,.75);
+  --border:rgba(150,160,210,.18);
+  --border-strong:rgba(150,160,210,.32);
+  --text:#eef1fb;
+  --muted:#8a92b0;
+  --primary:#7c5cff;
+  --primary-2:#a08bff;
+  --accent:#22d3ee;
+  --silver:#c8d0e6;
+  --danger:#ff4d6d;
+  --ok:#3ddc97;
+  --radius:16px;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.8;
-  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
-[hidden]{display:none!important}
-button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:inherit}
-input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
-::selection{background:rgba(232,176,74,.3);color:#fff}
-h1,h2,h3,h4,p{margin:0}
-::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-thumb{background:rgba(232,176,74,.2);border-radius:6px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow:hidden;position:relative;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit;color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(140,150,200,.25);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:rgba(140,150,200,.45)}
+.hidden{display:none!important}
 
-/* ══ BACKGROUND ══ */
-.bg-canvas{position:fixed;inset:0;z-index:-3;pointer-events:none;
+/* ====== Background canvas ====== */
+#bg{position:fixed;inset:0;z-index:0;display:block}
+body::before{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
   background:
-    radial-gradient(circle at 15% 10%,rgba(232,176,74,.06),transparent 45%),
-    radial-gradient(circle at 85% 90%,rgba(78,224,200,.05),transparent 45%),
-    linear-gradient(180deg,#0a0e1a 0%,#0d1424 100%)}
-.bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(232,176,74,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(232,176,74,.035) 1px,transparent 1px);
-  background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 15%,transparent 75%);
-  mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 15%,transparent 75%);
-  animation:gridPulse 10s ease-in-out infinite}
-@keyframes gridPulse{0%,100%{opacity:.7}50%{opacity:1}}
-.bg-scan{position:fixed;left:0;right:0;top:0;height:2px;z-index:-1;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(78,224,200,.5),transparent);
-  animation:scanMove 8s linear infinite;opacity:.4}
-@keyframes scanMove{0%{top:0}100%{top:100%}}
-
-/* ══ LOGO HUD STYLE ══ */
-.logo{display:inline-flex;align-items:center;gap:12px;cursor:pointer;user-select:none;
-  position:relative;padding:4px;border-radius:10px;transition:background .2s}
-.logo:hover{background:rgba(232,176,74,.04)}
-.logo:active{background:rgba(232,176,74,.08)}
-.logo-n{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;
-  font-size:22px;font-weight:900;color:#0a0e1a;position:relative;
-  background:linear-gradient(135deg,var(--amber),var(--teal));
-  box-shadow:0 0 30px rgba(232,176,74,.4),inset 0 1px 0 rgba(255,255,255,.4);
-  clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))}
-.logo-n::before{content:"";position:absolute;inset:0;border-radius:inherit;
-  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%);
-  clip-path:inherit;animation:logoShine 4s ease-in-out infinite}
-@keyframes logoShine{0%,100%{transform:translateX(-100%)}50%{transform:translateX(100%)}}
-.logo-text{display:flex;flex-direction:column;line-height:1.15}
-.logo-name{font-size:17px;font-weight:800;letter-spacing:.06em;color:#fff}
-.logo-name span{background:linear-gradient(135deg,var(--amber),var(--teal));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.logo-tag{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-3);margin-top:2px}
-
-/* ══ AUTH ══ */
-.auth-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;overflow-y:auto}
-.auth-card{width:100%;max-width:420px;padding:34px 30px;margin:auto;
-  background:linear-gradient(160deg,rgba(20,28,45,.92),rgba(13,20,36,.88));
-  border:1px solid var(--border);border-radius:20px;
-  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
-  box-shadow:var(--shadow);animation:cardIn .5s ease both;position:relative}
-.auth-card::before,.auth-card::after{content:"";position:absolute;width:20px;height:20px;
-  border:2px solid var(--amber);opacity:.5}
-.auth-card::before{top:-2px;right:-2px;border-bottom:none;border-left:none;border-radius:0 20px 0 0}
-.auth-card::after{bottom:-2px;left:-2px;border-top:none;border-right:none;border-radius:0 0 0 20px}
-@keyframes cardIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-.auth-logo{justify-content:center;margin-bottom:26px}
-.auth-tabs{display:flex;gap:4px;padding:4px;background:rgba(0,0,0,.4);
-  border:1px solid var(--border);border-radius:12px;margin-bottom:22px}
-.auth-tab{flex:1;padding:10px;border-radius:8px;font-size:12.5px;font-weight:700;
-  color:var(--text-3);transition:.25s;letter-spacing:.02em}
-.auth-tab.active{color:#0a0e1a;background:linear-gradient(135deg,var(--amber),var(--amber-2));
-  box-shadow:0 4px 14px -4px rgba(232,176,74,.6)}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:11.5px;font-weight:700;color:var(--text-2);
-  margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase}
-.field input,.field textarea,.field select{width:100%;padding:12px 14px;border-radius:10px;
-  background:rgba(0,0,0,.4);border:1px solid var(--border);color:var(--text);
-  outline:none;transition:.25s;font-size:13.5px}
-.field input:focus,.field textarea:focus,.field select:focus{
-  border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,176,74,.1)}
-.field input::placeholder,.field textarea::placeholder{color:var(--text-3)}
-.field textarea{resize:vertical;min-height:80px;line-height:1.8}
-.field select{appearance:none;-webkit-appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,var(--text-3) 50%),
-    linear-gradient(135deg,var(--text-3) 50%,transparent 50%);
-  background-position:calc(0% + 14px) calc(50% - 2px),calc(0% + 19px) calc(50% - 2px);
-  background-size:5px 5px;background-repeat:no-repeat;padding-left:32px}
-.field select option{background:#0a1120;color:var(--text)}
-.err-msg{padding:10px 14px;border-radius:10px;background:rgba(255,102,119,.08);
-  border:1px solid rgba(255,102,119,.25);color:#ffb0b8;font-size:12px;
-  line-height:1.7;margin-bottom:12px}
-
-/* ══ BUTTONS ══ */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 22px;border-radius:10px;font-size:13px;font-weight:800;
-  letter-spacing:.03em;transition:transform .15s,box-shadow .25s,background .25s,border-color .25s;
-  white-space:nowrap;user-select:none;position:relative;overflow:hidden;
-  clip-path:polygon(0 6px,6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px))}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.btn-primary{background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#0a0e1a;
-  box-shadow:0 6px 20px -6px rgba(232,176,74,.6)}
-.btn-primary:hover:not(:disabled){box-shadow:0 10px 28px -6px rgba(232,176,74,.8)}
-.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#0a0e1a;
-  box-shadow:0 6px 20px -6px rgba(78,224,200,.6)}
-.btn-ghost{background:rgba(232,176,74,.04);border:1px solid var(--border-2);color:var(--text)}
-.btn-ghost:hover:not(:disabled){background:rgba(232,176,74,.1);border-color:var(--amber)}
-.btn-danger{background:rgba(255,102,119,.08);border:1px solid rgba(255,102,119,.3);color:#ffb0b8}
-.btn-danger:hover:not(:disabled){background:rgba(255,102,119,.18)}
-.btn-sm{padding:7px 13px;font-size:11.5px;border-radius:8px}
-.btn-block{width:100%}
-
-/* ══ APP LAYOUT ══ */
-.app-shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-.sidebar{background:rgba(13,20,36,.82);border-left:1px solid var(--border);
-  -webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);
-  padding:20px 14px;display:flex;flex-direction:column;gap:22px;
-  position:sticky;top:0;height:100vh;overflow-y:auto}
-.nav{display:flex;flex-direction:column;gap:3px;flex:1}
-.nav-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;
-  color:var(--text-3);font-size:13px;font-weight:600;transition:.2s;text-align:right;
-  position:relative;border:1px solid transparent;cursor:pointer;width:100%}
-.nav-item .ic{font-size:15px;width:20px;text-align:center;opacity:.7;transition:.2s}
-.nav-item:hover{background:rgba(232,176,74,.05);color:var(--text)}
-.nav-item:hover .ic{opacity:1;color:var(--amber)}
-.nav-item.active{background:rgba(232,176,74,.1);color:var(--amber);
-  border-color:var(--border-2);box-shadow:inset 3px 0 0 var(--amber)}
-.nav-item.active .ic{opacity:1;color:var(--amber)}
-.nav-item .badge-count{margin-right:auto;background:var(--amber);color:#0a0e1a;
-  font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:99px;min-width:18px;text-align:center}
-.sidebar-foot{padding-top:14px;border-top:1px solid var(--border);
-  display:flex;flex-direction:column;gap:8px}
-.user-chip{display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px;
-  background:rgba(232,176,74,.05);border:1px solid var(--border)}
-.user-avatar{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
-  font-size:14px;font-weight:900;color:#0a0e1a;flex-shrink:0;
-  background:linear-gradient(135deg,var(--amber),var(--teal))}
-.user-meta{flex:1;min-width:0}
-.user-name{font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.user-tier{font-size:10px;color:var(--text-3);margin-top:1px}
-.logout-btn{padding:8px;border-radius:9px;font-size:11.5px;color:var(--text-3);
-  text-align:center;cursor:pointer;transition:.2s;border:1px solid transparent}
-.logout-btn:hover{background:rgba(255,102,119,.1);color:var(--err);border-color:rgba(255,102,119,.3)}
-
-.main{padding:28px 32px;max-width:1400px;margin:0 auto;width:100%;min-width:0}
-.mobile-top{display:none}
-@media(max-width:900px){
-  .app-shell{grid-template-columns:1fr}
-  .sidebar{display:none}
-  .main{padding:74px 14px 90px}
-  .mobile-top{display:flex;align-items:center;justify-content:space-between;
-    gap:10px;padding:12px 16px;position:fixed;top:0;left:0;right:0;z-index:50;
-    background:rgba(13,20,36,.95);-webkit-backdrop-filter:blur(20px);
-    backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-  .mobile-nav{display:flex;justify-content:space-around;gap:2px;padding:8px 6px;
-    position:fixed;bottom:0;left:0;right:0;z-index:50;
-    background:rgba(13,20,36,.97);-webkit-backdrop-filter:blur(20px);
-    backdrop-filter:blur(20px);border-top:1px solid var(--border);
-    padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-  .mobile-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;
-    gap:3px;padding:7px 3px;border-radius:8px;font-size:9.5px;font-weight:700;
-    color:var(--text-3);transition:.2s;cursor:pointer}
-  .mobile-nav-item .ic{font-size:16px;opacity:.7}
-  .mobile-nav-item.active{color:var(--amber);background:rgba(232,176,74,.1)}
-  .mobile-nav-item.active .ic{opacity:1;color:var(--amber)}
-  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .kpi{padding:14px}
-  .kpi-value{font-size:17px}
-  .page-title{font-size:20px}
-  .chat-wrap{height:calc(100vh - 200px)}
+    radial-gradient(1200px 800px at 15% 10%, rgba(124,92,255,.10), transparent 60%),
+    radial-gradient(1000px 700px at 85% 90%, rgba(34,211,238,.08), transparent 60%);
 }
 
-/* ══ CARDS ══ */
-.page-head{display:flex;align-items:flex-start;justify-content:space-between;
-  gap:14px;margin-bottom:24px;flex-wrap:wrap}
-.page-title{font-size:24px;font-weight:900;letter-spacing:-.01em;line-height:1.2;color:#fff}
-.page-sub{font-size:12.5px;color:var(--text-3);margin-top:5px}
-.card{padding:20px;margin-bottom:16px;
-  background:linear-gradient(160deg,rgba(20,28,45,.7),rgba(13,20,36,.6));
-  border:1px solid var(--border);border-radius:var(--radius-lg);
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
-  box-shadow:var(--shadow);position:relative;transition:border-color .3s}
-.card:hover{border-color:var(--border-2)}
-.card::before{content:"";position:absolute;top:8px;right:8px;width:14px;height:14px;
-  border-top:1.5px solid var(--amber);border-right:1.5px solid var(--amber);
-  border-top-right-radius:6px;opacity:.35}
-.card-title{font-size:14px;font-weight:800;color:#fff;margin-bottom:16px;
-  display:flex;align-items:center;gap:8px}
-.card-title::before{content:"◆";color:var(--amber);font-size:10px}
-
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:12px;margin-bottom:20px}
-.kpi{padding:16px;border-radius:var(--radius);
-  background:linear-gradient(160deg,rgba(20,28,45,.8),rgba(13,20,36,.6));
-  border:1px solid var(--border);position:relative;overflow:hidden}
-.kpi::before{content:"";position:absolute;top:0;right:0;width:50%;height:2px;
-  background:linear-gradient(90deg,transparent,var(--amber))}
-.kpi-label{font-size:11px;color:var(--text-3);margin-bottom:6px;font-weight:700;
-  letter-spacing:.04em;text-transform:uppercase}
-.kpi-value{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;
-  font-family:var(--mono);line-height:1.15}
-.kpi-value.amber{color:var(--amber)}
-.kpi-value.teal{color:var(--teal)}
-.kpi-value.ok{color:var(--ok)}
-.kpi-value.err{color:var(--err)}
-.kpi-meta{font-size:10.5px;color:var(--text-3);margin-top:5px}
-
-/* ══ TABLES ══ */
-.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);
-  background:rgba(0,0,0,.2)}
-.dtable{width:100%;border-collapse:collapse;font-size:12.5px;min-width:600px}
-.dtable thead{background:rgba(232,176,74,.05)}
-.dtable th{padding:12px 14px;text-align:right;font-weight:800;font-size:11px;
-  color:var(--text-2);border-bottom:1px solid var(--border-2);letter-spacing:.03em;
-  text-transform:uppercase;white-space:nowrap}
-.dtable td{padding:11px 14px;border-bottom:1px solid var(--border);
-  color:var(--text-2);vertical-align:middle}
-.dtable tbody tr:last-child td{border-bottom:0}
-.dtable tbody tr:hover{background:rgba(232,176,74,.03)}
-.dtable .name-cell{color:var(--text);font-weight:700;font-size:12.5px}
-.dtable .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.dtable .actions{display:flex;gap:5px;flex-wrap:wrap}
-.tbtn{padding:4px 10px;border-radius:7px;font-size:10.5px;font-weight:700;
-  border:1px solid var(--border-2);background:rgba(232,176,74,.04);
-  color:var(--text-2);cursor:pointer;transition:.2s;white-space:nowrap}
-.tbtn:hover{background:rgba(232,176,74,.12);color:var(--amber);border-color:var(--amber)}
-.tbtn.danger{border-color:rgba(255,102,119,.3);color:#ffb0b8}
-.tbtn.danger:hover{background:rgba(255,102,119,.15);color:var(--err)}
-.tbtn.ok{border-color:rgba(78,224,160,.3);color:#b9ecd8}
-.tbtn.ok:hover{background:rgba(78,224,160,.15);color:var(--ok)}
-
-.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:10.5px;
-  font-weight:800;letter-spacing:.02em;white-space:nowrap;border:1px solid transparent}
-.badge-free{background:rgba(160,170,192,.1);color:var(--text-2);border-color:rgba(160,170,192,.3)}
-.badge-pro{background:rgba(232,176,74,.12);color:var(--amber);border-color:rgba(232,176,74,.35)}
-.badge-enterprise{background:rgba(78,224,200,.12);color:var(--teal);border-color:rgba(78,224,200,.35)}
-.badge-pending{background:rgba(240,180,67,.1);color:var(--warn);border-color:rgba(240,180,67,.3)}
-.badge-approved{background:rgba(78,224,160,.1);color:var(--ok);border-color:rgba(78,224,160,.3)}
-.badge-rejected{background:rgba(255,102,119,.1);color:var(--err);border-color:rgba(255,102,119,.3)}
-
-/* ══ CHAT ══ */
-.expert-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;
-  padding-bottom:4px;scrollbar-width:thin}
-.expert-tab{flex-shrink:0;padding:9px 16px;border-radius:10px;font-size:12.5px;
-  font-weight:700;color:var(--text-3);background:rgba(232,176,74,.03);
-  border:1px solid var(--border);cursor:pointer;transition:.25s;white-space:nowrap}
-.expert-tab:hover{color:var(--text);border-color:var(--border-2)}
-.expert-tab.active{color:#0a0e1a;background:linear-gradient(135deg,var(--amber),var(--amber-2));
-  border-color:var(--amber);box-shadow:0 4px 14px -4px rgba(232,176,74,.6)}
-
-.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 280px);
-  min-height:420px;max-height:760px;border-radius:var(--radius-lg);
-  overflow:hidden;background:linear-gradient(160deg,rgba(20,28,45,.8),rgba(13,20,36,.7));
-  border:1px solid var(--border);box-shadow:var(--shadow)}
-.chat-head{padding:14px 20px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:12px;background:rgba(232,176,74,.04)}
-.chat-dot{width:9px;height:9px;border-radius:50%;background:var(--ok);
-  box-shadow:0 0 12px var(--ok);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-.chat-title{font-size:13.5px;font-weight:800}
-.chat-title span{font-size:9.5px;background:rgba(232,176,74,.15);color:var(--amber);
-  padding:2px 8px;border-radius:99px;border:1px solid rgba(232,176,74,.3);
-  font-weight:700;margin-right:6px}
-.chat-sub{font-size:11px;color:var(--text-3);margin-top:2px}
-.chat-body{flex:1;overflow-y:auto;padding:20px;display:flex;
-  flex-direction:column;gap:14px;scroll-behavior:smooth}
-.msg{display:flex;gap:10px;max-width:88%;animation:msgIn .3s ease both}
-@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.msg.user{margin-right:auto;flex-direction:row-reverse}
-.msg.bot{margin-left:auto}
-.msg-av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-  font-size:13px;font-weight:900;flex-shrink:0}
-.msg.bot .msg-av{background:linear-gradient(135deg,var(--amber),var(--teal));color:#0a0e1a}
-.msg.user .msg-av{background:rgba(232,176,74,.1);color:var(--text);
-  border:1px solid var(--border-2)}
-.msg-bubble{padding:11px 15px;border-radius:14px;font-size:13.5px;line-height:1.9;
-  white-space:pre-wrap;word-break:break-word}
-.msg.bot .msg-bubble{background:rgba(232,176,74,.04);border:1px solid var(--border);
-  border-top-right-radius:4px}
-.msg.user .msg-bubble{background:linear-gradient(135deg,var(--amber),var(--amber-2));
-  color:#0a0e1a;font-weight:600;border-top-left-radius:4px}
-.typing{display:inline-flex;gap:4px;padding:14px 16px}
-.typing span{width:7px;height:7px;border-radius:50%;background:var(--amber);
-  animation:typingB 1.2s infinite}
-.typing span:nth-child(2){animation-delay:.15s}
-.typing span:nth-child(3){animation-delay:.3s}
-@keyframes typingB{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-5px);opacity:1}}
-.chat-input-wrap{padding:12px 16px;border-top:1px solid var(--border);
-  display:flex;gap:10px;background:rgba(0,0,0,.25)}
-.chat-input{flex:1;padding:11px 16px;border-radius:12px;
-  background:rgba(0,0,0,.4);border:1px solid var(--border);color:var(--text);
-  outline:none;resize:none;font-size:13.5px;line-height:1.6;
-  max-height:120px;min-height:46px;transition:.25s;font-family:inherit}
-.chat-input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,176,74,.1)}
-.chat-send{padding:0 22px;border-radius:12px;
-  background:linear-gradient(135deg,var(--amber),var(--amber-2));
-  color:#0a0e1a;font-weight:900;font-size:13px;transition:.2s}
-.chat-send:disabled{opacity:.4;cursor:not-allowed}
-
-/* ══ MEMORY ══ */
-.memory-list{display:flex;flex-direction:column;gap:10px}
-.memory-item{padding:14px 16px;border-radius:12px;background:rgba(232,176,74,.04);
-  border:1px solid var(--border);display:flex;justify-content:space-between;
-  gap:12px;align-items:flex-start}
-.memory-item .mem-content{flex:1;min-width:0}
-.memory-item .mem-label{font-size:10.5px;color:var(--text-3);font-weight:800;
-  letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
-.memory-item .mem-value{font-size:13px;color:var(--text);line-height:1.8;
-  word-break:break-word}
-.memory-item .mem-actions{display:flex;gap:5px;flex-shrink:0}
-
-/* ══ THEME SWITCHER ══ */
-.theme-row{display:flex;flex-direction:row;gap:10px;overflow-x:auto;
-  padding:6px 2px 12px;scrollbar-width:thin}
-.theme-row::-webkit-scrollbar{height:4px}
-.theme-row::-webkit-scrollbar-thumb{background:var(--amber);border-radius:4px}
-.theme-opt{min-width:110px;height:80px;border-radius:14px;cursor:pointer;
-  border:2px solid transparent;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:4px;flex-shrink:0;
-  transition:transform .2s,border-color .3s;font-weight:800;font-size:13px;
-  box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.theme-opt:hover{transform:translateY(-2px)}
-.theme-opt.selected{border-color:#fff;box-shadow:0 0 24px rgba(255,255,255,.3)}
-.theme-opt small{font-size:9px;font-weight:600;letter-spacing:.1em;opacity:.75}
-.theme-opt[data-t="amber"]{background:linear-gradient(135deg,#e8b04a,#f5d190);color:#1a1208}
-.theme-opt[data-t="teal"]{background:linear-gradient(135deg,#4ee0c8,#7ff0dc);color:#08201a}
-.theme-opt[data-t="violet"]{background:linear-gradient(135deg,#9b7bff,#c4b0ff);color:#150a2b}
-.theme-opt[data-t="rose"]{background:linear-gradient(135deg,#ff6688,#ffb0c0);color:#2b0810}
-
-/* theme variants */
-body[data-theme="teal"]{--amber:#4ee0c8;--amber-2:#7ff0dc;--teal:#e8b04a;--teal-2:#f5d190;
-  --border:rgba(78,224,200,.12);--border-2:rgba(78,224,200,.35);
-  --glow:0 0 24px rgba(78,224,200,.18)}
-body[data-theme="violet"]{--amber:#9b7bff;--amber-2:#c4b0ff;--teal:#ff6b9d;--teal-2:#ffb0c4;
-  --border:rgba(155,123,255,.12);--border-2:rgba(155,123,255,.35);
-  --glow:0 0 24px rgba(155,123,255,.18)}
-body[data-theme="rose"]{--amber:#ff6688;--amber-2:#ffb0c0;--teal:#7de0ff;--teal-2:#b0eaff;
-  --border:rgba(255,102,136,.12);--border-2:rgba(255,102,136,.35);
-  --glow:0 0 24px rgba(255,102,136,.18)}
-
-/* ══ MODAL ══ */
-.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;
-  justify-content:center;padding:16px;background:rgba(0,0,0,.85);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:fadeIn .2s ease}
+/* ====== Auth screen ====== */
+.auth-screen{
+  position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+  padding:20px;animation:fadeIn .5s ease;
+}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal-card{width:100%;max-width:420px;padding:26px 24px 20px;border-radius:var(--radius-lg);
-  background:linear-gradient(160deg,#141c2d,#0d1424);
-  border:1px solid var(--border-2);box-shadow:0 40px 100px -20px rgba(0,0,0,1);
-  animation:modalIn .3s cubic-bezier(.2,.7,.3,1);max-height:90vh;overflow-y:auto;
-  position:relative}
-.modal-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--amber),transparent)}
-@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.modal-card h3{font-size:16px;font-weight:900;margin-bottom:6px;color:#fff}
-.modal-sub{font-size:12px;color:var(--text-3);margin-bottom:18px;line-height:1.8}
-.modal-actions{display:flex;gap:10px;margin-top:18px}
-.modal-actions .btn{flex:1}
-.modal-close{position:absolute;top:12px;left:12px;width:30px;height:30px;
-  border-radius:8px;font-size:18px;color:var(--text-3);
-  display:grid;place-items:center;transition:.2s;cursor:pointer}
-.modal-close:hover{background:rgba(255,255,255,.08);color:#fff}
+.auth-card{
+  width:min(460px,100%);
+  background:linear-gradient(160deg, rgba(28,30,48,.85), rgba(14,16,28,.75));
+  border:1px solid var(--border-strong);
+  border-radius:24px;
+  padding:36px 32px 28px;
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.06);
+  position:relative;overflow:hidden;
+}
+.auth-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--primary-2),var(--accent),transparent);
+  opacity:.7;
+}
+.auth-logo{
+  display:flex;align-items:center;gap:14px;justify-content:center;
+  margin-bottom:6px;
+}
+.auth-mark{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#a08bff,#7c5cff);
+  color:#0a0b12;font-weight:900;font-size:22px;letter-spacing:-1px;
+  box-shadow:0 10px 30px rgba(124,92,255,.45), inset 0 1px 0 rgba(255,255,255,.35);
+  font-family:system-ui,sans-serif;
+}
+.auth-title{font-size:22px;font-weight:900;letter-spacing:.4px}
+.auth-title span{background:linear-gradient(90deg,#a08bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-tagline{
+  text-align:center;color:var(--muted);font-size:11px;letter-spacing:3px;
+  margin-bottom:26px;font-weight:500;
+}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:22px;border:1px solid var(--border)}
+.auth-tab{padding:10px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted);transition:.25s}
+.auth-tab.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));color:#fff;box-shadow:0 6px 18px rgba(124,92,255,.25), inset 0 1px 0 rgba(255,255,255,.15)}
+.auth-field{margin-bottom:14px}
+.auth-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:500}
+.auth-field input{
+  width:100%;padding:13px 14px;border-radius:11px;
+  background:rgba(10,12,22,.6);border:1px solid var(--border);
+  color:#fff;font-size:14px;transition:.2s;outline:none;
+}
+.auth-field input:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
+.btn-3d{
+  position:relative;width:100%;padding:14px;border-radius:12px;
+  background:linear-gradient(180deg,#8a6dff,#5f3ddb);
+  color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px;
+  box-shadow:0 6px 0 #3a2696, 0 14px 30px rgba(124,92,255,.4), inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .1s, box-shadow .1s;
+  margin-top:8px;
+}
+.btn-3d:hover{transform:translateY(-1px);box-shadow:0 7px 0 #3a2696, 0 18px 34px rgba(124,92,255,.5), inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-3d:active{transform:translateY(4px);box-shadow:0 2px 0 #3a2696, 0 6px 14px rgba(124,92,255,.35), inset 0 1px 0 rgba(255,255,255,.2)}
+.auth-note{
+  margin-top:20px;padding:12px;border-radius:11px;font-size:11px;line-height:1.7;
+  background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);
+  color:#9ac9d4;
+}
+.auth-msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:12px;text-align:center;display:none}
+.auth-msg.error{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.35);color:#ff8fa3;display:block}
+.auth-msg.ok{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.35);color:#7eecb8;display:block}
 
-/* ══ WELCOME ══ */
-.welcome{position:fixed;inset:0;z-index:150;display:grid;place-items:center;
-  padding:20px;background:rgba(10,14,26,.98);
-  -webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);
-  animation:fadeIn .6s ease}
-.welcome-content{text-align:center;max-width:560px;padding:20px}
-.welcome-mark{width:84px;height:84px;border-radius:20px;margin:0 auto 24px;
-  display:grid;place-items:center;font-size:36px;font-weight:900;color:#0a0e1a;
-  background:linear-gradient(135deg,var(--amber),var(--teal));
-  box-shadow:0 0 80px rgba(232,176,74,.35);
-  clip-path:polygon(0 14px,14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px));
-  animation:welcomePop .6s ease}
-@keyframes welcomePop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-.welcome-title{font-size:clamp(26px,5vw,38px);font-weight:900;margin-bottom:14px;line-height:1.3}
-.welcome-title span{color:var(--amber)}
-.welcome-sub{font-size:15px;color:var(--text-2);margin-bottom:30px;line-height:2}
-.welcome .btn{padding:14px 40px;font-size:14px}
+/* ====== Main app ====== */
+.app-shell{
+  position:relative;z-index:5;height:100vh;height:100dvh;
+  display:grid;grid-template-columns:280px 1fr;
+  gap:0;
+}
+.sidebar{
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg, rgba(18,20,32,.9), rgba(10,12,20,.85));
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-left:1px solid var(--border);
+  padding:20px 16px;
+  gap:18px;
+  overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;padding:6px;border-radius:12px;transition:.2s}
+.brand:hover{background:rgba(124,92,255,.08)}
+.brand-mark{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#a08bff,#7c5cff);
+  color:#0a0b12;font-weight:900;font-size:18px;font-family:system-ui,sans-serif;
+  box-shadow:0 8px 22px rgba(124,92,255,.4), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.brand h1{font-size:14px;font-weight:900;letter-spacing:.3px;background:linear-gradient(90deg,#fff,#a08bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:8.5px;letter-spacing:2px;color:var(--muted);margin-top:2px;font-weight:500}
+.user-card{
+  display:flex;align-items:center;gap:10px;padding:12px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:13px;
+}
+.user-avatar{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060a;font-weight:900;font-size:14px;
+  font-family:system-ui,sans-serif;
+}
+.user-meta{flex:1;min-width:0}
+.user-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-status{font-size:10.5px;color:var(--ok);display:flex;align-items:center;gap:5px;margin-top:2px}
+.user-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.nav-section{display:flex;flex-direction:column;gap:6px}
+.nav-title{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:600;padding:0 8px;margin-bottom:2px}
+.agent-item{
+  display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:11px;
+  border:1px solid transparent;transition:.18s;text-align:right;width:100%;font-size:12.5px;color:#c3cbe0;
+}
+.agent-item:hover{background:rgba(124,92,255,.08);border-color:var(--border)}
+.agent-item.active{background:linear-gradient(90deg,rgba(124,92,255,.22),rgba(34,211,238,.08));border-color:rgba(124,92,255,.4);color:#fff}
+.agent-dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);font-family:system-ui,sans-serif}
+.agent-item.active .agent-dot{background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060a;border-color:transparent}
+.sidebar-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--border)}
+.side-btn{
+  display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:12.5px;
+  color:#c3cbe0;transition:.18s;text-align:right;width:100%;font-weight:500;
+}
+.side-btn:hover{background:rgba(124,92,255,.12);border-color:rgba(124,92,255,.35);color:#fff}
+.side-btn.danger:hover{background:rgba(255,77,109,.12);border-color:rgba(255,77,109,.35);color:#ff8fa3}
 
-/* ══ TOAST ══ */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
-  z-index:300;padding:12px 24px;border-radius:12px;font-size:12.5px;font-weight:700;
-  background:#141c2d;border:1px solid var(--border-2);color:#fff;
-  box-shadow:0 20px 50px -16px rgba(0,0,0,.9),0 0 20px var(--glow);
-  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
-  max-width:calc(100vw - 32px);text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.success{border-color:rgba(78,224,160,.5);color:#d5fbea}
-.toast.error{border-color:rgba(255,102,119,.5);color:#ffd5cc}
+/* ====== Main area ====== */
+.main{
+  display:flex;flex-direction:column;min-width:0;
+  background:linear-gradient(180deg, rgba(8,10,18,.55), rgba(5,6,10,.75));
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.topbar{
+  padding:16px 26px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:rgba(10,12,20,.5);
+}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.topbar-title{font-size:15px;font-weight:800;letter-spacing:.3px}
+.topbar-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.pill{
+  font-size:10px;padding:4px 9px;border-radius:999px;
+  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:#7fd6e4;
+  font-weight:600;letter-spacing:.5px;
+}
+.pill.active{background:rgba(124,92,255,.15);border-color:rgba(124,92,255,.4);color:#c0b0ff}
 
-/* ══ UTILITIES ══ */
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row-b{justify-content:space-between}
-.muted{color:var(--text-3);font-size:12px}
-.empty{padding:36px 16px;text-align:center;color:var(--text-3);font-size:13px;line-height:1.9}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;
-  border-radius:99px;font-size:10.5px;font-weight:700;
-  background:rgba(232,176,74,.1);color:var(--amber);
-  border:1px solid rgba(232,176,74,.3)}
-.chat-count-badge{font-size:10px;color:var(--text-3);
-  padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.3);
-  border:1px solid var(--border);margin-right:auto}
+/* ====== Chat ====== */
+.chat{
+  flex:1;overflow-y:auto;padding:26px 26px 10px;
+  display:flex;flex-direction:column;gap:18px;
+  scroll-behavior:smooth;
+}
+.msg{
+  display:flex;gap:12px;max-width:820px;animation:msgIn .35s ease both;
+}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.msg.user{margin-left:auto;flex-direction:row-reverse}
+.msg-avatar{
+  flex-shrink:0;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font-size:14px;font-family:system-ui,sans-serif;font-weight:900;
+}
+.msg.ai .msg-avatar{background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060a;box-shadow:0 6px 18px rgba(124,92,255,.35)}
+.msg.user .msg-avatar{background:rgba(255,255,255,.06);border:1px solid var(--border);color:#c8d0e6}
+.msg-body{min-width:0;flex:1}
+.msg-head{font-size:10.5px;color:var(--muted);margin-bottom:5px;font-weight:600;letter-spacing:.5px}
+.msg-head .agent-tag{color:var(--primary-2)}
+.msg-bubble{
+  padding:12px 15px;border-radius:14px;font-size:13.5px;line-height:1.9;
+  background:var(--surface);border:1px solid var(--border);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  white-space:pre-wrap;word-wrap:break-word;
+}
+.msg.user .msg-bubble{
+  background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.15));
+  border-color:rgba(124,92,255,.4);
+}
+.typing{display:inline-flex;gap:4px;padding:4px 0}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--primary-2);animation:bounce 1.4s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+
+/* ====== Composer ====== */
+.composer-wrap{padding:14px 26px 22px;background:linear-gradient(0deg,rgba(5,6,10,.8),transparent)}
+.composer{
+  display:flex;align-items:flex-end;gap:10px;padding:8px 8px 8px 14px;
+  background:linear-gradient(180deg,rgba(28,30,48,.85),rgba(16,18,30,.9));
+  border:1px solid var(--border-strong);border-radius:16px;
+  box-shadow:0 12px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
+  transition:.2s;
+}
+.composer:focus-within{border-color:rgba(124,92,255,.6);box-shadow:0 12px 40px rgba(0,0,0,.5), 0 0 0 3px rgba(124,92,255,.12), inset 0 1px 0 rgba(255,255,255,.07)}
+.composer textarea{
+  flex:1;resize:none;background:transparent;border:none;outline:none;
+  padding:10px 6px;font-size:13.5px;line-height:1.6;max-height:140px;min-height:24px;color:#fff;
+}
+.composer textarea::placeholder{color:var(--muted)}
+.send-btn{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-size:17px;
+  box-shadow:0 4px 0 #3a2696, 0 8px 20px rgba(124,92,255,.4), inset 0 1px 0 rgba(255,255,255,.3);
+  transition:.12s;flex-shrink:0;
+}
+.send-btn:hover{transform:translateY(-1px)}
+.send-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2696, 0 4px 10px rgba(124,92,255,.35), inset 0 1px 0 rgba(255,255,255,.2)}
+.composer-hint{text-align:center;font-size:10.5px;color:var(--muted);margin-top:8px;letter-spacing:.3px}
+
+/* ====== Modal ====== */
+.modal-overlay{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+  background:rgba(3,4,8,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  animation:fadeIn .25s ease;
+}
+.modal{
+  width:min(560px,100%);max-height:90vh;overflow-y:auto;
+  background:linear-gradient(160deg,rgba(28,30,48,.95),rgba(14,16,28,.92));
+  border:1px solid var(--border-strong);border-radius:20px;
+  box-shadow:var(--shadow);padding:26px;position:relative;
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-title{font-size:16px;font-weight:800}
+.modal-close{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:grid;place-items:center;font-size:16px;color:var(--muted);transition:.15s}
+.modal-close:hover{background:rgba(255,77,109,.15);color:#ff8fa3;border-color:rgba(255,77,109,.3)}
+.mem-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border-radius:11px;background:rgba(255,255,255,.03);
+  border:1px solid var(--border);margin-bottom:8px;font-size:12.5px;
+}
+.mem-item .mem-k{color:var(--primary-2);font-weight:700;min-width:70px}
+.mem-item .mem-v{flex:1;color:#c8d0e6;word-break:break-word}
+.mem-del{width:26px;height:26px;border-radius:7px;background:rgba(255,77,109,.12);color:#ff8fa3;border:1px solid rgba(255,77,109,.25);font-size:13px;display:grid;place-items:center;transition:.15s;flex-shrink:0}
+.mem-del:hover{background:rgba(255,77,109,.25)}
+.empty-state{text-align:center;padding:30px 10px;color:var(--muted);font-size:12.5px;line-height:1.9}
+
+/* ====== Admin panel ====== */
+.admin-panel{
+  position:fixed;inset:0;z-index:60;
+  background:linear-gradient(160deg,rgba(10,12,22,.98),rgba(5,6,12,.99));
+  display:flex;flex-direction:column;
+  animation:fadeIn .3s ease;
+}
+.admin-header{
+  padding:16px 26px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,12,20,.6);
+}
+.admin-header h2{font-size:16px;font-weight:900;letter-spacing:.3px}
+.admin-header h2 span{color:var(--danger)}
+.admin-tabs{display:flex;gap:6px;padding:14px 26px;border-bottom:1px solid var(--border);overflow-x:auto}
+.admin-tab{padding:9px 16px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid transparent;transition:.18s;white-space:nowrap}
+.admin-tab:hover{background:rgba(255,255,255,.04);color:#fff}
+.admin-tab.active{background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.4);color:#c0b0ff}
+.admin-body{flex:1;overflow-y:auto;padding:22px 26px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{
+  padding:18px;border-radius:14px;
+  background:linear-gradient(160deg,rgba(124,92,255,.1),rgba(34,211,238,.05));
+  border:1px solid var(--border-strong);
+}
+.stat-card .lbl{font-size:11px;color:var(--muted);letter-spacing:.5px}
+.stat-card .val{font-size:26px;font-weight:900;margin-top:6px;background:linear-gradient(90deg,#fff,#a08bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.data-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.data-table th{text-align:right;padding:10px 12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);font-size:11px;letter-spacing:.5px}
+.data-table td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.data-table tr:hover td{background:rgba(255,255,255,.02)}
+.tag-ok{color:var(--ok);font-weight:600}
+.tag-del{color:var(--danger);cursor:pointer;font-weight:600}
+.tag-del:hover{text-decoration:underline}
+.admin-note{
+  padding:12px 14px;border-radius:11px;background:rgba(255,77,109,.08);
+  border:1px solid rgba(255,77,109,.25);color:#ff9daf;font-size:12px;
+  line-height:1.8;margin-bottom:16px;
+}
+.admin-btn{padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--border);font-size:12.5px;font-weight:600;color:#fff;transition:.15s}
+.admin-btn:hover{background:rgba(255,255,255,.1)}
+.admin-btn.danger{background:rgba(255,77,109,.15);border-color:rgba(255,77,109,.35);color:#ff8fa3}
+.admin-btn.danger:hover{background:rgba(255,77,109,.25)}
+
+/* ====== Toast ====== */
+.toast-wrap{position:fixed;top:20px;left:20px;z-index:100;display:flex;flex-direction:column;gap:8px}
+.toast{
+  padding:12px 18px;border-radius:11px;font-size:12.5px;font-weight:600;
+  background:rgba(28,30,48,.95);border:1px solid var(--border-strong);
+  box-shadow:var(--shadow);animation:toastIn .3s ease;
+  backdrop-filter:blur(10px);
+}
+.toast.ok{border-color:rgba(61,220,151,.4);color:#7eecb8}
+.toast.err{border-color:rgba(255,77,109,.4);color:#ff8fa3}
+@keyframes toastIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+
+/* ====== Responsive ====== */
+@media (max-width:820px){
+  .app-shell{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;inset:0 auto 0 0;width:280px;z-index:30;
+    transform:translateX(-100%);transition:transform .3s ease;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .mobile-toggle{
+    display:grid!important;
+  }
+  .topbar{padding:12px 16px}
+  .chat{padding:16px}
+  .composer-wrap{padding:10px 16px 16px}
+}
+.mobile-toggle{
+  display:none;width:36px;height:36px;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  place-items:center;font-size:16px;
+}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25;backdrop-filter:blur(2px)}
 </style>
 </head>
-<body data-theme="amber">
+<body>
 
-<div class="bg-canvas"></div>
-<div class="bg-grid"></div>
-<div class="bg-scan"></div>
+<canvas id="bg"></canvas>
+<div class="toast-wrap" id="toastWrap"></div>
 
-<!-- ══ AUTH ══ -->
-<div id="authScreen" class="auth-screen">
+<!-- ================= AUTH SCREEN ================= -->
+<div class="auth-screen" id="authScreen">
   <div class="auth-card">
-    <div class="logo auth-logo">
-      <div class="logo-n">N</div>
-      <div class="logo-text">
-        <div class="logo-name">NEXORA <span>AI</span></div>
-        <div class="logo-tag">Intelligence Beyond Limits</div>
-      </div>
+    <div class="auth-logo">
+      <div class="auth-mark">N</div>
+      <div class="auth-title"><span>NEXORA NOVA</span></div>
     </div>
+    <div class="auth-tagline">THE NEXT GENERATION OF INTELLIGENCE</div>
+
     <div class="auth-tabs">
-      <button class="auth-tab active" data-mode="login" type="button">ورود</button>
-      <button class="auth-tab" data-mode="signup" type="button">ثبت‌نام</button>
+      <button class="auth-tab active" data-tab="login">ورود</button>
+      <button class="auth-tab" data-tab="register">ثبت‌نام</button>
     </div>
-    <form id="authForm">
-      <div class="field" id="nameField" hidden>
-        <label>نام کامل</label>
-        <input id="fName" type="text" maxlength="60" placeholder="نام و نام خانوادگی">
+
+    <form id="loginForm" autocomplete="off">
+      <div class="auth-field">
+        <label>نام کاربری</label>
+        <input type="text" id="loginUser" placeholder="username" required>
       </div>
-      <div class="field">
-        <label>ایمیل</label>
-        <input id="fEmail" type="email" placeholder="you@example.com" autocomplete="email">
-      </div>
-      <div class="field">
+      <div class="auth-field">
         <label>رمز عبور</label>
-        <input id="fPass" type="password" placeholder="حداقل ۶ کاراکتر" autocomplete="current-password">
+        <input type="password" id="loginPass" placeholder="••••••••" required>
       </div>
-      <div class="err-msg" id="authError" hidden></div>
-      <button type="submit" class="btn btn-primary btn-block" id="authSubmit">ورود</button>
+      <button type="submit" class="btn-3d">ورود به NEXORA NOVA</button>
     </form>
-    <div style="text-align:center;margin-top:16px;font-size:10.5px;color:var(--text-3);letter-spacing:.08em">
-      © NEXORA AI · v5.0
+
+    <form id="registerForm" class="hidden" autocomplete="off">
+      <div class="auth-field">
+        <label>نام نمایشی</label>
+        <input type="text" id="regName" placeholder="نام شما" required>
+      </div>
+      <div class="auth-field">
+        <label>نام کاربری</label>
+        <input type="text" id="regUser" placeholder="username" required>
+      </div>
+      <div class="auth-field">
+        <label>رمز عبور</label>
+        <input type="password" id="regPass" placeholder="حداقل ۴ کاراکتر" required>
+      </div>
+      <button type="submit" class="btn-3d">ساخت حساب</button>
+    </form>
+
+    <div class="auth-msg" id="authMsg"></div>
+
+    <div class="auth-note">
+      <strong>توجه امنیتی:</strong> این یک سیستم نمایشی است و اطلاعات فقط در LocalStorage همین مرورگر ذخیره می‌شود.
+      هیچ داده‌ای به سروری ارسال نمی‌شود و با پاک‌کردن داده‌های مرورگر از بین می‌رود.
     </div>
   </div>
 </div>
 
-<!-- ══ WELCOME ══ -->
-<div id="welcomeOverlay" class="welcome" hidden>
-  <div class="welcome-content">
-    <div class="welcome-mark">N</div>
-    <div class="welcome-title">خوش آمدی، <span id="welcomeName">—</span></div>
-    <p class="welcome-sub">اینجا جایی است که تصمیم‌های هوشمندانه،<br>آینده کسب‌وکارت را می‌سازند.</p>
-    <button class="btn btn-primary" id="welcomeEnter" type="button">ورود به داشبورد</button>
-  </div>
-</div>
-
-<!-- ══ APP ══ -->
-<div id="appShell" class="app-shell" hidden>
-  <aside class="sidebar">
-    <div class="logo" id="logoTrigger">
-      <div class="logo-n">N</div>
-      <div class="logo-text">
-        <div class="logo-name">NEXORA <span>AI</span></div>
-        <div class="logo-tag">Intelligence Beyond Limits</div>
+<!-- ================= MAIN APP ================= -->
+<div class="app-shell hidden" id="mainApp">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand" id="brandLogo" title="NEXORA NOVA">
+      <div class="brand-mark">N</div>
+      <div>
+        <h1>NEXORA NOVA</h1>
+        <small>NEXT GEN INTELLIGENCE</small>
       </div>
     </div>
-    <nav class="nav" id="sideNav"></nav>
-    <div class="sidebar-foot">
-      <div class="user-chip">
-        <div class="user-avatar" id="userAv">U</div>
-        <div class="user-meta">
-          <div class="user-name" id="userNameEl">—</div>
-          <div class="user-tier" id="userTierEl">Free</div>
-        </div>
+
+    <div class="user-card">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <div class="user-meta">
+        <div class="user-name" id="userName">کاربر</div>
+        <div class="user-status">متصل</div>
       </div>
-      <button class="logout-btn" id="logoutBtn" type="button">خروج از حساب</button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">عامل‌های تخصصی</div>
+      <div id="agentsList"></div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="side-btn" id="openMemory">◫ &nbsp; حافظه من</button>
+      <button class="side-btn" id="openSettings">⚙ &nbsp; تنظیمات</button>
+      <button class="side-btn danger" id="logoutBtn">⏻ &nbsp; خروج از حساب</button>
     </div>
   </aside>
+
+  <!-- Main -->
   <main class="main">
-    <div class="mobile-top">
-      <div class="logo" id="logoTriggerMobile" style="transform:scale(.8);transform-origin:right center">
-        <div class="logo-n">N</div>
-        <div class="logo-text">
-          <div class="logo-name">NEXORA <span>AI</span></div>
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+        <div>
+          <div class="topbar-title" id="topTitle">NOVA CORE</div>
+          <div class="topbar-sub">هماهنگ‌کننده اصلی — آماده پاسخ‌گویی</div>
         </div>
       </div>
-      <button class="tbtn" id="mobileLogout" type="button">خروج</button>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="pill active" id="modePill">ALGORITHMIC</span>
+        <span class="pill">v1.0</span>
+      </div>
     </div>
-    <div id="pageContent"></div>
+
+    <div class="chat" id="chat"></div>
+
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="input" placeholder="پیام خود را بنویسید... (محاسبه، تحلیل، برنامه‌ریزی، کدنویسی، ایده، آموزش)" rows="1"></textarea>
+        <button class="send-btn" id="sendBtn">▲</button>
+      </div>
+      <div class="composer-hint">NEXORA NOVA · موتور الگوریتمی · اطلاعات فقط در مرورگر شما ذخیره می‌شود</div>
+    </div>
   </main>
-  <nav class="mobile-nav" id="mobileNav"></nav>
 </div>
 
-<!-- ══ MODALS ══ -->
-<div id="adminModal" class="modal" hidden>
-  <div class="modal-card">
-    <div class="modal-close" id="adminClose">×</div>
-    <h3>🔐 ورود مدیریت</h3>
-    <p class="modal-sub">این بخش مخصوص مدیران سیستم است. رمز عبور را وارد کنید.</p>
-    <div class="field">
-      <label>رمز مدیریت</label>
-      <input id="adminPass" type="password" placeholder="رمز عبور">
-    </div>
-    <div class="err-msg" id="adminError" hidden></div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" id="adminCancel" type="button">انصراف</button>
-      <button class="btn btn-primary" id="adminSubmit" type="button">ورود</button>
-    </div>
+<!-- ================= MODALS ================= -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ================= ADMIN PANEL ================= -->
+<div class="admin-panel hidden" id="adminPanel">
+  <div class="admin-header">
+    <h2>NEXORA NOVA · <span>ADMIN CONTROL</span></h2>
+    <button class="modal-close" id="adminClose">✕</button>
   </div>
+  <div class="admin-tabs" id="adminTabs">
+    <button class="admin-tab active" data-tab="dash">داشبورد</button>
+    <button class="admin-tab" data-tab="users">کاربران</button>
+    <button class="admin-tab" data-tab="memory">حافظه‌ها</button>
+    <button class="admin-tab" data-tab="logs">لاگ‌ها</button>
+    <button class="admin-tab" data-tab="settings">تنظیمات</button>
+  </div>
+  <div class="admin-body" id="adminBody"></div>
 </div>
-
-<div id="genericModal" class="modal" hidden>
-  <div class="modal-card" id="genericCard"></div>
-</div>
-
-<div id="toast" class="toast" hidden></div>
 
 <script>
-(function(){
-"use strict";
+/* =========================================================
+   NEXORA NOVA — Core Engine
+   ========================================================= */
 
-// ═════════════════════════════════════════════
-// CONFIG
-// ═════════════════════════════════════════════
-var STORAGE_KEY = "nexora_v5_data";
-// Admin password is stored as hash — plain text is NOT in this file
-// (in reality, anyone can extract the hash via DevTools; see security note)
-var ADMIN_HASH = null; // computed at boot from simpleHash("nexora::admin::" + "1528313211528")
+/* ---------- Utilities ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const faDigits = '۰۱۲۳۴۵۶۷۸۹';
+const enDigits = '0123456789';
+const toEnDigits = s => String(s).replace(/[۰-۹]/g, d => enDigits[faDigits.indexOf(d)]);
+const toFaDigits = s => String(s).replace(/[0-9]/g, d => faDigits[enDigits.indexOf(d)]);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const hashPass = p => { let h = 5381; for (let i = 0; i < p.length; i++) h = ((h << 5) + h) ^ p.charCodeAt(i); return 'h' + (h >>> 0).toString(36); };
+const nowFa = () => new Date().toLocaleString('fa-IR');
 
-// ═════════════════════════════════════════════
-// SIMPLE HASH (synchronous, reliable)
-// ═════════════════════════════════════════════
-function simpleHash(str) {
-  var hash = 0;
-  str = String(str);
-  for (var i = 0; i < str.length; i++) {
-    hash = ((hash << 5) - hash) + str.charCodeAt(i);
-    hash = hash | 0;
-  }
-  // second pass for better distribution
-  var hash2 = 0x811c9dc5;
-  for (var j = 0; j < str.length; j++) {
-    hash2 ^= str.charCodeAt(j);
-    hash2 = Math.imul(hash2, 0x01000193);
-  }
-  return (hash >>> 0).toString(16) + "-" + (hash2 >>> 0).toString(16);
-}
-
-// ═════════════════════════════════════════════
-// PERSIAN TEXT PROCESSING
-// ═════════════════════════════════════════════
-var Persian = {
-  // Normalize Persian text
-  normalize: function(text) {
-    if (!text) return "";
-    var s = String(text);
-    // Arabic to Persian
-    s = s.replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ه").replace(/ۀ/g, "ه");
-    // Remove diacritics (harakat)
-    s = s.replace(/[\u064B-\u065F\u0670]/g, "");
-    // Normalize ZWNJ → space (for search purposes)
-    s = s.replace(/\u200c/g, " ");
-    // Collapse spaces
-    s = s.replace(/\s+/g, " ").trim();
-    return s;
-  },
-  // Convert Persian digits to English
-  toEnDigits: function(text) {
-    var map = {"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9",
-      "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
-    return String(text || "").replace(/[۰-۹٠-٩]/g, function(d) { return map[d]; });
-  },
-  // Tokenize
-  tokenize: function(text) {
-    var s = this.normalize(text);
-    s = this.toEnDigits(s);
-    return s.split(/[\s.,!?؟،؛:;"'«»()\[\]{}<>\/\\|@#$%^&*_+=~`ـ]+/).filter(function(w) { return w.length > 0; });
-  },
-  // Remove stopwords
-  stopwords: new Set(["و","در","به","از","که","این","را","با","است","برای","آن","یک","خود","تا","هم","بر",
-    "اما","یا","شده","شود","کرد","می","های","ها","بود","نه","باید","هر","چه","اگر","بی","دو","من","تو",
-    "او","ما","شما","آنها","نیز","پس","چون","زیرا","بین","دیگر","همه","قبل","بعد","روی","شد","کرده",
-    "دارد","ندارد","دارند","بوده","باشد","باشند","کردن","داشتن","طور","حال","کند","کنید","کنیم",
-    "شدن","شوند","وی","اینکه","چنین","همان","همین","کجا","چگونه","چرا","کدام","بسیار","خیلی","کمی",
-    "فقط","درباره","مورد","توسط","طی","ضمن","بدون","نسبت","دیگری","اول","دوم","سوم","the","a","an",
-    "and","or","but","if","then","of","to","in","on","for","with","as","is","are","was","were","be",
-    "it","its","this","that","at","by","from","we","you","they","he","she","i","not","no"]),
-  // Is stopword
-  isStop: function(w) { return this.stopwords.has(w) || w.length < 2; },
-  // Keyword frequency
-  frequencies: function(text) {
-    var tokens = this.tokenize(text);
-    var map = {};
-    for (var i = 0; i < tokens.length; i++) {
-      var w = tokens[i];
-      if (this.isStop(w)) continue;
-      map[w] = (map[w] || 0) + 1;
-    }
-    return map;
-  },
-  // Levenshtein distance for typo tolerance
-  levenshtein: function(a, b) {
-    if (a === b) return 0;
-    if (!a.length) return b.length;
-    if (!b.length) return a.length;
-    var prev = [], curr = [];
-    for (var j = 0; j <= b.length; j++) prev[j] = j;
-    for (var i = 1; i <= a.length; i++) {
-      curr[0] = i;
-      for (var j2 = 1; j2 <= b.length; j2++) {
-        var cost = a.charCodeAt(i-1) === b.charCodeAt(j2-1) ? 0 : 1;
-        curr[j2] = Math.min(curr[j2-1] + 1, prev[j2] + 1, prev[j2-1] + cost);
-      }
-      var tmp = prev; prev = curr; curr = tmp;
-    }
-    return prev[b.length];
-  },
-  // Similarity 0..1
-  similarity: function(a, b) {
-    a = this.normalize(a).toLowerCase();
-    b = this.normalize(b).toLowerCase();
-    if (!a.length || !b.length) return 0;
-    var maxLen = Math.max(a.length, b.length);
-    return 1 - this.levenshtein(a, b) / maxLen;
-  },
-  // Split sentences
-  sentences: function(text) {
-    var s = this.normalize(text);
-    return s.split(/[.!?؟\n]+/).map(function(x) { return x.trim(); }).filter(function(x) { return x.length > 2; });
-  }
-};
-
-// ═════════════════════════════════════════════
-// DATABASE
-// ═════════════════════════════════════════════
-var DB = {
-  data: null,
-  load: function() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) this.data = JSON.parse(raw);
-    } catch (e) { console.error("[DB] Load:", e); }
-    if (!this.data || typeof this.data !== "object") this.data = this.blank();
-    var cols = ["users", "chats", "memories", "subscriptions", "activities", "employees"];
-    for (var i = 0; i < cols.length; i++) {
-      if (!Array.isArray(this.data[cols[i]])) this.data[cols[i]] = [];
-    }
-    if (!this.data.settings) this.data.settings = {};
-    var s = this.data.settings;
-    if (!s.theme) s.theme = "amber";
-    if (!s.cardNumber) s.cardNumber = "6104-3378-XXXX-XXXX";
-    if (!s.tiers) s.tiers = {
-      free: { label: "Free", price: 0, duration: 0, features: ["چت با ۵ متخصص", "۲۰ پیام در روز", "ذخیره حافظه پایه"] },
-      pro: { label: "Pro", price: 199000, duration: 30, features: ["چت نامحدود", "حافظه پیشرفته", "خلاصه‌سازی متن", "تحلیل احساسات"] },
-      enterprise: { label: "Enterprise", price: 599000, duration: 30, features: ["همه امکانات Pro", "API دسترسی", "پشتیبانی اختصاصی", "گزارش هفتگی"] }
-    };
-    if (!this.data.session) this.data.session = null;
-    if (!this.data.adminSession) this.data.adminSession = null;
-    return this.data;
-  },
-  blank: function() {
-    return { users: [], chats: [], memories: [], subscriptions: [], activities: [],
-      employees: [], settings: {}, session: null, adminSession: null };
-  },
-  save: function() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); return true; }
-    catch (e) { console.error("[DB] Save:", e); return false; }
-  },
-  reset: function() { localStorage.removeItem(STORAGE_KEY); this.data = this.blank(); },
-  log: function(userId, type, detail) {
-    DB.data.activities.push({ id: uid("a"), userId: userId, type: type,
-      detail: String(detail || "").slice(0, 200), ts: Date.now() });
-    if (DB.data.activities.length > 2000) DB.data.activities = DB.data.activities.slice(-2000);
-  }
-};
-
-// ═════════════════════════════════════════════
-// UTILITIES
-// ═════════════════════════════════════════════
-function $(s, r) { return (r || document).querySelector(s); }
-function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-function uid(p) { return (p || "id") + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-function esc(s) {
-  return String(s == null ? "" : s)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-function fmtNum(n) {
-  if (n == null || isNaN(n)) return "—";
-  try { return Number(n).toLocaleString("fa-IR"); } catch (e) { return String(n); }
-}
-function fmtMoney(n) { return fmtNum(n) + " ت"; }
-function fmtDate(ts) {
-  if (!ts) return "—";
-  try { return new Date(ts).toLocaleDateString("fa-IR", { year: "numeric", month: "2-digit", day: "2-digit" }); }
-  catch (e) { return "—"; }
-}
-
-var _toastT = null;
-function toast(msg, type) {
-  var el = $("#toast");
-  if (!el) return;
+function toast(msg, type = 'ok') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
   el.textContent = msg;
-  el.className = "toast show" + (type ? " " + type : "");
-  el.hidden = false;
-  clearTimeout(_toastT);
-  _toastT = setTimeout(function() {
-    el.classList.remove("show");
-    setTimeout(function() { el.hidden = true; }, 320);
-  }, 2400);
+  $('#toastWrap').appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = '.3s'; setTimeout(() => el.remove(), 300); }, 2600);
 }
 
-function openModal(id) { var e = $("#" + id); if (e) e.hidden = false; }
-function closeModal(id) { var e = $("#" + id); if (e) e.hidden = true; }
-function openGeneric(html) { $("#genericCard").innerHTML = html; openModal("genericModal"); }
-function closeGeneric() { closeModal("genericModal"); }
-
-// ═════════════════════════════════════════════
-// AUTH
-// ═════════════════════════════════════════════
-var Auth = {
-  currentUser: function() {
-    if (!DB.data.session) return null;
-    var u = DB.data.users.find(function(x) { return x.id === DB.data.session.userId; });
-    if (!u) { DB.data.session = null; DB.save(); return null; }
-    if (u.blocked) return null;
-    return u;
-  },
-  isLoggedIn: function() { return !!this.currentUser(); },
-  register: function(name, email, password) {
-    name = String(name || "").trim();
-    email = String(email || "").trim().toLowerCase();
-    if (name.length < 2) return { ok: false, error: "نام باید حداقل ۲ حرف باشد" };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, error: "ایمیل معتبر نیست" };
-    if (password.length < 6) return { ok: false, error: "رمز عبور باید حداقل ۶ کاراکتر باشد" };
-    if (DB.data.users.some(function(u) { return u.email === email; }))
-      return { ok: false, error: "این ایمیل قبلاً ثبت شده است" };
-    var user = {
-      id: uid("u"), email: email, name: name,
-      passwordHash: simpleHash("nexora::user::" + email + "::" + password),
-      role: "user", tier: "free", tierExpiresAt: null, blocked: false,
-      createdAt: Date.now(), lastLogin: Date.now(), chatCount: 0
-    };
-    DB.data.users.push(user);
-    DB.data.session = { userId: user.id, ts: Date.now() };
-    DB.log(user.id, "signup", "ثبت‌نام");
-    DB.save();
-    return { ok: true, user: user };
-  },
-  login: function(email, password) {
-    email = String(email || "").trim().toLowerCase();
-    var user = DB.data.users.find(function(u) { return u.email === email; });
-    if (!user) return { ok: false, error: "ایمیل یا رمز عبور اشتباه است" };
-    if (user.blocked) return { ok: false, error: "حساب شما مسدود شده است" };
-    if (simpleHash("nexora::user::" + email + "::" + password) !== user.passwordHash)
-      return { ok: false, error: "ایمیل یا رمز عبور اشتباه است" };
-    user.lastLogin = Date.now();
-    DB.data.session = { userId: user.id, ts: Date.now() };
-    DB.log(user.id, "login", "ورود");
-    DB.save();
-    return { ok: true, user: user };
-  },
-  logout: function() {
-    DB.data.session = null;
-    DB.save();
-  }
+/* ---------- Storage layer ---------- */
+const store = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('خطا در ذخیره‌سازی', 'err'); } },
+  del(k) { localStorage.removeItem(k); },
+  keys() { return Object.keys(localStorage); }
 };
 
-// ═════════════════════════════════════════════
-// ADMIN
-// ═════════════════════════════════════════════
-var Admin = {
-  isLoggedIn: function() {
-    var s = DB.data.adminSession;
-    if (!s) return false;
-    if (Date.now() - s.ts > 8 * 3600000) { DB.data.adminSession = null; DB.save(); return false; }
-    return true;
-  },
-  setSession: function() { DB.data.adminSession = { ts: Date.now() }; DB.save(); },
-  clearSession: function() { DB.data.adminSession = null; DB.save(); },
-  verify: function(pw) {
-    return simpleHash("nexora::admin::" + pw) === ADMIN_HASH;
-  }
+const KEYS = {
+  USERS: 'nn_users',
+  SESSION: 'nn_session',
+  LOGS: 'nn_admin_logs',
+  ADMIN_PASS: 'nn_admin_pass',
+  ADMIN_SESSION: 'nn_admin_session'
 };
 
-// ═════════════════════════════════════════════
-// MEMORY SYSTEM
-// ═════════════════════════════════════════════
-var Memory = {
-  add: function(userId, label, value) {
-    var item = { id: uid("m"), userId: userId, label: label, value: value, ts: Date.now() };
-    DB.data.memories.push(item);
-    DB.save();
-    return item;
-  },
-  list: function(userId) {
-    return DB.data.memories.filter(function(m) { return m.userId === userId; })
-      .sort(function(a, b) { return b.ts - a.ts; });
-  },
-  remove: function(userId, id) {
-    var idx = DB.data.memories.findIndex(function(m) { return m.id === id && m.userId === userId; });
-    if (idx === -1) return false;
-    DB.data.memories.splice(idx, 1);
-    DB.save();
-    return true;
-  },
-  clear: function(userId) {
-    DB.data.memories = DB.data.memories.filter(function(m) { return m.userId !== userId; });
-    DB.save();
-  }
-};
+const getUsers = () => store.get(KEYS.USERS, {});
+const setUsers = u => store.set(KEYS.USERS, u);
+const currentUser = () => store.get(KEYS.SESSION, null);
+const setSession = u => store.set(KEYS.SESSION, u);
+const clearSession = () => store.del(KEYS.SESSION);
 
-// ═════════════════════════════════════════════
-// CALCULATOR (safe expression parser)
-// ═════════════════════════════════════════════
-var Calc = {
-  // Safe expression evaluator: supports + - * / % ^ ( ) and numbers
-  evaluate: function(expr) {
-    // normalize
-    var s = Persian.toEnDigits(String(expr || ""))
-      .replace(/[×✕xX]/g, "*")
-      .replace(/[÷]/g, "/")
-      .replace(/[−]/g, "-")
-      .replace(/[٪%]/g, "%")
-      .replace(/,/g, "")
-      .replace(/\s+/g, "");
-    // Persian word operators
-    s = s.replace(/جمع/g, "+").replace(/تفریق/g, "-").replace(/ضربدر|ضرب/g, "*")
-      .replace(/تقسیم/g, "/").replace(/به\s*توان/g, "^");
-    // only allow safe chars
-    if (!/^[0-9+\-*/%^().\s]+$/.test(s)) return null;
-    if (!s.length) return null;
-    try {
-      // Handle ^ as **
-      s = s.replace(/\^/g, "**");
-      // Handle % as modulo (but standalone)
-      if (s.indexOf("%") !== -1) {
-        // Replace X% with (X/100)
-        s = s.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
-      }
-      // Evaluate using Function (safe since we already filtered chars)
-      var result = Function('"use strict"; return (' + s + ')')();
-      if (typeof result === "number" && isFinite(result)) return result;
-      return null;
-    } catch (e) { return null; }
-  },
-  // Try to extract arithmetic expression from a text
-  tryExtract: function(text) {
-    var s = Persian.toEnDigits(String(text || ""));
-    // Replace Persian words
-    s = s.replace(/به علاوه/g, "+").replace(/به اضافه/g, "+")
-      .replace(/منهای/g, "-").replace(/ضربدر/g, "*").replace(/تقسیم بر/g, "/");
-    // Find pattern like "X op Y" or "(expr)"
-    var m = s.match(/([0-9+\-*/%^().\s]+)/);
-    if (!m) return null;
-    var expr = m[1].trim();
-    if (!/[0-9]/.test(expr) || !/[+\-*/%^]/.test(expr)) return null;
-    return expr;
-  }
-};
+const ukey = (base) => `nn_${base}_${currentUser() || 'guest'}`;
+const getMemory = () => store.get(ukey('memory'), []);
+const setMemory = m => store.set(ukey('memory'), m);
+const getHistory = () => store.get(ukey('history'), []);
+const setHistory = h => store.set(ukey('history'), h);
+const getSettings = () => store.get(ukey('settings'), { style: 'normal', sound: false, welcome: true });
+const setSettings = s => store.set(ukey('settings'), s);
 
-// ═════════════════════════════════════════════
-// TEXT ANALYZER
-// ═════════════════════════════════════════════
-var Analyzer = {
-  positive: new Set(["خوب","عالی","بهترین","زیبا","مفید","موفق","شادی","امید","پیشرفت","دوست",
-    "مثبت","درخشان","قوی","سالم","آرامش","پیروزی","افتخار","خلاق","هوشمند","سودمند","رضایت",
-    "good","great","excellent","best","beautiful","useful","success","happy","hope","positive"]),
-  negative: new Set(["بد","ضعیف","مشکل","خطا","ناراحت","شکست","ترس","خشم","درد","غم","منفی","خراب",
-    "کند","دیر","گران","خطر","بحران","تنش","افت","نقص","bad","weak","problem","error","sad","failure",
-    "fear","angry","pain","negative","broken","slow"]),
-
-  analyze: function(text) {
-    var src = Persian.normalize(text);
-    var tokens = Persian.tokenize(src);
-    var sentences = Persian.sentences(src);
-    var freq = Persian.frequencies(src);
-    var keywords = Object.keys(freq).sort(function(a, b) { return freq[b] - freq[a]; }).slice(0, 10);
-
-    var pos = 0, neg = 0;
-    for (var i = 0; i < tokens.length; i++) {
-      if (this.positive.has(tokens[i])) pos++;
-      if (this.negative.has(tokens[i])) neg++;
-    }
-    var total = pos + neg;
-    var sentiment = total === 0 ? "خنثی" :
-      pos > neg * 1.5 ? "مثبت" : neg > pos * 1.5 ? "منفی" : "متعادل";
-
-    // Language detection
-    var persianChars = (src.match(/[\u0600-\u06FF]/g) || []).length;
-    var latinChars = (src.match(/[A-Za-z]/g) || []).length;
-    var language = persianChars > latinChars * 2 ? "فارسی" :
-      latinChars > persianChars * 2 ? "انگلیسی" : "ترکیبی";
-
-    return {
-      chars: src.length,
-      charsNoSpace: src.replace(/\s/g, "").length,
-      words: tokens.length,
-      uniqueWords: Object.keys(freq).length,
-      sentences: sentences.length,
-      avgWordsPerSentence: sentences.length ? Math.round(tokens.length / sentences.length) : 0,
-      readingMinutes: Math.max(1, Math.round(tokens.length / 200)),
-      language: language,
-      sentiment: sentiment,
-      positiveHits: pos,
-      negativeHits: neg,
-      keywords: keywords.map(function(k) { return { word: k, count: freq[k] }; })
-    };
-  },
-
-  // Summarize: score sentences by keyword density
-  summarize: function(text, ratio) {
-    ratio = ratio || 0.3;
-    var src = Persian.normalize(text);
-    var sentences = Persian.sentences(src);
-    if (sentences.length <= 2) return sentences.join(". ");
-    var freq = Persian.frequencies(src);
-    var scored = sentences.map(function(s, i) {
-      var tokens = Persian.tokenize(s).filter(function(w) { return !Persian.isStop(w); });
-      var score = 0;
-      for (var j = 0; j < tokens.length; j++) score += freq[tokens[j]] || 0;
-      score = score / Math.sqrt(tokens.length + 2);
-      // Position bonus (first sentence = intro, important)
-      if (i === 0) score *= 1.3;
-      if (i === sentences.length - 1) score *= 1.1;
-      return { s: s, i: i, score: score };
-    });
-    var keep = Math.max(1, Math.round(sentences.length * ratio));
-    return scored.slice().sort(function(a, b) { return b.score - a.score; })
-      .slice(0, keep).sort(function(a, b) { return a.i - b.i; })
-      .map(function(x) { return x.s; }).join(". ");
-  }
-};
-
-// ═════════════════════════════════════════════
-// KNOWLEDGE BASE
-// ═════════════════════════════════════════════
-var Knowledge = {
-  entries: [
-    // Programming
-    { keywords: ["جاوااسکریپت","javascript","js"], topic: "JavaScript",
-      answer: "جاوااسکریپت یک زبان برنامه‌نویسی سمت کلاینت است که در مرورگرها اجرا می‌شود. با Node.js می‌توان از آن در سمت سرور هم استفاده کرد. مفاهیم کلیدی: متغیرها (let/const)، توابع، async/await، DOM manipulation، و event handling." },
-    { keywords: ["پایتون","python"], topic: "Python",
-      answer: "پایتون یک زبان سطح بالا با سینتکس خوانا است. برای داده‌کاوی، هوش مصنوعی، وب (Django/Flask)، و اتوماسیون استفاده می‌شود. ساختار: def برای تابع، class برای کلاس، import برای ماژول." },
-    { keywords: ["ری‌اکت","react"], topic: "React",
-      answer: "React کتابخانه UI از فیس‌بوک است. کامپوننت‌محور است و از JSX استفاده می‌کند. مفاهیم: props, state, hooks (useState, useEffect), context." },
-    { keywords: ["دیتابیس","پایگاه داده","sql","mysql","postgres"], topic: "Database",
-      answer: "پایگاه داده‌های رابطه‌ای (SQL) داده‌ها را در جدول‌ها با روابط نگه می‌دارند. MySQL و PostgreSQL محبوب‌اند. NoSQL مثل MongoDB سندمحور است." },
-    { keywords: ["html","اچ تی ام ال"], topic: "HTML",
-      answer: "HTML زبان نشانه‌گذاری ساختار صفحات وب است. تگ‌های اصلی: <div>, <span>, <p>, <a>, <img>, <form>. HTML5 تگ‌های معنایی مثل <header>, <nav>, <main>, <section> را اضافه کرد." },
-    { keywords: ["css","سی اس اس"], topic: "CSS",
-      answer: "CSS برای استایل‌دهی استفاده می‌شود. Flexbox و Grid برای چیدمان، Media Queries برای واکنش‌گرایی. CSS Variables با --name تعریف می‌شوند." },
-    { keywords: ["الگوریتم","algorithm"], topic: "Algorithm",
-      answer: "الگوریتم مجموعه‌ای از مراحل برای حل مسئله است. مفاهیم مهم: پیچیدگی زمانی (Big O)، مرتب‌سازی (quick, merge, bubble)، جستجو (linear, binary)." },
-
-    // Study
-    { keywords: ["ریاضی","math","جمع","تفریق"], topic: "Math",
-      answer: "می‌توانم محاسبات ریاضی انجام دهم. مثال: «۲+۳×۴» یا «۱۵٪ از ۲۰۰» را بنویسید تا محاسبه کنم." },
-    { keywords: ["فیزیک","physics","سرعت","شتاب"], topic: "Physics",
-      answer: "فیزیک علم مطالعه ماده و انرژی است. قوانین نیوتن پایه مکانیک کلاسیک‌اند. فرمول‌های پایه: v = u + at، s = ut + ½at²، F = ma." },
-    { keywords: ["شیمی","chemistry","عنصر","اتم"], topic: "Chemistry",
-      answer: "شیمی علم مطالعه ماده و تغییرات آن است. جدول تناوبی ۱۱۸ عنصر دارد. آب H₂O است، نمک NaCl. واکنش‌ها با موازنه اتم‌ها نوشته می‌شوند." },
-    { keywords: ["زیست","biology","سلول","ژن"], topic: "Biology",
-      answer: "زیست‌شناسی علم مطالعه موجودات زنده است. سلول واحد بنیادی حیات است. DNA حامل اطلاعات ژنتیکی است. فتوسنتز در گیاهان CO₂ به O₂ تبدیل می‌کند." },
-
-    // Business
-    { keywords: ["کسب و کار","business","کارآفرینی"], topic: "Business",
-      answer: "برای شروع کسب‌وکار: ۱) نیاز بازار را شناسایی کنید ۲) مدل درآمدی تعریف کنید ۳) MVP بسازید ۴) بازخورد بگیرید ۵) مقیاس کنید. مطالعه موردی استارتاپ‌های موفق کمک‌کننده است." },
-    { keywords: ["بازاریابی","marketing","تبلیغات"], topic: "Marketing",
-      answer: "۴Ps بازاریابی: Product, Price, Place, Promotion. دیجیتال مارکتینگ شامل SEO، تبلیغات کلیکی، شبکه‌های اجتماعی، ایمیل مارکتینگ است." },
-    { keywords: ["سرمایه‌گذاری","invest","سهام"], topic: "Investment",
-      answer: "قبل از سرمایه‌گذاری: درک ریسک، تنوع‌بخشی سبد، افق زمانی، و اهداف مالی مهم است. مشاوره حرفه‌ای بگیرید. هرگز همه سرمایه را در یک جا نگذارید." },
-
-    // General
-    { keywords: ["هوش مصنوعی","ai","artificial intelligence"], topic: "AI",
-      answer: "هوش مصنوعی شاخه‌ای از علوم کامپیوتر است. زیرشاخه‌ها: یادگیری ماشین، پردازش زبان طبیعی، بینایی ماشین. NEXORA از الگوریتم‌های قاعده‌محور و آماری استفاده می‌کند، نه مدل‌های بزرگ زبانی." },
-    { keywords: ["برنامه‌ریزی","planning","برنامه"], topic: "Planning",
-      answer: "برای برنامه‌ریزی مؤثر: ۱) هدف SMART تعریف کنید ۲) وظایف را به گام‌های کوچک بشکنید ۳) اولویت‌بندی کنید (ماتریس آیزنهاور) ۴) زمان تخمین بزنید ۵) پیگیری هفتگی داشته باشید." },
-    { keywords: ["یادگیری","learning","مطالعه"], topic: "Learning",
-      answer: "تکنیک‌های مؤثر یادگیری: ۱) مرور فاصله‌دار ۲) یادگیری فعال ۳) تدریس به دیگران ۴) تمرین بازیابی ۵) یادداشت‌برداری کورنل. خواب کافی و ورزش هم حیاتی‌اند." }
-  ],
-
-  // Search knowledge base by similarity
-  search: function(query) {
-    var norm = Persian.normalize(query).toLowerCase();
-    var tokens = Persian.tokenize(norm);
-    var best = null, bestScore = 0;
-
-    for (var i = 0; i < this.entries.length; i++) {
-      var entry = this.entries[i];
-      var score = 0;
-      for (var j = 0; j < entry.keywords.length; j++) {
-        var kw = entry.keywords[j];
-        // Direct token match
-        if (tokens.indexOf(kw) !== -1) score += 3;
-        // Substring match
-        else if (norm.indexOf(kw) !== -1) score += 2;
-        // Fuzzy match (typo tolerance)
-        else {
-          for (var k = 0; k < tokens.length; k++) {
-            if (Persian.similarity(tokens[k], kw) > 0.8) { score += 1.5; break; }
-          }
-        }
-      }
-      if (score > bestScore) { bestScore = score; best = entry; }
-    }
-
-    if (bestScore >= 2) return best;
-    return null;
-  }
-};
-
-// ═════════════════════════════════════════════
-// INTENT RECOGNITION
-// ═════════════════════════════════════════════
-var Intents = {
-  greeting: { patterns: [/^(سلام|درود|هی|hi|hello|hey|صبح بخیر|شب بخیر)/i, /خوبی|چطوری|حالت/] },
-  farewell: { patterns: [/^(خداحافظ|بای|bye|فعلا|می‌رم|میرم)/i] },
-  thanks: { patterns: [/ممنون|مرسی|سپاس|تشکر|thanks|thx/i] },
-  help: { patterns: [/کمک|راهنما|help|چیکار|چطور کار/] },
-  memorySave: { patterns: [/یادت باشه|ذخیره کن|به خاطر بسپار|یادداشت کن|save/] },
-  memoryRecall: { patterns: [/چی گفتم|یادت هست|به یاد بیار|چی ذخیره/] },
-  analyzeText: { patterns: [/تحلیل کن|تحلیل متن|بررسی کن|آمار متن|چه حسی داره/] },
-  summarize: { patterns: [/خلاصه کن|خلاصه بده|کوتاه کن|جمع‌بندی/] },
-  calc: { patterns: [/\d+\s*[+\-*/×÷^%]\s*\d+/, /محاسبه|حساب کن/] },
-  plan: { patterns: [/برنامه|پلن|برنامه‌ریزی|task|todo/] },
-  idea: { patterns: [/ایده|فکر بده|پیشنهاد بده|idea|brainstorm/] },
-  code: { patterns: [/کد|برنامه‌نویسی|code|javascript|python|باگ|error|خطا/] },
-  know: { patterns: [/چیه|چیست|توضیح|explain|what is/] }
-};
-
-function detectIntent(text) {
-  var norm = Persian.normalize(text).toLowerCase();
-  var best = "unknown", bestScore = 0;
-  for (var name in Intents) {
-    var def = Intents[name];
-    var score = 0;
-    for (var i = 0; i < def.patterns.length; i++) {
-      if (def.patterns[i].test(norm)) score += 2;
-    }
-    if (score > bestScore) { bestScore = score; best = name; }
-  }
-  return { name: best, score: bestScore };
+function logAdmin(action, extra = '') {
+  const logs = store.get(KEYS.LOGS, []);
+  logs.unshift({ time: nowFa(), action, extra, ts: Date.now() });
+  store.set(KEYS.LOGS, logs.slice(0, 300));
 }
 
-// ═════════════════════════════════════════════
-// CONTEXT (per user, per chat)
-// ═════════════════════════════════════════════
-var Context = {
-  key: function(userId) { return "ctx_" + userId; },
-  get: function(userId) {
-    try { return JSON.parse(sessionStorage.getItem(this.key(userId))) || {}; }
-    catch (e) { return {}; }
-  },
-  set: function(userId, ctx) {
-    try { sessionStorage.setItem(this.key(userId), JSON.stringify(ctx)); } catch (e) {}
-  },
-  update: function(userId, patch) {
-    var c = this.get(userId);
-    for (var k in patch) c[k] = patch[k];
-    this.set(userId, c);
-    return c;
-  }
+/* =========================================================
+   ENGINE — Agents, Knowledge, Intent, Reasoning
+   ========================================================= */
+
+const AGENTS = {
+  CORE:    { name: 'NOVA CORE',    role: 'هماهنگ‌کننده اصلی',      icon: '◈', desc: 'مسیردهی و پاسخ‌گویی کلی' },
+  ANALYST: { name: 'NOVA ANALYST', role: 'تحلیل اطلاعات',          icon: '◔', desc: 'تحلیل متن، آمار و محاسبات' },
+  PLANNER: { name: 'NOVA PLANNER', role: 'برنامه‌ریزی و حل مسئله',  icon: '▤', desc: 'تقسیم وظایف و زمان‌بندی' },
+  CODER:   { name: 'NOVA CODER',   role: 'راهنمای برنامه‌نویسی',    icon: '◧', desc: 'راهنما و نمونه‌کد' },
+  CREATOR: { name: 'NOVA CREATOR', role: 'ایده‌پردازی و محتوا',     icon: '✦', desc: 'ایده، نوشتار و خلاقیت' },
+  STUDY:   { name: 'NOVA STUDY',   role: 'آموزش و کمک درسی',       icon: '◉', desc: 'توضیح مفاهیم و آموزش' },
+  MEMORY:  { name: 'NOVA MEMORY',  role: 'مدیریت حافظه',           icon: '◫', desc: 'ذخیره و بازیابی اطلاعات' },
+  GUARD:   { name: 'NOVA GUARD',   role: 'کنترل و امنیت ورودی',    icon: '◇', desc: 'اعتبارسنجی و فیلتر' }
 };
 
-// ═════════════════════════════════════════════
-// EXPERTS (5 specialized modes)
-// ═════════════════════════════════════════════
-var Experts = {
-  general: {
-    name: "دستیار عمومی", tag: "GENERAL", color: "amber",
-    greeting: "سلام! من دستیار عمومی NEXORA هستم. می‌توانم در محاسبات، تحلیل متن، خلاصه‌سازی و پاسخ به سوالات عمومی کمک کنم.",
-    handle: function(userId, text, intent, ctx) {
-      // Priority order: memory > calculator > text analysis > summary > knowledge > intent > fallback
-      var mem = this.handleMemory(userId, text, intent);
-      if (mem) return mem;
-
-      var calc = this.handleCalc(text);
-      if (calc) return calc;
-
-      if (intent.name === "analyzeText") return this.handleAnalyze(text, ctx);
-      if (intent.name === "summarize") return this.handleSummary(text, ctx);
-
-      var know = Knowledge.search(text);
-      if (know) return "📚 " + know.topic + "\n\n" + know.answer;
-
-      if (intent.name === "greeting") return "سلام! چطور می‌توانم کمکتان کنم؟ می‌توانم محاسبه کنم، متن تحلیل کنم، یا سوالات عمومی پاسخ دهم.";
-      if (intent.name === "farewell") return "خداحافظ! موفق باشید 👋";
-      if (intent.name === "thanks") return "خواهش می‌کنم! 🙏";
-      if (intent.name === "help") return "می‌توانم در این‌ها کمک کنم:\n• محاسبه: «۲+۳×۴» یا «۱۵٪ از ۲۰۰»\n• تحلیل متن: «تحلیل کن: [متن]»\n• خلاصه: «خلاصه کن: [متن]»\n• دانش عمومی: از هر موضوعی بپرسید\n• حافظه: «یادت باشه که [اطلاعات]»\n\nبرای تخصص‌های بیشتر، تب‌های بالا را ببینید.";
-
-      // Try calculation extraction as last resort
-      var expr = Calc.tryExtract(text);
-      if (expr) {
-        var r = Calc.evaluate(expr);
-        if (r !== null) return "🧮 نتیجه: " + fmtNum(r);
-      }
-
-      return "متوجه نشدم. می‌توانم:\n• محاسبه کنم: «۲۵٪ از ۸۰۰»\n• تحلیل کنم: «تحلیل کن: [متن]»\n• خلاصه کنم: «خلاصه: [متن]»\n• پاسخ دهم: «جاوااسکریپت چیه؟»\n• حافظه: «یادت باشه من علی هستم»";
-    },
-
-    handleMemory: function(userId, text, intent) {
-      if (intent.name === "memorySave") {
-        var m = text.match(/(?:یادت باشه|ذخیره کن|به خاطر بسپار|یادداشت کن)[\s:،]*(?:که)?\s*(.+)/i);
-        if (m && m[1] && m[1].trim().length > 2) {
-          var val = m[1].trim();
-          Memory.add(userId, "یادداشت", val);
-          return "✅ ذخیره شد: «" + val + "»\n\nمی‌توانید در بخش «حافظه» ببینید.";
-        }
-        return "چه چیزی را ذخیره کنم؟ مثلاً: «یادت باشه که من علی هستم»";
-      }
-      if (intent.name === "memoryRecall") {
-        var mems = Memory.list(userId);
-        if (!mems.length) return "چیزی در حافظه ندارم. بگویید: «یادت باشه که...»";
-        return "📝 چیزهایی که یادم هست:\n\n" + mems.map(function(m) { return "• " + m.label + ": " + m.value; }).join("\n");
-      }
-      return null;
-    },
-
-    handleCalc: function(text) {
-      // Percentage
-      var pctMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:درصد|٪|%)\s*(?:از)?\s*(\d+(?:\.\d+)?)/);
-      if (pctMatch) {
-        var pct = parseFloat(Persian.toEnDigits(pctMatch[1]));
-        var base = parseFloat(Persian.toEnDigits(pctMatch[2]));
-        return "🧮 " + pct + "٪ از " + fmtNum(base) + " = " + fmtNum(base * pct / 100);
-      }
-      var expr = Calc.tryExtract(text);
-      if (expr) {
-        var r = Calc.evaluate(expr);
-        if (r !== null) return "🧮 " + expr + " = " + fmtNum(r);
-      }
-      return null;
-    },
-
-    handleAnalyze: function(text, ctx) {
-      var target = ctx.lastText || text.replace(/^(تحلیل کن|بررسی کن|آمار)[\s:،]*/i, "");
-      if (!target || target.length < 5) return "متنی برای تحلیل پیدا نکردم. بنویسید: «تحلیل کن: [متن شما]»";
-      var a = Analyzer.analyze(target);
-      var kw = a.keywords.slice(0, 5).map(function(k) { return k.word + " (" + k.count + ")"; }).join(", ");
-      return "📊 تحلیل متن:\n\n" +
-        "• نویسه: " + fmtNum(a.chars) + " (" + fmtNum(a.charsNoSpace) + " بدون فاصله)\n" +
-        "• کلمات: " + fmtNum(a.words) + "\n" +
-        "• یکتا: " + fmtNum(a.uniqueWords) + "\n" +
-        "• جملات: " + fmtNum(a.sentences) + "\n" +
-        "• زبان: " + a.language + "\n" +
-        "• احساس: " + a.sentiment + "\n" +
-        "• زمان مطالعه: ~" + a.readingMinutes + " دقیقه\n" +
-        (kw ? "\n🔑 کلیدواژه‌ها: " + kw : "");
-    },
-
-    handleSummary: function(text, ctx) {
-      var target = ctx.lastText || text.replace(/^(خلاصه|خلاصه کن|کوتاه|جمع‌بندی)[\s:،]*/i, "");
-      if (!target || target.length < 30) return "متن کافی برای خلاصه نبود. بنویسید: «خلاصه کن: [متن طولانی]»";
-      var sum = Analyzer.summarize(target, 0.3);
-      return "📝 خلاصه:\n\n" + sum;
-    }
-  },
-
-  coder: {
-    name: "برنامه‌نویس", tag: "CODER", color: "teal",
-    greeting: "سلام! من NEXORA CODER هستم. سوالات برنامه‌نویسی، بررسی کد، خطایابی و توضیح مفاهیم فنی.",
-    handle: function(userId, text, intent) {
-      var know = Knowledge.search(text);
-      if (know && ["JavaScript","Python","React","Database","HTML","CSS","Algorithm"].indexOf(know.topic) !== -1) {
-        return "💻 " + know.topic + "\n\n" + know.answer;
-      }
-      // Code block detection
-      if (/```|function |def |class |const |let |var |import |#include/.test(text)) {
-        return "🔍 کد را بررسی کردم. چند نکته:\n\n" +
-          "• برای کمک دقیق‌تر، خطای دقیق یا خروجی موردانتظار را بنویسید\n" +
-          "• اگر با خطای مشخصی مواجهید، متن کامل خطا را کپی کنید\n" +
-          "• کد را در بلوک‌های ``` قرار دهید تا ساختار حفظ شود";
-      }
-      if (/خطا|error|باگ|bug/i.test(text)) {
-        return "🐛 خطایابی:\n\n" +
-          "۱. متن دقیق خطا را بخوانید\n" +
-          "۲. مرور خطوط قبل از خطا\n" +
-          "۳. console.log برای بررسی متغیرها\n" +
-          "۴. بررسی null/undefined\n" +
-          "۵. استفاده از debugger یا breakpoint\n\n" +
-          "خطای دقیق را بنویسید تا راهنمایی دقیق‌تری بدهم.";
-      }
-      if (/چیه|چیست|چطور|how|what/i.test(text)) {
-        return "می‌توانم در این موضوعات کمک کنم:\n• JavaScript, Python, HTML, CSS\n• الگوریتم‌ها و ساختمان داده\n• دیتابیس و SQL\n• خطایابی و بهینه‌سازی\n\nسوال مشخص بپرسید، مثلاً: «async/await در JS چیه؟»";
-      }
-      return "💻 من NEXORA CODER هستم.\n\n" +
-        "• سوال فنی بپرسید: «Promise در JS چیه؟»\n" +
-        "• خطا را بفرستید: «این خطا رو رفع کن: ...»\n" +
-        "• کد را بفرستید برای بررسی";
-    }
-  },
-
-  analyst: {
-    name: "تحلیلگر", tag: "ANALYST", color: "amber",
-    greeting: "سلام! من NEXORA ANALYST هستم. تخصص من تحلیل متن، داده و استخراج بینش.",
-    handle: function(userId, text, intent) {
-      if (text.length > 20) {
-        var a = Analyzer.analyze(text);
-        var kw = a.keywords.slice(0, 6).map(function(k) { return "• " + k.word + ": " + k.count; }).join("\n");
-        return "📊 تحلیل دقیق متن:\n\n" +
-          "📏 ساختار:\n" +
-          "• نویسه: " + fmtNum(a.chars) + "\n" +
-          "• کلمات: " + fmtNum(a.words) + " (" + fmtNum(a.uniqueWords) + " یکتا)\n" +
-          "• جملات: " + fmtNum(a.sentences) + "\n" +
-          "• میانگین کلمه/جمله: " + a.avgWordsPerSentence + "\n\n" +
-          "🌐 زبان: " + a.language + "\n" +
-          "💭 احساس: " + a.sentiment + " (مثبت: " + a.positiveHits + " / منفی: " + a.negativeHits + ")\n" +
-          "⏱ زمان مطالعه: ~" + a.readingMinutes + " دقیقه\n\n" +
-          "🔑 کلیدواژه‌های اصلی:\n" + kw;
-      }
-      return "📊 متن یا داده خود را ارسال کنید تا تحلیل کنم.\n\n" +
-        "• تحلیل ساختاری (تعداد کلمات، جملات)\n" +
-        "• تشخیص احساس\n" +
-        "• استخراج کلیدواژه‌ها\n" +
-        "• تشخیص زبان\n" +
-        "• خلاصه‌سازی خودکار";
-    }
-  },
-
-  study: {
-    name: "آموزشیار", tag: "STUDY", color: "teal",
-    greeting: "سلام! من NEXORA STUDY هستم. برای یادگیری دروس و توضیح مفاهیم علمی کمکتان می‌کنم.",
-    handle: function(userId, text, intent) {
-      var know = Knowledge.search(text);
-      if (know && ["Math","Physics","Chemistry","Biology","Learning"].indexOf(know.topic) !== -1) {
-        return "📚 " + know.topic + "\n\n" + know.answer;
-      }
-      // Study-related keywords
-      if (/ریاضی|معادله|جبر|هندسه/.test(text)) {
-        return "📚 ریاضیات\n\n" +
-          "برای حل معادله یا محاسبه، صورت مسئله را بنویسید.\n" +
-          "می‌توانم در محاسبات ساده کمک کنم. مثلاً: «۵x = ۲۰».\n\n" +
-          "برای فرمول‌ها و مفاهیم: توضیح بخواهید.";
-      }
-      if (/فیزیک|سرعت|شتاب|نیرو/.test(text)) {
-        return "📚 فیزیک\n\n" +
-          "فرمول‌های پایه:\n" +
-          "• v = u + at (سرعت)\n" +
-          "• s = ut + ½at² (مسافت)\n" +
-          "• F = ma (نیرو)\n" +
-          "• E = mc² (انرژی)\n\n" +
-          "برای محاسبه، مقادیر را بدهید.";
-      }
-      return "📚 من NEXORA STUDY هستم.\n\n" +
-        "موضوعات پشتیبانی‌شده:\n" +
-        "• ریاضی (محاسبات، معادلات)\n" +
-        "• فیزیک (قوانین، فرمول‌ها)\n" +
-        "• شیمی (عناصر، واکنش‌ها)\n" +
-        "• زیست (سلول، ژنتیک)\n\n" +
-        "سوال درسی بپرسید یا متن کتاب را برای خلاصه بفرستید.";
-    }
-  },
-
-  creator: {
-    name: "خلق‌کننده", tag: "CREATOR", color: "amber",
-    greeting: "سلام! من NEXORA CREATOR هستم. ایده‌پردازی، تولید محتوا و نوشتن خلاقانه.",
-    handle: function(userId, text, intent) {
-      if (intent.name === "idea" || /ایده|فکر|پیشنهاد/.test(text)) {
-        var topic = text.replace(/ایده|فکر بده|پیشنهاد بده|brainstorm|برای|درباره|در مورد/gi, "").trim();
-        if (topic.length < 3) return "موضوع را مشخص کنید. مثلاً: «ایده برای کسب‌وکار آنلاین» یا «ایده محتوا برای اینستاگرام»";
-        return "💡 ایده‌ها برای «" + topic + "»:\n\n" +
-          "۱. **رویکرد آموزشی**: راهنمای گام‌به‌گام برای مبتدیان\n" +
-          "۲. **رویکرد تحلیلی**: بررسی عمیق یک جنبه خاص\n" +
-          "۳. **رویکرد داستانی**: روایت تجربه واقعی\n" +
-          "۴. **رویکرد تطبیقی**: مقایسه با گزینه‌های مشابه\n" +
-          "۵. **رویکرد پیش‌بینی**: روندهای آینده\n\n" +
-          "می‌خواهید هر کدام را گسترش دهم؟";
-      }
-      if (/محتوا|پست|مقاله|کپشن|متن/.test(text)) {
-        return "✍️ برای تولید محتوا:\n\n" +
-          "۱. **عنوان جذاب**: اولین چیزی که خوانده می‌شود\n" +
-          "۲. **قلاب (Hook)**: جمله اول باید کنجکاوی برانگیزد\n" +
-          "۳. **بدنه ارزشمند**: اطلاعات، داستان یا راه‌حل\n" +
-          "۴. **CTA**: دعوت به اقدام\n\n" +
-          "موضوع و مخاطب را بگویید تا محتوای دقیق تولید کنم.";
-      }
-      return "✍️ من NEXORA CREATOR هستم.\n\n" +
-        "• ایده بدهید: «ایده برای نام برند»\n" +
-        "• محتوا: «پست اینستاگرام درباره ورزش»\n" +
-        "• عنوان: «عنوان جذاب برای مقاله»\n" +
-        "• شعار: «شعار برای فروشگاه»\n\n" +
-        "موضوع را مشخص کنید.";
-    }
-  },
-
-  planner: {
-    name: "برنامه‌ریز", tag: "PLANNER", color: "teal",
-    greeting: "سلام! من NEXORA PLANNER هستم. برنامه‌ریزی، مدیریت وظایف و اولویت‌بندی.",
-    handle: function(userId, text, intent) {
-      if (/برنامه|پلن|plan/.test(text)) {
-        var task = text.replace(/برنامه|پلن|plan|برای|بده|بساز/gi, "").trim();
-        if (task.length < 3) {
-          return "🎯 من NEXORA PLANNER هستم.\n\n" +
-            "برای برنامه‌ریزی، هدف را مشخص کنید:\n" +
-            "• «برنامه برای یادگیری جاوااسکریپت در ۳۰ روز»\n" +
-            "• «برنامه سفر یک هفته‌ای»\n" +
-            "• «برنامه تمرین ورزشی»";
-        }
-        return "🎯 برنامه «" + task + "»:\n\n" +
-          "**هفته ۱: پایه**\n• روز ۱-۲: شناخت مفاهیم\n• روز ۳-۴: تمرین اولیه\n• روز ۵-۷: پروژه کوچک\n\n" +
-          "**هفته ۲: تقویت**\n• روز ۸-۱۰: مفاهیم پیشرفته\n• روز ۱۱-۱۳: پروژه متوسط\n• روز ۱۴: مرور\n\n" +
-          "**هفته ۳: تمرین**\n• پروژه واقعی\n• حل مسئله\n\n" +
-          "**هفته ۴: تثبیت**\n• بازبینی\n• اشتراک‌گذاری\n\n" +
-          "روزانه ۳۰-۶۰ دقیقه کافی است.";
-      }
-      if (/اولویت|priority|مهم/.test(text)) {
-        return "📊 ماتریس آیزنهاور:\n\n" +
-          "**۱. فوری + مهم** → همین حالا\n" +
-          "**۲. مهم + غیرفوری** → برنامه‌ریزی (اینجا رشد است!)\n" +
-          "**۳. فوری + غیرمهم** → واگذار\n" +
-          "**۴. غیرفوری + غیرمهم** → حذف\n\n" +
-          "تمرکز روی دسته ۲ = بهره‌وری بالا.";
-      }
-      return "🎯 من NEXORA PLANNER هستم.\n\n" +
-        "• برنامه‌ریزی: «برنامه برای [هدف]»\n" +
-        "• اولویت‌بندی: «اولویت کارهام رو بچین»\n" +
-        "• مدیریت وظایف: «تسک‌های امروز»";
-    }
-  }
-};
-
-// ═════════════════════════════════════════════
-// CHAT ENGINE
-// ═════════════════════════════════════════════
-var Chat = {
-  // Generate a response
-  respond: function(userId, expertKey, message) {
-    var text = String(message || "").trim();
-    if (!text) return { ok: false, error: "پیام خالی است" };
-    var intent = detectIntent(text);
-    var ctx = Context.get(userId);
-    // Store last text for follow-up analysis/summary
-    if (text.length > 15) Context.update(userId, { lastText: text });
-
-    var expert = Experts[expertKey] || Experts.general;
-    var reply;
-    try {
-      reply = expert.handle(userId, text, intent, ctx);
-    } catch (e) {
-      console.error("[Chat] Expert error:", e);
-      reply = "متأسفانه در پردازش پیام خطایی رخ داد. لطفاً دوباره تلاش کنید.";
-    }
-    return { ok: true, reply: reply, intent: intent.name, expert: expertKey };
-  },
-
-  // Get chat history for user + expert
-  history: function(userId, expertKey) {
-    return DB.data.chats.filter(function(c) {
-      return c.userId === userId && c.expert === expertKey;
-    }).sort(function(a, b) { return a.ts - b.ts; });
-  },
-
-  // Save message
-  save: function(userId, expertKey, role, content) {
-    DB.data.chats.push({
-      id: uid("c"), userId: userId, expert: expertKey,
-      role: role, content: content, ts: Date.now()
-    });
-    // Trim if too many
-    var userChats = DB.data.chats.filter(function(c) { return c.userId === userId; });
-    if (userChats.length > 300) {
-      var oldest = userChats.slice(0, userChats.length - 300).map(function(c) { return c.id; });
-      DB.data.chats = DB.data.chats.filter(function(c) { return oldest.indexOf(c.id) === -1; });
-    }
-    DB.save();
-  },
-
-  clear: function(userId, expertKey) {
-    DB.data.chats = DB.data.chats.filter(function(c) {
-      return !(c.userId === userId && c.expert === expertKey);
-    });
-    DB.save();
-  }
-};
-
-// ═════════════════════════════════════════════
-// ROUTER
-// ═════════════════════════════════════════════
-var NAV_ITEMS = [
-  { id: "chat", icon: "◈", label: "چت" },
-  { id: "experts", icon: "◉", label: "متخصصان" },
-  { id: "memory", icon: "◆", label: "حافظه" },
-  { id: "subscription", icon: "♛", label: "اشتراک" },
-  { id: "settings", icon: "⚙", label: "تنظیمات" }
+/* --- Knowledge Base --- */
+const KB = [
+  { id: 'greet', kw: ['سلام','درود','هی','hi','hello','salam','سلام علیکم','صبح بخیر','عصر بخیر','شب بخیر','خسته نباشی'],
+    answers: [
+      'سلام! من NEXORA NOVA هستم، نسل جدید هوشمندی الگوریتمی. چه کاری برایتان انجام دهم؟',
+      'درود بر شما. NEXORA NOVA در خدمت شماست. موضوع مورد نظرتان را بفرمایید.',
+      'سلام! آماده‌ام. می‌توانم محاسبه کنم، تحلیل کنم، برنامه‌ریزی کنم یا ایده بدهم.'
+    ]},
+  { id: 'howareyou', kw: ['چطوری','حالت چطوره','خوبی','چطور هستی','how are you'],
+    answers: ['خوبم، ممنون. آماده‌ام به شما کمک کنم. چه موضوعی در ذهن دارید؟'] },
+  { id: 'thanks', kw: ['ممنون','مرسی','تشکر','سپاس','thank'],
+    answers: ['خواهش می‌کنم! اگر کار دیگری هست در خدمتم.', 'خوشحالم که کمک کردم.'] },
+  { id: 'bye', kw: ['خداحافظ','خدافظ','بای','bye','خداحافظی','فعلا'],
+    answers: ['خداحافظ! هر زمان خواستید برگردید، NEXORA NOVA در خدمت شماست.'] },
+  { id: 'identity', kw: ['کی هستی','اسمت چیه','تو چی هستی','چه کسی هستی','who are you','معرفی کن'],
+    answers: [
+      'من NEXORA NOVA هستم — یک پلتفرم هوشمند الگوریتمی که به‌صورت کامل با HTML، CSS و JavaScript ساخته شده. من یک مدل زبانی یا هوش مصنوعی ابری نیستم؛ من از الگوریتم‌های پردازش متن، تطبیق الگو و پایگاه دانش داخلی استفاده می‌کنم.'
+    ]},
+  { id: 'capabilities', kw: ['چیکار می‌تونی','چه کارایی','قابلیت','توانایی','کارهایت','help','راهنما'],
+    answers: [
+      'قابلیت‌های من:\n• محاسبات ریاضی\n• تحلیل و آمار متن\n• خلاصه‌سازی\n• برنامه‌ریزی وظایف\n• ایده‌پردازی و نوشتار\n• راهنمایی برنامه‌نویسی\n• آموزش مفاهیم\n• ذخیره اطلاعات در حافظه\n\nمثال‌ها: «۱۲۳ ضربدر ۴۵»، «این متن را خلاصه کن: ...»، «یک برنامه برای امروز بساز: ...»، «یک ایده برای ... بده»'
+    ]},
+  { id: 'math_help', kw: ['ماشین حساب','محاسبه','حساب کن'],
+    answers: ['عبارت ریاضی خود را بنویسید، مثلاً: «۲۳ × ۴۵» یا «۱۲۳+۴۵۶÷۲».'] },
+  { id: 'code_help', kw: ['کد','برنامه نویسی','کدنویسی','جاوااسکریپت','پایتون','html','css','function','تابع'],
+    answers: [
+      'NOVA CODER در خدمت شماست. برای راهنمایی دقیق‌تر، بگویید:\n• زبان (JavaScript، Python، HTML، CSS...)\n• هدف (مثلاً «یک تابع برای جمع اعداد»)\n• سطح (مبتدی/پیشرفته)'
+    ]},
+  { id: 'plan_help', kw: ['برنامه بریز','برنامه ریزی','پلن','زمان بندی','todo','لیست کار'],
+    answers: ['برای برنامه‌ریزی، هدف و زمان در اختیار را بگویید. مثال: «یک برنامه ۳ روزه برای یادگیری جاوااسکریپت بساز».'] },
+  { id: 'idea_help', kw: ['ایده','پیشنهاد بده','خلاقیت','نوشتن','محتوا'],
+    answers: ['موضوع و مخاطب را بگویید تا ایده و محتوا تولید کنم. مثال: «۳ ایده برای اسم برند پوشاک» یا «یک متن تبلیغاتی برای اپلیکیشن آموزشی بنویس».'] },
+  { id: 'study_help', kw: ['آموزش','یاد بده','توضیح بده','درس','مطالعه'],
+    answers: ['موضوع درسی یا علمی مورد نظر را بگویید تا به زبان ساده توضیح دهم.'] },
+  { id: 'memory_help', kw: ['حافظه','یادت باشه','به خاطر بسپار','ذخیره کن','فراموش نکن'],
+    answers: [
+      'برای ذخیره در حافظه از الگوی «یادت باشه که [چیزی]» استفاده کنید.\nبرای مشاهده، بنویسید: «حافظه‌ام را نشان بده».'
+    ]},
+  { id: 'summarize_help', kw: ['خلاصه','خلاصه کن','summary'],
+    answers: ['متن خود را بعد از عبارت «خلاصه کن» بنویسید.'] },
+  { id: 'who_made', kw: ['چه کسی ساخت','سازنده','خالق','کی ساخته'],
+    answers: ['NEXORA NOVA یک پلتفرم نمایشی است که به‌صورت اختصاصی با HTML، CSS و JavaScript خالص ساخته شده — بدون بک‌اند و بدون اتصال به هوش مصنوعی ابری.'] },
+  { id: 'security', kw: ['امنیت','امن است','داده','privacy','محرمانه'],
+    answers: ['اطلاعات شما فقط در LocalStorage همین مرورگر ذخیره می‌شود. هیچ داده‌ای به سرور ارسال نمی‌شود. با پاک‌کردن داده‌های مرورگر، همه اطلاعات از بین می‌رود.'] },
+  { id: 'multi_agent', kw: ['عامل','agent','چندعاملی','عامل‌ها'],
+    answers: [
+      'NEXORA NOVA شامل ۸ عامل تخصصی است:\n• CORE (هماهنگ‌کننده)\n• ANALYST (تحلیل)\n• PLANNER (برنامه‌ریزی)\n• CODER (کدنویسی)\n• CREATOR (خلاقیت)\n• STUDY (آموزش)\n• MEMORY (حافظه)\n• GUARD (امنیت ورودی)\n\nاین عامل‌ها الگوریتم‌های مشخص و مستقل دارند و نتایج یکدیگر را بازبینی می‌کنند — نه مدل‌های مستقل هوش مصنوعی.'
+    ]}
 ];
-var ADMIN_NAV = { id: "admin", icon: "✦", label: "مدیریت" };
 
-var state = {
-  route: "chat",
-  currentExpert: "general",
-  chatBusy: false
+/* --- Persian typo / normalization --- */
+const TYPOS = {
+  'سلم':'سلام','سلامم':'سلام','چتوری':'چطوری','چطري':'چطوری','چطوریی':'چطوری',
+  'مرسي':'مرسی','ممنونم':'ممنون','خدافظ':'خداحافظ','خدافظی':'خداحافظی',
+  'بابا':'بابا','برنامه نویسی':'برنامه‌نویسی','برنامە':'برنامه',
+  'كامپیوتر':'کامپیوتر','کامپیوترر':'کامپیوتر','هوشمصنوعی':'هوش مصنوعی',
+  'ماشين':'ماشین','ماشين حساب':'ماشین حساب','خيلي':'خیلی',
+  'بگوو':'بگو','چیکار':'چی کار','چکار':'چه کار'
 };
 
-function renderNav() {
-  var isAdmin = Admin.isLoggedIn();
-  var items = isAdmin ? NAV_ITEMS.concat([ADMIN_NAV]) : NAV_ITEMS;
+function fixTypos(text) {
+  let t = text;
+  // Persian/Arabic char unification
+  t = t.replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ۀ/g, 'ه');
+  // Collapse repeated chars (salamiii -> salami) but keep Persian
+  t = t.replace(/(.)\1{2,}/g, '$1$1');
+  for (const [bad, good] of Object.entries(TYPOS)) {
+    try { t = t.replace(new RegExp(bad, 'g'), good); } catch {}
+  }
+  return t;
+}
 
-  var side = $("#sideNav");
-  var mob = $("#mobileNav");
-  if (side) {
-    side.innerHTML = items.map(function(it) {
-      return '<button class="nav-item ' + (it.id === state.route ? "active" : "") +
-        '" data-route="' + it.id + '"><span class="ic">' + it.icon + '</span><span>' + it.label + '</span></button>';
-    }).join("");
+function normalize(text) {
+  return fixTypos(String(text).trim()).toLowerCase();
+}
+
+/* --- Math parser --- */
+function tryMath(text) {
+  let t = toEnDigits(text)
+    .replace(/[×✕xX]/g, '*')
+    .replace(/[÷]/g, '/')
+    .replace(/[−–—]/g, '-')
+    .replace(/جذر/g, 'sqrt')
+    .replace(/به توان/g, '^');
+
+  // extract longest arithmetic expression
+  const matches = t.match(/[\d\.\s\+\-\*\/\(\)\^%]+/g);
+  if (!matches) return null;
+
+  let best = null;
+  for (let m of matches) {
+    m = m.trim();
+    if (!/\d/.test(m)) continue;
+    if (!/[\+\-\*\/\^%]/.test(m)) continue;
+    // balance
+    if ((m.match(/\(/g) || []).length !== (m.match(/\)/g) || []).length) continue;
+    if (!best || m.length > best.length) best = m;
   }
-  if (mob) {
-    mob.innerHTML = items.slice(0, 5).map(function(it) {
-      return '<button class="mobile-nav-item ' + (it.id === state.route ? "active" : "") +
-        '" data-route="' + it.id + '"><span class="ic">' + it.icon + '</span><span>' + it.label + '</span></button>';
-    }).join("");
+  if (!best) return null;
+
+  let expr = best.replace(/\^/g, '**');
+  if (!/^[\d\s\+\-\*\/\(\)\.\%\*\*]+$/.test(expr)) return null;
+
+  try {
+    // eslint-disable-next-line no-new-func
+    const result = Function('"use strict";return (' + expr + ')')();
+    if (typeof result !== 'number' || !isFinite(result)) return null;
+    const pretty = Number.isInteger(result) ? String(result) : result.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+    return { expr: best, result: pretty };
+  } catch { return null; }
+}
+
+/* --- Text analysis --- */
+function analyzeText(text) {
+  const trimmed = text.trim();
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  const chars = trimmed.length;
+  const charsNoSpace = trimmed.replace(/\s/g, '').length;
+  const sentences = trimmed.split(/[.!?؟۔\n]+/).filter(s => s.trim().length > 0).length || 1;
+  const unique = new Set(words.map(w => w.toLowerCase())).size;
+  const longest = words.reduce((a, b) => b.length > a.length ? b : a, '');
+  const avg = words.length ? (charsNoSpace / words.length).toFixed(1) : 0;
+  const persianRatio = (trimmed.match(/[آ-ی]/g) || []).length / Math.max(1, charsNoSpace);
+  return { words: words.length, chars, charsNoSpace, sentences, unique, longest, avg, persianRatio };
+}
+
+/* --- Summarizer --- */
+function summarize(text) {
+  const sentences = text.split(/(?<=[.!?؟۔])\s+|[\n]+/).map(s => s.trim()).filter(s => s.length > 3);
+  if (sentences.length <= 2) return text.trim();
+  const freq = {};
+  const stop = new Set(['و','در','به','از','که','این','را','با','برای','است','آن','یک','می','هم','یا','تا','بر','شده','کرد','شد','بود','های','ها','شد']);
+  for (const w of text.split(/\s+/)) {
+    const c = w.replace(/[.,!?؟،۔"«»()]/g, '').toLowerCase();
+    if (c.length > 2 && !stop.has(c)) freq[c] = (freq[c] || 0) + 1;
   }
-  $$("[data-route]").forEach(function(b) {
-    b.addEventListener("click", function() { navigate(b.dataset.route); });
+  const scored = sentences.map((s, i) => {
+    let sc = 0;
+    for (const w of s.split(/\s+/)) {
+      const c = w.replace(/[.,!?؟،۔"«»()]/g, '').toLowerCase();
+      if (freq[c]) sc += freq[c];
+    }
+    return { s, i, sc: sc / Math.sqrt(Math.max(4, s.length)) };
   });
+  const take = Math.max(2, Math.ceil(sentences.length * 0.4));
+  const top = scored.sort((a, b) => b.sc - a.sc).slice(0, take).sort((a, b) => a.i - b.i);
+  return top.map(x => x.s).join(' ');
 }
 
-function navigate(route) {
-  if (route === "admin" && !Admin.isLoggedIn()) {
-    toast("دسترسی مدیریتی لازم است", "error");
-    return;
+/* --- Intent detection --- */
+function detectIntent(norm) {
+  let best = null;
+  for (const entry of KB) {
+    let score = 0;
+    for (const k of entry.kw) {
+      const kk = k.toLowerCase();
+      if (norm.includes(kk)) score += kk.length >= 4 ? 3 : 1;
+    }
+    if (score > 0 && (!best || score > best.score)) best = { entry, score };
   }
-  state.route = route;
-  renderNav();
-  renderPage();
+  return best;
 }
 
-function renderPage() {
-  var user = Auth.currentUser();
-  if (!user && !Admin.isLoggedIn()) return;
-  var c = $("#pageContent");
-  if (!c) return;
-  var renders = {
-    chat: renderChat,
-    experts: renderExperts,
-    memory: renderMemory,
-    subscription: renderSubscription,
-    settings: renderSettings,
-    admin: renderAdmin
-  };
-  var fn = renders[state.route] || renderChat;
-  c.innerHTML = "";
-  try { fn(c, user); }
-  catch (e) {
-    console.error("[Render]", e);
-    c.innerHTML = '<div class="card"><div class="empty">خطا در نمایش: ' + esc(e.message) + '</div></div>';
-  }
-  if (user) {
-    var av = $("#userAv"), nm = $("#userNameEl"), tr = $("#userTierEl");
-    if (av) av.textContent = (user.name || "U").charAt(0).toUpperCase();
-    if (nm) nm.textContent = user.name;
-    if (tr) tr.textContent = ({ free: "Free", pro: "Pro", enterprise: "Enterprise" })[user.tier] || "Free";
-  }
-}
-
-// ═════════════════════════════════════════════
-// PAGES
-// ═════════════════════════════════════════════
-function renderChat(container, user) {
-  if (!user) { container.innerHTML = '<div class="card"><div class="empty">ابتدا وارد شوید</div></div>'; return; }
-  var expertKeys = ["general", "coder", "analyst", "study", "creator", "planner"];
-
-  var tabsHtml = expertKeys.map(function(k) {
-    var e = Experts[k];
-    return '<button class="expert-tab ' + (state.currentExpert === k ? "active" : "") +
-      '" data-expert="' + k + '">' + e.name + '</button>';
-  }).join("");
-
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">گفتگو با NEXORA</h1>' +
-    '<p class="page-sub">۶ متخصص هوشمند — هر کدام با الگوریتم اختصاصی</p></div></div>' +
-    '<div class="expert-tabs" id="expertTabs">' + tabsHtml + '</div>' +
-    '<div class="chat-wrap">' +
-      '<div class="chat-head"><div class="chat-dot"></div>' +
-        '<div style="flex:1"><div class="chat-title">' +
-        Experts[state.currentExpert].name + ' <span>' + Experts[state.currentExpert].tag + '</span></div>' +
-        '<div class="chat-sub">آنلاین · الگوریتم اختصاصی</div></div>' +
-        '<button class="tbtn" id="clearChatBtn">پاک‌کردن</button>' +
-      '</div>' +
-      '<div class="chat-body" id="chatBody"></div>' +
-      '<div class="chat-input-wrap">' +
-        '<textarea id="chatInput" class="chat-input" placeholder="پیام خود را بنویسید..." rows="1"></textarea>' +
-        '<button class="chat-send" id="chatSend" type="button">ارسال</button>' +
-      '</div>' +
-    '</div>';
-
-  // Tabs
-  $$("[data-expert]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      state.currentExpert = b.dataset.expert;
-      renderPage();
-    });
-  });
-
-  // Load history
-  var body = $("#chatBody");
-  var hist = Chat.history(user.id, state.currentExpert);
-  if (hist.length === 0) {
-    addBotMessage(body, Experts[state.currentExpert].greeting);
-  } else {
-    hist.forEach(function(m) {
-      if (m.role === "user") addUserMessage(body, m.content);
-      else addBotMessage(body, m.content);
-    });
-  }
-
-  var input = $("#chatInput"), send = $("#chatSend");
-
-  function submit() {
-    if (state.chatBusy) return;
-    var text = input.value.trim();
-    if (!text) return;
-    state.chatBusy = true;
-    send.disabled = true;
-    addUserMessage(body, text);
-    Chat.save(user.id, state.currentExpert, "user", text);
-    user.chatCount = (user.chatCount || 0) + 1;
-    DB.save();
-    input.value = "";
-    input.style.height = "auto";
-
-    // Typing indicator
-    var typing = document.createElement("div");
-    typing.className = "msg bot";
-    typing.innerHTML = '<div class="msg-av">N</div><div class="msg-bubble typing"><span></span><span></span><span></span></div>';
-    body.appendChild(typing);
-    body.scrollTop = body.scrollHeight;
-
-    setTimeout(function() {
-      typing.remove();
-      var result = Chat.respond(user.id, state.currentExpert, text);
-      if (result.ok) {
-        addBotMessage(body, result.reply);
-        Chat.save(user.id, state.currentExpert, "bot", result.reply);
-      } else {
-        addBotMessage(body, "خطا: " + (result.error || "ناشناخته"));
-      }
-      state.chatBusy = false;
-      send.disabled = false;
-      input.focus();
-    }, 350);
-  }
-
-  send.addEventListener("click", submit);
-  input.addEventListener("keydown", function(e) {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); }
-  });
-  input.addEventListener("input", function() {
-    input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 100) + "px";
-  });
-  setTimeout(function() { input.focus(); }, 100);
-
-  $("#clearChatBtn").addEventListener("click", function() {
-    if (!confirm("تاریخچه این متخصص پاک شود؟")) return;
-    Chat.clear(user.id, state.currentExpert);
-    body.innerHTML = "";
-    addBotMessage(body, Experts[state.currentExpert].greeting);
-    toast("پاک شد", "success");
-  });
-}
-
-function addUserMessage(body, text) {
-  var div = document.createElement("div");
-  div.className = "msg user";
-  div.innerHTML = '<div class="msg-av">ش</div><div class="msg-bubble">' + esc(text) + '</div>';
-  body.appendChild(div);
-  body.scrollTop = body.scrollHeight;
-}
-
-function addBotMessage(body, text) {
-  var div = document.createElement("div");
-  div.className = "msg bot";
-  div.innerHTML = '<div class="msg-av">N</div><div class="msg-bubble">' + esc(text) + '</div>';
-  body.appendChild(div);
-  body.scrollTop = body.scrollHeight;
-}
-
-function renderExperts(container, user) {
-  var experts = [
-    { key: "general", desc: "دستیار عمومی برای محاسبات، دانش عمومی، حافظه و تحلیل پایه." },
-    { key: "coder", desc: "برنامه‌نویسی، بررسی کد، خطایابی و توضیح مفاهیم فنی." },
-    { key: "analyst", desc: "تحلیل دقیق متن، استخراج بینش و آمار." },
-    { key: "study", desc: "یادگیری دروس، توضیح مفاهیم علمی، کمک تحصیلی." },
-    { key: "creator", desc: "ایده‌پردازی، تولید محتوا، عنوان‌سازی و شعارنویسی." },
-    { key: "planner", desc: "برنامه‌ریزی، مدیریت وظایف، اولویت‌بندی." }
+/* --- Agent routing --- */
+function routeByIntent(norm) {
+  const rules = [
+    { agent: 'CODER',   kw: ['کد','برنامه نویسی','کدنویسی','javascript','python','html','css','تابع','function','الگوریتم','bug','خطا در کد'] },
+    { agent: 'PLANNER', kw: ['برنامه بریز','برنامه ریزی','پلن','زمان بندی','todo','کارها','اهداف','برنامه‌ریزی'] },
+    { agent: 'CREATOR', kw: ['ایده','پیشنهاد بده','خلاقیت','بنویس','محتوا','شعار','اسم','نام برند','تبلیغ','داستان','شعر'] },
+    { agent: 'STUDY',   kw: ['آموزش','یاد بده','توضیح بده','درس','ریاضی','فیزیک','شیمی','تاریخ','مطالعه','مفهوم'] },
+    { agent: 'MEMORY',  kw: ['حافظه','یادت باشه','به خاطر بسپار','ذخیره','فراموش نکن','به یاد داشته باش'] },
+    { agent: 'ANALYST', kw: ['تحلیل','خلاصه','آمار','تعداد کلمات','شمارش','محاسبه','حساب'] }
   ];
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">متخصصان NEXORA</h1>' +
-    '<p class="page-sub">هر متخصص با الگوریتم و دامنه دانش اختصاصی</p></div></div>' +
-    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px">' +
-    experts.map(function(e) {
-      var ex = Experts[e.key];
-      return '<div class="card" style="margin:0;cursor:pointer" data-go="' + e.key + '">' +
-        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">' +
-          '<div style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center;' +
-          'background:linear-gradient(135deg,var(--amber),var(--teal));color:#0a0e1a;font-weight:900">' +
-          ex.tag.charAt(0) + '</div>' +
-          '<div><div style="font-weight:800;font-size:14px">' + ex.name + '</div>' +
-          '<div style="font-size:10.5px;color:var(--text-3);letter-spacing:.1em">' + ex.tag + '</div></div>' +
-        '</div>' +
-        '<p style="font-size:12.5px;color:var(--text-2);line-height:1.9">' + e.desc + '</p>' +
-        '<button class="btn btn-ghost btn-sm" style="margin-top:14px">شروع گفتگو ←</button>' +
-      '</div>';
-    }).join("") + '</div>';
-
-  $$("[data-go]", container).forEach(function(card) {
-    card.addEventListener("click", function() {
-      state.currentExpert = card.dataset.go;
-      navigate("chat");
-    });
-  });
-}
-
-function renderMemory(container, user) {
-  if (!user) { container.innerHTML = '<div class="card"><div class="empty">ابتدا وارد شوید</div></div>'; return; }
-  var mems = Memory.list(user.id);
-  var memsHtml = mems.length === 0
-    ? '<div class="empty">هنوز چیزی ذخیره نکرده‌اید.<br><br>در چت بگویید: «یادت باشه که [اطلاعات]»</div>'
-    : '<div class="memory-list">' + mems.map(function(m) {
-        return '<div class="memory-item">' +
-          '<div class="mem-content"><div class="mem-label">' + esc(m.label) + '</div>' +
-          '<div class="mem-value">' + esc(m.value) + '</div>' +
-          '<div style="font-size:10px;color:var(--text-3);margin-top:6px">' + fmtDate(m.ts) + '</div></div>' +
-          '<div class="mem-actions"><button class="tbtn danger" data-mem-del="' + m.id + '">حذف</button></div>' +
-        '</div>';
-      }).join("") + '</div>';
-
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">حافظه شخصی</h1>' +
-    '<p class="page-sub">اطلاعاتی که NEXORA درباره شما به خاطر می‌سپارد</p></div>' +
-    (mems.length ? '<button class="btn btn-danger btn-sm" id="clearAllMem">حذف همه</button>' : '') +
-    '</div>' +
-    '<div class="card">' +
-      '<h3 class="card-title">افزودن یادداشت</h3>' +
-      '<div class="row" style="margin-bottom:14px">' +
-        '<input id="memLabel" placeholder="برچسب (مثلاً نام)" style="flex:1;min-width:120px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.4);border:1px solid var(--border);color:var(--text);outline:none;font-size:13px">' +
-        '<input id="memValue" placeholder="مقدار (مثلاً علی رضایی)" style="flex:2;min-width:160px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.4);border:1px solid var(--border);color:var(--text);outline:none;font-size:13px">' +
-        '<button class="btn btn-primary btn-sm" id="memAddBtn" type="button">افزودن</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="card">' +
-      '<h3 class="card-title">آیتم‌های ذخیره‌شده (' + mems.length + ')</h3>' + memsHtml +
-    '</div>';
-
-  $("#memAddBtn").addEventListener("click", function() {
-    var label = $("#memLabel").value.trim();
-    var value = $("#memValue").value.trim();
-    if (!label || !value) { toast("هر دو فیلد لازم است", "error"); return; }
-    Memory.add(user.id, label, value);
-    toast("ذخیره شد", "success");
-    renderPage();
-  });
-
-  $$("[data-mem-del]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      if (!confirm("این یادداشت حذف شود؟")) return;
-      Memory.remove(user.id, b.dataset.memDel);
-      renderPage();
-    });
-  });
-
-  var clearAll = $("#clearAllMem");
-  if (clearAll) {
-    clearAll.addEventListener("click", function() {
-      if (!confirm("همه یادداشت‌ها حذف شوند؟")) return;
-      Memory.clear(user.id);
-      renderPage();
-    });
+  for (const r of rules) {
+    for (const k of r.kw) if (norm.includes(k)) return r.agent;
   }
+  return 'CORE';
 }
 
-function renderSubscription(container, user) {
-  if (!user) { container.innerHTML = '<div class="card"><div class="empty">ابتدا وارد شوید</div></div>'; return; }
-  var tiers = DB.data.settings.tiers;
-  var mySubs = DB.data.subscriptions.filter(function(s) { return s.userId === user.id; })
-    .sort(function(a, b) { return b.requestedAt - a.requestedAt; });
-
-  var tiersHtml = Object.keys(tiers).map(function(k) {
-    var t = tiers[k];
-    var isCurrent = user.tier === k;
-    var priceStr = t.price === 0 ? "رایگان" : fmtNum(t.price) + " تومان";
-    return '<div class="card" style="margin:0;' + (isCurrent ? 'border-color:var(--amber)' : '') + '">' +
-      '<h3 class="card-title">' + t.label + (isCurrent ? ' <span style="font-size:10px;color:var(--amber)">(فعلی)</span>' : '') + '</h3>' +
-      '<div style="font-size:24px;font-weight:900;margin-bottom:12px;font-family:var(--mono)">' + priceStr + '</div>' +
-      '<ul style="list-style:none;padding:0;margin:0 0 16px;font-size:12.5px;line-height:2">' +
-      t.features.map(function(f) { return '<li style="color:var(--text-2)">✓ ' + esc(f) + '</li>'; }).join("") +
-      '</ul>' +
-      (isCurrent ? '<button class="btn btn-ghost btn-sm btn-block" disabled>سطح فعلی</button>' :
-        k === "free" ? '<button class="btn btn-ghost btn-sm btn-block" disabled>رایگان</button>' :
-        '<button class="btn btn-primary btn-sm btn-block" data-buy="' + k + '">درخواست خرید</button>') +
-      '</div>';
-  }).join("");
-
-  var subsHtml = mySubs.length === 0
-    ? '<div class="empty">درخواستی ثبت نکرده‌اید.</div>'
-    : '<div class="table-wrap"><table class="dtable"><thead><tr><th>سطح</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead><tbody>' +
-      mySubs.map(function(s) {
-        var st = s.status;
-        var statusLabel = st === "pending" ? "در انتظار" : st === "approved" ? "تأیید" : st === "rejected" ? "رد" : st;
-        return '<tr><td>' + (tiers[s.tier] ? tiers[s.tier].label : s.tier) + '</td>' +
-          '<td class="num">' + fmtNum(s.amount) + '</td>' +
-          '<td><span class="badge badge-' + st + '">' + statusLabel + '</span></td>' +
-          '<td>' + fmtDate(s.requestedAt) + '</td></tr>';
-      }).join("") + '</tbody></table></div>';
-
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">اشتراک</h1>' +
-    '<p class="page-sub">سطح فعلی: ' + (tiers[user.tier] ? tiers[user.tier].label : user.tier) + '</p></div></div>' +
-    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px">' +
-    tiersHtml + '</div>' +
-    '<div class="card"><h3 class="card-title">تاریخچه درخواست‌ها</h3>' + subsHtml + '</div>';
-
-  $$("[data-buy]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      var tier = b.dataset.buy;
-      var t = tiers[tier];
-      if (!t) return;
-      openGeneric(
-        '<div class="modal-close" id="modalX">×</div>' +
-        '<h3>درخواست خرید ' + t.label + '</h3>' +
-        '<p class="modal-sub">مبلغ: ' + fmtNum(t.price) + ' تومان<br>' +
-        'شماره کارت: <strong style="font-family:monospace;color:var(--amber)">' + esc(DB.data.settings.cardNumber) + '</strong></p>' +
-        '<div class="field"><label>شماره پیگیری / توضیح</label>' +
-        '<input id="buyRef" placeholder="مثلاً: ۱۲۳۴۵۶ یا ۴ رقم آخر کارت"></div>' +
-        '<div class="modal-actions">' +
-        '<button class="btn btn-ghost" id="buyCancel">انصراف</button>' +
-        '<button class="btn btn-primary" id="buyConfirm">ثبت درخواست</button></div>'
-      );
-      $("#modalX").addEventListener("click", closeGeneric);
-      $("#buyCancel").addEventListener("click", closeGeneric);
-      $("#buyConfirm").addEventListener("click", function() {
-        var ref = $("#buyRef").value.trim();
-        if (!ref) { toast("شماره پیگیری لازم است", "error"); return; }
-        DB.data.subscriptions.push({
-          id: uid("s"), userId: user.id, tier: tier, amount: t.price,
-          status: "pending", ref: ref, requestedAt: Date.now()
-        });
-        DB.log(user.id, "sub_request", "درخواست " + tier);
-        DB.save();
-        closeGeneric();
-        toast("درخواست ثبت شد. منتظر تأیید مدیر.", "success");
-        renderPage();
-      });
-    });
-  });
+/* --- Guard --- */
+function guardCheck(text) {
+  if (!text || !text.trim()) return { ok: false, reason: 'پیام خالی است.' };
+  if (text.length > 3000) return { ok: false, reason: 'پیام بیش از حد طولانی است (حداکثر ۳۰۰۰ کاراکتر).' };
+  if (/<script|javascript:|onerror\s*=|onload\s*=/i.test(text)) {
+    return { ok: false, reason: 'ورودی شامل الگوهای ناامن است و رد شد.' };
+  }
+  return { ok: true };
 }
 
-function renderSettings(container, user) {
-  var theme = DB.data.settings.theme || "amber";
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">تنظیمات</h1></div></div>' +
-    '<div class="card"><h3 class="card-title">🎨 تم رنگی</h3>' +
-    '<div class="theme-row">' +
-      '<div class="theme-opt ' + (theme === "amber" ? "selected" : "") + '" data-t="amber">کهربایی<small>AMBER</small></div>' +
-      '<div class="theme-opt ' + (theme === "teal" ? "selected" : "") + '" data-t="teal">فیروزه‌ای<small>TEAL</small></div>' +
-      '<div class="theme-opt ' + (theme === "violet" ? "selected" : "") + '" data-t="violet">بنفش<small>VIOLET</small></div>' +
-      '<div class="theme-opt ' + (theme === "rose" ? "selected" : "") + '" data-t="rose">رز<small>ROSE</small></div>' +
-    '</div></div>' +
-    '<div class="card"><h3 class="card-title">💾 داده‌ها</h3>' +
-      '<div class="row row-b" style="padding:10px 0">' +
-        '<div>تعداد پیام‌ها: ' + DB.data.chats.filter(function(c) { return c.userId === user.id; }).length + '</div>' +
-      '</div>' +
-      '<div class="row row-b" style="padding:10px 0">' +
-        '<div>تعداد یادداشت‌ها: ' + Memory.list(user.id).length + '</div>' +
-      '</div>' +
-      '<div class="row row-b" style="padding:10px 0">' +
-        '<div>حذف کامل داده‌های من</div>' +
-        '<button class="btn btn-danger btn-sm" id="wipeUserBtn">حذف</button>' +
-      '</div>' +
-    '</div>';
-
-  $$("[data-t]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      var t = b.dataset.t;
-      document.body.setAttribute("data-theme", t);
-      DB.data.settings.theme = t;
-      DB.save();
-      $$("[data-t]").forEach(function(x) { x.classList.remove("selected"); });
-      b.classList.add("selected");
-      toast("تم تغییر کرد: " + b.textContent.trim(), "success");
-    });
-  });
-
-  $("#wipeUserBtn").addEventListener("click", function() {
-    if (!confirm("همه چت‌ها، حافظه و درخواست‌های شما حذف شوند؟")) return;
-    DB.data.chats = DB.data.chats.filter(function(c) { return c.userId !== user.id; });
-    DB.data.memories = DB.data.memories.filter(function(m) { return m.userId !== user.id; });
-    DB.data.subscriptions = DB.data.subscriptions.filter(function(s) { return s.userId !== user.id; });
-    DB.save();
-    toast("حذف شد", "success");
-    navigate("chat");
-  });
+/* --- Incomplete detection --- */
+function detectIncomplete(text) {
+  const t = text.trim();
+  if (t.length < 3) return 'پیام شما بسیار کوتاه است. لطفاً بیشتر توضیح دهید.';
+  if (/^(چی|چرا|چطور|کی|کجا|چند|آیا|هست)\s*\?*$/i.test(t)) {
+    return 'سؤال شما ناقص است. لطفاً موضوع را مشخص کنید. مثلاً: «چطور می‌توانم جاوااسکریپت یاد بگیرم؟»';
+  }
+  if (/^(میخوام|می‌خوام|میخواهم|می‌خواهم|باید)\s*$/i.test(t)) {
+    return 'درخواست شما ناقص است. بفرمایید چه کاری انجام دهم؟';
+  }
+  return null;
 }
 
-// ═════════════════════════════════════════════
-// ADMIN PAGE
-// ═════════════════════════════════════════════
-function renderAdmin(container, user) {
-  if (!Admin.isLoggedIn()) { navigate("chat"); return; }
-  var stats = {
-    total: DB.data.users.length,
-    active: DB.data.users.filter(function(u) {
-      return u.lastLogin && (Date.now() - u.lastLogin) < 7 * 86400000;
-    }).length,
-    pendingSubs: DB.data.subscriptions.filter(function(s) { return s.status === "pending"; }).length,
-    paidCount: DB.data.subscriptions.filter(function(s) { return s.status === "approved"; }).length,
-    revenue: DB.data.subscriptions.filter(function(s) { return s.status === "approved"; })
-      .reduce(function(sum, s) { return sum + (s.amount || 0); }, 0)
+/* --- Context --- */
+const ctx = { topic: null, lastIntent: null, awaiting: null, agent: 'CORE', turn: 0 };
+
+/* --- Multi-agent orchestration --- */
+function processMessage(rawText, forcedAgent) {
+  ctx.turn++;
+
+  // 1. GUARD
+  const g = guardCheck(rawText);
+  if (!g.ok) return { agent: 'GUARD', text: '⛔ ' + g.reason };
+
+  const norm = normalize(rawText);
+
+  // 2. Incomplete detection
+  const inc = detectIncomplete(norm);
+  if (inc && norm.length < 40) return { agent: 'CORE', text: inc };
+
+  // 3. Awaiting follow-up handling
+  if (ctx.awaiting) {
+    const a = ctx.awaiting;
+    ctx.awaiting = null;
+    return handleFollowUp(a, rawText, norm);
+  }
+
+  // 4. Special commands
+  // 4a. Memory save: "یادت باشه که X"
+  const memSave = norm.match(/(?:یادت باشه|به خاطر بسپار|ذخیره کن|فراموش نکن|به یاد داشته باش)\s*(?:که)?\s+(.+)/i);
+  if (memSave) {
+    const val = rawText.replace(/^.*?(?:یادت باشه|به خاطر بسپار|ذخیره کن|فراموش نکن|به یاد داشته باش)\s*(?:که)?\s+/i, '').trim();
+    return memorySave(val);
+  }
+  // 4b. Memory show
+  if (/حافظه(‌| )?(من|ام)?\s*(رو|را)?\s*(نشان|نمایش|ببین|نشون)/i.test(norm) || /چه چیز(ی|هایی)? (ذخیره|یادت)/i.test(norm)) {
+    return memoryShow();
+  }
+  // 4c. Clear history
+  if (/((پاک|حذف) (تاریخچه|گفتگو|چت))|(تاریخچه(ام| من)? را پاک)/i.test(norm)) {
+    setHistory([]); renderChat();
+    return { agent: 'MEMORY', text: '✓ تاریخچه گفتگو پاک شد.' };
+  }
+
+  // 5. Math
+  const math = tryMath(rawText);
+  if (math) {
+    ctx.lastIntent = 'math';
+    return { agent: 'ANALYST', text: `🧮 محاسبه:\n${toFaDigits(math.expr)} = ${toFaDigits(math.result)}` };
+  }
+
+  // 6. Summarization
+  const sumMatch = rawText.match(/(?:خلاصه(?: کن| کنم| کنم:?)?|summary)\s*[:\-]?\s*([\s\S]+)/i);
+  if (sumMatch && sumMatch[1].trim().length > 30) {
+    ctx.lastIntent = 'summary';
+    return { agent: 'ANALYST', text: '📝 خلاصه الگوریتمی متن:\n\n' + summarize(sumMatch[1].trim()) };
+  }
+
+  // 7. Text analysis
+  if (/تحلیل|آمار|تعداد کلمات|شمارش|آنالیز/i.test(norm)) {
+    const target = rawText.replace(/تحلیل|آمار|تعداد کلمات|شمارش|آنالیز|کن|کنید|این متن|را|متن/gi, '').trim();
+    const textToAnalyze = target.length > 15 ? target : rawText;
+    const a = analyzeText(textToAnalyze);
+    return {
+      agent: 'ANALYST',
+      text: `📊 تحلیل متن:\n• تعداد کلمات: ${toFaDigits(a.words)}\n• تعداد کاراکتر (بدون فاصله): ${toFaDigits(a.charsNoSpace)}\n• تعداد جملات: ${toFaDigits(a.sentences)}\n• کلمات یکتا: ${toFaDigits(a.unique)}\n• میانگین طول کلمه: ${toFaDigits(a.avg)}\n• بلندترین کلمه: «${a.longest}»\n• نسبت فارسی: ${toFaDigits((a.persianRatio * 100).toFixed(0))}٪`
+    };
+  }
+
+  // 8. Planning
+  if (/برنامه بریز|برنامه ریزی|برنامه‌ریزی|پلن|زمان بندی|زمان‌بندی|todo|لیست کار/i.test(norm)) {
+    return planTasks(rawText);
+  }
+
+  // 9. Ideation
+  if (/ایده|پیشنهاد بده|اسم|شعار|نام برند|تبلیغ|بنویس|محتوا|داستان|شعر/i.test(norm)) {
+    return ideate(rawText);
+  }
+
+  // 10. Coding
+  if (/کد|برنامه نویسی|کدنویسی|javascript|python|html|css|تابع|function|الگوریتم|bug|خطا در کد/i.test(norm)) {
+    return codeHelp(rawText);
+  }
+
+  // 11. Study
+  if (/آموزش|یاد بده|توضیح بده|مفهوم|درس|ریاضی|فیزیک|شیمی|تاریخ/i.test(norm)) {
+    return studyHelp(rawText);
+  }
+
+  // 12. KB knowledge base
+  const intent = detectIntent(norm);
+  if (intent) {
+    ctx.lastIntent = intent.entry.id;
+    const answers = intent.entry.answers;
+    return { agent: 'CORE', text: answers[Math.floor(Math.random() * answers.length)] };
+  }
+
+  // 13. Similarity match against KB (loose)
+  const sim = similarityMatch(norm);
+  if (sim) return { agent: 'CORE', text: sim };
+
+  // 14. Forced agent
+  if (forcedAgent && forcedAgent !== 'CORE') {
+    return { agent: forcedAgent, text: agentSpecificReply(forcedAgent, rawText) };
+  }
+
+  // 15. Fallback
+  return {
+    agent: 'CORE',
+    text: 'متوجه نشدم. می‌توانید واضح‌تر توضیح دهید؟\n\nمثال‌های پیشنهادی:\n• «۱۲۳ × ۴۵» (محاسبه)\n• «این متن را خلاصه کن: ...»\n• «یک برنامه ۷ روزه برای ... بساز»\n• «۳ ایده برای ... بده»'
   };
+}
 
-  var users = DB.data.users.slice().sort(function(a, b) { return b.createdAt - a.createdAt; });
-  var usersHtml = users.length === 0
-    ? '<div class="empty">کاربری ثبت‌نشده است.</div>'
-    : '<div class="table-wrap"><table class="dtable"><thead><tr>' +
-      '<th>نام</th><th>ایمیل</th><th>سطح</th><th>پیام</th><th>وضعیت</th><th>عملیات</th>' +
-      '</tr></thead><tbody>' +
-      users.map(function(u) {
-        return '<tr>' +
-          '<td class="name-cell">' + esc(u.name) + '</td>' +
-          '<td style="direction:ltr;text-align:right;font-size:11px">' + esc(u.email) + '</td>' +
-          '<td><span class="badge badge-' + u.tier + '">' + u.tier + '</span></td>' +
-          '<td class="num">' + (u.chatCount || 0) + '</td>' +
-          '<td>' + (u.blocked ? '<span class="badge badge-rejected">مسدود</span>' : '<span class="badge badge-approved">فعال</span>') + '</td>' +
-          '<td><div class="actions">' +
-            '<button class="tbtn" data-tier="' + u.id + '">تغییر سطح</button>' +
-            '<button class="tbtn ' + (u.blocked ? "ok" : "danger") + '" data-block="' + u.id + '">' + (u.blocked ? "رفع مسدودی" : "مسدود") + '</button>' +
-            '<button class="tbtn danger" data-del-user="' + u.id + '">حذف</button>' +
-          '</div></td></tr>';
-      }).join("") + '</tbody></table></div>';
+/* --- Follow-up handler --- */
+function handleFollowUp(type, raw, norm) {
+  if (type === 'plan') {
+    const goal = raw.trim();
+    return planTasks('برنامه بریز برای ' + goal, goal);
+  }
+  return { agent: 'CORE', text: 'ادامه می‌دهیم...' };
+}
 
-  var pending = DB.data.subscriptions.filter(function(s) { return s.status === "pending"; });
-  var pendingHtml = pending.length === 0
-    ? '<div class="empty">درخواست در انتظاری وجود ندارد.</div>'
-    : '<div class="table-wrap"><table class="dtable"><thead><tr><th>کاربر</th><th>سطح</th><th>مبلغ</th><th>پیگیری</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody>' +
-      pending.map(function(s) {
-        var u = DB.data.users.find(function(x) { return x.id === s.userId; });
-        return '<tr><td class="name-cell">' + (u ? esc(u.name) : "—") + '</td>' +
-          '<td>' + esc(s.tier) + '</td>' +
-          '<td class="num">' + fmtNum(s.amount) + '</td>' +
-          '<td style="direction:ltr">' + esc(s.ref || "—") + '</td>' +
-          '<td>' + fmtDate(s.requestedAt) + '</td>' +
-          '<td><div class="actions">' +
-            '<button class="tbtn ok" data-approve="' + s.id + '">تأیید</button>' +
-            '<button class="tbtn danger" data-reject="' + s.id + '">رد</button>' +
-          '</div></td></tr>';
-      }).join("") + '</tbody></table></div>';
+/* --- Memory ops --- */
+function memorySave(val) {
+  const memory = getMemory();
+  const item = { id: uid(), key: 'یادداشت', value: val, at: nowFa() };
+  memory.push(item);
+  setMemory(memory);
+  return { agent: 'MEMORY', text: `✓ در حافظه ذخیره شد:\n«${val}»\n\n(از طریق دکمه «حافظه من» می‌توانید ویرایش یا حذف کنید.)` };
+}
+function memoryShow() {
+  const memory = getMemory();
+  if (!memory.length) return { agent: 'MEMORY', text: 'حافظه شما خالی است. برای ذخیره بنویسید: «یادت باشه که ...»' };
+  const list = memory.map((m, i) => `${toFaDigits(i + 1)}. «${m.value}»`).join('\n');
+  return { agent: 'MEMORY', text: `📋 حافظه شما (${toFaDigits(memory.length)} مورد):\n\n${list}` };
+}
 
-  var activities = DB.data.activities.slice(-30).reverse();
-  var actHtml = activities.length === 0
-    ? '<div class="empty">فعالیتی ثبت نشده.</div>'
-    : '<div style="max-height:320px;overflow-y:auto">' + activities.map(function(a) {
-        var u = a.userId ? DB.data.users.find(function(x) { return x.id === a.userId; }) : null;
-        return '<div style="padding:8px 12px;border-bottom:1px solid var(--border);font-size:12px">' +
-          '<span style="color:var(--text-3);font-family:var(--mono);font-size:10.5px">' +
-          fmtDate(a.ts) + '</span> · <strong style="color:var(--amber)">' +
-          (u ? esc(u.name) : "سیستم") + '</strong> — ' + esc(a.detail) + '</div>';
-      }).join("") + '</div>';
+/* --- Planner --- */
+function planTasks(raw, explicitGoal) {
+  const goal = explicitGoal || raw.replace(/.*?(برنامه بریز|برنامه ریزی|برنامه‌ریزی|پلن|زمان بندی|زمان‌بندی|برای)/i, '').trim() || 'هدف';
+  const steps = [
+    { title: 'تعریف دقیق هدف', desc: `مشخص کنید «${goal}» دقیقاً چه نتیجه‌ای باید بدهد.` },
+    { title: 'شناسایی منابع', desc: 'زمان، ابزار و دانش لازم را فهرست کنید.' },
+    { title: 'تقسیم به گام‌های کوچک', desc: 'هر گام را حداکثر ۳۰ دقیقه‌ای تعریف کنید.' },
+    { title: 'اولویت‌بندی', desc: 'مهم‌ترین گام‌ها را ابتدا انجام دهید.' },
+    { title: 'اجرای روزانه', desc: 'هر روز حداقل یک گام را تکمیل کنید.' },
+    { title: 'بازبینی هفتگی', desc: 'پایان هفته پیشرفت را بررسی و برنامه را اصلاح کنید.' },
+    { title: 'تثبیت و ادامه', desc: 'عادت‌سازی و ادامه مسیر تا رسیدن به هدف.' }
+  ];
+  const text = `▤ برنامه پیشنهادی (NOVA PLANNER)\nهدف: «${goal}»\n\n` +
+    steps.map((s, i) => `${toFaDigits(i + 1)}. ${s.title}\n   ${s.desc}`).join('\n\n') +
+    `\n\nنکته: برنامه را می‌توانید با گفتن جزئیات (زمان، سطح) دقیق‌تر کنید.`;
+  return { agent: 'PLANNER', text };
+}
 
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">پنل مدیریت</h1>' +
-    '<p class="page-sub">مدیریت کامل کاربران، اشتراک‌ها و سیستم</p></div>' +
-    '<button class="btn btn-ghost btn-sm" id="adminLogout">خروج</button></div>' +
+/* --- Ideator --- */
+function ideate(raw) {
+  const topic = raw.replace(/.*?(ایده|پیشنهاد بده|اسم|شعار|نام برند|تبلیغ|بنویس|محتوا|داستان|شعر)\s*(برای|درباره|در مورد)?\s*/i, '').trim() || 'موضوع شما';
+  const templates = [
+    `✦ ایده ۱: روی زاویه «سادگی» تمرکز کنید — ${topic} را با تجربه‌ای مینیمال ترکیب کنید.`,
+    `✦ ایده ۲: از زاویه «داستان‌سرایی» استفاده کنید — یک روایت انسانی حول ${topic} بسازید.`,
+    `✦ ایده ۳: زاویه «کاربرمحوری» — یک مشکل واقعی مرتبط با ${topic} را حل کنید.`,
+    `✦ ایده ۴: ترکیب دو حوزه — ${topic} را با فناوری یا هنر پیوند بزنید.`,
+    `✦ ایده ۵: حرکت معکوس — کاری برخلاف جریان رایج در ${topic} انجام دهید.`
+  ];
+  return {
+    agent: 'CREATOR',
+    text: `NOVA CREATOR — ۵ ایده الگوریتمی برای «${topic}»:\n\n` + templates.join('\n\n') + `\n\nبرای پیاده‌سازی هر ایده، جزئیات بیشتر (مخاطب، بودجه، زمان) را بگویید.`
+  };
+}
 
-    '<div class="kpi-grid">' +
-      '<div class="kpi"><div class="kpi-label">کل کاربران</div><div class="kpi-value amber">' + stats.total + '</div></div>' +
-      '<div class="kpi"><div class="kpi-label">فعال (۷ روز)</div><div class="kpi-value teal">' + stats.active + '</div></div>' +
-      '<div class="kpi"><div class="kpi-label">در انتظار تأیید</div><div class="kpi-value err">' + stats.pendingSubs + '</div></div>' +
-      '<div class="kpi"><div class="kpi-label">درآمد</div><div class="kpi-value ok">' + fmtNum(stats.revenue) + '</div><div class="kpi-meta">تومان</div></div>' +
-    '</div>' +
+/* --- Coder --- */
+function codeHelp(raw) {
+  const norm = normalize(raw);
+  let snippet = '';
+  let note = '';
+  if (/جمع|sum/.test(norm)) {
+    snippet = '// جمع دو عدد\nfunction sum(a, b) {\n  return a + b;\n}\n\nconsole.log(sum(3, 5)); // 8';
+    note = 'این تابع دو مقدار عددی می‌گیرد و مجموع را برمی‌گرداند.';
+  } else if (/فاکتوریل|factorial/.test(norm)) {
+    snippet = '// فاکتوریل (بازگشتی)\nfunction factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\n\nconsole.log(factorial(5)); // 120';
+    note = 'برای اعداد بزرگ، نسخه iterative بهتر است.';
+  } else if (/فیبوناچی|fibonacci/.test(norm)) {
+    snippet = '// فیبوناچی (iterative)\nfunction fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}\n\nconsole.log(fib(10)); // 55';
+    note = 'این نسخه O(n) است و برای اعداد بزرگ مناسب‌تر است.';
+  } else if (/حلقه|for|while/.test(norm)) {
+    snippet = '// حلقه for\nfor (let i = 0; i < 5; i++) {\n  console.log(i); // 0 1 2 3 4\n}\n\n// حلقه while\nlet n = 0;\nwhile (n < 3) {\n  console.log(n);\n  n++;\n}';
+    note = 'حلقه for برای تعداد مشخص، while برای شرط پویا مناسب است.';
+  } else if (/html|button|دکمه/.test(norm)) {
+    snippet = '<!-- دکمه سه‌بعدی -->\n<button class="btn">کلیک کن</button>\n\n<style>\n.btn {\n  padding: 12px 24px;\n  background: linear-gradient(180deg,#8a6dff,#5f3ddb);\n  color: #fff;\n  border: none;\n  border-radius: 10px;\n  box-shadow: 0 4px 0 #3a2696;\n  cursor: pointer;\n  transition: .1s;\n}\n.btn:active {\n  transform: translateY(3px);\n  box-shadow: 0 1px 0 #3a2696;\n}\n</style>';
+    note = 'این دکمه با استفاده از سایه پایین، حس سه‌بعدی می‌دهد.';
+  } else {
+    snippet = '// نمونه تابع عمومی\nfunction process(input) {\n  // منطق خود را اینجا بنویسید\n  return input;\n}\n\nconsole.log(process("hello"));';
+    note = 'لطفاً زبان و هدف دقیق‌تر را بگویید تا نمونه کد اختصاصی‌تر ارائه کنم.';
+  }
+  return {
+    agent: 'CODER',
+    text: `◧ NOVA CODER\n\n${note}\n\n\`\`\`\n${snippet}\n\`\`\`\n\nسؤال: زبان و سناریوی دقیق چیست؟ (JavaScript، Python، HTML/CSS...)`
+  };
+}
 
-    '<div class="card"><h3 class="card-title">درخواست‌های اشتراک در انتظار (' + pending.length + ')</h3>' + pendingHtml + '</div>' +
-    '<div class="card"><h3 class="card-title">کاربران</h3>' + usersHtml + '</div>' +
+/* --- Study --- */
+function studyHelp(raw) {
+  const norm = normalize(raw);
+  let topic = raw.replace(/.*?(آموزش|یاد بده|توضیح بده|مفهوم|درس|درباره)\s*/i, '').trim() || 'موضوع';
+  if (/ریاضی|math/.test(norm)) {
+    return { agent: 'STUDY', text: `◉ NOVA STUDY — ریاضی\n\nریاضیات را می‌توان به سه لایه تقسیم کرد:\n۱. مفهوم (چرا؟) — تعریف ساده از پدیده\n۲. تمرین (چگونه؟) — حل مسئله‌های متنوع\n۳. کاربرد (کجا؟) — استفاده در دنیای واقعی\n\nپیشنهاد: هر مفهوم را با یک مثال روزمره تمرین کنید. موضوع دقیق‌تر (مثلاً «مشتق»، «احتمال») را بگویید تا توضیح اختصاصی بدهم.` };
+  }
+  if (/فیزیک|physics/.test(norm)) {
+    return { agent: 'STUDY', text: `◉ NOVA STUDY — فیزیک\n\nفیزیک را با سه سؤال شروع کنید: چه اتفاقی می‌افتد؟ چرا؟ چگونه می‌توان پیش‌بینی کرد؟\n\nمثال: حرکت یک توپ — سرعت، شتاب، نیرو.\n\nموضوع دقیق‌تر (مکانیک، الکتریسیته، نور) را بگویید.` };
+  }
+  return {
+    agent: 'STUDY',
+    text: `◉ NOVA STUDY\n\nموضوع: «${topic}»\n\nروش پیشنهادی برای یادگیری:\n۱. یک تعریف کوتاه از موضوع بنویسید.\n۲. یک مثال ساده پیدا کنید.\n۳. آن را با صدای بلند توضیح دهید (تکنیک فاینمن).\n۴. یک سؤال از خودتان بپرسید و پاسخ دهید.\n۵. مرور کوتاه در ۲۴ ساعت بعد.\n\nموضوع دقیق‌تر را بگویید تا توضیح اختصاصی بدهم.`
+  };
+}
 
-    '<div class="card"><h3 class="card-title">تنظیمات سیستم</h3>' +
-      '<div class="field"><label>شماره کارت پرداخت</label>' +
-      '<input id="cardNumInput" value="' + esc(DB.data.settings.cardNumber || "") + '" style="direction:ltr"></div>' +
-      '<button class="btn btn-primary btn-sm" id="saveCardBtn">ذخیره</button>' +
-    '</div>' +
+/* --- Similarity fallback --- */
+function similarityMatch(norm) {
+  const tokens = norm.split(/\s+/).filter(w => w.length > 3);
+  if (!tokens.length) return null;
+  let best = null;
+  for (const entry of KB) {
+    let shared = 0;
+    for (const k of entry.kw) if (tokens.some(t => t.includes(k) || k.includes(t))) shared++;
+    if (shared > 0 && (!best || shared > best.shared)) best = { entry, shared };
+  }
+  if (best && best.shared >= 1) {
+    const a = best.entry.answers;
+    return a[Math.floor(Math.random() * a.length)];
+  }
+  return null;
+}
 
-    '<div class="card"><h3 class="card-title">فعالیت‌های اخیر</h3>' + actHtml + '</div>';
+/* --- Agent specific --- */
+function agentSpecificReply(agent, raw) {
+  if (agent === 'ANALYST') return 'برای تحلیل، متن یا عبارت مورد نظر را بفرستید.';
+  if (agent === 'PLANNER') return planTasks(raw).text;
+  if (agent === 'CODER') return codeHelp(raw).text;
+  if (agent === 'CREATOR') return ideate(raw).text;
+  if (agent === 'STUDY') return studyHelp(raw).text;
+  if (agent === 'MEMORY') return memoryShow().text;
+  return 'در خدمتم. موضوع را مشخص کنید.';
+}
 
-  $("#adminLogout").addEventListener("click", function() {
-    Admin.clearSession();
-    toast("از مدیریت خارج شدید");
-    if (Auth.currentUser()) navigate("chat");
-    else { $("#appShell").hidden = true; $("#authScreen").hidden = false; }
+/* =========================================================
+   UI LOGIC
+   ========================================================= */
+
+let selectedAgent = 'CORE';
+let authMode = 'login';
+let logoClicks = 0, logoTimer = null;
+let isTyping = false;
+let adminAuthed = false;
+
+/* --- Canvas background --- */
+(function bgCanvas() {
+  const c = document.getElementById('bg');
+  const g = c.getContext('2d');
+  let W, H;
+  function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  addEventListener('resize', resize); resize();
+
+  const stars = Array.from({ length: 170 }, () => ({
+    x: Math.random(), y: Math.random(),
+    r: Math.random() * 1.4 + 0.3,
+    s: Math.random() * 0.35 + 0.05,
+    a: Math.random() * 6.28
+  }));
+  const dust = Array.from({ length: 40 }, () => ({
+    x: Math.random(), y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.0004,
+    vy: (Math.random() - 0.5) * 0.0004,
+    r: Math.random() * 1.2 + 0.4
+  }));
+
+  let t = 0;
+  function loop() {
+    t += 0.006;
+    g.fillStyle = '#05060a';
+    g.fillRect(0, 0, W, H);
+
+    // nebula 1
+    let grd = g.createRadialGradient(W * 0.18, H * 0.28, 0, W * 0.18, H * 0.28, Math.max(W, H) * 0.55);
+    grd.addColorStop(0, `rgba(124,92,255,${0.10 + Math.sin(t) * 0.035})`);
+    grd.addColorStop(1, 'rgba(124,92,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+
+    // nebula 2
+    grd = g.createRadialGradient(W * 0.82, H * 0.75, 0, W * 0.82, H * 0.75, Math.max(W, H) * 0.55);
+    grd.addColorStop(0, `rgba(34,211,238,${0.07 + Math.cos(t * 1.2) * 0.03})`);
+    grd.addColorStop(1, 'rgba(34,211,238,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+
+    // nebula 3
+    grd = g.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.4);
+    grd.addColorStop(0, `rgba(160,139,255,${0.04 + Math.sin(t * 0.7) * 0.02})`);
+    grd.addColorStop(1, 'rgba(160,139,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+
+    // dust
+    for (const d of dust) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > 1) d.vx *= -1;
+      if (d.y < 0 || d.y > 1) d.vy *= -1;
+      g.beginPath();
+      g.arc(d.x * W, d.y * H, d.r, 0, 6.283);
+      g.fillStyle = 'rgba(180,200,255,0.25)';
+      g.fill();
+    }
+
+    // stars
+    for (const s of stars) {
+      s.y += s.s / H;
+      if (s.y > 1) { s.y = 0; s.x = Math.random(); }
+      const tw = 0.5 + Math.sin(t * 2 + s.a) * 0.5;
+      g.beginPath();
+      g.arc(s.x * W, s.y * H, s.r, 0, 6.283);
+      g.fillStyle = `rgba(220,230,255,${tw * 0.85})`;
+      g.fill();
+    }
+
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* --- Auth UI --- */
+$$('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('.auth-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    authMode = tab.dataset.tab;
+    $('#loginForm').classList.toggle('hidden', authMode !== 'login');
+    $('#registerForm').classList.toggle('hidden', authMode !== 'register');
+    $('#authMsg').className = 'auth-msg';
   });
+});
 
-  $$("[data-approve]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      var s = DB.data.subscriptions.find(function(x) { return x.id === b.dataset.approve; });
-      if (!s) return;
-      s.status = "approved";
-      s.approvedAt = Date.now();
-      var u = DB.data.users.find(function(x) { return x.id === s.userId; });
-      if (u) {
-        u.tier = s.tier;
-        var t = DB.data.settings.tiers[s.tier];
-        u.tierExpiresAt = Date.now() + ((t && t.duration) || 30) * 86400000;
-      }
-      DB.log(s.userId, "sub_approved", "تأیید " + s.tier);
-      DB.save();
-      toast("اشتراک تأیید شد", "success");
-      renderPage();
+function showAuthMsg(msg, type) {
+  const el = $('#authMsg');
+  el.textContent = msg;
+  el.className = 'auth-msg ' + type;
+}
+
+$('#loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const u = $('#loginUser').value.trim();
+  const p = $('#loginPass').value;
+  const users = getUsers();
+  if (!users[u]) return showAuthMsg('کاربری با این نام یافت نشد.', 'error');
+  if (users[u].pass !== hashPass(p)) return showAuthMsg('رمز عبور اشتباه است.', 'error');
+  setSession(u);
+  showAuthMsg('ورود موفق! در حال بارگذاری...', 'ok');
+  setTimeout(enterApp, 500);
+});
+
+$('#registerForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#regName').value.trim();
+  const u = $('#regUser').value.trim();
+  const p = $('#regPass').value;
+  if (u.length < 3) return showAuthMsg('نام کاربری حداقل ۳ کاراکتر.', 'error');
+  if (p.length < 4) return showAuthMsg('رمز حداقل ۴ کاراکتر.', 'error');
+  const users = getUsers();
+  if (users[u]) return showAuthMsg('این نام کاربری قبلاً ثبت شده.', 'error');
+  users[u] = { pass: hashPass(p), name, created: nowFa(), joined: Date.now() };
+  setUsers(users);
+  setSession(u);
+  showAuthMsg('حساب ساخته شد! در حال ورود...', 'ok');
+  setTimeout(enterApp, 500);
+});
+
+/* --- Enter app --- */
+function enterApp() {
+  const u = currentUser();
+  if (!u) return;
+  const users = getUsers();
+  const user = users[u];
+  $('#authScreen').classList.add('hidden');
+  $('#mainApp').classList.remove('hidden');
+  $('#userName').textContent = user.name || u;
+  $('#userAvatar').textContent = (user.name || u).trim()[0].toUpperCase();
+
+  // init agent list
+  renderAgents();
+
+  // load history
+  renderChat();
+
+  // welcome
+  const history = getHistory();
+  if (!history.length) {
+    addMessage('ai', 'CORE', `سلام ${user.name || u} عزیز 👋\nبه NEXORA NOVA خوش آمدید.\n\nمن یک موتور الگوریتمی هستم، نه هوش مصنوعی ابری. می‌توانم:\n• محاسبه کنم\n• متن را تحلیل و خلاصه کنم\n• برنامه‌ریزی کنم\n• ایده و محتوا تولید کنم\n• در برنامه‌نویسی و درس کمک کنم\n\nاز دکمه‌های کنار صفحه برای انتخاب عامل تخصصی استفاده کنید.`, true);
+  } else {
+    history.slice(-30).forEach(m => renderMessage(m, false));
+    scrollChat();
+  }
+
+  logAdmin('login', u);
+}
+
+/* --- Agent list --- */
+function renderAgents() {
+  const container = $('#agentsList');
+  container.innerHTML = '';
+  Object.entries(AGENTS).forEach(([key, a]) => {
+    const btn = document.createElement('button');
+    btn.className = 'agent-item' + (key === selectedAgent ? ' active' : '');
+    btn.dataset.agent = key;
+    btn.innerHTML = `<div class="agent-dot">${a.icon}</div><div><div style="font-weight:600">${a.name}</div><div style="font-size:10px;color:var(--muted);margin-top:1px">${a.role}</div></div>`;
+    btn.addEventListener('click', () => {
+      selectedAgent = key;
+      $$('.agent-item').forEach(x => x.classList.toggle('active', x.dataset.agent === key));
+      $('#topTitle').textContent = a.name;
+      $('.topbar-sub').textContent = a.role + ' — آماده';
+      $('#modePill').textContent = key;
+      closeMobileSidebar();
+      toast(`${a.name} فعال شد`);
     });
-  });
-
-  $$("[data-reject]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      var s = DB.data.subscriptions.find(function(x) { return x.id === b.dataset.reject; });
-      if (!s) return;
-      s.status = "rejected";
-      s.rejectedAt = Date.now();
-      DB.log(s.userId, "sub_rejected", "رد " + s.tier);
-      DB.save();
-      toast("رد شد");
-      renderPage();
-    });
-  });
-
-  $$("[data-tier]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      var id = b.dataset.tier;
-      var u = DB.data.users.find(function(x) { return x.id === id; });
-      if (!u) return;
-      var newTier = prompt("سطح جدید (free / pro / enterprise):", u.tier);
-      if (!newTier || ["free", "pro", "enterprise"].indexOf(newTier) === -1) return;
-      u.tier = newTier;
-      u.tierExpiresAt = newTier === "free" ? null : Date.now() + 30 * 86400000;
-      DB.log(id, "tier_change", "تغییر به " + newTier);
-      DB.save();
-      toast("سطح تغییر کرد", "success");
-      renderPage();
-    });
-  });
-
-  $$("[data-block]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      var u = DB.data.users.find(function(x) { return x.id === b.dataset.block; });
-      if (!u) return;
-      u.blocked = !u.blocked;
-      DB.log(u.id, "block_change", u.blocked ? "مسدود" : "رفع مسدودی");
-      DB.save();
-      toast(u.blocked ? "مسدود شد" : "فعال شد");
-      renderPage();
-    });
-  });
-
-  $$("[data-del-user]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      if (!confirm("کاربر حذف شود؟ (تمام داده‌هایش هم پاک می‌شود)")) return;
-      var id = b.dataset.delUser;
-      DB.data.users = DB.data.users.filter(function(u) { return u.id !== id; });
-      DB.data.chats = DB.data.chats.filter(function(c) { return c.userId !== id; });
-      DB.data.memories = DB.data.memories.filter(function(m) { return m.userId !== id; });
-      DB.data.subscriptions = DB.data.subscriptions.filter(function(s) { return s.userId !== id; });
-      if (DB.data.session && DB.data.session.userId === id) DB.data.session = null;
-      DB.save();
-      toast("حذف شد");
-      renderPage();
-    });
-  });
-
-  $("#saveCardBtn").addEventListener("click", function() {
-    DB.data.settings.cardNumber = $("#cardNumInput").value.trim();
-    DB.save();
-    toast("ذخیره شد", "success");
+    container.appendChild(btn);
   });
 }
 
-// ═════════════════════════════════════════════
-// ADMIN LOGIN TRIGGER (15 clicks on LOGO)
-// ═════════════════════════════════════════════
-var adminClicks = 0;
-var adminLastClick = 0;
-var CLICK_MAX_GAP = 2000; // 2 seconds max between clicks
-
-function handleLogoClick() {
-  var now = Date.now();
-  if (now - adminLastClick > CLICK_MAX_GAP) {
-    adminClicks = 0;
+/* --- Chat rendering --- */
+function addMessage(role, agentKey, text, save = true) {
+  const msg = { role, agent: agentKey, text, time: Date.now() };
+  if (save) {
+    const h = getHistory();
+    h.push(msg);
+    if (h.length > 300) h.splice(0, h.length - 300);
+    setHistory(h);
   }
-  adminClicks++;
-  adminLastClick = now;
+  renderMessage(msg);
+  scrollChat();
+}
 
-  if (adminClicks === 5) toast("۵ کلیک...");
-  else if (adminClicks === 10) toast("۱۰ کلیک...");
-  else if (adminClicks === 13) toast("۱۳ کلیک...");
-  else if (adminClicks === 14) toast("یک کلیک دیگه!");
+function renderMessage(msg, animate = true) {
+  const chat = $('#chat');
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + (msg.role === 'user' ? 'user' : 'ai');
+  if (!animate) wrap.style.animation = 'none';
+  const agent = AGENTS[msg.agent] || AGENTS.CORE;
+  const user = getUsers()[currentUser()] || {};
+  const avatarText = msg.role === 'user' ? (user.name || currentUser() || 'U').trim()[0].toUpperCase() : agent.icon;
+  const head = msg.role === 'user' ? 'شما' : `<span class="agent-tag">${agent.name}</span> · ${agent.role}`;
+  wrap.innerHTML = `
+    <div class="msg-avatar">${avatarText}</div>
+    <div class="msg-body">
+      <div class="msg-head">${head}</div>
+      <div class="msg-bubble"></div>
+    </div>`;
+  wrap.querySelector('.msg-bubble').textContent = msg.text;
+  chat.appendChild(wrap);
+}
 
-  if (adminClicks >= 15) {
-    adminClicks = 0;
+function scrollChat() {
+  const chat = $('#chat');
+  requestAnimationFrame(() => { chat.scrollTop = chat.scrollHeight; });
+}
+
+function renderChat() {
+  const chat = $('#chat');
+  chat.innerHTML = '';
+  const h = getHistory();
+  h.forEach(m => renderMessage(m, false));
+  scrollChat();
+}
+
+/* --- Typing indicator --- */
+function showTyping() {
+  if (isTyping) return;
+  isTyping = true;
+  const chat = $('#chat');
+  const el = document.createElement('div');
+  el.className = 'msg ai';
+  el.id = 'typingMsg';
+  el.innerHTML = `
+    <div class="msg-avatar">◈</div>
+    <div class="msg-body">
+      <div class="msg-head"><span class="agent-tag">NEXORA NOVA</span></div>
+      <div class="msg-bubble"><span class="typing"><span></span><span></span><span></span></span></div>
+    </div>`;
+  chat.appendChild(el);
+  scrollChat();
+}
+function hideTyping() {
+  isTyping = false;
+  const el = document.getElementById('typingMsg');
+  if (el) el.remove();
+}
+
+/* --- Send message --- */
+async function sendMessage() {
+  const input = $('#input');
+  const text = input.value.trim();
+  if (!text) return;
+  if (isTyping) return;
+  input.value = '';
+  input.style.height = 'auto';
+
+  addMessage('user', 'USER', text);
+  showTyping();
+
+  // small delay for realism
+  await new Promise(r => setTimeout(r, 320 + Math.random() * 280));
+
+  const reply = processMessage(text, selectedAgent);
+  hideTyping();
+  addMessage('ai', reply.agent, reply.text);
+
+  // update topbar if agent changed
+  if (reply.agent !== selectedAgent) {
+    const a = AGENTS[reply.agent];
+    if (a) {
+      $('#topTitle').textContent = a.name;
+      $('.topbar-sub').textContent = a.role;
+      $('#modePill').textContent = reply.agent;
+    }
+  }
+}
+
+$('#sendBtn').addEventListener('click', sendMessage);
+$('#input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+$('#input').addEventListener('input', e => {
+  e.target.style.height = 'auto';
+  e.target.style.height = Math.min(e.target.scrollHeight, 140) + 'px';
+});
+
+/* --- Logout --- */
+$('#logoutBtn').addEventListener('click', () => {
+  if (!confirm('از حساب خارج می‌شوید؟')) return;
+  clearSession();
+  location.reload();
+});
+
+/* --- Mobile sidebar --- */
+$('#mobileToggle').addEventListener('click', () => {
+  const s = $('#sidebar');
+  s.classList.add('open');
+  const bd = document.createElement('div');
+  bd.className = 'backdrop';
+  bd.id = 'sideBackdrop';
+  document.body.appendChild(bd);
+  bd.addEventListener('click', closeMobileSidebar);
+});
+function closeMobileSidebar() {
+  $('#sidebar').classList.remove('open');
+  const bd = document.getElementById('sideBackdrop');
+  if (bd) bd.remove();
+}
+
+/* =========================================================
+   MODAL SYSTEM
+   ========================================================= */
+
+function openModal(html) {
+  const overlay = $('#modalOverlay');
+  const content = $('#modalContent');
+  content.innerHTML = html;
+  overlay.classList.remove('hidden');
+}
+function closeModal() {
+  $('#modalOverlay').classList.add('hidden');
+}
+$('#modalOverlay').addEventListener('click', e => {
+  if (e.target.id === 'modalOverlay') closeModal();
+});
+
+/* --- Memory modal --- */
+$('#openMemory').addEventListener('click', () => {
+  renderMemoryModal();
+});
+
+function renderMemoryModal() {
+  const memory = getMemory();
+  let body = '';
+  if (!memory.length) {
+    body = `<div class="empty-state">حافظه شما خالی است.<br>برای ذخیره بنویسید: «یادت باشه که ...»</div>`;
+  } else {
+    body = memory.map(m => `
+      <div class="mem-item">
+        <span class="mem-k">${m.key}</span>
+        <span class="mem-v">${escapeHtml(m.value)}</span>
+        <button class="mem-del" data-id="${m.id}" title="حذف">✕</button>
+      </div>`).join('');
+  }
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">◫ حافظه من</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div>${body}</div>
+    ${memory.length ? `<button class="admin-btn danger" style="margin-top:14px;width:100%" id="clearMemory">پاک کردن همه حافظه</button>` : ''}
+  `);
+  $$('.mem-del').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.id;
+    const m = getMemory().filter(x => x.id !== id);
+    setMemory(m);
+    renderMemoryModal();
+    toast('حذف شد');
+  }));
+  const cm = document.getElementById('clearMemory');
+  if (cm) cm.addEventListener('click', () => {
+    if (confirm('همه حافظه پاک شود؟')) {
+      setMemory([]);
+      renderMemoryModal();
+      toast('حافظه پاک شد');
+    }
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* --- Settings modal --- */
+$('#openSettings').addEventListener('click', () => {
+  const s = getSettings();
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">⚙ تنظیمات شخصی</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="auth-field">
+      <label>نام نمایشی</label>
+      <input type="text" id="setName" value="${escapeHtml(getUsers()[currentUser()]?.name || currentUser())}">
+    </div>
+    <div class="auth-field">
+      <label>سبک پاسخ‌گویی</label>
+      <select id="setStyle" style="width:100%;padding:13px;border-radius:11px;background:rgba(10,12,22,.6);border:1px solid var(--border);color:#fff;font-family:inherit">
+        <option value="normal" ${s.style === 'normal' ? 'selected' : ''}>عادی</option>
+        <option value="short" ${s.style === 'short' ? 'selected' : ''}>کوتاه</option>
+        <option value="detailed" ${s.style === 'detailed' ? 'selected' : ''}>مفصل</option>
+      </select>
+    </div>
+    <button class="admin-btn" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);border:none" id="saveSettings">ذخیره تغییرات</button>
+    <div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--border)">
+      <button class="admin-btn danger" style="width:100%" id="clearHistory">پاک کردن تاریخچه گفتگو</button>
+    </div>
+  `);
+  document.getElementById('saveSettings').addEventListener('click', () => {
+    const name = document.getElementById('setName').value.trim();
+    const style = document.getElementById('setStyle').value;
+    if (name) {
+      const users = getUsers();
+      users[currentUser()].name = name;
+      setUsers(users);
+      $('#userName').textContent = name;
+      $('#userAvatar').textContent = name[0].toUpperCase();
+    }
+    setSettings({ ...s, style });
+    closeModal();
+    toast('تنظیمات ذخیره شد');
+  });
+  document.getElementById('clearHistory').addEventListener('click', () => {
+    if (confirm('تاریخچه گفتگو پاک شود؟')) {
+      setHistory([]);
+      renderChat();
+      closeModal();
+      toast('تاریخچه پاک شد');
+    }
+  });
+});
+
+/* =========================================================
+   ADMIN PANEL — 15 clicks on logo
+   ========================================================= */
+
+$('#brandLogo').addEventListener('click', () => {
+  logoClicks++;
+  clearTimeout(logoTimer);
+  logoTimer = setTimeout(() => logoClicks = 0, 1600);
+  if (logoClicks >= 15) {
+    logoClicks = 0;
     openAdminLogin();
   }
-}
+});
 
 function openAdminLogin() {
-  if (Admin.isLoggedIn()) { navigate("admin"); return; }
-  $("#adminPass").value = "";
-  $("#adminError").hidden = true;
-  openModal("adminModal");
-  setTimeout(function() { $("#adminPass").focus(); }, 100);
-}
-
-function handleAdminSubmit() {
-  var pw = $("#adminPass").value;
-  if (!pw) { showAdminError("رمز را وارد کنید"); return; }
-  if (!Admin.verify(pw)) {
-    showAdminError("رمز اشتباه است");
-    $("#adminPass").value = "";
-    return;
-  }
-  Admin.setSession();
-  closeModal("adminModal");
-  toast("به پنل مدیریت خوش آمدید", "success");
-  if (!Auth.currentUser()) {
-    $("#authScreen").hidden = true;
-    $("#appShell").hidden = false;
-  }
-  navigate("admin");
-}
-
-function showAdminError(msg) {
-  $("#adminError").textContent = msg;
-  $("#adminError").hidden = false;
-}
-
-// ═════════════════════════════════════════════
-// AUTH UI
-// ═════════════════════════════════════════════
-var authMode = "login";
-
-function setAuthMode(mode) {
-  authMode = mode;
-  $$(".auth-tab").forEach(function(t) {
-    t.classList.toggle("active", t.dataset.mode === mode);
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">🔒 ورود مدیریت</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="auth-field">
+      <label>رمز مدیریت</label>
+      <input type="password" id="adminPassInput" placeholder="رمز را وارد کنید">
+    </div>
+    <button class="btn-3d" id="adminLoginBtn">ورود به پنل مدیریت</button>
+    <div class="auth-note" style="margin-top:14px">
+      این پنل مخفی است و فقط برای مدیر سیستم طراحی شده.
+    </div>
+  `);
+  document.getElementById('adminLoginBtn').addEventListener('click', tryAdminLogin);
+  document.getElementById('adminPassInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') tryAdminLogin();
   });
-  $("#nameField").hidden = mode !== "signup";
-  $("#authSubmit").textContent = mode === "signup" ? "ساخت حساب" : "ورود";
-  $("#authError").hidden = true;
+  setTimeout(() => document.getElementById('adminPassInput')?.focus(), 100);
 }
 
-function handleAuthSubmit(e) {
-  e.preventDefault();
-  var name = $("#fName").value;
-  var email = $("#fEmail").value;
-  var password = $("#fPass").value;
-  var result;
-  if (authMode === "signup") result = Auth.register(name, email, password);
-  else result = Auth.login(email, password);
-  if (!result.ok) {
-    $("#authError").textContent = result.error;
-    $("#authError").hidden = false;
+function tryAdminLogin() {
+  const pass = document.getElementById('adminPassInput').value.trim();
+  const correct = store.get(KEYS.ADMIN_PASS, '1528313211528');
+  if (pass !== correct) {
+    toast('رمز اشتباه است', 'err');
+    logAdmin('admin_login_failed', '');
     return;
   }
-  $("#authForm").reset();
-  $("#authScreen").hidden = true;
-  showWelcome(result.user);
+  adminAuthed = true;
+  store.set(KEYS.ADMIN_SESSION, Date.now());
+  closeModal();
+  openAdminPanel();
+  toast('به پنل مدیریت خوش آمدید');
+  logAdmin('admin_login_success', currentUser() || 'unknown');
 }
 
-function showWelcome(user) {
-  $("#welcomeName").textContent = user.name;
-  $("#welcomeOverlay").hidden = false;
-  $("#welcomeEnter").onclick = function() {
-    $("#welcomeOverlay").hidden = true;
-    enterApp(user);
-  };
+/* --- Admin panel rendering --- */
+function openAdminPanel() {
+  if (!adminAuthed) return;
+  $('#adminPanel').classList.remove('hidden');
+  renderAdminTab('dash');
 }
 
-function enterApp(user) {
-  $("#appShell").hidden = false;
-  // Apply saved theme
-  var savedTheme = (DB.data.settings.theme) || "amber";
-  document.body.setAttribute("data-theme", savedTheme);
-  state.route = "chat";
-  renderNav();
-  renderPage();
-}
+$('#adminClose').addEventListener('click', () => {
+  $('#adminPanel').classList.add('hidden');
+});
 
-// ═════════════════════════════════════════════
-// BOOTSTRAP
-// ═════════════════════════════════════════════
-function bootstrap() {
-  try {
-    // Initialize admin hash from password (hash value computed at runtime)
-    ADMIN_HASH = simpleHash("nexora::admin::" + "1528313211528");
+$$('#adminTabs .admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('#adminTabs .admin-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderAdminTab(tab.dataset.tab);
+  });
+});
 
-    DB.load();
+function renderAdminTab(name) {
+  const body = $('#adminBody');
+  const users = getUsers();
+  const logs = store.get(KEYS.LOGS, []);
 
-    // Apply theme
-    document.body.setAttribute("data-theme", (DB.data.settings.theme) || "amber");
-
-    // Auth tabs
-    $$(".auth-tab").forEach(function(t) {
-      t.addEventListener("click", function() { setAuthMode(t.dataset.mode); });
+  if (name === 'dash') {
+    let totalMsgs = 0;
+    let totalMemory = 0;
+    Object.keys(users).forEach(u => {
+      const h = store.get(`nn_history_${u}`, []);
+      const m = store.get(`nn_memory_${u}`, []);
+      totalMsgs += h.length;
+      totalMemory += m.length;
     });
-    $("#authForm").addEventListener("submit", handleAuthSubmit);
-
-    // Logo click for admin
-    var logo1 = $("#logoTrigger");
-    var logo2 = $("#logoTriggerMobile");
-    if (logo1) logo1.addEventListener("click", handleLogoClick);
-    if (logo2) logo2.addEventListener("click", handleLogoClick);
-
-    // Admin modal
-    $("#adminSubmit").addEventListener("click", handleAdminSubmit);
-    $("#adminPass").addEventListener("keydown", function(e) {
-      if (e.key === "Enter") handleAdminSubmit();
+    body.innerHTML = `
+      <div class="admin-note">
+        ⚠️ توجه: این سیستم فقط از LocalStorage استفاده می‌کند. همه داده‌ها محلی و قابل حذف از سمت مرورگر هستند.
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="lbl">کاربران</div><div class="val">${toFaDigits(Object.keys(users).length)}</div></div>
+        <div class="stat-card"><div class="lbl">پیام‌ها</div><div class="val">${toFaDigits(totalMsgs)}</div></div>
+        <div class="stat-card"><div class="lbl">آیتم‌های حافظه</div><div class="val">${toFaDigits(totalMemory)}</div></div>
+        <div class="stat-card"><div class="lbl">لاگ‌ها</div><div class="val">${toFaDigits(logs.length)}</div></div>
+      </div>
+      <h3 style="margin:18px 0 10px;font-size:14px">آخرین فعالیت‌ها</h3>
+      ${logs.length ? `<table class="data-table"><thead><tr><th>زمان</th><th>عملیات</th><th>توضیح</th></tr></thead><tbody>
+        ${logs.slice(0, 10).map(l => `<tr><td>${l.time}</td><td>${l.action}</td><td>${escapeHtml(l.extra)}</td></tr>`).join('')}
+      </tbody></table>` : '<div class="empty-state">لاگی موجود نیست.</div>'}
+    `;
+  } else if (name === 'users') {
+    const entries = Object.entries(users);
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;font-size:14px">کاربران ثبت‌شده (${toFaDigits(entries.length)})</h3>
+      ${entries.length ? `<table class="data-table"><thead><tr>
+        <th>نام کاربری</th><th>نام نمایشی</th><th>تاریخ عضویت</th><th>پیام‌ها</th><th>عملیات</th>
+      </tr></thead><tbody>
+        ${entries.map(([u, d]) => {
+          const hc = store.get(`nn_history_${u}`, []).length;
+          return `<tr>
+            <td><strong>${escapeHtml(u)}</strong></td>
+            <td>${escapeHtml(d.name || '—')}</td>
+            <td style="font-size:11px;color:var(--muted)">${d.created || '—'}</td>
+            <td>${toFaDigits(hc)}</td>
+            <td><span class="tag-del" data-user="${escapeHtml(u)}">حذف</span></td>
+          </tr>`;
+        }).join('')}
+      </tbody></table>` : '<div class="empty-state">کاربری ثبت نشده.</div>'}
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="admin-btn danger" id="resetAllUsers">حذف همه کاربران</button>
+      </div>
+    `;
+    body.querySelectorAll('.tag-del').forEach(el => {
+      el.addEventListener('click', () => {
+        const u = el.dataset.user;
+        if (!confirm(`کاربر «${u}» حذف شود؟`)) return;
+        const users = getUsers();
+        delete users[u];
+        setUsers(users);
+        ['memory', 'history', 'settings'].forEach(k => store.del(`nn_${k}_${u}`));
+        logAdmin('user_deleted', u);
+        renderAdminTab('users');
+        toast('کاربر حذف شد');
+      });
     });
-    $("#adminCancel").addEventListener("click", function() { closeModal("adminModal"); });
-    $("#adminClose").addEventListener("click", function() { closeModal("adminModal"); });
-    $("#adminModal").addEventListener("click", function(e) {
-      if (e.target === $("#adminModal")) closeModal("adminModal");
+    document.getElementById('resetAllUsers')?.addEventListener('click', () => {
+      if (!confirm('همه کاربران و داده‌هایشان حذف شوند؟')) return;
+      Object.keys(users).forEach(u => {
+        ['memory', 'history', 'settings'].forEach(k => store.del(`nn_${k}_${u}`));
+      });
+      setUsers({});
+      store.del(KEYS.SESSION);
+      logAdmin('all_users_deleted', '');
+      renderAdminTab('users');
+      toast('همه کاربران حذف شدند');
     });
-    $("#genericModal").addEventListener("click", function(e) {
-      if (e.target === $("#genericModal")) closeGeneric();
+  } else if (name === 'memory') {
+    const list = [];
+    Object.keys(users).forEach(u => {
+      const mem = store.get(`nn_memory_${u}`, []);
+      mem.forEach(m => list.push({ user: u, ...m }));
     });
-
-    // Logout
-    $("#logoutBtn").addEventListener("click", doLogout);
-    $("#mobileLogout").addEventListener("click", doLogout);
-
-    function doLogout() {
-      if (!confirm("از حساب خارج می‌شوید؟")) return;
-      Auth.logout();
-      Admin.clearSession();
-      $("#appShell").hidden = true;
-      $("#authScreen").hidden = false;
-      setAuthMode("login");
-      toast("خارج شدید");
-    }
-
-    // Auto-login if session
-    var user = Auth.currentUser();
-    if (user) {
-      $("#authScreen").hidden = true;
-      enterApp(user);
-    } else {
-      $("#authScreen").hidden = false;
-      setAuthMode("login");
-    }
-  } catch (e) {
-    console.error("[Bootstrap]", e);
-    var authErr = $("#authError");
-    if (authErr) { authErr.textContent = "خطا در راه‌اندازی: " + e.message; authErr.hidden = false; }
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;font-size:14px">همه آیتم‌های حافظه (${toFaDigits(list.length)})</h3>
+      ${list.length ? `<table class="data-table"><thead><tr>
+        <th>کاربر</th><th>کلید</th><th>مقدار</th><th>زمان</th>
+      </tr></thead><tbody>
+        ${list.map(x => `<tr>
+          <td>${escapeHtml(x.user)}</td>
+          <td>${escapeHtml(x.key)}</td>
+          <td>${escapeHtml(x.value)}</td>
+          <td style="font-size:11px;color:var(--muted)">${x.at || '—'}</td>
+        </tr>`).join('')}
+      </tbody></table>` : '<div class="empty-state">هیچ آیتم حافظه‌ای وجود ندارد.</div>'}
+    `;
+  } else if (name === 'logs') {
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;font-size:14px">لاگ سیستم</h3>
+      ${logs.length ? `<table class="data-table"><thead><tr>
+        <th>زمان</th><th>عملیات</th><th>توضیح</th>
+      </tr></thead><tbody>
+        ${logs.map(l => `<tr>
+          <td style="font-size:11px;color:var(--muted)">${l.time}</td>
+          <td>${l.action}</td>
+          <td>${escapeHtml(l.extra)}</td>
+        </tr>`).join('')}
+      </tbody></table>` : '<div class="empty-state">لاگی ثبت نشده.</div>'}
+      <div style="margin-top:20px">
+        <button class="admin-btn danger" id="clearLogs">پاک کردن لاگ‌ها</button>
+      </div>
+    `;
+    document.getElementById('clearLogs')?.addEventListener('click', () => {
+      if (!confirm('همه لاگ‌ها پاک شوند؟')) return;
+      store.set(KEYS.LOGS, []);
+      renderAdminTab('logs');
+    });
+  } else if (name === 'settings') {
+    const curPass = store.get(KEYS.ADMIN_PASS, '1528313211528');
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;font-size:14px">تنظیمات مدیر</h3>
+      <div class="admin-note">
+        تغییر رمز مدیریت فقط در همین مرورگر اثر می‌گذارد. رمز به‌صورت هش‌شده ذخیره نمی‌شود (سیستم نمایشی).
+      </div>
+      <div class="auth-field">
+        <label>رمز جدید مدیریت</label>
+        <input type="password" id="newAdminPass" placeholder="رمز جدید" style="width:100%;padding:12px;border-radius:10px;background:rgba(10,12,22,.6);border:1px solid var(--border);color:#fff">
+      </div>
+      <button class="admin-btn" id="saveAdminPass" style="width:100%;margin-bottom:16px">ذخیره رمز جدید</button>
+      <div style="padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px">
+        <button class="admin-btn danger" id="resetAdminPass">بازگردانی رمز پیش‌فرض (1528313211528)</button>
+        <button class="admin-btn danger" id="nukeAll">🗑 پاک کردن کل داده‌ها (بازگشت به حالت اولیه)</button>
+      </div>
+    `;
+    document.getElementById('saveAdminPass')?.addEventListener('click', () => {
+      const p = document.getElementById('newAdminPass').value.trim();
+      if (p.length < 6) return toast('رمز حداقل ۶ کاراکتر', 'err');
+      store.set(KEYS.ADMIN_PASS, p);
+      logAdmin('admin_pass_changed');
+      toast('رمز به‌روزرسانی شد');
+    });
+    document.getElementById('resetAdminPass')?.addEventListener('click', () => {
+      if (!confirm('رمز به پیش‌فرض بازگردد؟')) return;
+      store.set(KEYS.ADMIN_PASS, '1528313211528');
+      logAdmin('admin_pass_reset');
+      toast('رمز بازگردانی شد');
+    });
+    document.getElementById('nukeAll')?.addEventListener('click', () => {
+      if (!confirm('⚠️ همه داده‌ها (کاربران، حافظه، تاریخچه، لاگ‌ها) پاک شوند؟')) return;
+      if (!confirm('مطمئنید؟ این عمل قابل بازگشت نیست.')) return;
+      Object.keys(localStorage).filter(k => k.startsWith('nn_')).forEach(k => localStorage.removeItem(k));
+      toast('کل داده‌ها پاک شد. در حال بارگذاری مجدد...');
+      setTimeout(() => location.reload(), 900);
+    });
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", bootstrap);
-} else {
-  bootstrap();
-}
+/* --- Global expose for inline handlers --- */
+window.closeModal = closeModal;
 
+/* =========================================================
+   BOOT
+   ========================================================= */
+(function boot() {
+  // If already logged in, auto enter
+  if (currentUser() && getUsers()[currentUser()]) {
+    enterApp();
+  }
 })();
 </script>
 </body>
-  </html>
+        </html>
