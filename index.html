@@ -231,7 +231,8 @@ body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
   .topbar,.chat,.composer-wrap{padding-right:16px;padding-left:16px}
 }
 </style>
-</head><body>
+</head>
+<body>
 <canvas id="bg"></canvas>
 <div class="toast-wrap" id="toastWrap"></div>
 
@@ -330,7 +331,12 @@ body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
     <button class="admin-tab" data-tab="settings">تنظیمات</button>
   </div>
   <div class="admin-body" id="adminBody"></div>
-  </div><script>
+</div>
+
+<script>
+/* Global error guard */
+window.addEventListener('error', e => console.error('NEXORA:', e.error || e.message));
+
 /* ============ Utilities ============ */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -362,7 +368,6 @@ const getSession = () => DB.get('session', null);
 const setSession = u => DB.set('session', u);
 const clearSession = () => DB.del('session');
 
-const uk = base => 'nx_' + base + '_' + (getSession() || 'guest');
 const getMemory = () => DB.get('memory_'+getSession(), []);
 const setMemory = m => DB.set('memory_'+getSession(), m);
 const getHistory = () => DB.get('history_'+getSession(), []);
@@ -385,9 +390,6 @@ const setPlans = p => DB.set('plans', p);
 
 const getStaff = () => DB.get('staff', []);
 const setStaff = s => DB.set('staff', s);
-
-const getPurchases = () => DB.get('purchases', []);
-const setPurchases = p => DB.set('purchases', p);
 
 const getReceipts = () => DB.get('receipts', []);
 const setReceipts = r => DB.set('receipts', r);
@@ -421,7 +423,7 @@ const AGENTS = {
   GUARD:   { name:'نگهبان',         role:'کنترل ورودی',           icon:'◇' }
 };
 
-/* ============ KB — Knowledge Base ============ */
+/* ============ Knowledge Base ============ */
 const KB = [
   { id:'greet', kw:['سلام','درود','هی','hi','hello','سلم','سلام علیکم','صبح بخیر','عصر بخیر','شب بخیر','خسته نباشی','خوش اومدی'],
     answers:[
@@ -440,7 +442,7 @@ const KB = [
   { id:'caps', kw:['چیکار','توانایی','قابلیت','کارهایت','چه کاری می‌تونی','help','راهنما'],
     answers:['می‌توانم در این موارد کمک کنم:\n• محاسبات ریاضی (مثال: «۲۳×۴۵»)\n• تحلیل و خلاصه‌سازی متن\n• برنامه‌ریزی اهداف\n• ایده‌پردازی و نوشتن محتوا\n• راهنمایی برنامه‌نویسی\n• توضیح مفاهیم درسی\n• ذخیره یادداشت در حافظه\n\nکدام‌یک را می‌خواهید؟'] },
   { id:'time', kw:['ساعت چند','چه ساعتی','تاریخ امروز','امروز چندم'],
-    answers:null },
+    answers:['می‌توانید بپرسید «ساعت چند است» تا زمان فعلی را بگویم.'] },
   { id:'weather', kw:['هوا','آب و هوا','weather'],
     answers:['به اینترنت دسترسی ندارم و نمی‌توانم وضعیت آب‌وهوا را بررسی کنم. می‌توانم در موضوعات دیگر کمک کنم.'] },
   { id:'news', kw:['خبر','اخبار','news'],
@@ -456,15 +458,13 @@ const KB = [
   { id:'code_help', kw:['کد','برنامه نویسی','کدنویسی','جاوااسکریپت','پایتون','html','css','function','تابع'],
     answers:['بفرمایید چه چیزی می‌خواهید:\n• تابع (مثل «تابع جمع بنویس»)\n• نمونه کد (مثل «دکمه HTML بده»)\n• توضیح مفهوم (مثل «فرق let و const»)'] },
   { id:'plan_help', kw:['برنامه بریز','برنامه ریزی','برنامه‌ریزی','پلن','زمان بندی','todo','لیست کار','برنامه روزانه','برنامه هفتگی'],
-    answers:null },
+    answers:['برای چه هدفی برنامه می‌خواهید؟ (مثلاً «یادگیری جاوااسکریپت» یا «تناسب اندام»)'] },
   { id:'idea_help', kw:['ایده','پیشنهاد بده','خلاقیت','نوشتن','محتوا','شعار','اسم برند'],
-    answers:null },
+    answers:['برای چه موضوعی ایده می‌خواهید؟ (مثلاً «اسم برند پوشاک» یا «متن تبلیغاتی اپلیکیشن آموزشی»)'] },
   { id:'study_help', kw:['آموزش','یاد بده','توضیح بده','درس','مطالعه','مفهوم'],
     answers:['موضوع مورد نظر را بفرمایید تا توضیح دهم.'] },
   { id:'summarize', kw:['خلاصه','خلاصه کن','summary'],
     answers:['متن خود را بعد از «خلاصه کن» بنویسید.'] },
-  { id:'who_are_you_serious', kw:['ربات هستی','هوش مصنوعی هستی','ai هستی'],
-    answers:['من NEXORA هستم، دستیار هوشمند شما. تمرکز من روی کمک به شماست — نه بحث درباره‌ی خودم.'] },
   { id:'complement', kw:['قشنگ','عالی','خوب','جالب'],
     answers:['ممنون! چطور می‌توانم بیشتر کمک کنم؟'] },
   { id:'joke', kw:['جوک','لطیفه','بخندون'],
@@ -473,7 +473,7 @@ const KB = [
     answers:['شما لطف دارید. حالا موضوع اصلی چه بود؟'] },
   { id:'sad', kw:['ناراحتم','غمگینم','دپرس'],
     answers:['متأسفم که ناراحتید. اگر دوست دارید درباره‌اش صحبت کنیم یا کمک عملی بخواهید، در خدمتم.'] },
-  { id:'happy', kw:['خوشحالم','عالی','خوشحال'],
+  { id:'happy', kw:['خوشحالم','خوشحال'],
     answers:['خوشحالم که خوب هستید! چه کاری انجام دهیم؟'] },
   { id:'age', kw:['چند سالته','سن داری'],
     answers:['من یک دستیار نرم‌افزاری هستم و سن انسانی ندارم.'] },
@@ -494,7 +494,7 @@ const TYPOS = {
 function fixText(t){
   t = String(t).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ۀ/g,'ه');
   t = t.replace(/(.)\1{2,}/g,'$1$1');
-  for(const [b,g] of Object.entries(TYPOS)) try{t=t.replace(new RegExp(b,'g'),g)}catch{}
+  for(const [b,g] of Object.entries(TYPOS)) try{t=t.replace(new RegExp(b,'g'),g)}catch(e){}
   return t;
 }
 const norm = t => fixText(String(t).trim()).toLowerCase();
@@ -517,7 +517,7 @@ function tryMath(text){
     if(typeof r !== 'number' || !isFinite(r)) return null;
     const pretty = Number.isInteger(r) ? String(r) : r.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
     return { expr:best, result:pretty };
-  } catch { return null; }
+  } catch(e) { return null; }
 }
 
 /* ============ Text analysis ============ */
@@ -552,13 +552,14 @@ function summarize(text){
   return scored.sort((a,b)=>b.sc-a.sc).slice(0,take).sort((a,b)=>a.i-b.i).map(x=>x.s).join(' ');
 }
 
-/* ============ Context & response tracking ============ */
-const ctx = { topic:null, lastIntent:null, awaiting:null, awaitingData:null, recentReplies:[] };
+/* ============ Context ============ */
+const ctx = { topic:null, lastIntent:null, awaiting:null, recentReplies:[] };
 function trackReply(text){
   ctx.recentReplies.push(text);
   if(ctx.recentReplies.length > 6) ctx.recentReplies.shift();
 }
 function pickAnswer(answers){
+  if(!Array.isArray(answers) || !answers.length) return '';
   const fresh = answers.filter(a => !ctx.recentReplies.includes(a));
   const pool = fresh.length ? fresh : answers;
   return pool[Math.floor(Math.random()*pool.length)];
@@ -599,27 +600,13 @@ function similarityMatch(n){
   return best && best.shared>=1 ? best.entry : null;
 }
 
-/* ============ Route ============ */
-function routeByIntent(n){
-  const rules = [
-    { agent:'CODER',   kw:['کد','برنامه نویسی','کدنویسی','javascript','python','html','css','تابع','function','الگوریتم','bug','خطا در کد'] },
-    { agent:'PLANNER', kw:['برنامه بریز','برنامه ریزی','برنامه‌ریزی','پلن','زمان بندی','todo','کارها','اهداف','برنامه روزانه','برنامه هفتگی'] },
-    { agent:'CREATOR', kw:['ایده','پیشنهاد بده','خلاقیت','بنویس','محتوا','شعار','اسم برند','تبلیغ','داستان','شعر'] },
-    { agent:'STUDY',   kw:['آموزش','یاد بده','توضیح بده','درس','ریاضی','فیزیک','شیمی','تاریخ','مفهوم'] },
-    { agent:'MEMORY',  kw:['حافظه','یادت باشه','به خاطر بسپار','ذخیره','فراموش نکن'] },
-    { agent:'ANALYST', kw:['تحلیل','خلاصه','آمار','تعداد کلمات','شمارش','محاسبه','حساب'] }
-  ];
-  for(const r of rules) for(const k of r.kw) if(n.includes(k)) return r.agent;
-  return 'CORE';
-}
-
-/* ============ Multi-part question ============ */
+/* ============ Multi-part ============ */
 function splitMulti(text){
   const parts = text.split(/[?؟]+/).map(p=>p.trim()).filter(p=>p.length>2);
   return parts.length>1 ? parts : null;
 }
 
-/* ============ Incomplete detection ============ */
+/* ============ Incomplete ============ */
 function detectIncomplete(t){
   const s = t.trim();
   if(s.length<3) return 'پیام شما بسیار کوتاه است. کمی بیشتر توضیح دهید.';
@@ -627,19 +614,16 @@ function detectIncomplete(t){
   return null;
 }
 
-/* ============ Core processMessage ============ */
+/* ============ Process ============ */
 function processMessage(raw){
   const n = norm(raw);
 
-  // Guard
   const g = guard(raw);
   if(!g.ok) return { agent:'GUARD', text:'⛔ '+g.reason };
 
-  // Incomplete
   const inc = detectIncomplete(n);
   if(inc && raw.length<40) return { agent:'CORE', text:inc };
 
-  // Multi-part
   const parts = splitMulti(raw);
   if(parts){
     const responses = parts.map(p=>processSingle(p));
@@ -652,19 +636,15 @@ function processMessage(raw){
 
 function processSingle(raw, n){
   n = n || norm(raw);
-
-  // Feature toggles
   const f = getFeatures();
   if(!f.chat) return { agent:'CORE', text:'گفتگو در حال حاضر غیرفعال است.' };
 
-  // Awaiting context
   if(ctx.awaiting){
     const a = ctx.awaiting;
     ctx.awaiting = null;
     return handleFollowUp(a, raw, n);
   }
 
-  // Memory save
   const memSave = raw.match(/(?:یادت باشه|به خاطر بسپار|ذخیره کن|فراموش نکن)\s*(?:که)?\s+(.+)/i);
   if(memSave){
     const val = memSave[1].trim();
@@ -675,26 +655,22 @@ function processSingle(raw, n){
     return { agent:'MEMORY', text:`✓ در حافظه ذخیره شد:\n«${val}»` };
   }
 
-  // Memory show
   if(/حافظه(‌| )?(من|ام)?\s*(رو|را)?\s*(نشان|نمایش|ببین|نشون)/i.test(n)){
     const mem = getMemory();
     if(!mem.length) return { agent:'MEMORY', text:'حافظه شما خالی است.' };
     return { agent:'MEMORY', text:'📋 حافظه شما:\n'+mem.map((m,i)=>`${toFa(i+1)}. «${m.value}»`).join('\n') };
   }
 
-  // Clear history
   if(/((پاک|حذف) (تاریخچه|گفتگو|چت))/i.test(n)){
     setHistory([]); renderChat();
     return { agent:'MEMORY', text:'✓ تاریخچه پاک شد.' };
   }
 
-  // Time
   if(/ساعت چند|چه ساعتی|تاریخ امروز|امروز چندم/.test(n)){
     return { agent:'CORE', text:'🕒 الان: '+nowFa() };
   }
 
-  // Math
-  if(getFeatures().math){
+  if(f.math){
     const m = tryMath(raw);
     if(m){
       ctx.lastIntent = 'math';
@@ -702,62 +678,53 @@ function processSingle(raw, n){
     }
   }
 
-  // Summarize
   const sumMatch = raw.match(/(?:خلاصه(?: کن| کنم| کن)?|summary)\s*[:\-]?\s*([\s\S]+)/i);
   if(sumMatch && sumMatch[1].trim().length > 30){
     ctx.lastIntent = 'summary';
     return { agent:'ANALYST', text:'📝 خلاصه:\n\n'+summarize(sumMatch[1].trim()) };
   }
 
-  // Analyze
   if(/تحلیل|آمار|تعداد کلمات|شمارش|آنالیز/i.test(n)){
+    if(!f.analysis) return { agent:'ANALYST', text:'تحلیل در حال حاضر غیرفعال است.' };
     const target = raw.replace(/.*?(تحلیل|آمار|تعداد کلمات|شمارش|آنالیز)\s*/i,'').replace(/^(این متن|متن|را|کن|کنید)\s*/i,'').trim();
     const textToAnalyze = target.length > 10 ? target : raw;
     const a = analyzeText(textToAnalyze);
     return { agent:'ANALYST', text:`📊 تحلیل متن:\n• کلمات: ${toFa(a.words)}\n• کاراکتر (بدون فاصله): ${toFa(a.charsNo)}\n• جملات: ${toFa(a.sentences)}\n• کلمات یکتا: ${toFa(a.unique)}\n• میانگین طول کلمه: ${toFa(a.avg)}\n• بلندترین کلمه: «${a.longest}»` };
   }
 
-  // Planning
-  if(/برنامه بریز|برنامه ریزی|برنامه‌ریزی|پلن|زمان بندی|todo|لیست کار|برنامه روزانه|برنامه هفتگی/i.test(n)){
+  if(/(برنامه|پلن)\s*(بریز|بساز|بده|بچین|بنویس|برای)|زمان بندی|todo|لیست کار|برنامه روزانه|برنامه هفتگی/i.test(n)){
+    if(!f.planning) return { agent:'PLANNER', text:'برنامه‌ریزی در حال حاضر غیرفعال است.' };
     return planTasks(raw);
   }
 
-  // Ideation
   if(/ایده|پیشنهاد بده|اسم|شعار|نام برند|تبلیغ|بنویس|محتوا|داستان|شعر/i.test(n)){
+    if(!f.ideation) return { agent:'CREATOR', text:'ایده‌پردازی در حال حاضر غیرفعال است.' };
     return ideate(raw);
   }
 
-  // Coding
   if(/کد|برنامه نویسی|کدنویسی|javascript|python|html|css|تابع|function|الگوریتم|bug|خطا در کد/i.test(n)){
+    if(!f.code) return { agent:'CODER', text:'کدنویسی در حال حاضر غیرفعال است.' };
     return codeHelp(raw);
   }
 
-  // Study
   if(/آموزش|یاد بده|توضیح بده|مفهوم|درس|ریاضی|فیزیک|شیمی|تاریخ/i.test(n)){
+    if(!f.study) return { agent:'STUDY', text:'آموزش در حال حاضر غیرفعال است.' };
     return studyHelp(raw);
   }
 
-  // KB
   const intent = detectIntent(n);
-  if(intent){
+  if(intent && intent.entry.answers){
     ctx.lastIntent = intent.entry.id;
-    const ans = intent.entry.answers;
-    if(ans){
-      const reply = pickAnswer(ans);
-      trackReply(reply);
-      return { agent:'CORE', text:reply };
-    }
+    const reply = pickAnswer(intent.entry.answers);
+    if(reply){ trackReply(reply); return { agent:'CORE', text:reply }; }
   }
 
-  // Similarity
   const sim = similarityMatch(n);
   if(sim && sim.answers){
     const reply = pickAnswer(sim.answers);
-    trackReply(reply);
-    return { agent:'CORE', text:reply };
+    if(reply){ trackReply(reply); return { agent:'CORE', text:reply }; }
   }
 
-  // Fallback with follow-up
   const fallbackOptions = [
     'دقیقاً متوجه نشدم. می‌توانید واضح‌تر بگویید؟\n\nمثال‌های کاربردی:\n• «۱۲۳×۴۵» — محاسبه\n• «خلاصه کن: ...» — خلاصه‌سازی\n• «برنامه ۷ روزه برای ... بساز»\n• «۳ ایده برای ... بده»',
     'سؤال شما را کامل متوجه نشدم. لطفاً کمی جزئیات بیشتری بدهید — مثلاً موضوع، هدف یا زمان.',
@@ -769,17 +736,10 @@ function processSingle(raw, n){
   return { agent:'CORE', text:reply };
 }
 
-/* ============ Follow-up ============ */
 function handleFollowUp(type, raw, n){
-  if(type === 'plan'){
-    return planTasks('', raw.trim());
-  }
-  if(type === 'idea'){
-    return ideate(raw);
-  }
-  if(type === 'code'){
-    return codeHelp(raw);
-  }
+  if(type === 'plan') return planTasks('', raw.trim());
+  if(type === 'idea') return ideate(raw);
+  if(type === 'code') return codeHelp(raw);
   return { agent:'CORE', text:'ادامه می‌دهیم...' };
 }
 
@@ -850,7 +810,11 @@ function studyHelp(raw){
     return { agent:'STUDY', text:'◉ فیزیک را با سه سؤال شروع کنید: چه اتفاقی می‌افتد؟ چرا؟ چگونه پیش‌بینی کنیم؟\n\nموضوع دقیق‌تر (مکانیک، الکتریسیته، نور) را بگویید.' };
   }
   return { agent:'STUDY', text:`◉ روش یادگیری پیشنهادی:\n۱. تعریف کوتاه بنویسید.\n۲. یک مثال ساده پیدا کنید.\n۳. با صدای بلند توضیح دهید (تکنیک فاینمن).\n۴. از خودتان سؤال بپرسید.\n۵. مرور کوتاه در ۲۴ ساعت بعد.\n\nموضوع دقیق‌تر را بگویید تا توضیح اختصاصی بدهم.` };
-}/* ============ UI ============ */
+}
+
+/* ============================================================
+   UI
+   ============================================================ */
 let selectedAgent = 'CORE';
 let logoClicks = 0, logoTimer = null;
 let isTyping = false;
@@ -941,12 +905,10 @@ function enterApp(){
   $('#userName').textContent = user.name || u;
   $('#userAvatar').textContent = (user.name||u).trim()[0].toUpperCase();
 
-  // Plan pill
   const plans = getPlans();
   const plan = plans.find(p=>p.id===(user.plan||'free')) || plans[0];
   $('#planPill').textContent = plan ? plan.name : 'رایگان';
 
-  // Features
   const f = getFeatures();
   $('#openMemory').disabled = !f.memory;
   $('#openMemory').style.opacity = f.memory ? '1' : '.4';
@@ -954,12 +916,8 @@ function enterApp(){
   renderAgents();
   renderChat();
 
-  const history = getHistory();
-  if(!history.length){
+  if(!getHistory().length){
     addMessage('ai','CORE', `سلام ${user.name||u} 👋\nبه NEXORA خوش آمدید.\n\nمن می‌توانم:\n• محاسبه کنم\n• متن را تحلیل و خلاصه کنم\n• برنامه‌ریزی کنم\n• ایده و محتوا تولید کنم\n• در برنامه‌نویسی کمک کنم\n• مفاهیم درسی را توضیح دهم\n\nاز منوی کناری، دستیار تخصصی را انتخاب کنید یا مستقیم پیام بنویسید.`);
-  } else {
-    history.slice(-40).forEach(m=>renderMessage(m,false));
-    scrollChat();
   }
   log('login', u);
 }
@@ -1044,7 +1002,13 @@ async function sendMessage(){
   addMessage('user','USER', text);
   showTyping();
   await new Promise(r=>setTimeout(r, 300+Math.random()*250));
-  const reply = processMessage(text);
+  let reply;
+  try {
+    reply = processMessage(text);
+  } catch(err){
+    console.error(err);
+    reply = { agent:'CORE', text:'متأسفم، خطایی رخ داد. لطفاً دوباره تلاش کنید.' };
+  }
   hideTyping();
   addMessage('ai', reply.agent, reply.text);
   if(reply.agent !== selectedAgent){
@@ -1112,18 +1076,18 @@ function renderMemoryModal(){
   });
 }
 
-/* Plans modal (user buy) */
+/* Plans modal */
 $('#openPlans').addEventListener('click', ()=>{
-  const plans = getPlans().filter(p=>p.active);
   const user = getUsers()[getSession()] || {};
   const currentPlan = user.plan || 'free';
+  const plans = getPlans().filter(p => p.active || p.id === currentPlan);
   const cards = plans.map(p=>`
     <div class="mem-item" style="flex-direction:column;align-items:stretch;padding:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
         <strong style="color:var(--primary-2)">${escapeHtml(p.name)}</strong>
         <span>${p.price===0?'رایگان':toFa(p.price.toLocaleString())+' تومان'}</span>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">مدت: ${toFa(p.days)} روز</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">مدت: ${toFa(p.days)} روز ${p.active?'':'· غیرفعال'}</div>
       <button class="admin-btn ${currentPlan===p.id?'':'primary'}" data-plan="${p.id}" ${currentPlan===p.id?'disabled':''}>
         ${currentPlan===p.id?'اشتراک فعلی':'خرید'}
       </button>
@@ -1133,8 +1097,7 @@ $('#openPlans').addEventListener('click', ()=>{
     <button class="modal-close" onclick="closeModal()">✕</button></div>
     <div>${cards}</div>`);
   $$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
-    const planId = b.dataset.plan;
-    showPurchaseModal(planId);
+    showPurchaseModal(b.dataset.plan);
   }));
 });
 
@@ -1142,7 +1105,6 @@ function showPurchaseModal(planId){
   const plan = getPlans().find(p=>p.id===planId);
   if(!plan) return;
   if(plan.price===0){
-    // free plan upgrade directly
     const users = getUsers(); const u = getSession();
     users[u].plan = planId;
     users[u].planExpiry = Date.now() + plan.days*86400000;
@@ -1207,10 +1169,10 @@ $('#openSettings').addEventListener('click', ()=>{
 });
 
 /* ============================================================
-   ADMIN PANEL
+   ADMIN
    ============================================================ */
 
-/* 15-click on logo */
+/* 15-click logo */
 $('#brandLogo').addEventListener('click', ()=>{
   logoClicks++;
   clearTimeout(logoTimer);
@@ -1225,7 +1187,7 @@ function openAdminLogin(){
       <input type="password" id="adminPassInput" placeholder="رمز را وارد کنید"></div>
     <button class="btn-3d" id="adminLoginBtn">ورود به پنل مدیریت</button>
     <div class="auth-note" style="margin-top:14px">این پنل مخصوص مدیر سیستم است.</div>`);
-  setTimeout(()=>document.getElementById('adminPassInput')?.focus(),100);
+  setTimeout(()=>{ const el = document.getElementById('adminPassInput'); if(el) el.focus(); }, 100);
   document.getElementById('adminLoginBtn').addEventListener('click', tryAdminLogin);
   document.getElementById('adminPassInput').addEventListener('keydown', e=>{ if(e.key==='Enter') tryAdminLogin(); });
 }
@@ -1260,7 +1222,6 @@ $$('#adminTabs .admin-tab').forEach(tab=>{
   });
 });
 
-/* ============ Admin tab renderer ============ */
 function renderAdminTab(name){
   const body = $('#adminBody');
   const users = getUsers();
@@ -1423,19 +1384,27 @@ function renderAdminTab(name){
     body.querySelectorAll('[data-toggle]').forEach(el=>{
       el.addEventListener('click', ()=>{
         const plans = getPlans();
-        const p = plans.find(x=>x.id===el.dataset.toggle);
-        p.active = !p.active; setPlans(plans);
-        log('plan_toggled', p.name+' → '+p.active);
+        plans.forEach(p => {
+          const priceEl = document.querySelector(`[data-price="${p.id}"]`);
+          const daysEl = document.querySelector(`[data-days="${p.id}"]`);
+          if(priceEl) p.price = Number(priceEl.value) || 0;
+          if(daysEl) p.days = Number(daysEl.value) || 30;
+        });
+        const target = plans.find(x=>x.id===el.dataset.toggle);
+        if(!target) return;
+        target.active = !target.active;
+        setPlans(plans);
+        log('plan_toggled', target.name+' → '+target.active);
         renderAdminTab('plans');
       });
     });
     document.getElementById('addPlan')?.addEventListener('click', ()=>{
-      const name = prompt('نام اشتراک جدید:'); if(!name) return;
+      const nm = prompt('نام اشتراک جدید:'); if(!nm) return;
       const price = Number(prompt('قیمت (تومان):','0'))||0;
       const days = Number(prompt('مدت (روز):','30'))||30;
       const plans = getPlans();
-      plans.push({ id:uid(), name, price, days, active:true, features:['chat'] });
-      setPlans(plans); log('plan_added', name); renderAdminTab('plans'); toast('افزوده شد');
+      plans.push({ id:uid(), name:nm, price, days, active:true, features:['chat'] });
+      setPlans(plans); log('plan_added', nm); renderAdminTab('plans'); toast('افزوده شد');
     });
   }
   else if(name==='purchases'){
@@ -1483,13 +1452,12 @@ function renderAdminTab(name){
         const receipts = getReceipts();
         const r = receipts.find(x=>x.id===id); if(!r) return;
         r.status = 'approved';
-        // apply plan to user
-        const users = getUsers();
+        const us = getUsers();
         const plan = getPlans().find(p=>p.id===r.planId);
-        if(users[r.user] && plan){
-          users[r.user].plan = plan.id;
-          users[r.user].planExpiry = Date.now() + plan.days*86400000;
-          setUsers(users);
+        if(us[r.user] && plan){
+          us[r.user].plan = plan.id;
+          us[r.user].planExpiry = Date.now() + plan.days*86400000;
+          setUsers(us);
         }
         setReceipts(receipts);
         log('receipt_approved', r.user+' → '+r.planName);
@@ -1602,9 +1570,9 @@ function renderAdminTab(name){
     body.querySelectorAll('[data-feat]').forEach(b=>{
       b.addEventListener('click', ()=>{
         const k = b.dataset.feat;
-        const f = getFeatures();
-        f[k] = !f[k]; setFeatures(f);
-        log('feature_toggled', k+' → '+f[k]);
+        const f2 = getFeatures();
+        f2[k] = !f2[k]; setFeatures(f2);
+        log('feature_toggled', k+' → '+f2[k]);
         renderAdminTab('settings');
       });
     });
@@ -1625,18 +1593,16 @@ function renderAdminTab(name){
 
 window.closeModal = closeModal;
 
-/* ============ Boot ============ */
+/* Boot */
 (function boot(){
-  // Admin session not persisted across reload (security) — but user session is
-  if(getSession() && getUsers()[getSession()]) {
-    enterApp();
-  }
-  // If registration disabled and user tries to open, tabs still visible — the submit blocks it
-  if(!getFeatures().registration){
-    const rt = document.querySelector('[data-tab="register"]');
-    if(rt) rt.style.opacity = '.4';
-  }
+  try {
+    if(getSession() && getUsers()[getSession()]) enterApp();
+    if(!getFeatures().registration){
+      const rt = document.querySelector('[data-tab="register"]');
+      if(rt) rt.style.opacity = '.4';
+    }
+  } catch(e){ console.error('Boot error:', e); }
 })();
 </script>
 </body>
-</html>
+  </html>
