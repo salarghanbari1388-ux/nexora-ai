@@ -3,1683 +3,1640 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NEXORA NOVA — The Next Generation of Intelligence</title>
+<title>NEXORA — هوش نسل بعد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#05060a;
-  --surface:rgba(22,24,38,.62);
-  --surface-2:rgba(34,36,56,.75);
-  --border:rgba(150,160,210,.18);
-  --border-strong:rgba(150,160,210,.32);
-  --text:#eef1fb;
-  --muted:#8a92b0;
-  --primary:#7c5cff;
-  --primary-2:#a08bff;
-  --accent:#22d3ee;
-  --silver:#c8d0e6;
-  --danger:#ff4d6d;
-  --ok:#3ddc97;
-  --radius:16px;
-  --shadow:0 24px 60px rgba(0,0,0,.55);
+  --bg:#05060a; --surface:rgba(22,24,38,.62); --border:rgba(150,160,210,.18);
+  --border-strong:rgba(150,160,210,.32); --text:#eef1fb; --muted:#8a92b0;
+  --primary:#7c5cff; --primary-2:#a08bff; --accent:#22d3ee;
+  --danger:#ff4d6d; --ok:#3ddc97; --shadow:0 24px 60px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{
-  font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;
-  background:var(--bg);color:var(--text);
-  overflow:hidden;position:relative;
-  -webkit-font-smoothing:antialiased;
-}
+body{font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,textarea{font-family:inherit;color:inherit}
+input,select,textarea{font-family:inherit;color:inherit;outline:none}
 ::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(140,150,200,.25);border-radius:8px}
-::-webkit-scrollbar-thumb:hover{background:rgba(140,150,200,.45)}
 .hidden{display:none!important}
+#bg{position:fixed;inset:0;z-index:0}
+body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(1200px 800px at 15% 10%,rgba(124,92,255,.10),transparent 60%),
+             radial-gradient(1000px 700px at 85% 90%,rgba(34,211,238,.08),transparent 60%)}
 
-/* ====== Background canvas ====== */
-#bg{position:fixed;inset:0;z-index:0;display:block}
-body::before{
-  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:
-    radial-gradient(1200px 800px at 15% 10%, rgba(124,92,255,.10), transparent 60%),
-    radial-gradient(1000px 700px at 85% 90%, rgba(34,211,238,.08), transparent 60%);
-}
-
-/* ====== Auth screen ====== */
-.auth-screen{
-  position:fixed;inset:0;z-index:20;display:grid;place-items:center;
-  padding:20px;animation:fadeIn .5s ease;
-}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.auth-card{
-  width:min(460px,100%);
-  background:linear-gradient(160deg, rgba(28,30,48,.85), rgba(14,16,28,.75));
-  border:1px solid var(--border-strong);
-  border-radius:24px;
-  padding:36px 32px 28px;
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.06);
-  position:relative;overflow:hidden;
-}
-.auth-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--primary-2),var(--accent),transparent);
-  opacity:.7;
-}
-.auth-logo{
-  display:flex;align-items:center;gap:14px;justify-content:center;
-  margin-bottom:6px;
-}
-.auth-mark{
-  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
-  background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#a08bff,#7c5cff);
-  color:#0a0b12;font-weight:900;font-size:22px;letter-spacing:-1px;
-  box-shadow:0 10px 30px rgba(124,92,255,.45), inset 0 1px 0 rgba(255,255,255,.35);
-  font-family:system-ui,sans-serif;
-}
-.auth-title{font-size:22px;font-weight:900;letter-spacing:.4px}
-.auth-title span{background:linear-gradient(90deg,#a08bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.auth-tagline{
-  text-align:center;color:var(--muted);font-size:11px;letter-spacing:3px;
-  margin-bottom:26px;font-weight:500;
-}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:22px;border:1px solid var(--border)}
-.auth-tab{padding:10px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted);transition:.25s}
-.auth-tab.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));color:#fff;box-shadow:0 6px 18px rgba(124,92,255,.25), inset 0 1px 0 rgba(255,255,255,.15)}
-.auth-field{margin-bottom:14px}
-.auth-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:500}
-.auth-field input{
-  width:100%;padding:13px 14px;border-radius:11px;
-  background:rgba(10,12,22,.6);border:1px solid var(--border);
-  color:#fff;font-size:14px;transition:.2s;outline:none;
-}
-.auth-field input:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
-.btn-3d{
-  position:relative;width:100%;padding:14px;border-radius:12px;
-  background:linear-gradient(180deg,#8a6dff,#5f3ddb);
-  color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px;
-  box-shadow:0 6px 0 #3a2696, 0 14px 30px rgba(124,92,255,.4), inset 0 1px 0 rgba(255,255,255,.3);
-  transition:transform .1s, box-shadow .1s;
-  margin-top:8px;
-}
-.btn-3d:hover{transform:translateY(-1px);box-shadow:0 7px 0 #3a2696, 0 18px 34px rgba(124,92,255,.5), inset 0 1px 0 rgba(255,255,255,.3)}
-.btn-3d:active{transform:translateY(4px);box-shadow:0 2px 0 #3a2696, 0 6px 14px rgba(124,92,255,.35), inset 0 1px 0 rgba(255,255,255,.2)}
-.auth-note{
-  margin-top:20px;padding:12px;border-radius:11px;font-size:11px;line-height:1.7;
-  background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);
-  color:#9ac9d4;
-}
-.auth-msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:12px;text-align:center;display:none}
+/* Auth */
+.auth-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px}
+.auth-card{width:min(460px,100%);background:linear-gradient(160deg,rgba(28,30,48,.85),rgba(14,16,28,.75));
+  border:1px solid var(--border-strong);border-radius:24px;padding:32px;
+  backdrop-filter:blur(22px);box-shadow:var(--shadow)}
+.auth-logo{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:6px}
+.auth-mark{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#a08bff,#7c5cff);color:#0a0b12;
+  font-weight:900;font-size:22px;font-family:system-ui,sans-serif;
+  box-shadow:0 10px 30px rgba(124,92,255,.45)}
+.auth-title{font-size:24px;font-weight:900;letter-spacing:1px;
+  background:linear-gradient(90deg,#fff,#a08bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-tagline{text-align:center;color:var(--muted);font-size:10px;letter-spacing:3px;margin-bottom:24px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;
+  background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:20px;border:1px solid var(--border)}
+.auth-tab{padding:10px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted);transition:.2s}
+.auth-tab.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));color:#fff}
+.auth-field{margin-bottom:13px}
+.auth-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.auth-field input,.auth-field select{width:100%;padding:12px 14px;border-radius:11px;
+  background:rgba(10,12,22,.6);border:1px solid var(--border);color:#fff;font-size:14px;transition:.2s}
+.auth-field input:focus,.auth-field select:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
+.btn-3d{position:relative;width:100%;padding:13px;border-radius:12px;
+  background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:14px;
+  box-shadow:0 5px 0 #3a2696,0 12px 26px rgba(124,92,255,.4),inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .1s,box-shadow .1s;margin-top:6px}
+.btn-3d:hover{transform:translateY(-1px)}
+.btn-3d:active{transform:translateY(3px);box-shadow:0 2px 0 #3a2696,0 5px 12px rgba(124,92,255,.35)}
+.auth-note{margin-top:16px;padding:11px;border-radius:11px;font-size:11px;line-height:1.7;
+  background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);color:#9ac9d4}
+.auth-msg{margin-top:12px;padding:10px;border-radius:10px;font-size:12px;text-align:center;display:none}
 .auth-msg.error{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.35);color:#ff8fa3;display:block}
 .auth-msg.ok{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.35);color:#7eecb8;display:block}
 
-/* ====== Main app ====== */
-.app-shell{
-  position:relative;z-index:5;height:100vh;height:100dvh;
-  display:grid;grid-template-columns:280px 1fr;
-  gap:0;
-}
-.sidebar{
-  display:flex;flex-direction:column;
-  background:linear-gradient(180deg, rgba(18,20,32,.9), rgba(10,12,20,.85));
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-left:1px solid var(--border);
-  padding:20px 16px;
-  gap:18px;
-  overflow-y:auto;
-}
+/* App shell */
+.app-shell{position:relative;z-index:5;height:100vh;height:100dvh;display:grid;grid-template-columns:280px 1fr}
+.sidebar{display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(18,20,32,.9),rgba(10,12,20,.85));
+  backdrop-filter:blur(20px);border-left:1px solid var(--border);padding:20px 16px;gap:16px;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;padding:6px;border-radius:12px;transition:.2s}
 .brand:hover{background:rgba(124,92,255,.08)}
-.brand-mark{
-  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
-  background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#a08bff,#7c5cff);
-  color:#0a0b12;font-weight:900;font-size:18px;font-family:system-ui,sans-serif;
-  box-shadow:0 8px 22px rgba(124,92,255,.4), inset 0 1px 0 rgba(255,255,255,.35);
-}
-.brand h1{font-size:14px;font-weight:900;letter-spacing:.3px;background:linear-gradient(90deg,#fff,#a08bff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand small{display:block;font-size:8.5px;letter-spacing:2px;color:var(--muted);margin-top:2px;font-weight:500}
-.user-card{
-  display:flex;align-items:center;gap:10px;padding:12px;
-  background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:13px;
-}
-.user-avatar{
-  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060a;font-weight:900;font-size:14px;
-  font-family:system-ui,sans-serif;
-}
+.brand-mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#a08bff,#7c5cff);color:#0a0b12;font-weight:900;
+  font-size:18px;font-family:system-ui,sans-serif;box-shadow:0 8px 22px rgba(124,92,255,.4)}
+.brand h1{font-size:15px;font-weight:900;letter-spacing:1px;
+  background:linear-gradient(90deg,#fff,#a08bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:8px;letter-spacing:2px;color:var(--muted);margin-top:2px;font-weight:500}
+.user-card{display:flex;align-items:center;gap:10px;padding:12px;background:rgba(255,255,255,.03);
+  border:1px solid var(--border);border-radius:13px}
+.user-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060a;font-weight:900;font-size:14px;font-family:system-ui,sans-serif}
 .user-meta{flex:1;min-width:0}
 .user-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .user-status{font-size:10.5px;color:var(--ok);display:flex;align-items:center;gap:5px;margin-top:2px}
 .user-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .nav-section{display:flex;flex-direction:column;gap:6px}
 .nav-title{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:600;padding:0 8px;margin-bottom:2px}
-.agent-item{
-  display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:11px;
-  border:1px solid transparent;transition:.18s;text-align:right;width:100%;font-size:12.5px;color:#c3cbe0;
-}
+.agent-item{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:11px;
+  border:1px solid transparent;transition:.15s;text-align:right;width:100%;font-size:12.5px;color:#c3cbe0}
 .agent-item:hover{background:rgba(124,92,255,.08);border-color:var(--border)}
-.agent-item.active{background:linear-gradient(90deg,rgba(124,92,255,.22),rgba(34,211,238,.08));border-color:rgba(124,92,255,.4);color:#fff}
+.agent-item.active{background:linear-gradient(90deg,rgba(124,92,255,.22),rgba(34,211,238,.08));
+  border-color:rgba(124,92,255,.4);color:#fff}
 .agent-dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;
-  background:rgba(255,255,255,.05);border:1px solid var(--border);font-family:system-ui,sans-serif}
+  background:rgba(255,255,255,.05);border:1px solid var(--border);font-family:system-ui,sans-serif;flex-shrink:0}
 .agent-item.active .agent-dot{background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060a;border-color:transparent}
 .sidebar-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--border)}
-.side-btn{
-  display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;
-  background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:12.5px;
-  color:#c3cbe0;transition:.18s;text-align:right;width:100%;font-weight:500;
-}
+.side-btn{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:12.5px;color:#c3cbe0;transition:.15s;
+  text-align:right;width:100%;font-weight:500}
 .side-btn:hover{background:rgba(124,92,255,.12);border-color:rgba(124,92,255,.35);color:#fff}
 .side-btn.danger:hover{background:rgba(255,77,109,.12);border-color:rgba(255,77,109,.35);color:#ff8fa3}
+.side-btn:disabled{opacity:.4;cursor:not-allowed}
 
-/* ====== Main area ====== */
-.main{
-  display:flex;flex-direction:column;min-width:0;
-  background:linear-gradient(180deg, rgba(8,10,18,.55), rgba(5,6,10,.75));
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-}
-.topbar{
-  padding:16px 26px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  background:rgba(10,12,20,.5);
-}
+/* Main */
+.main{display:flex;flex-direction:column;min-width:0;background:rgba(5,6,10,.55);backdrop-filter:blur(12px)}
+.topbar{padding:16px 26px;border-bottom:1px solid var(--border);display:flex;align-items:center;
+  justify-content:space-between;gap:16px;background:rgba(10,12,20,.5)}
 .topbar-left{display:flex;align-items:center;gap:14px}
-.topbar-title{font-size:15px;font-weight:800;letter-spacing:.3px}
+.topbar-title{font-size:15px;font-weight:800}
 .topbar-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.pill{
-  font-size:10px;padding:4px 9px;border-radius:999px;
-  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:#7fd6e4;
-  font-weight:600;letter-spacing:.5px;
-}
+.pill{font-size:10px;padding:4px 9px;border-radius:999px;background:rgba(34,211,238,.1);
+  border:1px solid rgba(34,211,238,.3);color:#7fd6e4;font-weight:600}
 .pill.active{background:rgba(124,92,255,.15);border-color:rgba(124,92,255,.4);color:#c0b0ff}
 
-/* ====== Chat ====== */
-.chat{
-  flex:1;overflow-y:auto;padding:26px 26px 10px;
-  display:flex;flex-direction:column;gap:18px;
-  scroll-behavior:smooth;
-}
-.msg{
-  display:flex;gap:12px;max-width:820px;animation:msgIn .35s ease both;
-}
+/* Chat */
+.chat{flex:1;overflow-y:auto;padding:26px 26px 10px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}
+.msg{display:flex;gap:12px;max-width:820px;animation:msgIn .35s ease both}
 @keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .msg.user{margin-left:auto;flex-direction:row-reverse}
-.msg-avatar{
-  flex-shrink:0;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-  font-size:14px;font-family:system-ui,sans-serif;font-weight:900;
-}
+.msg-avatar{flex-shrink:0;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font-size:14px;font-family:system-ui,sans-serif;font-weight:900}
 .msg.ai .msg-avatar{background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060a;box-shadow:0 6px 18px rgba(124,92,255,.35)}
 .msg.user .msg-avatar{background:rgba(255,255,255,.06);border:1px solid var(--border);color:#c8d0e6}
 .msg-body{min-width:0;flex:1}
-.msg-head{font-size:10.5px;color:var(--muted);margin-bottom:5px;font-weight:600;letter-spacing:.5px}
+.msg-head{font-size:10.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
 .msg-head .agent-tag{color:var(--primary-2)}
-.msg-bubble{
-  padding:12px 15px;border-radius:14px;font-size:13.5px;line-height:1.9;
-  background:var(--surface);border:1px solid var(--border);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  white-space:pre-wrap;word-wrap:break-word;
-}
-.msg.user .msg-bubble{
-  background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.15));
-  border-color:rgba(124,92,255,.4);
-}
+.msg-bubble{padding:12px 15px;border-radius:14px;font-size:13.5px;line-height:1.9;
+  background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(10px);
+  white-space:pre-wrap;word-wrap:break-word}
+.msg.user .msg-bubble{background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.15));
+  border-color:rgba(124,92,255,.4)}
 .typing{display:inline-flex;gap:4px;padding:4px 0}
 .typing span{width:6px;height:6px;border-radius:50%;background:var(--primary-2);animation:bounce 1.4s infinite}
 .typing span:nth-child(2){animation-delay:.2s}
 .typing span:nth-child(3){animation-delay:.4s}
 @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 
-/* ====== Composer ====== */
-.composer-wrap{padding:14px 26px 22px;background:linear-gradient(0deg,rgba(5,6,10,.8),transparent)}
-.composer{
-  display:flex;align-items:flex-end;gap:10px;padding:8px 8px 8px 14px;
+/* Composer */
+.composer-wrap{padding:14px 26px 22px}
+.composer{display:flex;align-items:flex-end;gap:10px;padding:8px 8px 8px 14px;
   background:linear-gradient(180deg,rgba(28,30,48,.85),rgba(16,18,30,.9));
   border:1px solid var(--border-strong);border-radius:16px;
-  box-shadow:0 12px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
-  transition:.2s;
-}
-.composer:focus-within{border-color:rgba(124,92,255,.6);box-shadow:0 12px 40px rgba(0,0,0,.5), 0 0 0 3px rgba(124,92,255,.12), inset 0 1px 0 rgba(255,255,255,.07)}
-.composer textarea{
-  flex:1;resize:none;background:transparent;border:none;outline:none;
-  padding:10px 6px;font-size:13.5px;line-height:1.6;max-height:140px;min-height:24px;color:#fff;
-}
+  box-shadow:0 12px 40px rgba(0,0,0,.5);transition:.2s}
+.composer:focus-within{border-color:rgba(124,92,255,.6);box-shadow:0 0 0 3px rgba(124,92,255,.12),0 12px 40px rgba(0,0,0,.5)}
+.composer textarea{flex:1;resize:none;background:transparent;border:none;padding:10px 6px;
+  font-size:13.5px;line-height:1.6;max-height:140px;min-height:24px;color:#fff}
 .composer textarea::placeholder{color:var(--muted)}
-.send-btn{
-  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+.send-btn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
   background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-size:17px;
-  box-shadow:0 4px 0 #3a2696, 0 8px 20px rgba(124,92,255,.4), inset 0 1px 0 rgba(255,255,255,.3);
-  transition:.12s;flex-shrink:0;
-}
-.send-btn:hover{transform:translateY(-1px)}
-.send-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2696, 0 4px 10px rgba(124,92,255,.35), inset 0 1px 0 rgba(255,255,255,.2)}
-.composer-hint{text-align:center;font-size:10.5px;color:var(--muted);margin-top:8px;letter-spacing:.3px}
+  box-shadow:0 4px 0 #3a2696,0 8px 20px rgba(124,92,255,.4);transition:.12s;flex-shrink:0}
+.send-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2696}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}
+.composer-hint{text-align:center;font-size:10.5px;color:var(--muted);margin-top:8px}
 
-/* ====== Modal ====== */
-.modal-overlay{
-  position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
-  background:rgba(3,4,8,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  animation:fadeIn .25s ease;
-}
-.modal{
-  width:min(560px,100%);max-height:90vh;overflow-y:auto;
+/* Modal */
+.modal-overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+  background:rgba(3,4,8,.72);backdrop-filter:blur(8px)}
+.modal{width:min(560px,100%);max-height:90vh;overflow-y:auto;
   background:linear-gradient(160deg,rgba(28,30,48,.95),rgba(14,16,28,.92));
-  border:1px solid var(--border-strong);border-radius:20px;
-  box-shadow:var(--shadow);padding:26px;position:relative;
-}
-.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  border:1px solid var(--border-strong);border-radius:20px;box-shadow:var(--shadow);padding:24px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .modal-title{font-size:16px;font-weight:800}
-.modal-close{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:grid;place-items:center;font-size:16px;color:var(--muted);transition:.15s}
+.modal-close{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.05);
+  border:1px solid var(--border);display:grid;place-items:center;font-size:16px;color:var(--muted);transition:.15s}
 .modal-close:hover{background:rgba(255,77,109,.15);color:#ff8fa3;border-color:rgba(255,77,109,.3)}
-.mem-item{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:11px 13px;border-radius:11px;background:rgba(255,255,255,.03);
-  border:1px solid var(--border);margin-bottom:8px;font-size:12.5px;
-}
+.mem-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;
+  border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--border);
+  margin-bottom:8px;font-size:12.5px}
 .mem-item .mem-k{color:var(--primary-2);font-weight:700;min-width:70px}
 .mem-item .mem-v{flex:1;color:#c8d0e6;word-break:break-word}
-.mem-del{width:26px;height:26px;border-radius:7px;background:rgba(255,77,109,.12);color:#ff8fa3;border:1px solid rgba(255,77,109,.25);font-size:13px;display:grid;place-items:center;transition:.15s;flex-shrink:0}
+.mem-del{width:26px;height:26px;border-radius:7px;background:rgba(255,77,109,.12);color:#ff8fa3;
+  border:1px solid rgba(255,77,109,.25);font-size:13px;display:grid;place-items:center;flex-shrink:0}
 .mem-del:hover{background:rgba(255,77,109,.25)}
 .empty-state{text-align:center;padding:30px 10px;color:var(--muted);font-size:12.5px;line-height:1.9}
 
-/* ====== Admin panel ====== */
-.admin-panel{
-  position:fixed;inset:0;z-index:60;
-  background:linear-gradient(160deg,rgba(10,12,22,.98),rgba(5,6,12,.99));
-  display:flex;flex-direction:column;
-  animation:fadeIn .3s ease;
-}
-.admin-header{
-  padding:16px 26px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  background:rgba(10,12,20,.6);
-}
-.admin-header h2{font-size:16px;font-weight:900;letter-spacing:.3px}
+/* Admin */
+.admin-panel{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,rgba(10,12,22,.98),rgba(5,6,12,.99));
+  display:flex;flex-direction:column}
+.admin-header{padding:16px 26px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;background:rgba(10,12,20,.6)}
+.admin-header h2{font-size:16px;font-weight:900}
 .admin-header h2 span{color:var(--danger)}
-.admin-tabs{display:flex;gap:6px;padding:14px 26px;border-bottom:1px solid var(--border);overflow-x:auto}
-.admin-tab{padding:9px 16px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid transparent;transition:.18s;white-space:nowrap}
+.admin-tabs{display:flex;gap:6px;padding:12px 26px;border-bottom:1px solid var(--border);overflow-x:auto}
+.admin-tab{padding:9px 14px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--muted);
+  border:1px solid transparent;transition:.15s;white-space:nowrap}
 .admin-tab:hover{background:rgba(255,255,255,.04);color:#fff}
 .admin-tab.active{background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.4);color:#c0b0ff}
 .admin-body{flex:1;overflow-y:auto;padding:22px 26px}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
-.stat-card{
-  padding:18px;border-radius:14px;
-  background:linear-gradient(160deg,rgba(124,92,255,.1),rgba(34,211,238,.05));
-  border:1px solid var(--border-strong);
-}
-.stat-card .lbl{font-size:11px;color:var(--muted);letter-spacing:.5px}
-.stat-card .val{font-size:26px;font-weight:900;margin-top:6px;background:linear-gradient(90deg,#fff,#a08bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.stat-card{padding:16px;border-radius:14px;background:linear-gradient(160deg,rgba(124,92,255,.1),rgba(34,211,238,.05));
+  border:1px solid var(--border-strong)}
+.stat-card .lbl{font-size:11px;color:var(--muted)}
+.stat-card .val{font-size:24px;font-weight:900;margin-top:6px;
+  background:linear-gradient(90deg,#fff,#a08bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .data-table{width:100%;border-collapse:collapse;font-size:12.5px}
-.data-table th{text-align:right;padding:10px 12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);font-size:11px;letter-spacing:.5px}
-.data-table td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.data-table th{text-align:right;padding:9px 11px;color:var(--muted);font-weight:600;
+  border-bottom:1px solid var(--border);font-size:11px}
+.data-table td{padding:10px 11px;border-bottom:1px solid rgba(255,255,255,.04)}
 .data-table tr:hover td{background:rgba(255,255,255,.02)}
 .tag-ok{color:var(--ok);font-weight:600}
 .tag-del{color:var(--danger);cursor:pointer;font-weight:600}
 .tag-del:hover{text-decoration:underline}
-.admin-note{
-  padding:12px 14px;border-radius:11px;background:rgba(255,77,109,.08);
-  border:1px solid rgba(255,77,109,.25);color:#ff9daf;font-size:12px;
-  line-height:1.8;margin-bottom:16px;
-}
-.admin-btn{padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--border);font-size:12.5px;font-weight:600;color:#fff;transition:.15s}
+.tag-edit{color:var(--accent);cursor:pointer;font-weight:600;margin-left:8px}
+.tag-edit:hover{text-decoration:underline}
+.admin-note{padding:12px 14px;border-radius:11px;background:rgba(255,77,109,.08);
+  border:1px solid rgba(255,77,109,.25);color:#ff9daf;font-size:12px;line-height:1.8;margin-bottom:16px}
+.admin-btn{padding:9px 15px;border-radius:10px;background:rgba(255,255,255,.06);
+  border:1px solid var(--border);font-size:12.5px;font-weight:600;color:#fff;transition:.15s}
 .admin-btn:hover{background:rgba(255,255,255,.1)}
 .admin-btn.danger{background:rgba(255,77,109,.15);border-color:rgba(255,77,109,.35);color:#ff8fa3}
-.admin-btn.danger:hover{background:rgba(255,77,109,.25)}
+.admin-btn.primary{background:linear-gradient(180deg,#8a6dff,#5f3ddb);border:none}
+.row-flex{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.admin-input{padding:9px 12px;border-radius:9px;background:rgba(10,12,22,.6);
+  border:1px solid var(--border);color:#fff;font-size:12.5px;min-width:120px}
+.admin-input:focus{border-color:var(--primary-2)}
 
-/* ====== Toast ====== */
+/* Toast */
 .toast-wrap{position:fixed;top:20px;left:20px;z-index:100;display:flex;flex-direction:column;gap:8px}
-.toast{
-  padding:12px 18px;border-radius:11px;font-size:12.5px;font-weight:600;
-  background:rgba(28,30,48,.95);border:1px solid var(--border-strong);
-  box-shadow:var(--shadow);animation:toastIn .3s ease;
-  backdrop-filter:blur(10px);
-}
+.toast{padding:12px 18px;border-radius:11px;font-size:12.5px;font-weight:600;
+  background:rgba(28,30,48,.95);border:1px solid var(--border-strong);box-shadow:var(--shadow);animation:toastIn .3s ease}
 .toast.ok{border-color:rgba(61,220,151,.4);color:#7eecb8}
 .toast.err{border-color:rgba(255,77,109,.4);color:#ff8fa3}
 @keyframes toastIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
 
-/* ====== Responsive ====== */
+/* Mobile */
+.mobile-toggle{display:none;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.05);
+  border:1px solid var(--border);place-items:center;font-size:16px}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25}
 @media (max-width:820px){
   .app-shell{grid-template-columns:1fr}
-  .sidebar{
-    position:fixed;inset:0 auto 0 0;width:280px;z-index:30;
-    transform:translateX(-100%);transition:transform .3s ease;
-  }
+  .sidebar{position:fixed;inset:0 auto 0 0;width:280px;z-index:30;transform:translateX(-100%);transition:transform .3s}
   .sidebar.open{transform:translateX(0)}
-  .mobile-toggle{
-    display:grid!important;
-  }
-  .topbar{padding:12px 16px}
-  .chat{padding:16px}
-  .composer-wrap{padding:10px 16px 16px}
+  .mobile-toggle{display:grid}
+  .topbar,.chat,.composer-wrap{padding-right:16px;padding-left:16px}
 }
-.mobile-toggle{
-  display:none;width:36px;height:36px;border-radius:10px;
-  background:rgba(255,255,255,.05);border:1px solid var(--border);
-  place-items:center;font-size:16px;
-}
-.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25;backdrop-filter:blur(2px)}
 </style>
-</head>
-<body>
-
+</head><body>
 <canvas id="bg"></canvas>
 <div class="toast-wrap" id="toastWrap"></div>
 
-<!-- ================= AUTH SCREEN ================= -->
+<!-- Auth -->
 <div class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="auth-logo">
       <div class="auth-mark">N</div>
-      <div class="auth-title"><span>NEXORA NOVA</span></div>
+      <div class="auth-title">NEXORA</div>
     </div>
     <div class="auth-tagline">THE NEXT GENERATION OF INTELLIGENCE</div>
-
     <div class="auth-tabs">
       <button class="auth-tab active" data-tab="login">ورود</button>
       <button class="auth-tab" data-tab="register">ثبت‌نام</button>
     </div>
-
     <form id="loginForm" autocomplete="off">
-      <div class="auth-field">
-        <label>نام کاربری</label>
-        <input type="text" id="loginUser" placeholder="username" required>
-      </div>
-      <div class="auth-field">
-        <label>رمز عبور</label>
-        <input type="password" id="loginPass" placeholder="••••••••" required>
-      </div>
-      <button type="submit" class="btn-3d">ورود به NEXORA NOVA</button>
+      <div class="auth-field"><label>نام کاربری</label><input type="text" id="loginUser" required></div>
+      <div class="auth-field"><label>رمز عبور</label><input type="password" id="loginPass" required></div>
+      <button type="submit" class="btn-3d">ورود به NEXORA</button>
     </form>
-
     <form id="registerForm" class="hidden" autocomplete="off">
-      <div class="auth-field">
-        <label>نام نمایشی</label>
-        <input type="text" id="regName" placeholder="نام شما" required>
-      </div>
-      <div class="auth-field">
-        <label>نام کاربری</label>
-        <input type="text" id="regUser" placeholder="username" required>
-      </div>
-      <div class="auth-field">
-        <label>رمز عبور</label>
-        <input type="password" id="regPass" placeholder="حداقل ۴ کاراکتر" required>
-      </div>
+      <div class="auth-field"><label>نام نمایشی</label><input type="text" id="regName" required></div>
+      <div class="auth-field"><label>نام کاربری</label><input type="text" id="regUser" required></div>
+      <div class="auth-field"><label>رمز عبور (حداقل ۴ کاراکتر)</label><input type="password" id="regPass" required></div>
       <button type="submit" class="btn-3d">ساخت حساب</button>
     </form>
-
     <div class="auth-msg" id="authMsg"></div>
-
-    <div class="auth-note">
-      <strong>توجه امنیتی:</strong> این یک سیستم نمایشی است و اطلاعات فقط در LocalStorage همین مرورگر ذخیره می‌شود.
-      هیچ داده‌ای به سروری ارسال نمی‌شود و با پاک‌کردن داده‌های مرورگر از بین می‌رود.
-    </div>
+    <div class="auth-note"><strong>توجه:</strong> اطلاعات حساب و گفتگو فقط در همین مرورگر ذخیره می‌شود و به هیچ سروری ارسال نمی‌گردد. با پاک‌کردن داده‌های مرورگر، همه اطلاعات از بین می‌رود.</div>
   </div>
 </div>
 
-<!-- ================= MAIN APP ================= -->
+<!-- App -->
 <div class="app-shell hidden" id="mainApp">
-  <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
-    <div class="brand" id="brandLogo" title="NEXORA NOVA">
+    <div class="brand" id="brandLogo">
       <div class="brand-mark">N</div>
-      <div>
-        <h1>NEXORA NOVA</h1>
-        <small>NEXT GEN INTELLIGENCE</small>
-      </div>
+      <div><h1>NEXORA</h1><small>NEXT GEN INTELLIGENCE</small></div>
     </div>
-
     <div class="user-card">
       <div class="user-avatar" id="userAvatar">U</div>
       <div class="user-meta">
         <div class="user-name" id="userName">کاربر</div>
-        <div class="user-status">متصل</div>
+        <div class="user-status" id="userStatus">متصل</div>
       </div>
     </div>
-
     <div class="nav-section">
-      <div class="nav-title">عامل‌های تخصصی</div>
+      <div class="nav-title">دستیارهای تخصصی</div>
       <div id="agentsList"></div>
     </div>
-
     <div class="sidebar-actions">
-      <button class="side-btn" id="openMemory">◫ &nbsp; حافظه من</button>
-      <button class="side-btn" id="openSettings">⚙ &nbsp; تنظیمات</button>
-      <button class="side-btn danger" id="logoutBtn">⏻ &nbsp; خروج از حساب</button>
+      <button class="side-btn" id="openMemory">◫ حافظه من</button>
+      <button class="side-btn" id="openPlans">◆ خرید اشتراک</button>
+      <button class="side-btn" id="openSettings">⚙ تنظیمات</button>
+      <button class="side-btn danger" id="logoutBtn">⏻ خروج</button>
     </div>
   </aside>
-
-  <!-- Main -->
   <main class="main">
     <div class="topbar">
       <div class="topbar-left">
         <button class="mobile-toggle" id="mobileToggle">☰</button>
         <div>
-          <div class="topbar-title" id="topTitle">NOVA CORE</div>
-          <div class="topbar-sub">هماهنگ‌کننده اصلی — آماده پاسخ‌گویی</div>
+          <div class="topbar-title" id="topTitle">NEXORA</div>
+          <div class="topbar-sub" id="topSub">آماده پاسخ‌گویی</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
-        <span class="pill active" id="modePill">ALGORITHMIC</span>
-        <span class="pill">v1.0</span>
+        <span class="pill active" id="planPill">رایگان</span>
       </div>
     </div>
-
     <div class="chat" id="chat"></div>
-
     <div class="composer-wrap">
       <div class="composer">
-        <textarea id="input" placeholder="پیام خود را بنویسید... (محاسبه، تحلیل، برنامه‌ریزی، کدنویسی، ایده، آموزش)" rows="1"></textarea>
+        <textarea id="input" placeholder="پیام خود را بنویسید..." rows="1"></textarea>
         <button class="send-btn" id="sendBtn">▲</button>
       </div>
-      <div class="composer-hint">NEXORA NOVA · موتور الگوریتمی · اطلاعات فقط در مرورگر شما ذخیره می‌شود</div>
+      <div class="composer-hint">NEXORA · اطلاعات در مرورگر شما ذخیره می‌شود</div>
     </div>
   </main>
 </div>
 
-<!-- ================= MODALS ================= -->
-<div class="modal-overlay hidden" id="modalOverlay">
-  <div class="modal" id="modalContent"></div>
-</div>
-
-<!-- ================= ADMIN PANEL ================= -->
+<div class="modal-overlay hidden" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
 <div class="admin-panel hidden" id="adminPanel">
   <div class="admin-header">
-    <h2>NEXORA NOVA · <span>ADMIN CONTROL</span></h2>
+    <h2>NEXORA · <span>ADMIN</span></h2>
     <button class="modal-close" id="adminClose">✕</button>
   </div>
   <div class="admin-tabs" id="adminTabs">
     <button class="admin-tab active" data-tab="dash">داشبورد</button>
     <button class="admin-tab" data-tab="users">کاربران</button>
-    <button class="admin-tab" data-tab="memory">حافظه‌ها</button>
-    <button class="admin-tab" data-tab="logs">لاگ‌ها</button>
+    <button class="admin-tab" data-tab="staff">کارمندان</button>
+    <button class="admin-tab" data-tab="plans">اشتراک‌ها</button>
+    <button class="admin-tab" data-tab="purchases">خریدها</button>
+    <button class="admin-tab" data-tab="receipts">رسیدها</button>
+    <button class="admin-tab" data-tab="kb">پایگاه دانش</button>
+    <button class="admin-tab" data-tab="logs">گزارش‌ها</button>
     <button class="admin-tab" data-tab="settings">تنظیمات</button>
   </div>
-  <div class="admin-body" id="adminBody"></div>
-</div>
-
-<script>
-/* =========================================================
-   NEXORA NOVA — Core Engine
-   ========================================================= */
-
-/* ---------- Utilities ---------- */
+  <div class="ad<script>
+/* ============ Utilities ============ */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const faDigits = '۰۱۲۳۴۵۶۷۸۹';
-const enDigits = '0123456789';
-const toEnDigits = s => String(s).replace(/[۰-۹]/g, d => enDigits[faDigits.indexOf(d)]);
-const toFaDigits = s => String(s).replace(/[0-9]/g, d => faDigits[enDigits.indexOf(d)]);
-const uid = () => Math.random().toString(36).slice(2, 10);
-const hashPass = p => { let h = 5381; for (let i = 0; i < p.length; i++) h = ((h << 5) + h) ^ p.charCodeAt(i); return 'h' + (h >>> 0).toString(36); };
+const faD='۰۱۲۳۴۵۶۷۸۹', enD='0123456789';
+const toEn = s => String(s).replace(/[۰-۹]/g,d=>enD[faD.indexOf(d)]);
+const toFa = s => String(s).replace(/[0-9]/g,d=>faD[enD.indexOf(d)]);
+const uid = () => Math.random().toString(36).slice(2,10);
+const hash = p => { let h=5381; for(let i=0;i<p.length;i++) h=((h<<5)+h)^p.charCodeAt(i); return 'h'+(h>>>0).toString(36); };
 const nowFa = () => new Date().toLocaleString('fa-IR');
+const escapeHtml = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function toast(msg, type = 'ok') {
-  const el = document.createElement('div');
-  el.className = 'toast ' + type;
-  el.textContent = msg;
+function toast(msg,type='ok'){
+  const el=document.createElement('div');
+  el.className='toast '+type; el.textContent=msg;
   $('#toastWrap').appendChild(el);
-  setTimeout(() => { el.style.opacity = '0'; el.style.transition = '.3s'; setTimeout(() => el.remove(), 300); }, 2600);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},2600);
 }
 
-/* ---------- Storage layer ---------- */
-const store = {
-  get(k, d = null) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('خطا در ذخیره‌سازی', 'err'); } },
-  del(k) { localStorage.removeItem(k); },
-  keys() { return Object.keys(localStorage); }
+/* ============ Storage ============ */
+const DB = {
+  get(k,d=null){try{const v=localStorage.getItem('nx_'+k);return v?JSON.parse(v):d}catch{return d}},
+  set(k,v){try{localStorage.setItem('nx_'+k,JSON.stringify(v))}catch(e){toast('خطا در ذخیره','err')}},
+  del(k){localStorage.removeItem('nx_'+k)}
 };
 
-const KEYS = {
-  USERS: 'nn_users',
-  SESSION: 'nn_session',
-  LOGS: 'nn_admin_logs',
-  ADMIN_PASS: 'nn_admin_pass',
-  ADMIN_SESSION: 'nn_admin_session'
+const getUsers = () => DB.get('users', {});
+const setUsers = u => DB.set('users', u);
+const getSession = () => DB.get('session', null);
+const setSession = u => DB.set('session', u);
+const clearSession = () => DB.del('session');
+
+const uk = base => 'nx_' + base + '_' + (getSession() || 'guest');
+const getMemory = () => DB.get('memory_'+getSession(), []);
+const setMemory = m => DB.set('memory_'+getSession(), m);
+const getHistory = () => DB.get('history_'+getSession(), []);
+const setHistory = h => DB.set('history_'+getSession(), h);
+
+const DEFAULT_FEATURES = {
+  chat:true, registration:true, memory:true, multi_agent:true,
+  math:true, analysis:true, planning:true, code:true, study:true, ideation:true
 };
+const getFeatures = () => ({ ...DEFAULT_FEATURES, ...DB.get('features', {}) });
+const setFeatures = f => DB.set('features', f);
 
-const getUsers = () => store.get(KEYS.USERS, {});
-const setUsers = u => store.set(KEYS.USERS, u);
-const currentUser = () => store.get(KEYS.SESSION, null);
-const setSession = u => store.set(KEYS.SESSION, u);
-const clearSession = () => store.del(KEYS.SESSION);
+const DEFAULT_PLANS = [
+  { id:'free',  name:'رایگان',  price:0,      days:365, active:true, features:['chat'] },
+  { id:'pro',   name:'حرفه‌ای', price:99000,  days:30,  active:true, features:['chat','multi_agent','memory','math','analysis'] },
+  { id:'elite', name:'ویژه',    price:299000, days:90,  active:true, features:['chat','multi_agent','memory','math','analysis','planning','code','study','ideation'] }
+];
+const getPlans = () => DB.get('plans', DEFAULT_PLANS);
+const setPlans = p => DB.set('plans', p);
 
-const ukey = (base) => `nn_${base}_${currentUser() || 'guest'}`;
-const getMemory = () => store.get(ukey('memory'), []);
-const setMemory = m => store.set(ukey('memory'), m);
-const getHistory = () => store.get(ukey('history'), []);
-const setHistory = h => store.set(ukey('history'), h);
-const getSettings = () => store.get(ukey('settings'), { style: 'normal', sound: false, welcome: true });
-const setSettings = s => store.set(ukey('settings'), s);
+const getStaff = () => DB.get('staff', []);
+const setStaff = s => DB.set('staff', s);
 
-function logAdmin(action, extra = '') {
-  const logs = store.get(KEYS.LOGS, []);
-  logs.unshift({ time: nowFa(), action, extra, ts: Date.now() });
-  store.set(KEYS.LOGS, logs.slice(0, 300));
+const getPurchases = () => DB.get('purchases', []);
+const setPurchases = p => DB.set('purchases', p);
+
+const getReceipts = () => DB.get('receipts', []);
+const setReceipts = r => DB.set('receipts', r);
+
+const getCard = () => DB.get('card', '6037-9977-0000-0000');
+const setCard = c => DB.set('card', c);
+
+const getCustomKB = () => DB.get('kb_custom', []);
+const setCustomKB = k => DB.set('kb_custom', k);
+
+const getLogs = () => DB.get('logs', []);
+function log(action, extra=''){
+  const logs = getLogs();
+  logs.unshift({ time:nowFa(), action, extra, ts:Date.now() });
+  DB.set('logs', logs.slice(0,500));
 }
 
-/* =========================================================
-   ENGINE — Agents, Knowledge, Intent, Reasoning
-   ========================================================= */
+const ADMIN_PASS_KEY = 'admin_pass';
+const getAdminPass = () => DB.get(ADMIN_PASS_KEY, '1528313211528');
+const setAdminPass = p => DB.set(ADMIN_PASS_KEY, p);
 
+/* ============ Agents ============ */
 const AGENTS = {
-  CORE:    { name: 'NOVA CORE',    role: 'هماهنگ‌کننده اصلی',      icon: '◈', desc: 'مسیردهی و پاسخ‌گویی کلی' },
-  ANALYST: { name: 'NOVA ANALYST', role: 'تحلیل اطلاعات',          icon: '◔', desc: 'تحلیل متن، آمار و محاسبات' },
-  PLANNER: { name: 'NOVA PLANNER', role: 'برنامه‌ریزی و حل مسئله',  icon: '▤', desc: 'تقسیم وظایف و زمان‌بندی' },
-  CODER:   { name: 'NOVA CODER',   role: 'راهنمای برنامه‌نویسی',    icon: '◧', desc: 'راهنما و نمونه‌کد' },
-  CREATOR: { name: 'NOVA CREATOR', role: 'ایده‌پردازی و محتوا',     icon: '✦', desc: 'ایده، نوشتار و خلاقیت' },
-  STUDY:   { name: 'NOVA STUDY',   role: 'آموزش و کمک درسی',       icon: '◉', desc: 'توضیح مفاهیم و آموزش' },
-  MEMORY:  { name: 'NOVA MEMORY',  role: 'مدیریت حافظه',           icon: '◫', desc: 'ذخیره و بازیابی اطلاعات' },
-  GUARD:   { name: 'NOVA GUARD',   role: 'کنترل و امنیت ورودی',    icon: '◇', desc: 'اعتبارسنجی و فیلتر' }
+  CORE:    { name:'NEXORA',        role:'دستیار عمومی',        icon:'◈' },
+  ANALYST: { name:'تحلیل‌گر',       role:'تحلیل و محاسبه',       icon:'◔' },
+  PLANNER: { name:'برنامه‌ریز',      role:'زمان‌بندی و هدف',       icon:'▤' },
+  CODER:   { name:'کدنویس',         role:'راهنمای برنامه‌نویسی',   icon:'◧' },
+  CREATOR: { name:'خلاق',           role:'ایده و محتوا',          icon:'✦' },
+  STUDY:   { name:'آموزشیار',       role:'آموزش و توضیح',         icon:'◉' },
+  MEMORY:  { name:'حافظه‌یار',      role:'مدیریت یادداشت‌ها',      icon:'◫' },
+  GUARD:   { name:'نگهبان',         role:'کنترل ورودی',           icon:'◇' }
 };
 
-/* --- Knowledge Base --- */
+/* ============ KB — Knowledge Base ============ */
 const KB = [
-  { id: 'greet', kw: ['سلام','درود','هی','hi','hello','salam','سلام علیکم','صبح بخیر','عصر بخیر','شب بخیر','خسته نباشی'],
-    answers: [
-      'سلام! من NEXORA NOVA هستم، نسل جدید هوشمندی الگوریتمی. چه کاری برایتان انجام دهم؟',
-      'درود بر شما. NEXORA NOVA در خدمت شماست. موضوع مورد نظرتان را بفرمایید.',
-      'سلام! آماده‌ام. می‌توانم محاسبه کنم، تحلیل کنم، برنامه‌ریزی کنم یا ایده بدهم.'
+  { id:'greet', kw:['سلام','درود','هی','hi','hello','سلم','سلام علیکم','صبح بخیر','عصر بخیر','شب بخیر','خسته نباشی','خوش اومدی'],
+    answers:[
+      'سلام! چه کمکی می‌توانم بکنم؟',
+      'درود بر شما. در خدمتم — موضوع را بفرمایید.',
+      'سلام! آماده‌ام. سؤال، محاسبه، برنامه‌ریزی یا ایده؟'
     ]},
-  { id: 'howareyou', kw: ['چطوری','حالت چطوره','خوبی','چطور هستی','how are you'],
-    answers: ['خوبم، ممنون. آماده‌ام به شما کمک کنم. چه موضوعی در ذهن دارید؟'] },
-  { id: 'thanks', kw: ['ممنون','مرسی','تشکر','سپاس','thank'],
-    answers: ['خواهش می‌کنم! اگر کار دیگری هست در خدمتم.', 'خوشحالم که کمک کردم.'] },
-  { id: 'bye', kw: ['خداحافظ','خدافظ','بای','bye','خداحافظی','فعلا'],
-    answers: ['خداحافظ! هر زمان خواستید برگردید، NEXORA NOVA در خدمت شماست.'] },
-  { id: 'identity', kw: ['کی هستی','اسمت چیه','تو چی هستی','چه کسی هستی','who are you','معرفی کن'],
-    answers: [
-      'من NEXORA NOVA هستم — یک پلتفرم هوشمند الگوریتمی که به‌صورت کامل با HTML، CSS و JavaScript ساخته شده. من یک مدل زبانی یا هوش مصنوعی ابری نیستم؛ من از الگوریتم‌های پردازش متن، تطبیق الگو و پایگاه دانش داخلی استفاده می‌کنم.'
-    ]},
-  { id: 'capabilities', kw: ['چیکار می‌تونی','چه کارایی','قابلیت','توانایی','کارهایت','help','راهنما'],
-    answers: [
-      'قابلیت‌های من:\n• محاسبات ریاضی\n• تحلیل و آمار متن\n• خلاصه‌سازی\n• برنامه‌ریزی وظایف\n• ایده‌پردازی و نوشتار\n• راهنمایی برنامه‌نویسی\n• آموزش مفاهیم\n• ذخیره اطلاعات در حافظه\n\nمثال‌ها: «۱۲۳ ضربدر ۴۵»، «این متن را خلاصه کن: ...»، «یک برنامه برای امروز بساز: ...»، «یک ایده برای ... بده»'
-    ]},
-  { id: 'math_help', kw: ['ماشین حساب','محاسبه','حساب کن'],
-    answers: ['عبارت ریاضی خود را بنویسید، مثلاً: «۲۳ × ۴۵» یا «۱۲۳+۴۵۶÷۲».'] },
-  { id: 'code_help', kw: ['کد','برنامه نویسی','کدنویسی','جاوااسکریپت','پایتون','html','css','function','تابع'],
-    answers: [
-      'NOVA CODER در خدمت شماست. برای راهنمایی دقیق‌تر، بگویید:\n• زبان (JavaScript، Python، HTML، CSS...)\n• هدف (مثلاً «یک تابع برای جمع اعداد»)\n• سطح (مبتدی/پیشرفته)'
-    ]},
-  { id: 'plan_help', kw: ['برنامه بریز','برنامه ریزی','پلن','زمان بندی','todo','لیست کار'],
-    answers: ['برای برنامه‌ریزی، هدف و زمان در اختیار را بگویید. مثال: «یک برنامه ۳ روزه برای یادگیری جاوااسکریپت بساز».'] },
-  { id: 'idea_help', kw: ['ایده','پیشنهاد بده','خلاقیت','نوشتن','محتوا'],
-    answers: ['موضوع و مخاطب را بگویید تا ایده و محتوا تولید کنم. مثال: «۳ ایده برای اسم برند پوشاک» یا «یک متن تبلیغاتی برای اپلیکیشن آموزشی بنویس».'] },
-  { id: 'study_help', kw: ['آموزش','یاد بده','توضیح بده','درس','مطالعه'],
-    answers: ['موضوع درسی یا علمی مورد نظر را بگویید تا به زبان ساده توضیح دهم.'] },
-  { id: 'memory_help', kw: ['حافظه','یادت باشه','به خاطر بسپار','ذخیره کن','فراموش نکن'],
-    answers: [
-      'برای ذخیره در حافظه از الگوی «یادت باشه که [چیزی]» استفاده کنید.\nبرای مشاهده، بنویسید: «حافظه‌ام را نشان بده».'
-    ]},
-  { id: 'summarize_help', kw: ['خلاصه','خلاصه کن','summary'],
-    answers: ['متن خود را بعد از عبارت «خلاصه کن» بنویسید.'] },
-  { id: 'who_made', kw: ['چه کسی ساخت','سازنده','خالق','کی ساخته'],
-    answers: ['NEXORA NOVA یک پلتفرم نمایشی است که به‌صورت اختصاصی با HTML، CSS و JavaScript خالص ساخته شده — بدون بک‌اند و بدون اتصال به هوش مصنوعی ابری.'] },
-  { id: 'security', kw: ['امنیت','امن است','داده','privacy','محرمانه'],
-    answers: ['اطلاعات شما فقط در LocalStorage همین مرورگر ذخیره می‌شود. هیچ داده‌ای به سرور ارسال نمی‌شود. با پاک‌کردن داده‌های مرورگر، همه اطلاعات از بین می‌رود.'] },
-  { id: 'multi_agent', kw: ['عامل','agent','چندعاملی','عامل‌ها'],
-    answers: [
-      'NEXORA NOVA شامل ۸ عامل تخصصی است:\n• CORE (هماهنگ‌کننده)\n• ANALYST (تحلیل)\n• PLANNER (برنامه‌ریزی)\n• CODER (کدنویسی)\n• CREATOR (خلاقیت)\n• STUDY (آموزش)\n• MEMORY (حافظه)\n• GUARD (امنیت ورودی)\n\nاین عامل‌ها الگوریتم‌های مشخص و مستقل دارند و نتایج یکدیگر را بازبینی می‌کنند — نه مدل‌های مستقل هوش مصنوعی.'
-    ]}
+  { id:'howru', kw:['چطوری','حالت چطوره','خوبی','چطور هستی','how are you'],
+    answers:['خوبم ممنون، آماده‌ام کمک کنم. چه کاری دارید؟'] },
+  { id:'thanks', kw:['ممنون','مرسی','تشکر','سپاس','thank'],
+    answers:['خواهش می‌کنم! اگر کار دیگری هست در خدمتم.','خوشحالم که کمک کردم.'] },
+  { id:'bye', kw:['خداحافظ','خدافظ','بای','bye','فعلا','خداحافظی'],
+    answers:['خداحافظ! هر وقت خواستید برگردید.'] },
+  { id:'identity', kw:['کی هستی','اسمت چیه','تو چی هستی','معرفی کن','who are you'],
+    answers:['من NEXORA هستم — دستیار هوشمند شما برای پاسخ‌گویی، تحلیل، برنامه‌ریزی، ایده‌پردازی و یادگیری. چطور می‌توانم کمکتان کنم؟'] },
+  { id:'caps', kw:['چیکار','توانایی','قابلیت','کارهایت','چه کاری می‌تونی','help','راهنما'],
+    answers:['می‌توانم در این موارد کمک کنم:\n• محاسبات ریاضی (مثال: «۲۳×۴۵»)\n• تحلیل و خلاصه‌سازی متن\n• برنامه‌ریزی اهداف\n• ایده‌پردازی و نوشتن محتوا\n• راهنمایی برنامه‌نویسی\n• توضیح مفاهیم درسی\n• ذخیره یادداشت در حافظه\n\nکدام‌یک را می‌خواهید؟'] },
+  { id:'time', kw:['ساعت چند','چه ساعتی','تاریخ امروز','امروز چندم'],
+    answers:null },
+  { id:'weather', kw:['هوا','آب و هوا','weather'],
+    answers:['به اینترنت دسترسی ندارم و نمی‌توانم وضعیت آب‌وهوا را بررسی کنم. می‌توانم در موضوعات دیگر کمک کنم.'] },
+  { id:'news', kw:['خبر','اخبار','news'],
+    answers:['به اخبار زنده دسترسی ندارم. اگر موضوعی خاص مدنظر دارید، می‌توانم راهنمایی عمومی بدهم.'] },
+  { id:'who_made', kw:['سازنده','چه کسی ساخت','کی ساخته'],
+    answers:['NEXORA یک پلتفرم دستیار هوشمند است که برای گفتگو، تحلیل، برنامه‌ریزی و یادگیری طراحی شده.'] },
+  { id:'security', kw:['امنیت','امن است','داده','privacy','محرمانه','ذخیره می‌شود'],
+    answers:['همه اطلاعات شما فقط در همین مرورگر ذخیره می‌شود. هیچ داده‌ای به سرور ارسال نمی‌شود و با پاک‌کردن داده‌های مرورگر از بین می‌رود.'] },
+  { id:'memory_help', kw:['حافظه','یادت باشه','به خاطر بسپار','ذخیره کن','فراموش نکن'],
+    answers:['برای ذخیره در حافظه بنویسید: «یادت باشه که ...»\nبرای مشاهده: «حافظه‌ام را نشان بده»'] },
+  { id:'math_help', kw:['ماشین حساب','محاسبه','حساب کن','ضرب','جمع'],
+    answers:['عبارت ریاضی خود را بنویسید. مثال: «۲۳×۴۵» یا «(12+8)/4»'] },
+  { id:'code_help', kw:['کد','برنامه نویسی','کدنویسی','جاوااسکریپت','پایتون','html','css','function','تابع'],
+    answers:['بفرمایید چه چیزی می‌خواهید:\n• تابع (مثل «تابع جمع بنویس»)\n• نمونه کد (مثل «دکمه HTML بده»)\n• توضیح مفهوم (مثل «فرق let و const»)'] },
+  { id:'plan_help', kw:['برنامه بریز','برنامه ریزی','برنامه‌ریزی','پلن','زمان بندی','todo','لیست کار','برنامه روزانه','برنامه هفتگی'],
+    answers:null },
+  { id:'idea_help', kw:['ایده','پیشنهاد بده','خلاقیت','نوشتن','محتوا','شعار','اسم برند'],
+    answers:null },
+  { id:'study_help', kw:['آموزش','یاد بده','توضیح بده','درس','مطالعه','مفهوم'],
+    answers:['موضوع مورد نظر را بفرمایید تا توضیح دهم.'] },
+  { id:'summarize', kw:['خلاصه','خلاصه کن','summary'],
+    answers:['متن خود را بعد از «خلاصه کن» بنویسید.'] },
+  { id:'who_are_you_serious', kw:['ربات هستی','هوش مصنوعی هستی','ai هستی'],
+    answers:['من NEXORA هستم، دستیار هوشمند شما. تمرکز من روی کمک به شماست — نه بحث درباره‌ی خودم.'] },
+  { id:'complement', kw:['قشنگ','عالی','خوب','جالب'],
+    answers:['ممنون! چطور می‌توانم بیشتر کمک کنم؟'] },
+  { id:'joke', kw:['جوک','لطیفه','بخندون'],
+    answers:['یک برنامه‌نویس رفت رستوران، دید روی منو نوشته «همه چیز ۱۰ تومان». گفت: «پس یکی از همه چیز بیار!» 🍔'] },
+  { id:'love', kw:['دوستت دارم','عاشقتم'],
+    answers:['شما لطف دارید. حالا موضوع اصلی چه بود؟'] },
+  { id:'sad', kw:['ناراحتم','غمگینم','دپرس'],
+    answers:['متأسفم که ناراحتید. اگر دوست دارید درباره‌اش صحبت کنیم یا کمک عملی بخواهید، در خدمتم.'] },
+  { id:'happy', kw:['خوشحالم','عالی','خوشحال'],
+    answers:['خوشحالم که خوب هستید! چه کاری انجام دهیم؟'] },
+  { id:'age', kw:['چند سالته','سن داری'],
+    answers:['من یک دستیار نرم‌افزاری هستم و سن انسانی ندارم.'] },
+  { id:'lang', kw:['چه زبانی','زبان فارسی','انگلیسی بلدی'],
+    answers:['به فارسی و انگلیسی پایه پاسخ می‌دهم. تمرکز اصلی من فارسی است.'] },
+  { id:'thank_god', kw:['خدا حافظ','خدا نگهدار'],
+    answers:['خدا نگهدار! هر وقت خواستید برگردید.'] },
+  { id:'ask_more', kw:['بیشتر توضیح بده','دقیق‌تر بگو','توضیح بیشتر'],
+    answers:['لطفاً موضوع دقیق‌تری را مشخص کنید تا توضیح کامل‌تری بدهم.'] }
 ];
 
-/* --- Persian typo / normalization --- */
+/* ============ Text processing ============ */
 const TYPOS = {
-  'سلم':'سلام','سلامم':'سلام','چتوری':'چطوری','چطري':'چطوری','چطوریی':'چطوری',
-  'مرسي':'مرسی','ممنونم':'ممنون','خدافظ':'خداحافظ','خدافظی':'خداحافظی',
-  'بابا':'بابا','برنامه نویسی':'برنامه‌نویسی','برنامە':'برنامه',
-  'كامپیوتر':'کامپیوتر','کامپیوترر':'کامپیوتر','هوشمصنوعی':'هوش مصنوعی',
-  'ماشين':'ماشین','ماشين حساب':'ماشین حساب','خيلي':'خیلی',
-  'بگوو':'بگو','چیکار':'چی کار','چکار':'چه کار'
+  'سلم':'سلام','چتوری':'چطوری','مرسي':'مرسی','ممنونم':'ممنون',
+  'خدافظی':'خداحافظی','خيلي':'خیلی','برنامە':'برنامه','ماشين':'ماشین',
+  'چیکار':'چه کار','چکار':'چه کار','ميتوني':'می‌توانی','كامپیوتر':'کامپیوتر'
 };
-
-function fixTypos(text) {
-  let t = text;
-  // Persian/Arabic char unification
-  t = t.replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ۀ/g, 'ه');
-  // Collapse repeated chars (salamiii -> salami) but keep Persian
-  t = t.replace(/(.)\1{2,}/g, '$1$1');
-  for (const [bad, good] of Object.entries(TYPOS)) {
-    try { t = t.replace(new RegExp(bad, 'g'), good); } catch {}
-  }
+function fixText(t){
+  t = String(t).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ۀ/g,'ه');
+  t = t.replace(/(.)\1{2,}/g,'$1$1');
+  for(const [b,g] of Object.entries(TYPOS)) try{t=t.replace(new RegExp(b,'g'),g)}catch{}
   return t;
 }
+const norm = t => fixText(String(t).trim()).toLowerCase();
 
-function normalize(text) {
-  return fixTypos(String(text).trim()).toLowerCase();
-}
-
-/* --- Math parser --- */
-function tryMath(text) {
-  let t = toEnDigits(text)
-    .replace(/[×✕xX]/g, '*')
-    .replace(/[÷]/g, '/')
-    .replace(/[−–—]/g, '-')
-    .replace(/جذر/g, 'sqrt')
-    .replace(/به توان/g, '^');
-
-  // extract longest arithmetic expression
-  const matches = t.match(/[\d\.\s\+\-\*\/\(\)\^%]+/g);
-  if (!matches) return null;
-
+/* ============ Math ============ */
+function tryMath(text){
+  let t = toEn(text).replace(/[×✕xX]/g,'*').replace(/[÷]/g,'/').replace(/[−–—]/g,'-').replace(/\^/g,'**');
+  const matches = t.match(/[\d\.\s\+\-\*\/\(\)%]+/g) || [];
   let best = null;
-  for (let m of matches) {
+  for(let m of matches){
     m = m.trim();
-    if (!/\d/.test(m)) continue;
-    if (!/[\+\-\*\/\^%]/.test(m)) continue;
-    // balance
-    if ((m.match(/\(/g) || []).length !== (m.match(/\)/g) || []).length) continue;
-    if (!best || m.length > best.length) best = m;
+    if(!/\d/.test(m) || !/[\+\-\*\/%]/.test(m)) continue;
+    if((m.match(/\(/g)||[]).length !== (m.match(/\)/g)||[]).length) continue;
+    if(!best || m.length > best.length) best = m;
   }
-  if (!best) return null;
-
-  let expr = best.replace(/\^/g, '**');
-  if (!/^[\d\s\+\-\*\/\(\)\.\%\*\*]+$/.test(expr)) return null;
-
-  try {
-    // eslint-disable-next-line no-new-func
-    const result = Function('"use strict";return (' + expr + ')')();
-    if (typeof result !== 'number' || !isFinite(result)) return null;
-    const pretty = Number.isInteger(result) ? String(result) : result.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
-    return { expr: best, result: pretty };
+  if(!best) return null;
+  if(!/^[\d\s\+\-\*\/\(\)\.%\*]+$/.test(best)) return null;
+  try{
+    const r = Function('"use strict";return ('+best+')')();
+    if(typeof r !== 'number' || !isFinite(r)) return null;
+    const pretty = Number.isInteger(r) ? String(r) : r.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    return { expr:best, result:pretty };
   } catch { return null; }
 }
 
-/* --- Text analysis --- */
-function analyzeText(text) {
-  const trimmed = text.trim();
-  const words = trimmed.split(/\s+/).filter(Boolean);
-  const chars = trimmed.length;
-  const charsNoSpace = trimmed.replace(/\s/g, '').length;
-  const sentences = trimmed.split(/[.!?؟۔\n]+/).filter(s => s.trim().length > 0).length || 1;
-  const unique = new Set(words.map(w => w.toLowerCase())).size;
-  const longest = words.reduce((a, b) => b.length > a.length ? b : a, '');
-  const avg = words.length ? (charsNoSpace / words.length).toFixed(1) : 0;
-  const persianRatio = (trimmed.match(/[آ-ی]/g) || []).length / Math.max(1, charsNoSpace);
-  return { words: words.length, chars, charsNoSpace, sentences, unique, longest, avg, persianRatio };
+/* ============ Text analysis ============ */
+function analyzeText(text){
+  const t = text.trim();
+  const words = t.split(/\s+/).filter(Boolean);
+  const chars = t.length, charsNo = t.replace(/\s/g,'').length;
+  const sentences = t.split(/[.!?؟۔\n]+/).filter(s=>s.trim()).length || 1;
+  const unique = new Set(words.map(w=>w.toLowerCase())).size;
+  const longest = words.reduce((a,b)=>b.length>a.length?b:a,'');
+  const avg = words.length ? (charsNo/words.length).toFixed(1) : 0;
+  return { words:words.length, chars, charsNo, sentences, unique, longest, avg };
 }
-
-/* --- Summarizer --- */
-function summarize(text) {
-  const sentences = text.split(/(?<=[.!?؟۔])\s+|[\n]+/).map(s => s.trim()).filter(s => s.length > 3);
-  if (sentences.length <= 2) return text.trim();
+function summarize(text){
+  const sents = text.split(/(?<=[.!?؟۔])\s+|[\n]+/).map(s=>s.trim()).filter(s=>s.length>5);
+  if(sents.length <= 2) return text.trim();
+  const stop = new Set(['و','در','به','از','که','این','را','با','برای','است','آن','یک','می','هم','یا','تا','بر','شده','کرد','شد','بود','های','ها','شد','اما','اگر','چون','پس','همه']);
   const freq = {};
-  const stop = new Set(['و','در','به','از','که','این','را','با','برای','است','آن','یک','می','هم','یا','تا','بر','شده','کرد','شد','بود','های','ها','شد']);
-  for (const w of text.split(/\s+/)) {
-    const c = w.replace(/[.,!?؟،۔"«»()]/g, '').toLowerCase();
-    if (c.length > 2 && !stop.has(c)) freq[c] = (freq[c] || 0) + 1;
+  for(const w of text.split(/\s+/)){
+    const c = w.replace(/[.,!?؟،۔"«»()]/g,'').toLowerCase();
+    if(c.length>2 && !stop.has(c)) freq[c]=(freq[c]||0)+1;
   }
-  const scored = sentences.map((s, i) => {
-    let sc = 0;
-    for (const w of s.split(/\s+/)) {
-      const c = w.replace(/[.,!?؟،۔"«»()]/g, '').toLowerCase();
-      if (freq[c]) sc += freq[c];
+  const scored = sents.map((s,i)=>{
+    let sc=0;
+    for(const w of s.split(/\s+/)){
+      const c = w.replace(/[.,!?؟،۔"«»()]/g,'').toLowerCase();
+      if(freq[c]) sc+=freq[c];
     }
-    return { s, i, sc: sc / Math.sqrt(Math.max(4, s.length)) };
+    return { s, i, sc: sc/Math.sqrt(Math.max(4,s.length)) };
   });
-  const take = Math.max(2, Math.ceil(sentences.length * 0.4));
-  const top = scored.sort((a, b) => b.sc - a.sc).slice(0, take).sort((a, b) => a.i - b.i);
-  return top.map(x => x.s).join(' ');
+  const take = Math.max(2, Math.ceil(sents.length*0.4));
+  return scored.sort((a,b)=>b.sc-a.sc).slice(0,take).sort((a,b)=>a.i-b.i).map(x=>x.s).join(' ');
 }
 
-/* --- Intent detection --- */
-function detectIntent(norm) {
+/* ============ Context & response tracking ============ */
+const ctx = { topic:null, lastIntent:null, awaiting:null, awaitingData:null, recentReplies:[] };
+function trackReply(text){
+  ctx.recentReplies.push(text);
+  if(ctx.recentReplies.length > 6) ctx.recentReplies.shift();
+}
+function pickAnswer(answers){
+  const fresh = answers.filter(a => !ctx.recentReplies.includes(a));
+  const pool = fresh.length ? fresh : answers;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+/* ============ Guard ============ */
+function guard(text){
+  if(!text || !text.trim()) return { ok:false, reason:'پیام خالی است.' };
+  if(text.length > 3000) return { ok:false, reason:'پیام بیش از حد طولانی است.' };
+  if(/<script|javascript:|onerror\s*=|onload\s*=/i.test(text)) return { ok:false, reason:'ورودی شامل الگوهای ناامن است.' };
+  return { ok:true };
+}
+
+/* ============ Intent detection ============ */
+function detectIntent(n){
+  const allKB = [...KB, ...getCustomKB()];
   let best = null;
-  for (const entry of KB) {
-    let score = 0;
-    for (const k of entry.kw) {
+  for(const e of allKB){
+    let sc = 0;
+    for(const k of e.kw){
       const kk = k.toLowerCase();
-      if (norm.includes(kk)) score += kk.length >= 4 ? 3 : 1;
+      if(n.includes(kk)) sc += kk.length>=4 ? 3 : 1;
     }
-    if (score > 0 && (!best || score > best.score)) best = { entry, score };
+    if(sc>0 && (!best || sc>best.score)) best = { entry:e, score:sc };
   }
   return best;
 }
-
-/* --- Agent routing --- */
-function routeByIntent(norm) {
-  const rules = [
-    { agent: 'CODER',   kw: ['کد','برنامه نویسی','کدنویسی','javascript','python','html','css','تابع','function','الگوریتم','bug','خطا در کد'] },
-    { agent: 'PLANNER', kw: ['برنامه بریز','برنامه ریزی','پلن','زمان بندی','todo','کارها','اهداف','برنامه‌ریزی'] },
-    { agent: 'CREATOR', kw: ['ایده','پیشنهاد بده','خلاقیت','بنویس','محتوا','شعار','اسم','نام برند','تبلیغ','داستان','شعر'] },
-    { agent: 'STUDY',   kw: ['آموزش','یاد بده','توضیح بده','درس','ریاضی','فیزیک','شیمی','تاریخ','مطالعه','مفهوم'] },
-    { agent: 'MEMORY',  kw: ['حافظه','یادت باشه','به خاطر بسپار','ذخیره','فراموش نکن','به یاد داشته باش'] },
-    { agent: 'ANALYST', kw: ['تحلیل','خلاصه','آمار','تعداد کلمات','شمارش','محاسبه','حساب'] }
-  ];
-  for (const r of rules) {
-    for (const k of r.kw) if (norm.includes(k)) return r.agent;
+function similarityMatch(n){
+  const tokens = n.split(/\s+/).filter(w=>w.length>3);
+  if(!tokens.length) return null;
+  const allKB = [...KB, ...getCustomKB()];
+  let best = null;
+  for(const e of allKB){
+    let shared = 0;
+    for(const k of e.kw) if(tokens.some(t=>t.includes(k)||k.includes(t))) shared++;
+    if(shared>0 && (!best || shared>best.shared)) best = { entry:e, shared };
   }
+  return best && best.shared>=1 ? best.entry : null;
+}
+
+/* ============ Route ============ */
+function routeByIntent(n){
+  const rules = [
+    { agent:'CODER',   kw:['کد','برنامه نویسی','کدنویسی','javascript','python','html','css','تابع','function','الگوریتم','bug','خطا در کد'] },
+    { agent:'PLANNER', kw:['برنامه بریز','برنامه ریزی','برنامه‌ریزی','پلن','زمان بندی','todo','کارها','اهداف','برنامه روزانه','برنامه هفتگی'] },
+    { agent:'CREATOR', kw:['ایده','پیشنهاد بده','خلاقیت','بنویس','محتوا','شعار','اسم برند','تبلیغ','داستان','شعر'] },
+    { agent:'STUDY',   kw:['آموزش','یاد بده','توضیح بده','درس','ریاضی','فیزیک','شیمی','تاریخ','مفهوم'] },
+    { agent:'MEMORY',  kw:['حافظه','یادت باشه','به خاطر بسپار','ذخیره','فراموش نکن'] },
+    { agent:'ANALYST', kw:['تحلیل','خلاصه','آمار','تعداد کلمات','شمارش','محاسبه','حساب'] }
+  ];
+  for(const r of rules) for(const k of r.kw) if(n.includes(k)) return r.agent;
   return 'CORE';
 }
 
-/* --- Guard --- */
-function guardCheck(text) {
-  if (!text || !text.trim()) return { ok: false, reason: 'پیام خالی است.' };
-  if (text.length > 3000) return { ok: false, reason: 'پیام بیش از حد طولانی است (حداکثر ۳۰۰۰ کاراکتر).' };
-  if (/<script|javascript:|onerror\s*=|onload\s*=/i.test(text)) {
-    return { ok: false, reason: 'ورودی شامل الگوهای ناامن است و رد شد.' };
-  }
-  return { ok: true };
+/* ============ Multi-part question ============ */
+function splitMulti(text){
+  const parts = text.split(/[?؟]+/).map(p=>p.trim()).filter(p=>p.length>2);
+  return parts.length>1 ? parts : null;
 }
 
-/* --- Incomplete detection --- */
-function detectIncomplete(text) {
-  const t = text.trim();
-  if (t.length < 3) return 'پیام شما بسیار کوتاه است. لطفاً بیشتر توضیح دهید.';
-  if (/^(چی|چرا|چطور|کی|کجا|چند|آیا|هست)\s*\?*$/i.test(t)) {
-    return 'سؤال شما ناقص است. لطفاً موضوع را مشخص کنید. مثلاً: «چطور می‌توانم جاوااسکریپت یاد بگیرم؟»';
-  }
-  if (/^(میخوام|می‌خوام|میخواهم|می‌خواهم|باید)\s*$/i.test(t)) {
-    return 'درخواست شما ناقص است. بفرمایید چه کاری انجام دهم؟';
-  }
+/* ============ Incomplete detection ============ */
+function detectIncomplete(t){
+  const s = t.trim();
+  if(s.length<3) return 'پیام شما بسیار کوتاه است. کمی بیشتر توضیح دهید.';
+  if(/^(چی|چرا|چطور|کی|کجا|چند|آیا)\s*\?*$/i.test(s)) return 'سؤال شما ناقص است. موضوع را مشخص کنید. مثلاً: «چطور جاوااسکریپت یاد بگیرم؟»';
   return null;
 }
 
-/* --- Context --- */
-const ctx = { topic: null, lastIntent: null, awaiting: null, agent: 'CORE', turn: 0 };
+/* ============ Core processMessage ============ */
+function processMessage(raw){
+  const n = norm(raw);
 
-/* --- Multi-agent orchestration --- */
-function processMessage(rawText, forcedAgent) {
-  ctx.turn++;
+  // Guard
+  const g = guard(raw);
+  if(!g.ok) return { agent:'GUARD', text:'⛔ '+g.reason };
 
-  // 1. GUARD
-  const g = guardCheck(rawText);
-  if (!g.ok) return { agent: 'GUARD', text: '⛔ ' + g.reason };
+  // Incomplete
+  const inc = detectIncomplete(n);
+  if(inc && raw.length<40) return { agent:'CORE', text:inc };
 
-  const norm = normalize(rawText);
+  // Multi-part
+  const parts = splitMulti(raw);
+  if(parts){
+    const responses = parts.map(p=>processSingle(p));
+    const combined = responses.map((r,i)=>`${toFa(i+1)}) ${r.text}`).join('\n\n');
+    return { agent:responses[0].agent, text:'چند سؤال را جداگانه پاسخ می‌دهم:\n\n'+combined };
+  }
 
-  // 2. Incomplete detection
-  const inc = detectIncomplete(norm);
-  if (inc && norm.length < 40) return { agent: 'CORE', text: inc };
+  return processSingle(raw, n);
+}
 
-  // 3. Awaiting follow-up handling
-  if (ctx.awaiting) {
+function processSingle(raw, n){
+  n = n || norm(raw);
+
+  // Feature toggles
+  const f = getFeatures();
+  if(!f.chat) return { agent:'CORE', text:'گفتگو در حال حاضر غیرفعال است.' };
+
+  // Awaiting context
+  if(ctx.awaiting){
     const a = ctx.awaiting;
     ctx.awaiting = null;
-    return handleFollowUp(a, rawText, norm);
+    return handleFollowUp(a, raw, n);
   }
 
-  // 4. Special commands
-  // 4a. Memory save: "یادت باشه که X"
-  const memSave = norm.match(/(?:یادت باشه|به خاطر بسپار|ذخیره کن|فراموش نکن|به یاد داشته باش)\s*(?:که)?\s+(.+)/i);
-  if (memSave) {
-    const val = rawText.replace(/^.*?(?:یادت باشه|به خاطر بسپار|ذخیره کن|فراموش نکن|به یاد داشته باش)\s*(?:که)?\s+/i, '').trim();
-    return memorySave(val);
+  // Memory save
+  const memSave = raw.match(/(?:یادت باشه|به خاطر بسپار|ذخیره کن|فراموش نکن)\s*(?:که)?\s+(.+)/i);
+  if(memSave){
+    const val = memSave[1].trim();
+    if(!f.memory) return { agent:'MEMORY', text:'حافظه غیرفعال است.' };
+    const mem = getMemory();
+    mem.push({ id:uid(), key:'یادداشت', value:val, at:nowFa() });
+    setMemory(mem);
+    return { agent:'MEMORY', text:`✓ در حافظه ذخیره شد:\n«${val}»` };
   }
-  // 4b. Memory show
-  if (/حافظه(‌| )?(من|ام)?\s*(رو|را)?\s*(نشان|نمایش|ببین|نشون)/i.test(norm) || /چه چیز(ی|هایی)? (ذخیره|یادت)/i.test(norm)) {
-    return memoryShow();
+
+  // Memory show
+  if(/حافظه(‌| )?(من|ام)?\s*(رو|را)?\s*(نشان|نمایش|ببین|نشون)/i.test(n)){
+    const mem = getMemory();
+    if(!mem.length) return { agent:'MEMORY', text:'حافظه شما خالی است.' };
+    return { agent:'MEMORY', text:'📋 حافظه شما:\n'+mem.map((m,i)=>`${toFa(i+1)}. «${m.value}»`).join('\n') };
   }
-  // 4c. Clear history
-  if (/((پاک|حذف) (تاریخچه|گفتگو|چت))|(تاریخچه(ام| من)? را پاک)/i.test(norm)) {
+
+  // Clear history
+  if(/((پاک|حذف) (تاریخچه|گفتگو|چت))/i.test(n)){
     setHistory([]); renderChat();
-    return { agent: 'MEMORY', text: '✓ تاریخچه گفتگو پاک شد.' };
+    return { agent:'MEMORY', text:'✓ تاریخچه پاک شد.' };
   }
 
-  // 5. Math
-  const math = tryMath(rawText);
-  if (math) {
-    ctx.lastIntent = 'math';
-    return { agent: 'ANALYST', text: `🧮 محاسبه:\n${toFaDigits(math.expr)} = ${toFaDigits(math.result)}` };
+  // Time
+  if(/ساعت چند|چه ساعتی|تاریخ امروز|امروز چندم/.test(n)){
+    return { agent:'CORE', text:'🕒 الان: '+nowFa() };
   }
 
-  // 6. Summarization
-  const sumMatch = rawText.match(/(?:خلاصه(?: کن| کنم| کنم:?)?|summary)\s*[:\-]?\s*([\s\S]+)/i);
-  if (sumMatch && sumMatch[1].trim().length > 30) {
+  // Math
+  if(getFeatures().math){
+    const m = tryMath(raw);
+    if(m){
+      ctx.lastIntent = 'math';
+      return { agent:'ANALYST', text:`🧮 ${toFa(m.expr)} = ${toFa(m.result)}` };
+    }
+  }
+
+  // Summarize
+  const sumMatch = raw.match(/(?:خلاصه(?: کن| کنم| کن)?|summary)\s*[:\-]?\s*([\s\S]+)/i);
+  if(sumMatch && sumMatch[1].trim().length > 30){
     ctx.lastIntent = 'summary';
-    return { agent: 'ANALYST', text: '📝 خلاصه الگوریتمی متن:\n\n' + summarize(sumMatch[1].trim()) };
+    return { agent:'ANALYST', text:'📝 خلاصه:\n\n'+summarize(sumMatch[1].trim()) };
   }
 
-  // 7. Text analysis
-  if (/تحلیل|آمار|تعداد کلمات|شمارش|آنالیز/i.test(norm)) {
-    const target = rawText.replace(/تحلیل|آمار|تعداد کلمات|شمارش|آنالیز|کن|کنید|این متن|را|متن/gi, '').trim();
-    const textToAnalyze = target.length > 15 ? target : rawText;
+  // Analyze
+  if(/تحلیل|آمار|تعداد کلمات|شمارش|آنالیز/i.test(n)){
+    const target = raw.replace(/.*?(تحلیل|آمار|تعداد کلمات|شمارش|آنالیز)\s*/i,'').replace(/^(این متن|متن|را|کن|کنید)\s*/i,'').trim();
+    const textToAnalyze = target.length > 10 ? target : raw;
     const a = analyzeText(textToAnalyze);
-    return {
-      agent: 'ANALYST',
-      text: `📊 تحلیل متن:\n• تعداد کلمات: ${toFaDigits(a.words)}\n• تعداد کاراکتر (بدون فاصله): ${toFaDigits(a.charsNoSpace)}\n• تعداد جملات: ${toFaDigits(a.sentences)}\n• کلمات یکتا: ${toFaDigits(a.unique)}\n• میانگین طول کلمه: ${toFaDigits(a.avg)}\n• بلندترین کلمه: «${a.longest}»\n• نسبت فارسی: ${toFaDigits((a.persianRatio * 100).toFixed(0))}٪`
-    };
+    return { agent:'ANALYST', text:`📊 تحلیل متن:\n• کلمات: ${toFa(a.words)}\n• کاراکتر (بدون فاصله): ${toFa(a.charsNo)}\n• جملات: ${toFa(a.sentences)}\n• کلمات یکتا: ${toFa(a.unique)}\n• میانگین طول کلمه: ${toFa(a.avg)}\n• بلندترین کلمه: «${a.longest}»` };
   }
 
-  // 8. Planning
-  if (/برنامه بریز|برنامه ریزی|برنامه‌ریزی|پلن|زمان بندی|زمان‌بندی|todo|لیست کار/i.test(norm)) {
-    return planTasks(rawText);
+  // Planning
+  if(/برنامه بریز|برنامه ریزی|برنامه‌ریزی|پلن|زمان بندی|todo|لیست کار|برنامه روزانه|برنامه هفتگی/i.test(n)){
+    return planTasks(raw);
   }
 
-  // 9. Ideation
-  if (/ایده|پیشنهاد بده|اسم|شعار|نام برند|تبلیغ|بنویس|محتوا|داستان|شعر/i.test(norm)) {
-    return ideate(rawText);
+  // Ideation
+  if(/ایده|پیشنهاد بده|اسم|شعار|نام برند|تبلیغ|بنویس|محتوا|داستان|شعر/i.test(n)){
+    return ideate(raw);
   }
 
-  // 10. Coding
-  if (/کد|برنامه نویسی|کدنویسی|javascript|python|html|css|تابع|function|الگوریتم|bug|خطا در کد/i.test(norm)) {
-    return codeHelp(rawText);
+  // Coding
+  if(/کد|برنامه نویسی|کدنویسی|javascript|python|html|css|تابع|function|الگوریتم|bug|خطا در کد/i.test(n)){
+    return codeHelp(raw);
   }
 
-  // 11. Study
-  if (/آموزش|یاد بده|توضیح بده|مفهوم|درس|ریاضی|فیزیک|شیمی|تاریخ/i.test(norm)) {
-    return studyHelp(rawText);
+  // Study
+  if(/آموزش|یاد بده|توضیح بده|مفهوم|درس|ریاضی|فیزیک|شیمی|تاریخ/i.test(n)){
+    return studyHelp(raw);
   }
 
-  // 12. KB knowledge base
-  const intent = detectIntent(norm);
-  if (intent) {
+  // KB
+  const intent = detectIntent(n);
+  if(intent){
     ctx.lastIntent = intent.entry.id;
-    const answers = intent.entry.answers;
-    return { agent: 'CORE', text: answers[Math.floor(Math.random() * answers.length)] };
+    const ans = intent.entry.answers;
+    if(ans){
+      const reply = pickAnswer(ans);
+      trackReply(reply);
+      return { agent:'CORE', text:reply };
+    }
   }
 
-  // 13. Similarity match against KB (loose)
-  const sim = similarityMatch(norm);
-  if (sim) return { agent: 'CORE', text: sim };
-
-  // 14. Forced agent
-  if (forcedAgent && forcedAgent !== 'CORE') {
-    return { agent: forcedAgent, text: agentSpecificReply(forcedAgent, rawText) };
+  // Similarity
+  const sim = similarityMatch(n);
+  if(sim && sim.answers){
+    const reply = pickAnswer(sim.answers);
+    trackReply(reply);
+    return { agent:'CORE', text:reply };
   }
 
-  // 15. Fallback
-  return {
-    agent: 'CORE',
-    text: 'متوجه نشدم. می‌توانید واضح‌تر توضیح دهید؟\n\nمثال‌های پیشنهادی:\n• «۱۲۳ × ۴۵» (محاسبه)\n• «این متن را خلاصه کن: ...»\n• «یک برنامه ۷ روزه برای ... بساز»\n• «۳ ایده برای ... بده»'
-  };
+  // Fallback with follow-up
+  const fallbackOptions = [
+    'دقیقاً متوجه نشدم. می‌توانید واضح‌تر بگویید؟\n\nمثال‌های کاربردی:\n• «۱۲۳×۴۵» — محاسبه\n• «خلاصه کن: ...» — خلاصه‌سازی\n• «برنامه ۷ روزه برای ... بساز»\n• «۳ ایده برای ... بده»',
+    'سؤال شما را کامل متوجه نشدم. لطفاً کمی جزئیات بیشتری بدهید — مثلاً موضوع، هدف یا زمان.',
+    'برای کمک بهتر، بگویید دقیقاً چه نتیجه‌ای می‌خواهید؟ (محاسبه / تحلیل / برنامه / ایده / کد / آموزش)'
+  ];
+  const fresh = fallbackOptions.filter(x=>!ctx.recentReplies.includes(x));
+  const reply = (fresh.length?fresh:fallbackOptions)[0];
+  trackReply(reply);
+  return { agent:'CORE', text:reply };
 }
 
-/* --- Follow-up handler --- */
-function handleFollowUp(type, raw, norm) {
-  if (type === 'plan') {
-    const goal = raw.trim();
-    return planTasks('برنامه بریز برای ' + goal, goal);
+/* ============ Follow-up ============ */
+function handleFollowUp(type, raw, n){
+  if(type === 'plan'){
+    return planTasks('', raw.trim());
   }
-  return { agent: 'CORE', text: 'ادامه می‌دهیم...' };
+  if(type === 'idea'){
+    return ideate(raw);
+  }
+  if(type === 'code'){
+    return codeHelp(raw);
+  }
+  return { agent:'CORE', text:'ادامه می‌دهیم...' };
 }
 
-/* --- Memory ops --- */
-function memorySave(val) {
-  const memory = getMemory();
-  const item = { id: uid(), key: 'یادداشت', value: val, at: nowFa() };
-  memory.push(item);
-  setMemory(memory);
-  return { agent: 'MEMORY', text: `✓ در حافظه ذخیره شد:\n«${val}»\n\n(از طریق دکمه «حافظه من» می‌توانید ویرایش یا حذف کنید.)` };
-}
-function memoryShow() {
-  const memory = getMemory();
-  if (!memory.length) return { agent: 'MEMORY', text: 'حافظه شما خالی است. برای ذخیره بنویسید: «یادت باشه که ...»' };
-  const list = memory.map((m, i) => `${toFaDigits(i + 1)}. «${m.value}»`).join('\n');
-  return { agent: 'MEMORY', text: `📋 حافظه شما (${toFaDigits(memory.length)} مورد):\n\n${list}` };
-}
-
-/* --- Planner --- */
-function planTasks(raw, explicitGoal) {
-  const goal = explicitGoal || raw.replace(/.*?(برنامه بریز|برنامه ریزی|برنامه‌ریزی|پلن|زمان بندی|زمان‌بندی|برای)/i, '').trim() || 'هدف';
+/* ============ Planner ============ */
+function planTasks(raw, explicitGoal){
+  let goal = explicitGoal || raw.replace(/.*?(برنامه بریز|برنامه ریزی|برنامه‌ریزی|پلن|زمان بندی|برای)\s*/i,'').trim();
+  if(!goal || goal.length<3){
+    ctx.awaiting = 'plan';
+    return { agent:'PLANNER', text:'برای چه هدفی برنامه می‌خواهید؟ (مثلاً «یادگیری جاوااسکریپت» یا «تناسب اندام»)' };
+  }
   const steps = [
-    { title: 'تعریف دقیق هدف', desc: `مشخص کنید «${goal}» دقیقاً چه نتیجه‌ای باید بدهد.` },
-    { title: 'شناسایی منابع', desc: 'زمان، ابزار و دانش لازم را فهرست کنید.' },
-    { title: 'تقسیم به گام‌های کوچک', desc: 'هر گام را حداکثر ۳۰ دقیقه‌ای تعریف کنید.' },
-    { title: 'اولویت‌بندی', desc: 'مهم‌ترین گام‌ها را ابتدا انجام دهید.' },
-    { title: 'اجرای روزانه', desc: 'هر روز حداقل یک گام را تکمیل کنید.' },
-    { title: 'بازبینی هفتگی', desc: 'پایان هفته پیشرفت را بررسی و برنامه را اصلاح کنید.' },
-    { title: 'تثبیت و ادامه', desc: 'عادت‌سازی و ادامه مسیر تا رسیدن به هدف.' }
+    { t:'تعریف دقیق هدف', d:`بنویسید «${goal}» دقیقاً چه نتیجه‌ای باید بدهد.` },
+    { t:'شناسایی منابع', d:'زمان، ابزار و دانش لازم را فهرست کنید.' },
+    { t:'تقسیم به گام‌های کوچک', d:'هر گام را حداکثر ۳۰ دقیقه‌ای تعریف کنید.' },
+    { t:'اولویت‌بندی', d:'مهم‌ترین گام‌ها ابتدا.' },
+    { t:'اجرای روزانه', d:'هر روز حداقل یک گام را تکمیل کنید.' },
+    { t:'بازبینی هفتگی', d:'پایان هفته پیشرفت را بررسی کنید.' },
+    { t:'تثبیت', d:'عادت‌سازی تا رسیدن به هدف.' }
   ];
-  const text = `▤ برنامه پیشنهادی (NOVA PLANNER)\nهدف: «${goal}»\n\n` +
-    steps.map((s, i) => `${toFaDigits(i + 1)}. ${s.title}\n   ${s.desc}`).join('\n\n') +
-    `\n\nنکته: برنامه را می‌توانید با گفتن جزئیات (زمان، سطح) دقیق‌تر کنید.`;
-  return { agent: 'PLANNER', text };
+  return { agent:'PLANNER', text:`▤ برنامه پیشنهادی\nهدف: «${goal}»\n\n`+steps.map((s,i)=>`${toFa(i+1)}. ${s.t}\n   ${s.d}`).join('\n\n')+`\n\nبرای جزئیات بیشتر (مثلاً «زمان» یا «سطح») بگویید.` };
 }
 
-/* --- Ideator --- */
-function ideate(raw) {
-  const topic = raw.replace(/.*?(ایده|پیشنهاد بده|اسم|شعار|نام برند|تبلیغ|بنویس|محتوا|داستان|شعر)\s*(برای|درباره|در مورد)?\s*/i, '').trim() || 'موضوع شما';
-  const templates = [
-    `✦ ایده ۱: روی زاویه «سادگی» تمرکز کنید — ${topic} را با تجربه‌ای مینیمال ترکیب کنید.`,
-    `✦ ایده ۲: از زاویه «داستان‌سرایی» استفاده کنید — یک روایت انسانی حول ${topic} بسازید.`,
-    `✦ ایده ۳: زاویه «کاربرمحوری» — یک مشکل واقعی مرتبط با ${topic} را حل کنید.`,
-    `✦ ایده ۴: ترکیب دو حوزه — ${topic} را با فناوری یا هنر پیوند بزنید.`,
-    `✦ ایده ۵: حرکت معکوس — کاری برخلاف جریان رایج در ${topic} انجام دهید.`
+/* ============ Ideate ============ */
+function ideate(raw){
+  let topic = raw.replace(/.*?(ایده|پیشنهاد بده|اسم|شعار|نام برند|تبلیغ|بنویس|محتوا|داستان|شعر)\s*(برای|درباره|در مورد)?\s*/i,'').trim();
+  if(!topic || topic.length<2){
+    ctx.awaiting = 'idea';
+    return { agent:'CREATOR', text:'برای چه موضوعی ایده می‌خواهید؟ (مثلاً «اسم برند پوشاک» یا «متن تبلیغاتی اپلیکیشن آموزشی»)' };
+  }
+  const ideas = [
+    `✦ روی زاویه «سادگی» تمرکز کنید — ${topic} را با تجربه‌ای مینیمال ترکیب کنید.`,
+    `✦ از داستان‌سرایی استفاده کنید — یک روایت انسانی حول ${topic} بسازید.`,
+    `✦ زاویه کاربرمحوری — یک مشکل واقعی مرتبط با ${topic} را حل کنید.`,
+    `✦ ترکیب دو حوزه — ${topic} را با فناوری یا هنر پیوند بزنید.`,
+    `✦ حرکت معکوس — کاری برخلاف جریان رایج در ${topic} انجام دهید.`
   ];
-  return {
-    agent: 'CREATOR',
-    text: `NOVA CREATOR — ۵ ایده الگوریتمی برای «${topic}»:\n\n` + templates.join('\n\n') + `\n\nبرای پیاده‌سازی هر ایده، جزئیات بیشتر (مخاطب، بودجه، زمان) را بگویید.`
-  };
+  return { agent:'CREATOR', text:`NEXORA — ۵ ایده برای «${topic}»:\n\n`+ideas.join('\n\n')+`\n\nبرای پیاده‌سازی، جزئیات بیشتر (مخاطب، بودجه، زمان) را بگویید.` };
 }
 
-/* --- Coder --- */
-function codeHelp(raw) {
-  const norm = normalize(raw);
-  let snippet = '';
-  let note = '';
-  if (/جمع|sum/.test(norm)) {
-    snippet = '// جمع دو عدد\nfunction sum(a, b) {\n  return a + b;\n}\n\nconsole.log(sum(3, 5)); // 8';
-    note = 'این تابع دو مقدار عددی می‌گیرد و مجموع را برمی‌گرداند.';
-  } else if (/فاکتوریل|factorial/.test(norm)) {
-    snippet = '// فاکتوریل (بازگشتی)\nfunction factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\n\nconsole.log(factorial(5)); // 120';
-    note = 'برای اعداد بزرگ، نسخه iterative بهتر است.';
-  } else if (/فیبوناچی|fibonacci/.test(norm)) {
-    snippet = '// فیبوناچی (iterative)\nfunction fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}\n\nconsole.log(fib(10)); // 55';
-    note = 'این نسخه O(n) است و برای اعداد بزرگ مناسب‌تر است.';
-  } else if (/حلقه|for|while/.test(norm)) {
-    snippet = '// حلقه for\nfor (let i = 0; i < 5; i++) {\n  console.log(i); // 0 1 2 3 4\n}\n\n// حلقه while\nlet n = 0;\nwhile (n < 3) {\n  console.log(n);\n  n++;\n}';
-    note = 'حلقه for برای تعداد مشخص، while برای شرط پویا مناسب است.';
-  } else if (/html|button|دکمه/.test(norm)) {
-    snippet = '<!-- دکمه سه‌بعدی -->\n<button class="btn">کلیک کن</button>\n\n<style>\n.btn {\n  padding: 12px 24px;\n  background: linear-gradient(180deg,#8a6dff,#5f3ddb);\n  color: #fff;\n  border: none;\n  border-radius: 10px;\n  box-shadow: 0 4px 0 #3a2696;\n  cursor: pointer;\n  transition: .1s;\n}\n.btn:active {\n  transform: translateY(3px);\n  box-shadow: 0 1px 0 #3a2696;\n}\n</style>';
-    note = 'این دکمه با استفاده از سایه پایین، حس سه‌بعدی می‌دهد.';
-  } else {
-    snippet = '// نمونه تابع عمومی\nfunction process(input) {\n  // منطق خود را اینجا بنویسید\n  return input;\n}\n\nconsole.log(process("hello"));';
-    note = 'لطفاً زبان و هدف دقیق‌تر را بگویید تا نمونه کد اختصاصی‌تر ارائه کنم.';
+/* ============ Code help ============ */
+function codeHelp(raw){
+  const n = norm(raw);
+  if(/جمع|sum/.test(n)){
+    return { agent:'CODER', text:'```js\n// جمع دو عدد\nfunction sum(a, b) {\n  return a + b;\n}\n\nconsole.log(sum(3, 5)); // 8\n```' };
   }
-  return {
-    agent: 'CODER',
-    text: `◧ NOVA CODER\n\n${note}\n\n\`\`\`\n${snippet}\n\`\`\`\n\nسؤال: زبان و سناریوی دقیق چیست؟ (JavaScript، Python، HTML/CSS...)`
-  };
+  if(/فاکتوریل|factorial/.test(n)){
+    return { agent:'CODER', text:'```js\n// فاکتوریل (بازگشتی)\nfunction factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\n\nconsole.log(factorial(5)); // 120\n```\nنکته: برای اعداد بزرگ نسخه iterative بهتر است.' };
+  }
+  if(/فیبوناچی|fibonacci/.test(n)){
+    return { agent:'CODER', text:'```js\n// فیبوناچی (iterative)\nfunction fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}\n\nconsole.log(fib(10)); // 55\n```' };
+  }
+  if(/حلقه|for|while/.test(n)){
+    return { agent:'CODER', text:'```js\nfor (let i = 0; i < 5; i++) {\n  console.log(i);\n}\n\nlet n = 0;\nwhile (n < 3) {\n  console.log(n);\n  n++;\n}\n```' };
+  }
+  if(/html|button|دکمه/.test(n)){
+    return { agent:'CODER', text:'```html\n<button class="btn">کلیک کن</button>\n\n<style>\n.btn {\n  padding: 12px 24px;\n  background: linear-gradient(180deg,#8a6dff,#5f3ddb);\n  color: #fff;\n  border: none;\n  border-radius: 10px;\n  box-shadow: 0 4px 0 #3a2696;\n  cursor: pointer;\n}\n.btn:active {\n  transform: translateY(3px);\n  box-shadow: 0 1px 0 #3a2696;\n}\n</style>\n```' };
+  }
+  return { agent:'CODER', text:'بفرمایید چه چیزی می‌خواهید:\n• «تابع جمع بنویس»\n• «فاکتوریل در جاوااسکریپت»\n• «دکمه HTML با استایل»\n• «فرق let و const»' };
 }
 
-/* --- Study --- */
-function studyHelp(raw) {
-  const norm = normalize(raw);
-  let topic = raw.replace(/.*?(آموزش|یاد بده|توضیح بده|مفهوم|درس|درباره)\s*/i, '').trim() || 'موضوع';
-  if (/ریاضی|math/.test(norm)) {
-    return { agent: 'STUDY', text: `◉ NOVA STUDY — ریاضی\n\nریاضیات را می‌توان به سه لایه تقسیم کرد:\n۱. مفهوم (چرا؟) — تعریف ساده از پدیده\n۲. تمرین (چگونه؟) — حل مسئله‌های متنوع\n۳. کاربرد (کجا؟) — استفاده در دنیای واقعی\n\nپیشنهاد: هر مفهوم را با یک مثال روزمره تمرین کنید. موضوع دقیق‌تر (مثلاً «مشتق»، «احتمال») را بگویید تا توضیح اختصاصی بدهم.` };
+/* ============ Study ============ */
+function studyHelp(raw){
+  const n = norm(raw);
+  if(/ریاضی|math/.test(n)){
+    return { agent:'STUDY', text:'◉ ریاضیات را در سه لایه یاد بگیرید:\n۱. مفهوم (چرا؟)\n۲. تمرین (چگونه؟)\n۳. کاربرد (کجا؟)\n\nموضوع دقیق‌تر (مثلاً «مشتق»، «احتمال») را بگویید.' };
   }
-  if (/فیزیک|physics/.test(norm)) {
-    return { agent: 'STUDY', text: `◉ NOVA STUDY — فیزیک\n\nفیزیک را با سه سؤال شروع کنید: چه اتفاقی می‌افتد؟ چرا؟ چگونه می‌توان پیش‌بینی کرد؟\n\nمثال: حرکت یک توپ — سرعت، شتاب، نیرو.\n\nموضوع دقیق‌تر (مکانیک، الکتریسیته، نور) را بگویید.` };
+  if(/فیزیک|physics/.test(n)){
+    return { agent:'STUDY', text:'◉ فیزیک را با سه سؤال شروع کنید: چه اتفاقی می‌افتد؟ چرا؟ چگونه پیش‌بینی کنیم؟\n\nموضوع دقیق‌تر (مکانیک، الکتریسیته، نور) را بگویید.' };
   }
-  return {
-    agent: 'STUDY',
-    text: `◉ NOVA STUDY\n\nموضوع: «${topic}»\n\nروش پیشنهادی برای یادگیری:\n۱. یک تعریف کوتاه از موضوع بنویسید.\n۲. یک مثال ساده پیدا کنید.\n۳. آن را با صدای بلند توضیح دهید (تکنیک فاینمن).\n۴. یک سؤال از خودتان بپرسید و پاسخ دهید.\n۵. مرور کوتاه در ۲۴ ساعت بعد.\n\nموضوع دقیق‌تر را بگویید تا توضیح اختصاصی بدهم.`
-  };
-}
-
-/* --- Similarity fallback --- */
-function similarityMatch(norm) {
-  const tokens = norm.split(/\s+/).filter(w => w.length > 3);
-  if (!tokens.length) return null;
-  let best = null;
-  for (const entry of KB) {
-    let shared = 0;
-    for (const k of entry.kw) if (tokens.some(t => t.includes(k) || k.includes(t))) shared++;
-    if (shared > 0 && (!best || shared > best.shared)) best = { entry, shared };
-  }
-  if (best && best.shared >= 1) {
-    const a = best.entry.answers;
-    return a[Math.floor(Math.random() * a.length)];
-  }
-  return null;
-}
-
-/* --- Agent specific --- */
-function agentSpecificReply(agent, raw) {
-  if (agent === 'ANALYST') return 'برای تحلیل، متن یا عبارت مورد نظر را بفرستید.';
-  if (agent === 'PLANNER') return planTasks(raw).text;
-  if (agent === 'CODER') return codeHelp(raw).text;
-  if (agent === 'CREATOR') return ideate(raw).text;
-  if (agent === 'STUDY') return studyHelp(raw).text;
-  if (agent === 'MEMORY') return memoryShow().text;
-  return 'در خدمتم. موضوع را مشخص کنید.';
-}
-
-/* =========================================================
-   UI LOGIC
-   ========================================================= */
-
+  return { agent:'STUDY', text:`◉ روش یادگیری پیشنهادی:\n۱. تعریف کوتاه بنویسید.\n۲. یک مثال ساده پیدا کنید.\n۳. با صدای بلند توضیح دهید (تکنیک فاینمن).\n۴. از خودتان سؤال بپرسید.\n۵. مرور کوتاه در ۲۴ ساعت بعد.\n\nموضوع دقیق‌تر را بگویید تا توضیح اختصاصی بدهم.` };
+}min-body" id="adminBody"></div>
+  </div>/* ============ UI ============ */
 let selectedAgent = 'CORE';
-let authMode = 'login';
 let logoClicks = 0, logoTimer = null;
 let isTyping = false;
 let adminAuthed = false;
 
-/* --- Canvas background --- */
-(function bgCanvas() {
-  const c = document.getElementById('bg');
-  const g = c.getContext('2d');
+/* Background */
+(function bg(){
+  const c = document.getElementById('bg'), g = c.getContext('2d');
   let W, H;
-  function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
-  addEventListener('resize', resize); resize();
-
-  const stars = Array.from({ length: 170 }, () => ({
-    x: Math.random(), y: Math.random(),
-    r: Math.random() * 1.4 + 0.3,
-    s: Math.random() * 0.35 + 0.05,
-    a: Math.random() * 6.28
-  }));
-  const dust = Array.from({ length: 40 }, () => ({
-    x: Math.random(), y: Math.random(),
-    vx: (Math.random() - 0.5) * 0.0004,
-    vy: (Math.random() - 0.5) * 0.0004,
-    r: Math.random() * 1.2 + 0.4
-  }));
-
-  let t = 0;
-  function loop() {
-    t += 0.006;
-    g.fillStyle = '#05060a';
-    g.fillRect(0, 0, W, H);
-
-    // nebula 1
-    let grd = g.createRadialGradient(W * 0.18, H * 0.28, 0, W * 0.18, H * 0.28, Math.max(W, H) * 0.55);
-    grd.addColorStop(0, `rgba(124,92,255,${0.10 + Math.sin(t) * 0.035})`);
-    grd.addColorStop(1, 'rgba(124,92,255,0)');
-    g.fillStyle = grd; g.fillRect(0, 0, W, H);
-
-    // nebula 2
-    grd = g.createRadialGradient(W * 0.82, H * 0.75, 0, W * 0.82, H * 0.75, Math.max(W, H) * 0.55);
-    grd.addColorStop(0, `rgba(34,211,238,${0.07 + Math.cos(t * 1.2) * 0.03})`);
-    grd.addColorStop(1, 'rgba(34,211,238,0)');
-    g.fillStyle = grd; g.fillRect(0, 0, W, H);
-
-    // nebula 3
-    grd = g.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.4);
-    grd.addColorStop(0, `rgba(160,139,255,${0.04 + Math.sin(t * 0.7) * 0.02})`);
-    grd.addColorStop(1, 'rgba(160,139,255,0)');
-    g.fillStyle = grd; g.fillRect(0, 0, W, H);
-
-    // dust
-    for (const d of dust) {
-      d.x += d.vx; d.y += d.vy;
-      if (d.x < 0 || d.x > 1) d.vx *= -1;
-      if (d.y < 0 || d.y > 1) d.vy *= -1;
-      g.beginPath();
-      g.arc(d.x * W, d.y * H, d.r, 0, 6.283);
-      g.fillStyle = 'rgba(180,200,255,0.25)';
-      g.fill();
+  const resize = ()=>{W=c.width=innerWidth;H=c.height=innerHeight};
+  addEventListener('resize',resize); resize();
+  const stars = Array.from({length:170},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+0.3,s:Math.random()*0.35+0.05,a:Math.random()*6.28}));
+  let t=0;
+  function loop(){
+    t+=0.006;
+    g.fillStyle='#05060a'; g.fillRect(0,0,W,H);
+    let grd = g.createRadialGradient(W*0.18,H*0.28,0,W*0.18,H*0.28,Math.max(W,H)*0.55);
+    grd.addColorStop(0,`rgba(124,92,255,${0.10+Math.sin(t)*0.035})`);
+    grd.addColorStop(1,'rgba(124,92,255,0)');
+    g.fillStyle=grd; g.fillRect(0,0,W,H);
+    grd = g.createRadialGradient(W*0.82,H*0.75,0,W*0.82,H*0.75,Math.max(W,H)*0.55);
+    grd.addColorStop(0,`rgba(34,211,238,${0.07+Math.cos(t*1.2)*0.03})`);
+    grd.addColorStop(1,'rgba(34,211,238,0)');
+    g.fillStyle=grd; g.fillRect(0,0,W,H);
+    for(const s of stars){
+      s.y+=s.s/H; if(s.y>1){s.y=0;s.x=Math.random()}
+      const tw = 0.5+Math.sin(t*2+s.a)*0.5;
+      g.beginPath(); g.arc(s.x*W,s.y*H,s.r,0,6.283);
+      g.fillStyle=`rgba(220,230,255,${tw*0.85})`; g.fill();
     }
-
-    // stars
-    for (const s of stars) {
-      s.y += s.s / H;
-      if (s.y > 1) { s.y = 0; s.x = Math.random(); }
-      const tw = 0.5 + Math.sin(t * 2 + s.a) * 0.5;
-      g.beginPath();
-      g.arc(s.x * W, s.y * H, s.r, 0, 6.283);
-      g.fillStyle = `rgba(220,230,255,${tw * 0.85})`;
-      g.fill();
-    }
-
     requestAnimationFrame(loop);
   }
   loop();
 })();
 
-/* --- Auth UI --- */
-$$('.auth-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    $$('.auth-tab').forEach(t => t.classList.remove('active'));
+/* Auth tabs */
+$$('.auth-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    $$('.auth-tab').forEach(t=>t.classList.remove('active'));
     tab.classList.add('active');
-    authMode = tab.dataset.tab;
-    $('#loginForm').classList.toggle('hidden', authMode !== 'login');
-    $('#registerForm').classList.toggle('hidden', authMode !== 'register');
+    const mode = tab.dataset.tab;
+    $('#loginForm').classList.toggle('hidden', mode!=='login');
+    $('#registerForm').classList.toggle('hidden', mode!=='register');
     $('#authMsg').className = 'auth-msg';
   });
 });
-
-function showAuthMsg(msg, type) {
-  const el = $('#authMsg');
-  el.textContent = msg;
-  el.className = 'auth-msg ' + type;
+function showAuthMsg(msg,type){
+  const el = $('#authMsg'); el.textContent = msg; el.className = 'auth-msg '+type;
 }
 
-$('#loginForm').addEventListener('submit', e => {
+$('#loginForm').addEventListener('submit', e=>{
   e.preventDefault();
   const u = $('#loginUser').value.trim();
   const p = $('#loginPass').value;
   const users = getUsers();
-  if (!users[u]) return showAuthMsg('کاربری با این نام یافت نشد.', 'error');
-  if (users[u].pass !== hashPass(p)) return showAuthMsg('رمز عبور اشتباه است.', 'error');
+  if(!users[u]) return showAuthMsg('کاربری با این نام یافت نشد.','error');
+  if(users[u].pass !== hash(p)) return showAuthMsg('رمز اشتباه است.','error');
   setSession(u);
-  showAuthMsg('ورود موفق! در حال بارگذاری...', 'ok');
-  setTimeout(enterApp, 500);
+  showAuthMsg('ورود موفق!','ok');
+  setTimeout(enterApp, 400);
 });
 
-$('#registerForm').addEventListener('submit', e => {
+$('#registerForm').addEventListener('submit', e=>{
   e.preventDefault();
+  if(!getFeatures().registration) return showAuthMsg('ثبت‌نام غیرفعال است.','error');
   const name = $('#regName').value.trim();
   const u = $('#regUser').value.trim();
   const p = $('#regPass').value;
-  if (u.length < 3) return showAuthMsg('نام کاربری حداقل ۳ کاراکتر.', 'error');
-  if (p.length < 4) return showAuthMsg('رمز حداقل ۴ کاراکتر.', 'error');
+  if(u.length<3) return showAuthMsg('نام کاربری حداقل ۳ کاراکتر.','error');
+  if(p.length<4) return showAuthMsg('رمز حداقل ۴ کاراکتر.','error');
   const users = getUsers();
-  if (users[u]) return showAuthMsg('این نام کاربری قبلاً ثبت شده.', 'error');
-  users[u] = { pass: hashPass(p), name, created: nowFa(), joined: Date.now() };
+  if(users[u]) return showAuthMsg('این نام کاربری قبلاً ثبت شده.','error');
+  users[u] = { pass:hash(p), name, created:nowFa(), plan:'free', planExpiry:Date.now()+365*86400000 };
   setUsers(users);
   setSession(u);
-  showAuthMsg('حساب ساخته شد! در حال ورود...', 'ok');
-  setTimeout(enterApp, 500);
+  log('register', u);
+  showAuthMsg('حساب ساخته شد!','ok');
+  setTimeout(enterApp, 400);
 });
 
-/* --- Enter app --- */
-function enterApp() {
-  const u = currentUser();
-  if (!u) return;
-  const users = getUsers();
-  const user = users[u];
+/* Enter app */
+function enterApp(){
+  const u = getSession();
+  if(!u || !getUsers()[u]) return;
+  const user = getUsers()[u];
   $('#authScreen').classList.add('hidden');
   $('#mainApp').classList.remove('hidden');
   $('#userName').textContent = user.name || u;
-  $('#userAvatar').textContent = (user.name || u).trim()[0].toUpperCase();
+  $('#userAvatar').textContent = (user.name||u).trim()[0].toUpperCase();
 
-  // init agent list
+  // Plan pill
+  const plans = getPlans();
+  const plan = plans.find(p=>p.id===(user.plan||'free')) || plans[0];
+  $('#planPill').textContent = plan ? plan.name : 'رایگان';
+
+  // Features
+  const f = getFeatures();
+  $('#openMemory').disabled = !f.memory;
+  $('#openMemory').style.opacity = f.memory ? '1' : '.4';
+
   renderAgents();
-
-  // load history
   renderChat();
 
-  // welcome
   const history = getHistory();
-  if (!history.length) {
-    addMessage('ai', 'CORE', `سلام ${user.name || u} عزیز 👋\nبه NEXORA NOVA خوش آمدید.\n\nمن یک موتور الگوریتمی هستم، نه هوش مصنوعی ابری. می‌توانم:\n• محاسبه کنم\n• متن را تحلیل و خلاصه کنم\n• برنامه‌ریزی کنم\n• ایده و محتوا تولید کنم\n• در برنامه‌نویسی و درس کمک کنم\n\nاز دکمه‌های کنار صفحه برای انتخاب عامل تخصصی استفاده کنید.`, true);
+  if(!history.length){
+    addMessage('ai','CORE', `سلام ${user.name||u} 👋\nبه NEXORA خوش آمدید.\n\nمن می‌توانم:\n• محاسبه کنم\n• متن را تحلیل و خلاصه کنم\n• برنامه‌ریزی کنم\n• ایده و محتوا تولید کنم\n• در برنامه‌نویسی کمک کنم\n• مفاهیم درسی را توضیح دهم\n\nاز منوی کناری، دستیار تخصصی را انتخاب کنید یا مستقیم پیام بنویسید.`);
   } else {
-    history.slice(-30).forEach(m => renderMessage(m, false));
+    history.slice(-40).forEach(m=>renderMessage(m,false));
     scrollChat();
   }
-
-  logAdmin('login', u);
+  log('login', u);
 }
 
-/* --- Agent list --- */
-function renderAgents() {
-  const container = $('#agentsList');
-  container.innerHTML = '';
-  Object.entries(AGENTS).forEach(([key, a]) => {
-    const btn = document.createElement('button');
-    btn.className = 'agent-item' + (key === selectedAgent ? ' active' : '');
-    btn.dataset.agent = key;
-    btn.innerHTML = `<div class="agent-dot">${a.icon}</div><div><div style="font-weight:600">${a.name}</div><div style="font-size:10px;color:var(--muted);margin-top:1px">${a.role}</div></div>`;
-    btn.addEventListener('click', () => {
-      selectedAgent = key;
-      $$('.agent-item').forEach(x => x.classList.toggle('active', x.dataset.agent === key));
+/* Agents */
+function renderAgents(){
+  const c = $('#agentsList');
+  c.innerHTML = '';
+  Object.entries(AGENTS).forEach(([k,a])=>{
+    const b = document.createElement('button');
+    b.className = 'agent-item'+(k===selectedAgent?' active':'');
+    b.dataset.agent = k;
+    b.innerHTML = `<div class="agent-dot">${a.icon}</div><div><div style="font-weight:600">${a.name}</div><div style="font-size:10px;color:var(--muted);margin-top:1px">${a.role}</div></div>`;
+    b.addEventListener('click', ()=>{
+      selectedAgent = k;
+      $$('.agent-item').forEach(x=>x.classList.toggle('active', x.dataset.agent===k));
       $('#topTitle').textContent = a.name;
-      $('.topbar-sub').textContent = a.role + ' — آماده';
-      $('#modePill').textContent = key;
+      $('#topSub').textContent = a.role+' — آماده';
       closeMobileSidebar();
-      toast(`${a.name} فعال شد`);
     });
-    container.appendChild(btn);
+    c.appendChild(b);
   });
 }
 
-/* --- Chat rendering --- */
-function addMessage(role, agentKey, text, save = true) {
-  const msg = { role, agent: agentKey, text, time: Date.now() };
-  if (save) {
-    const h = getHistory();
-    h.push(msg);
-    if (h.length > 300) h.splice(0, h.length - 300);
+/* Chat rendering */
+function addMessage(role, agentKey, text, save=true){
+  const msg = { role, agent:agentKey, text, time:Date.now() };
+  if(save){
+    const h = getHistory(); h.push(msg);
+    if(h.length>300) h.splice(0, h.length-300);
     setHistory(h);
   }
   renderMessage(msg);
   scrollChat();
 }
-
-function renderMessage(msg, animate = true) {
+function renderMessage(msg, animate=true){
   const chat = $('#chat');
   const wrap = document.createElement('div');
-  wrap.className = 'msg ' + (msg.role === 'user' ? 'user' : 'ai');
-  if (!animate) wrap.style.animation = 'none';
+  wrap.className = 'msg '+(msg.role==='user'?'user':'ai');
+  if(!animate) wrap.style.animation = 'none';
   const agent = AGENTS[msg.agent] || AGENTS.CORE;
-  const user = getUsers()[currentUser()] || {};
-  const avatarText = msg.role === 'user' ? (user.name || currentUser() || 'U').trim()[0].toUpperCase() : agent.icon;
-  const head = msg.role === 'user' ? 'شما' : `<span class="agent-tag">${agent.name}</span> · ${agent.role}`;
-  wrap.innerHTML = `
-    <div class="msg-avatar">${avatarText}</div>
-    <div class="msg-body">
-      <div class="msg-head">${head}</div>
-      <div class="msg-bubble"></div>
-    </div>`;
+  const user = getUsers()[getSession()] || {};
+  const av = msg.role==='user' ? (user.name||getSession()||'U').trim()[0].toUpperCase() : agent.icon;
+  const head = msg.role==='user' ? 'شما' : `<span class="agent-tag">${agent.name}</span>`;
+  wrap.innerHTML = `<div class="msg-avatar">${escapeHtml(av)}</div>
+    <div class="msg-body"><div class="msg-head">${head}</div>
+    <div class="msg-bubble"></div></div>`;
   wrap.querySelector('.msg-bubble').textContent = msg.text;
   chat.appendChild(wrap);
 }
-
-function scrollChat() {
+function scrollChat(){
   const chat = $('#chat');
-  requestAnimationFrame(() => { chat.scrollTop = chat.scrollHeight; });
+  requestAnimationFrame(()=>{chat.scrollTop = chat.scrollHeight});
 }
-
-function renderChat() {
-  const chat = $('#chat');
-  chat.innerHTML = '';
-  const h = getHistory();
-  h.forEach(m => renderMessage(m, false));
+function renderChat(){
+  const chat = $('#chat'); chat.innerHTML='';
+  getHistory().forEach(m=>renderMessage(m,false));
   scrollChat();
 }
-
-/* --- Typing indicator --- */
-function showTyping() {
-  if (isTyping) return;
+function showTyping(){
+  if(isTyping) return;
   isTyping = true;
-  const chat = $('#chat');
   const el = document.createElement('div');
-  el.className = 'msg ai';
-  el.id = 'typingMsg';
-  el.innerHTML = `
-    <div class="msg-avatar">◈</div>
-    <div class="msg-body">
-      <div class="msg-head"><span class="agent-tag">NEXORA NOVA</span></div>
-      <div class="msg-bubble"><span class="typing"><span></span><span></span><span></span></span></div>
-    </div>`;
-  chat.appendChild(el);
+  el.className = 'msg ai'; el.id = 'typingMsg';
+  el.innerHTML = `<div class="msg-avatar">◈</div>
+    <div class="msg-body"><div class="msg-head"><span class="agent-tag">NEXORA</span></div>
+    <div class="msg-bubble"><span class="typing"><span></span><span></span><span></span></span></div></div>`;
+  $('#chat').appendChild(el);
   scrollChat();
 }
-function hideTyping() {
+function hideTyping(){
   isTyping = false;
-  const el = document.getElementById('typingMsg');
-  if (el) el.remove();
+  const el = document.getElementById('typingMsg'); if(el) el.remove();
 }
 
-/* --- Send message --- */
-async function sendMessage() {
+/* Send */
+async function sendMessage(){
   const input = $('#input');
   const text = input.value.trim();
-  if (!text) return;
-  if (isTyping) return;
-  input.value = '';
-  input.style.height = 'auto';
-
-  addMessage('user', 'USER', text);
+  if(!text || isTyping) return;
+  input.value = ''; input.style.height = 'auto';
+  addMessage('user','USER', text);
   showTyping();
-
-  // small delay for realism
-  await new Promise(r => setTimeout(r, 320 + Math.random() * 280));
-
-  const reply = processMessage(text, selectedAgent);
+  await new Promise(r=>setTimeout(r, 300+Math.random()*250));
+  const reply = processMessage(text);
   hideTyping();
   addMessage('ai', reply.agent, reply.text);
-
-  // update topbar if agent changed
-  if (reply.agent !== selectedAgent) {
+  if(reply.agent !== selectedAgent){
     const a = AGENTS[reply.agent];
-    if (a) {
-      $('#topTitle').textContent = a.name;
-      $('.topbar-sub').textContent = a.role;
-      $('#modePill').textContent = reply.agent;
-    }
+    if(a){ $('#topTitle').textContent = a.name; $('#topSub').textContent = a.role; }
   }
 }
-
 $('#sendBtn').addEventListener('click', sendMessage);
-$('#input').addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+$('#input').addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }
 });
-$('#input').addEventListener('input', e => {
-  e.target.style.height = 'auto';
-  e.target.style.height = Math.min(e.target.scrollHeight, 140) + 'px';
-});
-
-/* --- Logout --- */
-$('#logoutBtn').addEventListener('click', () => {
-  if (!confirm('از حساب خارج می‌شوید؟')) return;
-  clearSession();
-  location.reload();
+$('#input').addEventListener('input', e=>{
+  e.target.style.height='auto';
+  e.target.style.height = Math.min(e.target.scrollHeight,140)+'px';
 });
 
-/* --- Mobile sidebar --- */
-$('#mobileToggle').addEventListener('click', () => {
-  const s = $('#sidebar');
-  s.classList.add('open');
+/* Logout */
+$('#logoutBtn').addEventListener('click', ()=>{
+  if(!confirm('از حساب خارج می‌شوید؟')) return;
+  log('logout', getSession());
+  clearSession(); location.reload();
+});
+
+/* Mobile */
+$('#mobileToggle').addEventListener('click', ()=>{
+  $('#sidebar').classList.add('open');
   const bd = document.createElement('div');
-  bd.className = 'backdrop';
-  bd.id = 'sideBackdrop';
+  bd.className = 'backdrop'; bd.id = 'sideBackdrop';
   document.body.appendChild(bd);
   bd.addEventListener('click', closeMobileSidebar);
 });
-function closeMobileSidebar() {
+function closeMobileSidebar(){
   $('#sidebar').classList.remove('open');
-  const bd = document.getElementById('sideBackdrop');
-  if (bd) bd.remove();
+  const bd = document.getElementById('sideBackdrop'); if(bd) bd.remove();
 }
 
-/* =========================================================
-   MODAL SYSTEM
-   ========================================================= */
-
-function openModal(html) {
-  const overlay = $('#modalOverlay');
-  const content = $('#modalContent');
-  content.innerHTML = html;
-  overlay.classList.remove('hidden');
+/* Modal */
+function openModal(html){
+  $('#modalContent').innerHTML = html;
+  $('#modalOverlay').classList.remove('hidden');
 }
-function closeModal() {
-  $('#modalOverlay').classList.add('hidden');
-}
-$('#modalOverlay').addEventListener('click', e => {
-  if (e.target.id === 'modalOverlay') closeModal();
+function closeModal(){ $('#modalOverlay').classList.add('hidden'); }
+$('#modalOverlay').addEventListener('click', e=>{
+  if(e.target.id==='modalOverlay') closeModal();
 });
 
-/* --- Memory modal --- */
-$('#openMemory').addEventListener('click', () => {
-  renderMemoryModal();
-});
-
-function renderMemoryModal() {
-  const memory = getMemory();
-  let body = '';
-  if (!memory.length) {
-    body = `<div class="empty-state">حافظه شما خالی است.<br>برای ذخیره بنویسید: «یادت باشه که ...»</div>`;
-  } else {
-    body = memory.map(m => `
-      <div class="mem-item">
-        <span class="mem-k">${m.key}</span>
-        <span class="mem-v">${escapeHtml(m.value)}</span>
-        <button class="mem-del" data-id="${m.id}" title="حذف">✕</button>
-      </div>`).join('');
-  }
-  openModal(`
-    <div class="modal-head">
-      <div class="modal-title">◫ حافظه من</div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
+/* Memory modal */
+$('#openMemory').addEventListener('click', renderMemoryModal);
+function renderMemoryModal(){
+  const mem = getMemory();
+  const body = mem.length
+    ? mem.map(m=>`<div class="mem-item"><span class="mem-k">${escapeHtml(m.key)}</span><span class="mem-v">${escapeHtml(m.value)}</span><button class="mem-del" data-id="${m.id}">✕</button></div>`).join('')
+    : `<div class="empty-state">حافظه شما خالی است.<br>برای ذخیره بنویسید: «یادت باشه که ...»</div>`;
+  openModal(`<div class="modal-head"><div class="modal-title">◫ حافظه من</div>
+    <button class="modal-close" onclick="closeModal()">✕</button></div>
     <div>${body}</div>
-    ${memory.length ? `<button class="admin-btn danger" style="margin-top:14px;width:100%" id="clearMemory">پاک کردن همه حافظه</button>` : ''}
-  `);
-  $$('.mem-del').forEach(b => b.addEventListener('click', () => {
-    const id = b.dataset.id;
-    const m = getMemory().filter(x => x.id !== id);
-    setMemory(m);
-    renderMemoryModal();
-    toast('حذف شد');
+    ${mem.length?`<button class="admin-btn danger" style="margin-top:14px;width:100%" id="clearMemory">پاک کردن همه</button>`:''}`);
+  $$('.mem-del').forEach(b=>b.addEventListener('click',()=>{
+    setMemory(getMemory().filter(x=>x.id!==b.dataset.id));
+    renderMemoryModal(); toast('حذف شد');
   }));
   const cm = document.getElementById('clearMemory');
-  if (cm) cm.addEventListener('click', () => {
-    if (confirm('همه حافظه پاک شود؟')) {
-      setMemory([]);
-      renderMemoryModal();
-      toast('حافظه پاک شد');
-    }
+  if(cm) cm.addEventListener('click',()=>{
+    if(confirm('همه حافظه پاک شود؟')){ setMemory([]); renderMemoryModal(); toast('حافظه پاک شد'); }
   });
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Plans modal (user buy) */
+$('#openPlans').addEventListener('click', ()=>{
+  const plans = getPlans().filter(p=>p.active);
+  const user = getUsers()[getSession()] || {};
+  const currentPlan = user.plan || 'free';
+  const cards = plans.map(p=>`
+    <div class="mem-item" style="flex-direction:column;align-items:stretch;padding:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <strong style="color:var(--primary-2)">${escapeHtml(p.name)}</strong>
+        <span>${p.price===0?'رایگان':toFa(p.price.toLocaleString())+' تومان'}</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">مدت: ${toFa(p.days)} روز</div>
+      <button class="admin-btn ${currentPlan===p.id?'':'primary'}" data-plan="${p.id}" ${currentPlan===p.id?'disabled':''}>
+        ${currentPlan===p.id?'اشتراک فعلی':'خرید'}
+      </button>
+    </div>
+  `).join('');
+  openModal(`<div class="modal-head"><div class="modal-title">◆ خرید اشتراک</div>
+    <button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div>${cards}</div>`);
+  $$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
+    const planId = b.dataset.plan;
+    showPurchaseModal(planId);
+  }));
+});
+
+function showPurchaseModal(planId){
+  const plan = getPlans().find(p=>p.id===planId);
+  if(!plan) return;
+  if(plan.price===0){
+    // free plan upgrade directly
+    const users = getUsers(); const u = getSession();
+    users[u].plan = planId;
+    users[u].planExpiry = Date.now() + plan.days*86400000;
+    setUsers(users);
+    closeModal(); toast('اشتراک رایگان فعال شد');
+    enterApp();
+    return;
+  }
+  openModal(`<div class="modal-head"><div class="modal-title">پرداخت — ${escapeHtml(plan.name)}</div>
+    <button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="auth-note" style="background:rgba(124,92,255,.08);border-color:rgba(124,92,255,.25);color:#c0b0ff">
+      مبلغ: <strong>${toFa(plan.price.toLocaleString())} تومان</strong><br>
+      به شماره کارت زیر واریز کنید:
+    </div>
+    <div style="padding:14px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--border);text-align:center;font-family:monospace;font-size:16px;letter-spacing:2px;margin-bottom:14px" dir="ltr">
+      ${escapeHtml(getCard())}
+    </div>
+    <div class="auth-field"><label>کد پیگیری / شماره رسید</label>
+      <input type="text" id="receiptCode" placeholder="کد پیگیری تراکنش"></div>
+    <div class="auth-field"><label>نام واریزکننده</label>
+      <input type="text" id="payerName" value="${escapeHtml(getUsers()[getSession()]?.name||'')}"></div>
+    <button class="btn-3d" id="submitReceipt">ثبت رسید برای تأیید</button>`);
+  document.getElementById('submitReceipt').addEventListener('click', ()=>{
+    const code = document.getElementById('receiptCode').value.trim();
+    const payer = document.getElementById('payerName').value.trim();
+    if(code.length<3) return toast('کد پیگیری را وارد کنید','err');
+    if(payer.length<2) return toast('نام واریزکننده را وارد کنید','err');
+    const receipts = getReceipts();
+    receipts.push({
+      id:uid(), user:getSession(), payer, code, planId:plan.id, planName:plan.name,
+      amount:plan.price, at:nowFa(), status:'pending'
+    });
+    setReceipts(receipts);
+    log('receipt_submitted', getSession()+' → '+plan.name);
+    closeModal();
+    toast('رسید ثبت شد. پس از تأیید مدیر، اشتراک فعال می‌شود.');
+  });
 }
 
-/* --- Settings modal --- */
-$('#openSettings').addEventListener('click', () => {
-  const s = getSettings();
-  openModal(`
-    <div class="modal-head">
-      <div class="modal-title">⚙ تنظیمات شخصی</div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
-    <div class="auth-field">
-      <label>نام نمایشی</label>
-      <input type="text" id="setName" value="${escapeHtml(getUsers()[currentUser()]?.name || currentUser())}">
-    </div>
-    <div class="auth-field">
-      <label>سبک پاسخ‌گویی</label>
-      <select id="setStyle" style="width:100%;padding:13px;border-radius:11px;background:rgba(10,12,22,.6);border:1px solid var(--border);color:#fff;font-family:inherit">
-        <option value="normal" ${s.style === 'normal' ? 'selected' : ''}>عادی</option>
-        <option value="short" ${s.style === 'short' ? 'selected' : ''}>کوتاه</option>
-        <option value="detailed" ${s.style === 'detailed' ? 'selected' : ''}>مفصل</option>
-      </select>
-    </div>
-    <button class="admin-btn" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);border:none" id="saveSettings">ذخیره تغییرات</button>
+/* Settings modal */
+$('#openSettings').addEventListener('click', ()=>{
+  openModal(`<div class="modal-head"><div class="modal-title">⚙ تنظیمات</div>
+    <button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="auth-field"><label>نام نمایشی</label>
+      <input type="text" id="setName" value="${escapeHtml(getUsers()[getSession()]?.name||'')}"></div>
+    <button class="btn-3d" id="saveSettings">ذخیره</button>
     <div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--border)">
       <button class="admin-btn danger" style="width:100%" id="clearHistory">پاک کردن تاریخچه گفتگو</button>
-    </div>
-  `);
-  document.getElementById('saveSettings').addEventListener('click', () => {
+    </div>`);
+  document.getElementById('saveSettings').addEventListener('click',()=>{
     const name = document.getElementById('setName').value.trim();
-    const style = document.getElementById('setStyle').value;
-    if (name) {
-      const users = getUsers();
-      users[currentUser()].name = name;
-      setUsers(users);
+    if(name){
+      const users = getUsers(); users[getSession()].name = name; setUsers(users);
       $('#userName').textContent = name;
       $('#userAvatar').textContent = name[0].toUpperCase();
     }
-    setSettings({ ...s, style });
-    closeModal();
-    toast('تنظیمات ذخیره شد');
+    closeModal(); toast('ذخیره شد');
   });
-  document.getElementById('clearHistory').addEventListener('click', () => {
-    if (confirm('تاریخچه گفتگو پاک شود؟')) {
-      setHistory([]);
-      renderChat();
-      closeModal();
-      toast('تاریخچه پاک شد');
-    }
+  document.getElementById('clearHistory').addEventListener('click',()=>{
+    if(confirm('تاریخچه پاک شود؟')){ setHistory([]); renderChat(); closeModal(); toast('پاک شد'); }
   });
 });
 
-/* =========================================================
-   ADMIN PANEL — 15 clicks on logo
-   ========================================================= */
+/* ============================================================
+   ADMIN PANEL
+   ============================================================ */
 
-$('#brandLogo').addEventListener('click', () => {
+/* 15-click on logo */
+$('#brandLogo').addEventListener('click', ()=>{
   logoClicks++;
   clearTimeout(logoTimer);
-  logoTimer = setTimeout(() => logoClicks = 0, 1600);
-  if (logoClicks >= 15) {
-    logoClicks = 0;
-    openAdminLogin();
-  }
+  logoTimer = setTimeout(()=>logoClicks=0, 1800);
+  if(logoClicks>=15){ logoClicks=0; openAdminLogin(); }
 });
 
-function openAdminLogin() {
-  openModal(`
-    <div class="modal-head">
-      <div class="modal-title">🔒 ورود مدیریت</div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
-    <div class="auth-field">
-      <label>رمز مدیریت</label>
-      <input type="password" id="adminPassInput" placeholder="رمز را وارد کنید">
-    </div>
+function openAdminLogin(){
+  openModal(`<div class="modal-head"><div class="modal-title">🔒 ورود مدیریت</div>
+    <button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="auth-field"><label>رمز مدیریت</label>
+      <input type="password" id="adminPassInput" placeholder="رمز را وارد کنید"></div>
     <button class="btn-3d" id="adminLoginBtn">ورود به پنل مدیریت</button>
-    <div class="auth-note" style="margin-top:14px">
-      این پنل مخفی است و فقط برای مدیر سیستم طراحی شده.
-    </div>
-  `);
+    <div class="auth-note" style="margin-top:14px">این پنل مخصوص مدیر سیستم است.</div>`);
+  setTimeout(()=>document.getElementById('adminPassInput')?.focus(),100);
   document.getElementById('adminLoginBtn').addEventListener('click', tryAdminLogin);
-  document.getElementById('adminPassInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') tryAdminLogin();
-  });
-  setTimeout(() => document.getElementById('adminPassInput')?.focus(), 100);
+  document.getElementById('adminPassInput').addEventListener('keydown', e=>{ if(e.key==='Enter') tryAdminLogin(); });
 }
 
-function tryAdminLogin() {
+function tryAdminLogin(){
   const pass = document.getElementById('adminPassInput').value.trim();
-  const correct = store.get(KEYS.ADMIN_PASS, '1528313211528');
-  if (pass !== correct) {
-    toast('رمز اشتباه است', 'err');
-    logAdmin('admin_login_failed', '');
+  if(pass !== getAdminPass()){
+    toast('رمز اشتباه است','err'); log('admin_login_failed','');
     return;
   }
   adminAuthed = true;
-  store.set(KEYS.ADMIN_SESSION, Date.now());
   closeModal();
   openAdminPanel();
   toast('به پنل مدیریت خوش آمدید');
-  logAdmin('admin_login_success', currentUser() || 'unknown');
+  log('admin_login_success','');
 }
 
-/* --- Admin panel rendering --- */
-function openAdminPanel() {
-  if (!adminAuthed) return;
+function openAdminPanel(){
+  if(!adminAuthed) return;
   $('#adminPanel').classList.remove('hidden');
   renderAdminTab('dash');
 }
-
-$('#adminClose').addEventListener('click', () => {
+$('#adminClose').addEventListener('click', ()=>{
   $('#adminPanel').classList.add('hidden');
+  adminAuthed = false;
 });
-
-$$('#adminTabs .admin-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    $$('#adminTabs .admin-tab').forEach(t => t.classList.remove('active'));
+$$('#adminTabs .admin-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    $$('#adminTabs .admin-tab').forEach(t=>t.classList.remove('active'));
     tab.classList.add('active');
     renderAdminTab(tab.dataset.tab);
   });
 });
 
-function renderAdminTab(name) {
+/* ============ Admin tab renderer ============ */
+function renderAdminTab(name){
   const body = $('#adminBody');
   const users = getUsers();
-  const logs = store.get(KEYS.LOGS, []);
 
-  if (name === 'dash') {
-    let totalMsgs = 0;
-    let totalMemory = 0;
-    Object.keys(users).forEach(u => {
-      const h = store.get(`nn_history_${u}`, []);
-      const m = store.get(`nn_memory_${u}`, []);
-      totalMsgs += h.length;
-      totalMemory += m.length;
+  if(name==='dash'){
+    let totalMsgs = 0, totalMem = 0;
+    Object.keys(users).forEach(u=>{
+      totalMsgs += DB.get('history_'+u, []).length;
+      totalMem += DB.get('memory_'+u, []).length;
     });
+    const pendingReceipts = getReceipts().filter(r=>r.status==='pending').length;
     body.innerHTML = `
-      <div class="admin-note">
-        ⚠️ توجه: این سیستم فقط از LocalStorage استفاده می‌کند. همه داده‌ها محلی و قابل حذف از سمت مرورگر هستند.
-      </div>
+      <div class="admin-note">⚠️ توجه: این پنل فقط روی داده‌های LocalStorage همین مرورگر کار می‌کند. داده‌ای به سرور ارسال نمی‌شود.</div>
       <div class="stats-grid">
-        <div class="stat-card"><div class="lbl">کاربران</div><div class="val">${toFaDigits(Object.keys(users).length)}</div></div>
-        <div class="stat-card"><div class="lbl">پیام‌ها</div><div class="val">${toFaDigits(totalMsgs)}</div></div>
-        <div class="stat-card"><div class="lbl">آیتم‌های حافظه</div><div class="val">${toFaDigits(totalMemory)}</div></div>
-        <div class="stat-card"><div class="lbl">لاگ‌ها</div><div class="val">${toFaDigits(logs.length)}</div></div>
+        <div class="stat-card"><div class="lbl">کاربران</div><div class="val">${toFa(Object.keys(users).length)}</div></div>
+        <div class="stat-card"><div class="lbl">پیام‌ها</div><div class="val">${toFa(totalMsgs)}</div></div>
+        <div class="stat-card"><div class="lbl">آیتم‌های حافظه</div><div class="val">${toFa(totalMem)}</div></div>
+        <div class="stat-card"><div class="lbl">رسیدهای در انتظار</div><div class="val">${toFa(pendingReceipts)}</div></div>
+        <div class="stat-card"><div class="lbl">لاگ‌ها</div><div class="val">${toFa(getLogs().length)}</div></div>
       </div>
       <h3 style="margin:18px 0 10px;font-size:14px">آخرین فعالیت‌ها</h3>
-      ${logs.length ? `<table class="data-table"><thead><tr><th>زمان</th><th>عملیات</th><th>توضیح</th></tr></thead><tbody>
-        ${logs.slice(0, 10).map(l => `<tr><td>${l.time}</td><td>${l.action}</td><td>${escapeHtml(l.extra)}</td></tr>`).join('')}
+      ${getLogs().length ? `<table class="data-table"><thead><tr><th>زمان</th><th>عملیات</th><th>توضیح</th></tr></thead><tbody>
+        ${getLogs().slice(0,10).map(l=>`<tr><td style="font-size:11px;color:var(--muted)">${escapeHtml(l.time)}</td><td>${escapeHtml(l.action)}</td><td>${escapeHtml(l.extra)}</td></tr>`).join('')}
       </tbody></table>` : '<div class="empty-state">لاگی موجود نیست.</div>'}
     `;
-  } else if (name === 'users') {
+  }
+  else if(name==='users'){
     const entries = Object.entries(users);
     body.innerHTML = `
-      <h3 style="margin-bottom:14px;font-size:14px">کاربران ثبت‌شده (${toFaDigits(entries.length)})</h3>
+      <h3 style="margin-bottom:14px;font-size:14px">کاربران (${toFa(entries.length)})</h3>
       ${entries.length ? `<table class="data-table"><thead><tr>
-        <th>نام کاربری</th><th>نام نمایشی</th><th>تاریخ عضویت</th><th>پیام‌ها</th><th>عملیات</th>
+        <th>نام کاربری</th><th>نام نمایشی</th><th>اشتراک</th><th>تاریخ عضویت</th><th>پیام‌ها</th><th>عملیات</th>
       </tr></thead><tbody>
-        ${entries.map(([u, d]) => {
-          const hc = store.get(`nn_history_${u}`, []).length;
+        ${entries.map(([u,d])=>{
+          const hc = DB.get('history_'+u, []).length;
           return `<tr>
             <td><strong>${escapeHtml(u)}</strong></td>
-            <td>${escapeHtml(d.name || '—')}</td>
-            <td style="font-size:11px;color:var(--muted)">${d.created || '—'}</td>
-            <td>${toFaDigits(hc)}</td>
-            <td><span class="tag-del" data-user="${escapeHtml(u)}">حذف</span></td>
+            <td>${escapeHtml(d.name||'—')}</td>
+            <td>${escapeHtml(d.plan||'free')}</td>
+            <td style="font-size:11px;color:var(--muted)">${escapeHtml(d.created||'—')}</td>
+            <td>${toFa(hc)}</td>
+            <td>
+              <span class="tag-edit" data-reset="${escapeHtml(u)}">ریست رمز</span>
+              <span class="tag-del" data-user="${escapeHtml(u)}">حذف</span>
+            </td>
           </tr>`;
         }).join('')}
       </tbody></table>` : '<div class="empty-state">کاربری ثبت نشده.</div>'}
-      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-        <button class="admin-btn danger" id="resetAllUsers">حذف همه کاربران</button>
-      </div>
+      <div style="margin-top:20px"><button class="admin-btn danger" id="resetAllUsers">حذف همه کاربران</button></div>
     `;
-    body.querySelectorAll('.tag-del').forEach(el => {
-      el.addEventListener('click', () => {
+    body.querySelectorAll('.tag-del').forEach(el=>{
+      el.addEventListener('click', ()=>{
         const u = el.dataset.user;
-        if (!confirm(`کاربر «${u}» حذف شود؟`)) return;
-        const users = getUsers();
-        delete users[u];
-        setUsers(users);
-        ['memory', 'history', 'settings'].forEach(k => store.del(`nn_${k}_${u}`));
-        logAdmin('user_deleted', u);
-        renderAdminTab('users');
-        toast('کاربر حذف شد');
+        if(!confirm(`کاربر «${u}» حذف شود؟`)) return;
+        const us = getUsers(); delete us[u]; setUsers(us);
+        ['memory','history'].forEach(k=>DB.del(k+'_'+u));
+        log('user_deleted', u);
+        renderAdminTab('users'); toast('کاربر حذف شد');
       });
     });
-    document.getElementById('resetAllUsers')?.addEventListener('click', () => {
-      if (!confirm('همه کاربران و داده‌هایشان حذف شوند؟')) return;
-      Object.keys(users).forEach(u => {
-        ['memory', 'history', 'settings'].forEach(k => store.del(`nn_${k}_${u}`));
+    body.querySelectorAll('.tag-edit').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const u = el.dataset.reset;
+        const np = prompt('رمز جدید برای کاربر «'+u+'»:');
+        if(!np || np.length<4) return toast('رمز نامعتبر','err');
+        const us = getUsers(); us[u].pass = hash(np); setUsers(us);
+        log('user_password_reset', u);
+        toast('رمز تغییر کرد');
       });
-      setUsers({});
-      store.del(KEYS.SESSION);
-      logAdmin('all_users_deleted', '');
-      renderAdminTab('users');
-      toast('همه کاربران حذف شدند');
     });
-  } else if (name === 'memory') {
-    const list = [];
-    Object.keys(users).forEach(u => {
-      const mem = store.get(`nn_memory_${u}`, []);
-      mem.forEach(m => list.push({ user: u, ...m }));
+    document.getElementById('resetAllUsers')?.addEventListener('click', ()=>{
+      if(!confirm('همه کاربران و داده‌هایشان حذف شوند؟')) return;
+      Object.keys(users).forEach(u=>{
+        ['memory','history'].forEach(k=>DB.del(k+'_'+u));
+      });
+      setUsers({}); clearSession();
+      log('all_users_deleted','');
+      renderAdminTab('users'); toast('همه کاربران حذف شدند');
     });
+  }
+  else if(name==='staff'){
+    const staff = getStaff();
+    const levels = ['viewer','editor','manager','owner'];
     body.innerHTML = `
-      <h3 style="margin-bottom:14px;font-size:14px">همه آیتم‌های حافظه (${toFaDigits(list.length)})</h3>
-      ${list.length ? `<table class="data-table"><thead><tr>
-        <th>کاربر</th><th>کلید</th><th>مقدار</th><th>زمان</th>
+      <h3 style="margin-bottom:14px;font-size:14px">کارمندان (${toFa(staff.length)})</h3>
+      <div class="row-flex">
+        <input class="admin-input" id="staffName" placeholder="نام کارمند">
+        <input class="admin-input" id="staffUser" placeholder="نام کاربری">
+        <select class="admin-input" id="staffLevel">
+          ${levels.map(l=>`<option value="${l}">${l}</option>`).join('')}
+        </select>
+        <button class="admin-btn primary" id="addStaff">افزودن کارمند</button>
+      </div>
+      ${staff.length ? `<table class="data-table"><thead><tr>
+        <th>نام</th><th>نام کاربری</th><th>سطح دسترسی</th><th>تاریخ</th><th>عملیات</th>
       </tr></thead><tbody>
-        ${list.map(x => `<tr>
-          <td>${escapeHtml(x.user)}</td>
-          <td>${escapeHtml(x.key)}</td>
-          <td>${escapeHtml(x.value)}</td>
-          <td style="font-size:11px;color:var(--muted)">${x.at || '—'}</td>
+        ${staff.map(s=>`<tr>
+          <td>${escapeHtml(s.name)}</td>
+          <td>${escapeHtml(s.user)}</td>
+          <td><select class="admin-input" data-staff-level="${s.id}">
+            ${levels.map(l=>`<option value="${l}" ${s.level===l?'selected':''}>${l}</option>`).join('')}
+          </select></td>
+          <td style="font-size:11px;color:var(--muted)">${escapeHtml(s.at||'—')}</td>
+          <td><span class="tag-del" data-staff="${s.id}">حذف</span></td>
         </tr>`).join('')}
-      </tbody></table>` : '<div class="empty-state">هیچ آیتم حافظه‌ای وجود ندارد.</div>'}
+      </tbody></table>` : '<div class="empty-state">کارمندی ثبت نشده.</div>'}
     `;
-  } else if (name === 'logs') {
+    document.getElementById('addStaff')?.addEventListener('click', ()=>{
+      const n = document.getElementById('staffName').value.trim();
+      const u = document.getElementById('staffUser').value.trim();
+      const l = document.getElementById('staffLevel').value;
+      if(!n || !u) return toast('نام و نام کاربری را وارد کنید','err');
+      const staff = getStaff();
+      staff.push({ id:uid(), name:n, user:u, level:l, at:nowFa() });
+      setStaff(staff); log('staff_added', u+' ('+l+')');
+      renderAdminTab('staff'); toast('کارمند افزوده شد');
+    });
+    body.querySelectorAll('[data-staff-level]').forEach(sel=>{
+      sel.addEventListener('change', ()=>{
+        const staff = getStaff();
+        const s = staff.find(x=>x.id===sel.dataset.staffLevel);
+        if(s){ s.level = sel.value; setStaff(staff); log('staff_level_changed', s.user+' → '+sel.value); toast('سطح تغییر کرد'); }
+      });
+    });
+    body.querySelectorAll('[data-staff]').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        if(!confirm('کارمند حذف شود؟')) return;
+        setStaff(getStaff().filter(x=>x.id!==el.dataset.staff));
+        log('staff_deleted',''); renderAdminTab('staff'); toast('حذف شد');
+      });
+    });
+  }
+  else if(name==='plans'){
+    const plans = getPlans();
     body.innerHTML = `
-      <h3 style="margin-bottom:14px;font-size:14px">لاگ سیستم</h3>
+      <h3 style="margin-bottom:14px;font-size:14px">اشتراک‌ها</h3>
+      <table class="data-table"><thead><tr>
+        <th>نام</th><th>قیمت (تومان)</th><th>مدت (روز)</th><th>وضعیت</th><th>عملیات</th>
+      </tr></thead><tbody>
+        ${plans.map(p=>`<tr>
+          <td><strong>${escapeHtml(p.name)}</strong></td>
+          <td><input class="admin-input" type="number" data-price="${p.id}" value="${p.price}" style="width:110px"></td>
+          <td><input class="admin-input" type="number" data-days="${p.id}" value="${p.days}" style="width:80px"></td>
+          <td><span class="${p.active?'tag-ok':'tag-del'}" data-toggle="${p.id}" style="cursor:pointer">${p.active?'فعال':'غیرفعال'}</span></td>
+          <td><button class="admin-btn primary" data-save="${p.id}">ذخیره</button></td>
+        </tr>`).join('')}
+      </tbody></table>
+      <div style="margin-top:20px"><button class="admin-btn" id="addPlan">+ افزودن اشتراک جدید</button></div>
+    `;
+    body.querySelectorAll('[data-save]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const id = b.dataset.save;
+        const plans = getPlans();
+        const p = plans.find(x=>x.id===id);
+        p.price = Number(document.querySelector(`[data-price="${id}"]`).value)||0;
+        p.days = Number(document.querySelector(`[data-days="${id}"]`).value)||30;
+        setPlans(plans); log('plan_updated', id); toast('ذخیره شد');
+      });
+    });
+    body.querySelectorAll('[data-toggle]').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const plans = getPlans();
+        const p = plans.find(x=>x.id===el.dataset.toggle);
+        p.active = !p.active; setPlans(plans);
+        log('plan_toggled', p.name+' → '+p.active);
+        renderAdminTab('plans');
+      });
+    });
+    document.getElementById('addPlan')?.addEventListener('click', ()=>{
+      const name = prompt('نام اشتراک جدید:'); if(!name) return;
+      const price = Number(prompt('قیمت (تومان):','0'))||0;
+      const days = Number(prompt('مدت (روز):','30'))||30;
+      const plans = getPlans();
+      plans.push({ id:uid(), name, price, days, active:true, features:['chat'] });
+      setPlans(plans); log('plan_added', name); renderAdminTab('plans'); toast('افزوده شد');
+    });
+  }
+  else if(name==='purchases'){
+    const receipts = getReceipts();
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;font-size:14px">درخواست‌های خرید (${toFa(receipts.length)})</h3>
+      ${receipts.length ? `<table class="data-table"><thead><tr>
+        <th>کاربر</th><th>اشتراک</th><th>مبلغ</th><th>کد پیگیری</th><th>واریزکننده</th><th>زمان</th><th>وضعیت</th>
+      </tr></thead><tbody>
+        ${receipts.map(r=>`<tr>
+          <td>${escapeHtml(r.user)}</td>
+          <td>${escapeHtml(r.planName)}</td>
+          <td>${toFa((r.amount||0).toLocaleString())}</td>
+          <td>${escapeHtml(r.code)}</td>
+          <td>${escapeHtml(r.payer)}</td>
+          <td style="font-size:11px;color:var(--muted)">${escapeHtml(r.at)}</td>
+          <td>${r.status==='pending'?'<span style="color:#fbbf24">در انتظار</span>':r.status==='approved'?'<span class="tag-ok">تأیید شده</span>':'<span class="tag-del">رد شده</span>'}</td>
+        </tr>`).join('')}
+      </tbody></table>` : '<div class="empty-state">درخواستی نیست.</div>'}
+    `;
+  }
+  else if(name==='receipts'){
+    const receipts = getReceipts();
+    const pending = receipts.filter(r=>r.status==='pending');
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;font-size:14px">رسیدهای در انتظار تأیید (${toFa(pending.length)})</h3>
+      ${pending.length ? `<table class="data-table"><thead><tr>
+        <th>کاربر</th><th>اشتراک</th><th>مبلغ</th><th>کد پیگیری</th><th>عملیات</th>
+      </tr></thead><tbody>
+        ${pending.map(r=>`<tr>
+          <td>${escapeHtml(r.user)}</td>
+          <td>${escapeHtml(r.planName)}</td>
+          <td>${toFa((r.amount||0).toLocaleString())}</td>
+          <td>${escapeHtml(r.code)}</td>
+          <td>
+            <span class="tag-ok" style="cursor:pointer" data-approve="${r.id}">تأیید</span>
+            <span class="tag-del" style="cursor:pointer;margin-right:8px" data-reject="${r.id}">رد</span>
+          </td>
+        </tr>`).join('')}
+      </tbody></table>` : '<div class="empty-state">رسید در انتظاری نیست.</div>'}
+    `;
+    body.querySelectorAll('[data-approve]').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const id = el.dataset.approve;
+        const receipts = getReceipts();
+        const r = receipts.find(x=>x.id===id); if(!r) return;
+        r.status = 'approved';
+        // apply plan to user
+        const users = getUsers();
+        const plan = getPlans().find(p=>p.id===r.planId);
+        if(users[r.user] && plan){
+          users[r.user].plan = plan.id;
+          users[r.user].planExpiry = Date.now() + plan.days*86400000;
+          setUsers(users);
+        }
+        setReceipts(receipts);
+        log('receipt_approved', r.user+' → '+r.planName);
+        renderAdminTab('receipts'); toast('تأیید شد');
+      });
+    });
+    body.querySelectorAll('[data-reject]').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const id = el.dataset.reject;
+        const receipts = getReceipts();
+        const r = receipts.find(x=>x.id===id); if(!r) return;
+        r.status = 'rejected'; setReceipts(receipts);
+        log('receipt_rejected', r.user);
+        renderAdminTab('receipts'); toast('رد شد');
+      });
+    });
+  }
+  else if(name==='kb'){
+    const custom = getCustomKB();
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;font-size:14px">پایگاه دانش سفارشی (${toFa(custom.length)})</h3>
+      <div class="row-flex">
+        <input class="admin-input" id="kbKw" placeholder="کلیدواژه (با ویرگول جدا کنید)" style="flex:1;min-width:200px">
+        <input class="admin-input" id="kbAns" placeholder="پاسخ" style="flex:1;min-width:200px">
+        <button class="admin-btn primary" id="addKb">افزودن</button>
+      </div>
+      ${custom.length ? `<table class="data-table"><thead><tr>
+        <th>کلیدواژه‌ها</th><th>پاسخ</th><th>عملیات</th>
+      </tr></thead><tbody>
+        ${custom.map(k=>`<tr>
+          <td style="font-size:11px">${escapeHtml(k.kw.join(', '))}</td>
+          <td>${escapeHtml(k.answers?.[0]||'')}</td>
+          <td><span class="tag-del" data-kb="${k.id}">حذف</span></td>
+        </tr>`).join('')}
+      </tbody></table>` : '<div class="empty-state">ورودی سفارشی نیست.</div>'}
+    `;
+    document.getElementById('addKb')?.addEventListener('click', ()=>{
+      const kw = document.getElementById('kbKw').value.split(',').map(s=>s.trim()).filter(Boolean);
+      const ans = document.getElementById('kbAns').value.trim();
+      if(!kw.length || !ans) return toast('کلیدواژه و پاسخ الزامی است','err');
+      const custom = getCustomKB();
+      custom.push({ id:uid(), kw, answers:[ans] });
+      setCustomKB(custom); log('kb_added', kw.join(','));
+      renderAdminTab('kb'); toast('افزوده شد');
+    });
+    body.querySelectorAll('[data-kb]').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        setCustomKB(getCustomKB().filter(x=>x.id!==el.dataset.kb));
+        log('kb_deleted',''); renderAdminTab('kb'); toast('حذف شد');
+      });
+    });
+  }
+  else if(name==='logs'){
+    const logs = getLogs();
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;font-size:14px">گزارش فعالیت‌ها (${toFa(logs.length)})</h3>
       ${logs.length ? `<table class="data-table"><thead><tr>
         <th>زمان</th><th>عملیات</th><th>توضیح</th>
       </tr></thead><tbody>
-        ${logs.map(l => `<tr>
-          <td style="font-size:11px;color:var(--muted)">${l.time}</td>
-          <td>${l.action}</td>
+        ${logs.map(l=>`<tr>
+          <td style="font-size:11px;color:var(--muted)">${escapeHtml(l.time)}</td>
+          <td>${escapeHtml(l.action)}</td>
           <td>${escapeHtml(l.extra)}</td>
         </tr>`).join('')}
       </tbody></table>` : '<div class="empty-state">لاگی ثبت نشده.</div>'}
-      <div style="margin-top:20px">
-        <button class="admin-btn danger" id="clearLogs">پاک کردن لاگ‌ها</button>
-      </div>
+      <div style="margin-top:20px"><button class="admin-btn danger" id="clearLogs">پاک کردن لاگ‌ها</button></div>
     `;
-    document.getElementById('clearLogs')?.addEventListener('click', () => {
-      if (!confirm('همه لاگ‌ها پاک شوند؟')) return;
-      store.set(KEYS.LOGS, []);
-      renderAdminTab('logs');
+    document.getElementById('clearLogs')?.addEventListener('click', ()=>{
+      if(!confirm('همه لاگ‌ها پاک شوند؟')) return;
+      DB.set('logs', []); renderAdminTab('logs'); toast('پاک شد');
     });
-  } else if (name === 'settings') {
-    const curPass = store.get(KEYS.ADMIN_PASS, '1528313211528');
+  }
+  else if(name==='settings'){
+    const f = getFeatures();
+    const featLabels = {
+      chat:'گفتگو', registration:'ثبت‌نام', memory:'حافظه', multi_agent:'دستیارهای تخصصی',
+      math:'محاسبات', analysis:'تحلیل', planning:'برنامه‌ریزی', code:'کدنویسی', study:'آموزش', ideation:'ایده‌پردازی'
+    };
     body.innerHTML = `
-      <h3 style="margin-bottom:14px;font-size:14px">تنظیمات مدیر</h3>
-      <div class="admin-note">
-        تغییر رمز مدیریت فقط در همین مرورگر اثر می‌گذارد. رمز به‌صورت هش‌شده ذخیره نمی‌شود (سیستم نمایشی).
+      <h3 style="margin-bottom:14px;font-size:14px">تنظیمات کلی</h3>
+      <div class="auth-note">تغییرات فقط روی این مرورگر اثر می‌گذارد.</div>
+      <div class="auth-field"><label>شماره کارت (برای خرید اشتراک)</label>
+        <input type="text" id="setCard" value="${escapeHtml(getCard())}" dir="ltr"></div>
+      <button class="admin-btn primary" id="saveCard" style="margin-bottom:20px">ذخیره شماره کارت</button>
+
+      <div style="padding-top:16px;border-top:1px solid var(--border);margin-bottom:20px">
+        <h4 style="font-size:13px;margin-bottom:10px">قابلیت‌های سیستم</h4>
+        ${Object.entries(featLabels).map(([k,label])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03)">
+            <span style="font-size:12.5px">${label}</span>
+            <button class="admin-btn ${f[k]?'':'danger'}" data-feat="${k}" style="min-width:70px">${f[k]?'فعال':'غیرفعال'}</button>
+          </div>
+        `).join('')}
       </div>
-      <div class="auth-field">
-        <label>رمز جدید مدیریت</label>
-        <input type="password" id="newAdminPass" placeholder="رمز جدید" style="width:100%;padding:12px;border-radius:10px;background:rgba(10,12,22,.6);border:1px solid var(--border);color:#fff">
-      </div>
-      <button class="admin-btn" id="saveAdminPass" style="width:100%;margin-bottom:16px">ذخیره رمز جدید</button>
-      <div style="padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px">
-        <button class="admin-btn danger" id="resetAdminPass">بازگردانی رمز پیش‌فرض (1528313211528)</button>
-        <button class="admin-btn danger" id="nukeAll">🗑 پاک کردن کل داده‌ها (بازگشت به حالت اولیه)</button>
+
+      <div style="padding-top:16px;border-top:1px solid var(--border)">
+        <h4 style="font-size:13px;margin-bottom:10px">رمز مدیریت</h4>
+        <div class="row-flex">
+          <input class="admin-input" type="password" id="newAdminPass" placeholder="رمز جدید (حداقل ۶ کاراکتر)">
+          <button class="admin-btn primary" id="saveAdminPass">تغییر رمز</button>
+        </div>
+        <button class="admin-btn danger" id="nukeAll" style="width:100%;margin-top:14px">🗑 پاک کردن کل داده‌ها</button>
       </div>
     `;
-    document.getElementById('saveAdminPass')?.addEventListener('click', () => {
+    document.getElementById('saveCard')?.addEventListener('click', ()=>{
+      const c = document.getElementById('setCard').value.trim();
+      if(c.length<10) return toast('شماره کارت نامعتبر','err');
+      setCard(c); log('card_changed', c); toast('ذخیره شد');
+    });
+    body.querySelectorAll('[data-feat]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const k = b.dataset.feat;
+        const f = getFeatures();
+        f[k] = !f[k]; setFeatures(f);
+        log('feature_toggled', k+' → '+f[k]);
+        renderAdminTab('settings');
+      });
+    });
+    document.getElementById('saveAdminPass')?.addEventListener('click', ()=>{
       const p = document.getElementById('newAdminPass').value.trim();
-      if (p.length < 6) return toast('رمز حداقل ۶ کاراکتر', 'err');
-      store.set(KEYS.ADMIN_PASS, p);
-      logAdmin('admin_pass_changed');
-      toast('رمز به‌روزرسانی شد');
+      if(p.length<6) return toast('حداقل ۶ کاراکتر','err');
+      setAdminPass(p); log('admin_pass_changed',''); toast('رمز تغییر کرد');
     });
-    document.getElementById('resetAdminPass')?.addEventListener('click', () => {
-      if (!confirm('رمز به پیش‌فرض بازگردد؟')) return;
-      store.set(KEYS.ADMIN_PASS, '1528313211528');
-      logAdmin('admin_pass_reset');
-      toast('رمز بازگردانی شد');
-    });
-    document.getElementById('nukeAll')?.addEventListener('click', () => {
-      if (!confirm('⚠️ همه داده‌ها (کاربران، حافظه، تاریخچه، لاگ‌ها) پاک شوند؟')) return;
-      if (!confirm('مطمئنید؟ این عمل قابل بازگشت نیست.')) return;
-      Object.keys(localStorage).filter(k => k.startsWith('nn_')).forEach(k => localStorage.removeItem(k));
-      toast('کل داده‌ها پاک شد. در حال بارگذاری مجدد...');
-      setTimeout(() => location.reload(), 900);
+    document.getElementById('nukeAll')?.addEventListener('click', ()=>{
+      if(!confirm('همه داده‌ها (کاربران، حافظه، لاگ، تنظیمات) پاک شوند؟')) return;
+      if(!confirm('مطمئنید؟ این عمل بازگشت‌پذیر نیست.')) return;
+      Object.keys(localStorage).filter(k=>k.startsWith('nx_')).forEach(k=>localStorage.removeItem(k));
+      toast('پاک شد. در حال بارگذاری...');
+      setTimeout(()=>location.reload(), 900);
     });
   }
 }
 
-/* --- Global expose for inline handlers --- */
 window.closeModal = closeModal;
 
-/* =========================================================
-   BOOT
-   ========================================================= */
-(function boot() {
-  // If already logged in, auto enter
-  if (currentUser() && getUsers()[currentUser()]) {
+/* ============ Boot ============ */
+(function boot(){
+  // Admin session not persisted across reload (security) — but user session is
+  if(getSession() && getUsers()[getSession()]) {
     enterApp();
+  }
+  // If registration disabled and user tries to open, tabs still visible — the submit blocks it
+  if(!getFeatures().registration){
+    const rt = document.querySelector('[data-tab="register"]');
+    if(rt) rt.style.opacity = '.4';
   }
 })();
 </script>
 </body>
-        </html>
+</html>
