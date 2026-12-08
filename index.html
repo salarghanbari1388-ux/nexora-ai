@@ -2,2714 +2,869 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
-<title>NEXORA AI — Intelligence Beyond Limits</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA</title>
 <style>
-:root {
-  --bg-0: #050505;
-  --bg-1: #0a0a0c;
-  --surface: rgba(18, 18, 22, 0.65);
-  --border: rgba(255, 255, 255, 0.06);
-  --border-2: rgba(255, 255, 255, 0.15);
-  --text: #ffffff;
-  --text-2: #b0b0b8;
-  --text-3: #707080;
-  --ok: #5df2b0;
-  --warn: #ffb84d;
-  --err: #ff8080;
-  --r: 12px;
-  --r-lg: 20px;
-  --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9);
-  --font: "Vazirmatn", "IRANSansX", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-}
-
-/* ========= THEMES (Horizontal) ========= */
-body[data-theme="gold"] {
-  --accent: #d4af37;
-  --accent-2: #f3d786;
-  --glow: rgba(212, 175, 55, 0.2);
-  --bg-tint: rgba(212, 175, 55, 0.06);
-}
-body[data-theme="cyber"] {
-  --accent: #00f3ff;
-  --accent-2: #66f9ff;
-  --glow: rgba(0, 243, 255, 0.2);
-  --bg-tint: rgba(0, 243, 255, 0.06);
-}
-body[data-theme="crimson"] {
-  --accent: #ff3366;
-  --accent-2: #ff6b91;
-  --glow: rgba(255, 51, 102, 0.2);
-  --bg-tint: rgba(255, 51, 102, 0.06);
-}
-body[data-theme="emerald"] {
-  --accent: #00ff88;
-  --accent-2: #66ffbb;
-  --glow: rgba(0, 255, 136, 0.2);
-  --bg-tint: rgba(0, 255, 136, 0.06);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { min-height: 100%; }
-body {
-  font-family: var(--font);
-  background: var(--bg-0);
-  color: var(--text);
-  font-size: 14.5px;
-  line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-  overflow-x: hidden;
-  transition: background 0.6s ease;
-}
-[hidden] { display: none !important; }
-button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; font-size: inherit; }
-input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
-::selection { background: var(--accent); color: #000; }
-h1, h2, h3, h4, p { margin: 0; }
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 6px; }
-
-/* ========= BACKGROUND ========= */
-.bg-mesh {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 15% 20%, var(--bg-tint), transparent 45%),
-    radial-gradient(circle at 85% 80%, var(--bg-tint), transparent 45%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.015), transparent 60%);
-  transition: background 0.8s ease;
-}
-.bg-grid {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 60px 60px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 10%, transparent 70%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 10%, transparent 70%);
-}
-.bg-noise {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ========= GLASS CARD ========= */
-.glass {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  backdrop-filter: blur(24px) saturate(150%);
-  box-shadow: var(--shadow);
-  transition: border-color 0.4s, box-shadow 0.4s;
-}
-.glass:hover {
-  border-color: var(--border-2);
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 1), 0 0 30px var(--glow);
-}
-
-/* ========= AUTH SCREEN ========= */
-.auth-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  overflow-y: auto;
-}
-.auth-card {
-  width: 100%;
-  max-width: 420px;
-  padding: 40px 34px;
-  margin: auto;
-  animation: cardIn 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-}
-@keyframes cardIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.brand-lockup {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-bottom: 32px;
-}
-.brand-n {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-  font-weight: 900;
-  color: #050505;
-  background: linear-gradient(135deg, #fff, var(--accent));
-  box-shadow: 0 0 40px var(--glow);
-  transition: background 0.6s ease;
-}
-.brand-title {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  text-align: left;
-}
-.brand-title span { color: var(--accent); transition: color 0.6s ease; }
-.brand-sub {
-  font-size: 9.5px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin-top: 4px;
-  text-align: left;
-}
-.auth-tabs {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  margin-bottom: 26px;
-}
-.auth-tab {
-  flex: 1;
-  padding: 11px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-3);
-  transition: 0.3s;
-}
-.auth-tab.active {
-  color: #050505;
-  background: linear-gradient(135deg, #fff, var(--accent-2));
-  box-shadow: 0 4px 15px -4px var(--glow);
-}
-.field { margin-bottom: 18px; }
-.field label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-2);
-  margin-bottom: 8px;
-}
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid var(--border);
-  color: var(--text);
-  outline: none;
-  transition: 0.25s;
-  font-size: 14px;
-}
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--glow);
-}
-.field input::placeholder,
-.field textarea::placeholder { color: var(--text-3); }
-.field textarea { resize: vertical; min-height: 90px; line-height: 1.8; }
-.field select {
-  appearance: none;
-  -webkit-appearance: none;
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--text-3) 50%),
-    linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
-  background-position: calc(0% + 16px) calc(50% - 2px), calc(0% + 21px) calc(50% - 2px);
-  background-size: 5px 5px;
-  background-repeat: no-repeat;
-  padding-left: 36px;
-}
-.field select option { background: #0a0a0c; color: var(--text); }
-.auth-error {
-  padding: 12px 16px;
-  border-radius: 10px;
-  background: rgba(255, 128, 128, 0.08);
-  border: 1px solid rgba(255, 128, 128, 0.2);
-  color: #ffb0b0;
-  font-size: 12.5px;
-  line-height: 1.7;
-  margin-bottom: 16px;
-}
-.auth-foot {
-  margin-top: 28px;
-  text-align: center;
-  font-size: 11.5px;
-  color: var(--text-3);
-  letter-spacing: 0.1em;
-  user-select: none;
-  cursor: pointer;
-  padding: 8px;
-  transition: color 0.3s;
-  position: relative;
-}
-.auth-foot:hover { color: var(--text-2); }
-.auth-foot:active { color: var(--accent); }
-
-/* ========= BUTTONS ========= */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px 24px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 700;
-  transition: transform 0.15s, box-shadow 0.25s, background 0.3s, border-color 0.3s, opacity 0.2s;
-  white-space: nowrap;
-  user-select: none;
-  position: relative;
-  overflow: hidden;
-}
-.btn:active { transform: scale(0.97); }
-.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-.btn-primary {
-  background: linear-gradient(135deg, #fff, var(--accent-2));
-  color: #050505;
-  box-shadow: 0 8px 24px -8px var(--glow);
-}
-.btn-primary:hover:not(:disabled) { box-shadow: 0 12px 30px -8px var(--glow); }
-.btn-gold {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #050505;
-  box-shadow: 0 8px 24px -8px var(--glow);
-}
-.btn-ghost {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-2);
-  color: var(--text);
-}
-.btn-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--accent);
-}
-.btn-danger {
-  background: rgba(255, 100, 100, 0.1);
-  border: 1px solid rgba(255, 100, 100, 0.3);
-  color: #ffb0b0;
-}
-.btn-danger:hover:not(:disabled) {
-  background: rgba(255, 100, 100, 0.2);
-  border-color: var(--err);
-  color: var(--err);
-}
-.btn-sm { padding: 8px 16px; font-size: 12px; border-radius: 10px; }
-.btn-block { width: 100%; }
-
-/* ========= APP SHELL ========= */
-.app-shell {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  min-height: 100vh;
-}
-.sidebar {
-  background: rgba(8, 8, 10, 0.7);
-  border-left: 1px solid var(--border);
-  -webkit-backdrop-filter: blur(30px);
-  backdrop-filter: blur(30px);
-  padding: 24px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-}
-.sidebar-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 8px;
-}
-.brand-n.small {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  font-size: 16px;
-  box-shadow: 0 0 20px var(--glow);
-}
-.brand-title.small { font-size: 14px; text-align: right; }
-.brand-sub.small { font-size: 8px; margin-top: 1px; text-align: right; }
-.nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
-}
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  color: var(--text-3);
-  font-size: 13.5px;
-  font-weight: 500;
-  transition: 0.25s;
-  text-align: right;
-  position: relative;
-  border: 1px solid transparent;
-  cursor: pointer;
-}
-.nav-item i {
-  font-style: normal;
-  font-size: 16px;
-  width: 22px;
-  text-align: center;
-  transition: 0.25s;
-  opacity: 0.6;
-}
-.nav-item:hover { background: rgba(255, 255, 255, 0.03); color: var(--text); }
-.nav-item:hover i { opacity: 1; color: var(--accent); }
-.nav-item.active {
-  background: var(--bg-tint);
-  color: var(--accent);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-.nav-item.active i { opacity: 1; color: var(--accent); }
-.sidebar-foot {
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.user-chip {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
-  transition: 0.25s;
-}
-.user-chip:hover { border-color: var(--border-2); background: rgba(255, 255, 255, 0.04); }
-.avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  font-weight: 800;
-  color: #050505;
-  flex-shrink: 0;
-  background: linear-gradient(135deg, #fff, var(--accent));
-  transition: background 0.6s ease;
-}
-.user-meta { flex: 1; min-width: 0; }
-.user-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.user-tier { font-size: 10px; color: var(--text-3); margin-top: 2px; }
-.logout-link {
-  padding: 10px;
-  border-radius: 10px;
-  font-size: 12px;
-  color: var(--text-3);
-  text-align: center;
-  transition: 0.25s;
-  cursor: pointer;
-}
-.logout-link:hover { background: rgba(255, 100, 100, 0.1); color: var(--err); }
-.version {
-  font-size: 10px;
-  color: var(--text-3);
-  text-align: center;
-  letter-spacing: 0.1em;
-  padding: 8px;
-  cursor: pointer;
-  user-select: none;
-  transition: color 0.3s;
-}
-.version:active { color: var(--accent); }
-
-.main-content {
-  padding: 40px 44px;
-  max-width: 1400px;
-  margin: 0 auto;
-  width: 100%;
-  min-width: 0;
-}
-.mobile-top { display: none; }
-
-@media (max-width: 900px) {
-  .app-shell { grid-template-columns: 1fr; }
-  .sidebar { display: none; }
-  .main-content { padding: 80px 16px 100px; }
-  .mobile-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 14px 18px;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 50;
-    background: rgba(8, 8, 10, 0.9);
-    -webkit-backdrop-filter: blur(30px);
-    backdrop-filter: blur(30px);
-    border-bottom: 1px solid var(--border);
-  }
-  .mobile-nav {
-    display: flex;
-    justify-content: space-around;
-    gap: 2px;
-    padding: 10px 8px;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 50;
-    background: rgba(8, 8, 10, 0.95);
-    -webkit-backdrop-filter: blur(30px);
-    backdrop-filter: blur(30px);
-    border-top: 1px solid var(--border);
-    padding-bottom: calc(10px + env(safe-area-inset-bottom));
-  }
-  .mobile-nav-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 8px 4px;
-    border-radius: 10px;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--text-3);
-    transition: 0.2s;
-    cursor: pointer;
-  }
-  .mobile-nav-item i { font-style: normal; font-size: 18px; opacity: 0.6; }
-  .mobile-nav-item.active { color: var(--accent); background: var(--bg-tint); }
-  .mobile-nav-item.active i { opacity: 1; color: var(--accent); }
-  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .kpi { padding: 16px; }
-  .kpi-value { font-size: 18px; }
-  .page-title { font-size: 22px; }
-  .chat-wrap { height: calc(100vh - 220px); }
-  .tier-grid { grid-template-columns: 1fr; }
-}
-
-.page-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-}
-.page-title {
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: #fff;
-}
-.page-sub { font-size: 13px; color: var(--text-3); margin-top: 6px; }
-.page-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-/* ========= CARDS & KPIs ========= */
-.card { padding: 24px; margin-bottom: 20px; }
-.card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.card-title {
-  font-size: 15px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #fff;
-}
-.card-title svg {
-  width: 18px;
-  height: 18px;
-  stroke: var(--accent);
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.kpi {
-  position: relative;
-  padding: 22px;
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-.kpi:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-2);
-  box-shadow: 0 15px 30px -15px rgba(0, 0, 0, 0.8), 0 0 20px var(--glow);
-}
-.kpi-label { font-size: 12px; color: var(--text-3); margin-bottom: 8px; font-weight: 500; }
-.kpi-value {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
-.kpi-value.cyan { color: #fff; }
-.kpi-value.gold { color: var(--accent); }
-.kpi-value.ok { color: var(--ok); }
-.kpi-value.err { color: var(--err); }
-.kpi-meta { font-size: 11.5px; color: var(--text-3); margin-top: 8px; }
-.kpi-icon { position: absolute; top: 18px; left: 18px; font-size: 20px; opacity: 0.3; }
-
-/* ========= TABLES ========= */
-.table-wrap {
-  overflow-x: auto;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.2);
-}
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  min-width: 600px;
-}
-.data-table thead { background: rgba(255, 255, 255, 0.02); }
-.data-table th {
-  padding: 14px 16px;
-  text-align: right;
-  font-weight: 600;
-  font-size: 11.5px;
-  letter-spacing: 0.03em;
-  color: var(--text-3);
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-.data-table td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-2);
-  vertical-align: middle;
-}
-.data-table tbody tr:last-child td { border-bottom: 0; }
-.data-table tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
-.data-table .name-cell { color: var(--text); font-weight: 600; }
-.data-table .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.tiny-btn {
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  border: 1px solid var(--border-2);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-2);
-  transition: 0.2s;
-  white-space: nowrap;
-}
-.tiny-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  border-color: var(--accent);
-}
-.tiny-btn.danger { border-color: rgba(255, 128, 128, 0.3); color: #ffb0b0; }
-.tiny-btn.danger:hover {
-  background: rgba(255, 128, 128, 0.15);
-  border-color: var(--err);
-  color: var(--err);
-}
-.tiny-btn.ok { border-color: rgba(93, 242, 176, 0.3); color: #b9ecd8; }
-.tiny-btn.ok:hover {
-  background: rgba(93, 242, 176, 0.15);
-  border-color: var(--ok);
-  color: var(--ok);
-}
-.badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 99px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  border: 1px solid transparent;
-}
-.badge-free { background: rgba(255, 255, 255, 0.05); color: var(--text-2); border-color: var(--border); }
-.badge-pro { background: var(--bg-tint); color: var(--accent); border-color: rgba(255, 255, 255, 0.1); }
-.badge-enterprise { background: rgba(136, 204, 255, 0.1); color: #88ccff; border-color: rgba(136, 204, 255, 0.3); }
-.badge-pending { background: rgba(255, 184, 77, 0.1); color: var(--warn); border-color: rgba(255, 184, 77, 0.3); }
-.badge-approved { background: rgba(93, 242, 176, 0.1); color: var(--ok); border-color: rgba(93, 242, 176, 0.3); }
-.badge-rejected { background: rgba(255, 128, 128, 0.1); color: var(--err); border-color: rgba(255, 128, 128, 0.3); }
-.badge-blocked { background: rgba(255, 128, 128, 0.1); color: #ffb0b0; border-color: rgba(255, 128, 128, 0.3); }
-
-/* ========= CHAT ========= */
-.chat-wrap {
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - 220px);
-  min-height: 450px;
-  max-height: 800px;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
-.chat-head {
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: rgba(0, 0, 0, 0.2);
-}
-.chat-head-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 15px var(--ok);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.8); }
-}
-.chat-head-title {
-  font-size: 15px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #fff;
-}
-.chat-head-title span {
-  font-size: 10px;
-  background: var(--bg-tint);
-  color: var(--accent);
-  padding: 3px 10px;
-  border-radius: 99px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.chat-head-sub { font-size: 12px; color: var(--text-3); margin-top: 3px; }
-.chat-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  scroll-behavior: smooth;
-}
-.msg {
-  display: flex;
-  gap: 12px;
-  max-width: 85%;
-  animation: msgIn 0.3s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-}
-@keyframes msgIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.msg.user { margin-right: auto; flex-direction: row-reverse; }
-.msg.bot { margin-left: auto; }
-.msg-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-.msg.bot .msg-avatar {
-  background: linear-gradient(135deg, #fff, var(--accent));
-  color: #050505;
-}
-.msg.user .msg-avatar {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text);
-  border: 1px solid var(--border-2);
-}
-.msg-bubble {
-  padding: 14px 18px;
-  border-radius: 16px;
-  font-size: 14px;
-  line-height: 1.9;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.msg.bot .msg-bubble {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
-  border-top-right-radius: 4px;
-  color: var(--text);
-}
-.msg.user .msg-bubble {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #050505;
-  font-weight: 500;
-  border-top-left-radius: 4px;
-}
-.chat-typing { display: inline-flex; gap: 5px; padding: 18px 20px; }
-.chat-typing span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: typingBounce 1.2s infinite;
-}
-.chat-typing span:nth-child(2) { animation-delay: 0.15s; }
-.chat-typing span:nth-child(3) { animation-delay: 0.3s; }
-@keyframes typingBounce {
-  0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
-  30% { transform: translateY(-6px); opacity: 1; }
-}
-.chat-input-wrap {
-  padding: 16px 20px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  gap: 12px;
-  background: rgba(0, 0, 0, 0.3);
-}
-.chat-input {
-  flex: 1;
-  padding: 14px 20px;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid var(--border);
-  color: var(--text);
-  outline: none;
-  resize: none;
-  font-size: 14px;
-  line-height: 1.6;
-  max-height: 120px;
-  min-height: 52px;
-  transition: 0.25s;
-  font-family: inherit;
-}
-.chat-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
-.chat-send {
-  padding: 0 24px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #fff, var(--accent-2));
-  color: #050505;
-  font-weight: 700;
-  font-size: 14px;
-  transition: 0.2s;
-  white-space: nowrap;
-}
-.chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
-
-/* ========= FORECAST ========= */
-.forecast-scenarios {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin: 20px 0;
-}
-.scenario {
-  padding: 20px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.3);
-}
-.scenario.optimistic { border-color: rgba(93, 242, 176, 0.2); }
-.scenario.realistic { border-color: rgba(255, 255, 255, 0.1); }
-.scenario.pessimistic { border-color: rgba(255, 128, 128, 0.2); }
-.scenario-label { font-size: 11.5px; font-weight: 600; color: var(--text-3); margin-bottom: 8px; }
-.scenario-value { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.scenario-desc { font-size: 11.5px; color: var(--text-3); margin-top: 6px; line-height: 1.7; }
-
-/* ========= SUBSCRIPTION ========= */
-.tier-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-  margin: 24px 0;
-}
-.tier-card {
-  padding: 30px 24px;
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  position: relative;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-.tier-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-2);
-  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8), 0 0 25px var(--glow);
-}
-.tier-card.featured {
-  border-color: var(--accent);
-  box-shadow: 0 0 50px -15px var(--glow);
-}
-.tier-card.featured::before {
-  content: "محبوب";
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  font-size: 10px;
-  padding: 4px 14px;
-  border-radius: 99px;
-  font-weight: 700;
-  background: linear-gradient(135deg, #fff, var(--accent-2));
-  color: #050505;
-}
-.tier-card.current { border-color: rgba(136, 204, 255, 0.4); }
-.tier-card.current::after {
-  content: "سطح فعلی شما";
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  font-size: 10px;
-  padding: 4px 14px;
-  border-radius: 99px;
-  font-weight: 700;
-  background: rgba(136, 204, 255, 0.15);
-  color: #88ccff;
-  border: 1px solid rgba(136, 204, 255, 0.3);
-}
-.tier-name {
-  font-size: 13px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-.tier-price {
-  font-size: 32px;
-  font-weight: 900;
-  line-height: 1.2;
-  margin-bottom: 8px;
-  color: #fff;
-}
-.tier-price small { font-size: 13px; font-weight: 500; color: var(--text-3); }
-.tier-desc { font-size: 13px; color: var(--text-3); margin-bottom: 20px; line-height: 1.85; }
-.tier-features {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 120px;
-}
-.tier-features li {
-  font-size: 13px;
-  color: var(--text-2);
-  padding-right: 24px;
-  position: relative;
-  line-height: 1.8;
-}
-.tier-features li::before {
-  content: "✓";
-  position: absolute;
-  right: 0;
-  color: var(--accent);
-  font-weight: 900;
-  font-size: 14px;
-}
-
-/* ========= THEME SWITCHER (Horizontal) ========= */
-.theme-row {
-  display: flex;
-  flex-direction: row;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 4px 0 16px;
-  margin-top: 16px;
-  scrollbar-width: thin;
-}
-.theme-row::-webkit-scrollbar { height: 4px; }
-.theme-opt {
-  min-width: 100px;
-  height: 80px;
-  border-radius: 14px;
-  cursor: pointer;
-  border: 3px solid transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-weight: 800;
-  font-size: 12px;
-  flex-shrink: 0;
-  transition: transform 0.2s, border-color 0.3s, box-shadow 0.3s;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-  position: relative;
-}
-.theme-opt:hover { transform: scale(1.05); }
-.theme-opt.selected { border-color: #fff; box-shadow: 0 0 25px var(--glow); }
-.theme-opt[data-theme="gold"] { background: linear-gradient(135deg, #d4af37, #f3d786); color: #050505; }
-.theme-opt[data-theme="cyber"] { background: linear-gradient(135deg, #00f3ff, #66f9ff); color: #050505; }
-.theme-opt[data-theme="crimson"] { background: linear-gradient(135deg, #ff3366, #ff6b91); }
-.theme-opt[data-theme="emerald"] { background: linear-gradient(135deg, #00ff88, #66ffbb); color: #050505; }
-.theme-opt small {
-  font-size: 9px;
-  font-weight: 500;
-  margin-top: 4px;
-  opacity: 0.8;
-  letter-spacing: 0.05em;
-}
-
-.receipt-preview {
-  max-width: 100%;
-  max-height: 400px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  margin-top: 14px;
-  display: block;
-}
-.receipt-thumb {
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid var(--border-2);
-  cursor: pointer;
-  transition: 0.25s;
-}
-.receipt-thumb:hover { border-color: var(--accent); transform: scale(1.05); }
-
-.admin-banner {
-  padding: 18px 22px;
-  border-radius: 14px;
-  background: var(--bg-tint);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 24px;
-  font-size: 13px;
-  color: var(--accent);
-  line-height: 1.85;
-}
-
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.8);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  animation: fadeIn 0.2s ease;
-}
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.modal-card {
-  width: 100%;
-  max-width: 440px;
-  padding: 30px 28px 24px;
-  border-radius: var(--r-lg);
-  position: relative;
-  background: #0a0a0c;
-  border: 1px solid var(--border-2);
-  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 1);
-  animation: modalIn 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
-  max-height: 90vh;
-  overflow-y: auto;
-}
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(20px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.modal-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: #fff; }
-.modal-sub { font-size: 13px; color: var(--text-3); margin-bottom: 22px; line-height: 1.8; }
-.modal-actions { display: flex; gap: 12px; margin-top: 22px; }
-.modal-actions .btn { flex: 1; }
-.modal-close {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  font-size: 20px;
-  color: var(--text-3);
-  display: grid;
-  place-items: center;
-  transition: 0.2s;
-}
-.modal-close:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-
-.welcome-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(5, 5, 5, 0.97);
-  -webkit-backdrop-filter: blur(30px);
-  backdrop-filter: blur(30px);
-  animation: fadeIn 0.5s ease;
-}
-.welcome-content { text-align: center; max-width: 600px; padding: 20px; }
-.welcome-mark {
-  width: 90px;
-  height: 90px;
-  border-radius: 24px;
-  margin: 0 auto 28px;
-  display: grid;
-  place-items: center;
-  font-size: 38px;
-  font-weight: 900;
-  color: #050505;
-  background: linear-gradient(135deg, #fff, var(--accent));
-  box-shadow: 0 0 80px var(--glow);
-}
-.welcome-hi {
-  font-size: clamp(28px, 5vw, 42px);
-  font-weight: 800;
-  margin-bottom: 16px;
-  line-height: 1.3;
-}
-.welcome-hi span { color: var(--accent); }
-.welcome-sub {
-  font-size: 16px;
-  color: var(--text-2);
-  margin-bottom: 36px;
-  line-height: 2;
-}
-.welcome-content .btn { padding: 16px 48px; font-size: 15px; }
-
-.toast {
-  position: fixed;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  z-index: 300;
-  padding: 14px 28px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  background: #121216;
-  border: 1px solid var(--border-2);
-  color: #fff;
-  box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.9), 0 0 20px var(--glow);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s, transform 0.3s;
-  max-width: calc(100vw - 40px);
-  text-align: center;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-.toast.success { border-color: rgba(93, 242, 176, 0.4); color: #d5fbea; }
-.toast.error { border-color: rgba(255, 128, 128, 0.4); color: #ffd5cc; }
-
-.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.row-between { justify-content: space-between; }
-.empty { padding: 44px 20px; text-align: center; color: var(--text-3); font-size: 13.5px; line-height: 1.9; }
-.muted { color: var(--text-3); font-size: 12.5px; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Vazirmatn,sans-serif;background:#05060a;color:#eef1fb;height:100vh;overflow:hidden}
+.hidden{display:none!important}
+#auth{display:flex;align-items:center;justify-content:center;height:100vh;padding:20px;background:radial-gradient(1200px 800px at 15% 10%,rgba(124,92,255,.10),transparent 60%),radial-gradient(1000px 700px at 85% 90%,rgba(34,211,238,.08),transparent 60%)}
+.box{width:400px;background:linear-gradient(160deg,rgba(28,30,48,.95),rgba(14,16,28,.95));border:1px solid rgba(150,160,210,.3);border-radius:20px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.box h1{text-align:center;font-size:26px;letter-spacing:2px;background:linear-gradient(90deg,#fff,#a08bff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:20px}
+.tabs{display:flex;gap:4px;padding:4px;background:rgba(255,255,255,.04);border-radius:10px;margin-bottom:20px;border:1px solid rgba(150,160,210,.2)}
+.tab{flex:1;padding:10px;border:none;background:none;color:#8a92b0;cursor:pointer;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700}
+.tab.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));color:#fff}
+#auth input{width:100%;padding:12px;margin-bottom:12px;border:1px solid rgba(150,160,210,.2);border-radius:10px;background:rgba(10,12,22,.6);color:#fff;font-family:inherit;font-size:14px}
+#auth input:focus{outline:none;border-color:#a08bff}
+#auth form button{width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #3a2696;margin-top:8px}
+#auth form button:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2696}
+#authMsg{margin-top:12px;font-size:12px;text-align:center;min-height:18px;color:#ff6b8a}
+#app{display:grid;grid-template-columns:240px 1fr;height:100vh}
+#app>aside{background:linear-gradient(180deg,rgba(18,20,32,.95),rgba(10,12,20,.95));border-left:1px solid rgba(150,160,210,.2);padding:20px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+#brand{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer;font-weight:900;font-size:15px;letter-spacing:1px}
+#brand:hover{background:rgba(124,92,255,.1)}
+#brand span{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#a08bff,#7c5cff);color:#05060a;font-family:system-ui}
+#userInfo{padding:10px;background:rgba(255,255,255,.04);border-radius:10px;font-size:12px;color:#c3cbe0;border:1px solid rgba(150,160,210,.2)}
+#app aside>button{padding:10px 12px;border:1px solid rgba(150,160,210,.2);background:rgba(255,255,255,.04);border-radius:10px;color:#c3cbe0;font-family:inherit;font-size:12px;text-align:right;cursor:pointer}
+#app aside>button:hover{background:rgba(124,92,255,.15);color:#fff}
+#app>main{display:flex;flex-direction:column;overflow:hidden;background:rgba(5,6,10,.5)}
+#chat{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:75%;padding:12px 16px;border-radius:14px;font-size:13.5px;line-height:1.8;white-space:pre-wrap;word-wrap:break-word}
+.msg.ai{align-self:flex-start;background:rgba(22,24,38,.85);border:1px solid rgba(150,160,210,.2)}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(34,211,238,.2));border:1px solid rgba(124,92,255,.4)}
+.input-row{display:flex;gap:8px;padding:14px 20px;border-top:1px solid rgba(150,160,210,.2);background:rgba(10,12,20,.7)}
+#input{flex:1;padding:12px;border:1px solid rgba(150,160,210,.3);border-radius:10px;background:rgba(10,12,22,.6);color:#fff;font-family:inherit;font-size:14px;resize:none;max-height:120px;min-height:44px}
+#input:focus{outline:none;border-color:#a08bff}
+#sendBtn{width:44px;border:none;border-radius:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 3px 0 #3a2696}
+#sendBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2696}
+#adminPanel{position:fixed;inset:0;z-index:100;background:#0a0c14;display:flex;flex-direction:column}
+#adminPanel>header{padding:16px 24px;border-bottom:1px solid rgba(150,160,210,.2);display:flex;justify-content:space-between;align-items:center;background:rgba(10,12,20,.9)}
+#adminPanel>header h2{font-size:16px;color:#ff4d6d;letter-spacing:1px}
+#adminClose{width:32px;height:32px;border:1px solid rgba(150,160,210,.3);border-radius:8px;background:rgba(255,255,255,.05);color:#8a92b0;cursor:pointer;font-size:16px}
+#adminTabs{display:flex;gap:6px;padding:12px 24px;border-bottom:1px solid rgba(150,160,210,.2);overflow-x:auto}
+#adminTabs button{padding:8px 14px;border:1px solid transparent;background:none;color:#8a92b0;cursor:pointer;border-radius:8px;font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap}
+#adminTabs button:hover{background:rgba(255,255,255,.05);color:#fff}
+#adminTabs button.active{background:rgba(124,92,255,.2);border-color:rgba(124,92,255,.4);color:#c0b0ff}
+#adminBody{flex:1;overflow-y:auto;padding:24px}
+#adminBody h3{font-size:16px;margin-bottom:16px}
+#adminBody table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+#adminBody th{text-align:right;padding:10px;border-bottom:1px solid rgba(150,160,210,.2);color:#8a92b0;font-weight:600;font-size:11px}
+#adminBody td{padding:10px;border-bottom:1px solid rgba(255,255,255,.04)}
+#adminBody button{padding:6px 12px;border:1px solid rgba(150,160,210,.3);background:rgba(255,255,255,.05);color:#fff;border-radius:6px;cursor:pointer;font-family:inherit;font-size:11px}
+#adminBody button:hover{background:rgba(124,92,255,.2)}
+#adminBody input,#adminBody select{padding:6px 10px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;border-radius:6px;font-family:inherit;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat{padding:16px;background:linear-gradient(160deg,rgba(124,92,255,.1),rgba(34,211,238,.05));border:1px solid rgba(150,160,210,.3);border-radius:12px}
+.stat label{display:block;font-size:11px;color:#8a92b0;margin-bottom:6px}
+.stat strong{font-size:22px;color:#a08bff}
+#modal{position:fixed;inset:0;z-index:200;background:rgba(3,4,8,.8);display:grid;place-items:center;padding:20px}
+#modalBox{width:400px;max-height:90vh;overflow-y:auto;background:#1a1c30;border:1px solid rgba(150,160,210,.3);border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#modalBox h3{margin-bottom:16px;font-size:16px}
+#modalBox ul{padding-right:20px;line-height:2}
+.toast{position:fixed;top:20px;left:20px;padding:12px 20px;background:#1a1c30;border:1px solid rgba(124,92,255,.5);border-radius:10px;color:#c0b0ff;font-size:12px;font-weight:600;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 </style>
 </head>
-<body data-theme="gold">
+<body>
 
-<div class="bg-mesh"></div>
-<div class="bg-grid"></div>
-<div class="bg-noise"></div>
-
-<!-- ===== AUTH SCREEN ===== -->
-<div id="authScreen" class="auth-screen">
-  <div class="auth-card glass">
-    <div class="brand-lockup">
-      <div class="brand-n">N</div>
-      <div>
-        <div class="brand-title">NEXORA <span>AI</span></div>
-        <div class="brand-sub">Intelligence Beyond Limits</div>
-      </div>
+<div id="auth">
+  <div class="box">
+    <h1>NEXORA</h1>
+    <div class="tabs">
+      <button class="tab active" id="tabLogin">ورود</button>
+      <button class="tab" id="tabRegister">ثبت‌نام</button>
     </div>
-    <div class="auth-tabs">
-      <button class="auth-tab active" data-mode="login" type="button">ورود</button>
-      <button class="auth-tab" data-mode="signup" type="button">ثبت‌نام</button>
-    </div>
-    <form id="authForm" novalidate>
-      <div class="field" id="authNameField" hidden>
-        <label for="authName">نام کامل</label>
-        <input id="authName" type="text" maxlength="60" placeholder="نام و نام خانوادگی" autocomplete="name">
-      </div>
-      <div class="field">
-        <label for="authEmail">ایمیل</label>
-        <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
-      </div>
-      <div class="field">
-        <label for="authPassword">رمز عبور</label>
-        <input id="authPassword" type="password" placeholder="حداقل ۶ کاراکتر" autocomplete="current-password">
-      </div>
-      <div class="auth-error" id="authError" hidden></div>
-      <button type="submit" class="btn btn-primary btn-block" id="authSubmit">ورود به حساب</button>
+    <form id="loginForm">
+      <input id="loginUser" placeholder="نام کاربری" required>
+      <input id="loginPass" type="password" placeholder="رمز عبور" required>
+      <button type="submit">ورود</button>
     </form>
-    <div class="auth-foot" id="authFoot" title="5 بار کلیک کنید">
-      © NEXORA AI · v3.0
-    </div>
+    <form id="registerForm" class="hidden">
+      <input id="regName" placeholder="نام نمایشی" required>
+      <input id="regUser" placeholder="نام کاربری" required>
+      <input id="regPass" type="password" placeholder="رمز عبور" required>
+      <button type="submit">ساخت حساب</button>
+    </form>
+    <div id="authMsg"></div>
   </div>
 </div>
 
-<!-- ===== WELCOME ===== -->
-<div id="welcomeOverlay" class="welcome-overlay" hidden>
-  <div class="welcome-content">
-    <div class="welcome-mark">N</div>
-    <h1 class="welcome-hi">خوش آمدی، <span id="welcomeName">—</span></h1>
-    <p class="welcome-sub">اینجا جایی است که تصمیم‌های هوشمندانه،<br>آینده کسب‌وکارت را می‌سازند.</p>
-    <button class="btn btn-primary" id="welcomeEnter" type="button">ورود به داشبورد</button>
-  </div>
-</div>
-
-<!-- ===== APP SHELL ===== -->
-<div id="appShell" class="app-shell" hidden>
-  <aside class="sidebar">
-    <div class="sidebar-head">
-      <div class="brand-n small">N</div>
-      <div>
-        <div class="brand-title small">NEXORA <span>AI</span></div>
-        <div class="brand-sub small">Intelligence Beyond Limits</div>
-      </div>
-    </div>
-    <nav class="nav" id="sideNav"></nav>
-    <div class="sidebar-foot">
-      <div class="user-chip">
-        <div class="avatar" id="userAvatar">U</div>
-        <div class="user-meta">
-          <div class="user-name" id="userName">—</div>
-          <div class="user-tier" id="userTier">Free</div>
-        </div>
-      </div>
-      <button class="logout-link" id="logoutBtn" type="button">خروج از حساب</button>
-      <div class="version" id="versionTrigger" title="5 بار کلیک کنید">v3.0.0</div>
-    </div>
+<div id="app" class="hidden">
+  <aside>
+    <div id="brand"><span>N</span> NEXORA</div>
+    <div id="userInfo"></div>
+    <button id="btnMemory">◫ حافظه</button>
+    <button id="btnSettings">⚙ تنظیمات</button>
+    <button id="btnLogout">⏻ خروج</button>
   </aside>
-
-  <main class="main-content">
-    <div class="mobile-top">
-      <div class="row">
-        <div class="brand-n small" style="width:30px;height:30px;font-size:14px">N</div>
-        <div class="brand-title small" style="font-size:14px">NEXORA <span>AI</span></div>
-      </div>
-      <button class="btn btn-ghost btn-sm" id="mobileLogout" type="button" style="padding:6px 12px;font-size:11px">خروج</button>
+  <main>
+    <div id="chat"></div>
+    <div class="input-row">
+      <textarea id="input" placeholder="پیام خود را بنویسید..." rows="1"></textarea>
+      <button id="sendBtn">▲</button>
     </div>
-    <div id="pageContent"></div>
   </main>
-
-  <nav class="mobile-nav" id="mobileNav"></nav>
 </div>
 
-<!-- ===== MODALS ===== -->
-<div id="adminModal" class="modal" hidden>
-  <div class="modal-card">
-    <button class="modal-close" id="adminModalClose" type="button">×</button>
-    <h3>ورود مدیریت</h3>
-    <p class="modal-sub">این بخش مخصوص مدیران سیستم است.</p>
-    <div class="field">
-      <label for="adminPassword">رمز مدیریت</label>
-      <input id="adminPassword" type="password" placeholder="رمز عبور" autocomplete="off">
-    </div>
-    <div class="auth-error" id="adminError" hidden></div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" id="adminCancel" type="button">انصراف</button>
-      <button class="btn btn-gold" id="adminSubmit" type="button">ورود</button>
-    </div>
+<div id="adminPanel" class="hidden">
+  <header>
+    <h2>ADMIN PANEL</h2>
+    <button id="adminClose">✕</button>
+  </header>
+  <div id="adminTabs">
+    <button data-tab="dash" class="active">داشبورد</button>
+    <button data-tab="users">کاربران</button>
+    <button data-tab="plans">اشتراک‌ها</button>
+    <button data-tab="receipts">رسیدها</button>
+    <button data-tab="staff">کارمندان</button>
+    <button data-tab="kb">پایگاه دانش</button>
+    <button data-tab="logs">گزارش‌ها</button>
+    <button data-tab="features">قابلیت‌ها</button>
+    <button data-tab="settings">تنظیمات</button>
   </div>
+  <div id="adminBody"></div>
 </div>
 
-<div id="genericModal" class="modal" hidden>
-  <div class="modal-card" id="genericModalCard"></div>
+<div id="modal" class="hidden">
+  <div id="modalBox"></div>
 </div>
-
-<div id="toast" class="toast" hidden></div>
 
 <script>
 (function() {
-"use strict";
+  'use strict';
 
-// ============================================================
-// CONFIGURATION
-// ============================================================
-var STORAGE_KEY = "nexora_v3_data"; // NEW key - no old data issues
-var ADMIN_PW = "152831321";
+  var $ = function(s) { return document.querySelector(s); };
+  var $$ = function(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
-// ============================================================
-// SIMPLE SYNCHRONOUS HASH (no async, no crypto.subtle)
-// Note: This is NOT cryptographically secure. For demo only.
-// ============================================================
-function simpleHash(str) {
-  str = String(str);
-  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-  for (var i = 0; i < str.length; i++) {
-    var ch = str.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761);
-    h2 = Math.imul(h2 ^ ch, 1597334677);
+  function show(id) { var e = document.getElementById(id); if (e) e.classList.remove('hidden'); }
+  function hide(id) { var e = document.getElementById(id); if (e) e.classList.add('hidden'); }
+
+  function showToast(msg) {
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 2500);
   }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
-}
 
-function hashPassword(pw, salt) {
-  return simpleHash("nexora::v3::" + salt + "::" + pw);
-}
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
 
-function genSalt() {
-  var chars = "0123456789abcdef";
-  var s = "";
-  for (var i = 0; i < 16; i++) s += chars[Math.floor(Math.random() * 16)];
-  return s;
-}
+  var DB = {
+    get: function(k, d) {
+      try { var v = localStorage.getItem('nx_' + k); return v ? JSON.parse(v) : d; }
+      catch(e) { return d; }
+    },
+    set: function(k, v) { try { localStorage.setItem('nx_' + k, JSON.stringify(v)); } catch(e) {} },
+    del: function(k) { try { localStorage.removeItem('nx_' + k); } catch(e) {} }
+  };
 
-var ADMIN_HASH = simpleHash("nexora::admin::v3::" + ADMIN_PW);
+  var getUsers = function() { return DB.get('users', {}) || {}; };
+  var setUsers = function(u) { DB.set('users', u); };
+  var getSession = function() { var s = DB.get('session', null); return typeof s === 'string' ? s : null; };
+  var setSession = function(u) { DB.set('session', u); };
+  var clearSession = function() { DB.del('session'); };
 
-// ============================================================
-// UTILITIES
-// ============================================================
-function $(sel, root) { return (root || document).querySelector(sel); }
-function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-function uid(p) { return (p || "id") + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-function esc(s) {
-  return String(s == null ? "" : s)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-function fmtNum(n) {
-  if (n == null || isNaN(n)) return "—";
-  try { return Number(n).toLocaleString("fa-IR"); } catch (e) { return String(n); }
-}
-function fmtMoney(n) { return fmtNum(n) + " تومان"; }
-function fmtDate(ts) {
-  if (!ts) return "—";
-  try { return new Date(ts).toLocaleDateString("fa-IR", { year: "numeric", month: "2-digit", day: "2-digit" }); }
-  catch (e) { return "—"; }
-}
-function fmtDateTime(ts) {
-  if (!ts) return "—";
-  try { return new Date(ts).toLocaleString("fa-IR", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); }
-  catch (e) { return "—"; }
-}
+  var hash = function(p) {
+    var h = 0;
+    for (var i = 0; i < p.length; i++) { h = ((h << 5) - h) + p.charCodeAt(i); h = h | 0; }
+    return Math.abs(h).toString(36);
+  };
 
-// ============================================================
-// TOAST
-// ============================================================
-var _toastTimer = null;
-function toast(msg, type) {
-  var el = $("#toast");
-  if (!el) return;
-  el.textContent = msg;
-  el.className = "toast show" + (type ? " " + type : "");
-  el.hidden = false;
-  clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(function() {
-    el.classList.remove("show");
-    setTimeout(function() { el.hidden = true; }, 320);
-  }, 2600);
-}
+  var getPlans = function() {
+    return DB.get('plans', [
+      { id: 'free', name: 'رایگان', price: 0, days: 365, active: true },
+      { id: 'pro', name: 'حرفه‌ای', price: 99000, days: 30, active: true },
+      { id: 'elite', name: 'ویژه', price: 299000, days: 90, active: true }
+    ]);
+  };
+  var setPlans = function(p) { DB.set('plans', p); };
+  var getStaff = function() { return DB.get('staff', []); };
+  var setStaff = function(s) { DB.set('staff', s); };
+  var getReceipts = function() { return DB.get('receipts', []); };
+  var setReceipts = function(r) { DB.set('receipts', r); };
+  var getCard = function() { return DB.get('card', '6037-9977-0000-0000'); };
+  var setCard = function(c) { DB.set('card', c); };
+  var getLogs = function() { return DB.get('logs', []); };
+  var log = function(a, e) {
+    var l = getLogs();
+    l.unshift({ time: new Date().toLocaleString('fa-IR'), action: a, extra: e || '' });
+    DB.set('logs', l.slice(0, 200));
+  };
+  var getAdminPass = function() { return DB.get('admin_pass', '1528313211528'); };
+  var setAdminPass = function(p) { DB.set('admin_pass', p); };
+  var getKB = function() { return DB.get('kb_custom', []); };
+  var setKB = function(k) { DB.set('kb_custom', k); };
+  var getFeatures = function() {
+    var base = { chat: true, registration: true, memory: true, math: true, analysis: true, planning: true };
+    var stored = DB.get('features', {}) || {};
+    var result = {};
+    for (var k in base) result[k] = (k in stored) ? stored[k] : base[k];
+    return result;
+  };
+  var setFeatures = function(f) { DB.set('features', f); };
 
-// ============================================================
-// DATABASE (localStorage)
-// ============================================================
-var DB = {
-  data: null,
-  load: function() {
+  // ========== AUTH TABS ==========
+  var tabLogin = $('#tabLogin');
+  var tabRegister = $('#tabRegister');
+  if (tabLogin) tabLogin.onclick = function() {
+    tabLogin.classList.add('active');
+    tabRegister.classList.remove('active');
+    $('#loginForm').classList.remove('hidden');
+    $('#registerForm').classList.add('hidden');
+    $('#authMsg').textContent = '';
+  };
+  if (tabRegister) tabRegister.onclick = function() {
+    tabRegister.classList.add('active');
+    tabLogin.classList.remove('active');
+    $('#loginForm').classList.add('hidden');
+    $('#registerForm').classList.remove('hidden');
+    $('#authMsg').textContent = '';
+  };
+
+  // ========== LOGIN ==========
+  $('#loginForm').onsubmit = function(e) {
+    e.preventDefault();
+    var u = $('#loginUser').value.trim();
+    var p = $('#loginPass').value;
+    var users = getUsers();
+    if (!users[u]) { $('#authMsg').textContent = 'کاربری با این نام یافت نشد'; return; }
+    if (users[u].pass !== hash(p)) { $('#authMsg').textContent = 'رمز عبور اشتباه است'; return; }
+    setSession(u);
+    enterApp();
+  };
+
+  // ========== REGISTER ==========
+  $('#registerForm').onsubmit = function(e) {
+    e.preventDefault();
+    if (!getFeatures().registration) { $('#authMsg').textContent = 'ثبت‌نام غیرفعال است'; return; }
+    var n = $('#regName').value.trim();
+    var u = $('#regUser').value.trim();
+    var p = $('#regPass').value;
+    if (u.length < 3) { $('#authMsg').textContent = 'نام کاربری حداقل ۳ کاراکتر'; return; }
+    if (p.length < 4) { $('#authMsg').textContent = 'رمز حداقل ۴ کاراکتر'; return; }
+    var users = getUsers();
+    if (users[u]) { $('#authMsg').textContent = 'نام کاربری قبلاً ثبت شده'; return; }
+    users[u] = { name: n || u, pass: hash(p), created: Date.now(), plan: 'free' };
+    setUsers(users);
+    setSession(u);
+    log('register', u);
+    enterApp();
+  };
+
+  // ========== ENTER APP ==========
+  function enterApp() {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) this.data = JSON.parse(raw);
-    } catch (e) { console.error("Load failed:", e); }
-    if (!this.data || typeof this.data !== "object") this.data = this.blank();
-    var cols = ["users", "subscriptions", "transactions", "products", "priceHistory", "activities"];
-    for (var i = 0; i < cols.length; i++) {
-      if (!Array.isArray(this.data[cols[i]])) this.data[cols[i]] = [];
+      var u = getSession();
+      var users = getUsers();
+      if (!u || !users[u]) { show('auth'); hide('app'); return; }
+      var user = users[u];
+      hide('auth');
+      show('app');
+      var info = $('#userInfo');
+      if (info) info.textContent = (user.name || u) + ' · ' + (user.plan || 'free');
+      renderChat();
+      addMessage('ai', 'سلام ' + (user.name || u) + ' عزیز 👋\nبه NEXORA خوش آمدید.\n\nمی‌توانم:\n• محاسبه کنم (مثال: ۲۳×۴۵)\n• متن را خلاصه کنم\n• برنامه‌ریزی کنم\n• ایده بدهم\n• در کدنویسی کمک کنم\n\nبپرسید!');
+      log('login', u);
+    } catch(e) {
+      console.error('enterApp:', e);
+      show('auth'); hide('app');
     }
-    if (!this.data.settings) this.data.settings = this.defaultSettings();
-    if (!this.data.session) this.data.session = null;
-    if (!this.data.adminSession) this.data.adminSession = null;
-    return this.data;
-  },
-  blank: function() {
-    return {
-      users: [], subscriptions: [], transactions: [], products: [],
-      priceHistory: [], activities: [],
-      settings: this.defaultSettings(),
-      session: null, adminSession: null
-    };
-  },
-  defaultSettings: function() {
-    return { theme: "gold", language: "fa" };
-  },
-  save: function() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); return true; }
-    catch (e) { console.error("Save failed:", e); return false; }
-  },
-  reset: function() {
-    localStorage.removeItem(STORAGE_KEY);
-    this.data = this.blank();
   }
-};
 
-// ============================================================
-// AUTH
-// ============================================================
-var Auth = {
-  currentUser: function() {
-    if (!DB.data || !DB.data.session) return null;
-    var u = DB.data.users.find(function(x) { return x.id === DB.data.session.userId; });
-    if (!u) { DB.data.session = null; DB.save(); return null; }
-    if (u.blocked) return null;
-    return u;
-  },
-  isLoggedIn: function() { return !!this.currentUser(); },
-  register: function(name, email, password) {
-    name = String(name || "").trim();
-    email = String(email || "").trim().toLowerCase();
-    if (name.length < 2) return { ok: false, error: "نام باید حداقل ۲ حرف باشد" };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, error: "ایمیل معتبر نیست" };
-    if (password.length < 6) return { ok: false, error: "رمز عبور باید حداقل ۶ کاراکتر باشد" };
-    if (DB.data.users.some(function(u) { return u.email === email; })) return { ok: false, error: "این ایمیل قبلاً ثبت شده است" };
-    var salt = genSalt();
-    var user = {
-      id: uid("u"), email: email, name: name,
-      passwordHash: hashPassword(password, salt), salt: salt,
-      role: "user", tier: "free", tierExpiresAt: null,
-      blocked: false, createdAt: Date.now(), lastLogin: Date.now()
-    };
-    DB.data.users.push(user);
-    DB.data.session = { userId: user.id, ts: Date.now() };
-    this.logActivity(user.id, "signup", "ثبت‌نام در پلتفرم");
-    DB.save();
-    return { ok: true, user: user };
-  },
-  login: function(email, password) {
-    email = String(email || "").trim().toLowerCase();
-    var user = DB.data.users.find(function(u) { return u.email === email; });
-    if (!user) return { ok: false, error: "ایمیل یا رمز عبور اشتباه است" };
-    if (user.blocked) return { ok: false, error: "حساب شما مسدود شده است" };
-    var hash = hashPassword(password, user.salt);
-    if (hash !== user.passwordHash) return { ok: false, error: "ایمیل یا رمز عبور اشتباه است" };
-    user.lastLogin = Date.now();
-    DB.data.session = { userId: user.id, ts: Date.now() };
-    this.logActivity(user.id, "login", "ورود به حساب");
-    DB.save();
-    return { ok: true, user: user };
-  },
-  logout: function() {
-    var u = this.currentUser();
-    if (u) this.logActivity(u.id, "logout", "خروج از حساب");
-    DB.data.session = null;
-    DB.save();
-  },
-  changePassword: function(currentPw, newPw) {
-    var user = this.currentUser();
-    if (!user) return { ok: false, error: "ابتدا وارد شوید" };
-    if (hashPassword(currentPw, user.salt) !== user.passwordHash) {
-      return { ok: false, error: "رمز فعلی اشتباه است" };
-    }
-    if (newPw.length < 6) return { ok: false, error: "رمز جدید باید حداقل ۶ کاراکتر باشد" };
-    user.salt = genSalt();
-    user.passwordHash = hashPassword(newPw, user.salt);
-    DB.save();
-    return { ok: true };
-  },
-  logActivity: function(userId, type, detail) {
-    DB.data.activities.push({ id: uid("a"), userId: userId, type: type, detail: detail, createdAt: Date.now() });
-    if (DB.data.activities.length > 1000) DB.data.activities = DB.data.activities.slice(-1000);
+  // ========== CHAT ==========
+  function getHistory() {
+    var u = getSession();
+    if (!u) return [];
+    return DB.get('history_' + u, []) || [];
   }
-};
-
-// ============================================================
-// ADMIN
-// ============================================================
-var Admin = {
-  isLoggedIn: function() {
-    var s = DB.data.adminSession;
-    if (!s) return false;
-    if (Date.now() - s.ts > 12 * 3600000) {
-      DB.data.adminSession = null; DB.save(); return false;
-    }
-    return true;
-  },
-  setSession: function() { DB.data.adminSession = { ts: Date.now() }; DB.save(); },
-  clearSession: function() { DB.data.adminSession = null; DB.save(); },
-  verifyPassword: function(pw) {
-    return simpleHash("nexora::admin::v3::" + pw) === ADMIN_HASH;
-  },
-  stats: function() {
-    var now = Date.now();
-    var day7 = now - 7 * 86400000;
-    var users = DB.data.users;
-    var approved = DB.data.subscriptions.filter(function(s) { return s.status === "approved"; });
-    var revenue = approved.reduce(function(sum, s) { return sum + (s.amount || 0); }, 0);
-    return {
-      totalUsers: users.length,
-      newUsers: users.filter(function(u) { return u.createdAt >= day7; }).length,
-      activeUsers: users.filter(function(u) { return u.lastLogin >= day7; }).length,
-      subscribedUsers: new Set(approved.map(function(s) { return s.userId; })).size,
-      pendingSubs: DB.data.subscriptions.filter(function(s) { return s.status === "pending"; }).length,
-      revenue: revenue,
-      totalTx: DB.data.transactions.length
-    };
+  function setHistory(h) {
+    var u = getSession();
+    if (!u) return;
+    DB.set('history_' + u, h);
   }
-};
 
-// ============================================================
-// DATA OPERATIONS
-// ============================================================
-var Data = {
-  addTransaction: function(tx) {
-    var u = Auth.currentUser();
-    if (!u) return { ok: false, error: "ابتدا وارد شوید" };
-    if (["income", "expense"].indexOf(tx.type) === -1) return { ok: false, error: "نوع نامعتبر" };
-    var amount = parseInt(tx.amount, 10);
-    if (!Number.isFinite(amount) || amount <= 0) return { ok: false, error: "مبلغ باید مثبت باشد" };
-    var t = {
-      id: uid("t"), userId: u.id, type: tx.type, amount: amount,
-      category: (tx.category || "").trim() || null,
-      description: (tx.description || "").trim() || null,
-      createdAt: Date.now()
-    };
-    DB.data.transactions.push(t);
-    Auth.logActivity(u.id, "transaction", (tx.type === "income" ? "درآمد" : "هزینه") + ": " + fmtMoney(amount));
-    DB.save();
-    return { ok: true, transaction: t };
-  },
-  userTransactions: function(userId, days) {
-    var since = days ? Date.now() - days * 86400000 : 0;
-    return DB.data.transactions
-      .filter(function(t) { return t.userId === userId && t.createdAt >= since; })
-      .sort(function(a, b) { return b.createdAt - a.createdAt; });
-  },
-  deleteTransaction: function(id) {
-    var u = Auth.currentUser();
-    if (!u) return false;
-    var idx = DB.data.transactions.findIndex(function(t) { return t.id === id && t.userId === u.id; });
-    if (idx === -1) return false;
-    DB.data.transactions.splice(idx, 1);
-    DB.save();
-    return true;
-  },
-  addProduct: function(p) {
-    var u = Auth.currentUser();
-    if (!u) return { ok: false, error: "ابتدا وارد شوید" };
-    var name = String(p.name || "").trim();
-    if (name.length < 2) return { ok: false, error: "نام باید حداقل ۲ حرف باشد" };
-    var buyPrice = parseInt(p.buyPrice, 10) || 0;
-    var sellPrice = parseInt(p.sellPrice, 10) || 0;
-    var stock = parseFloat(p.stock) || 0;
-    if (buyPrice < 0 || sellPrice < 0 || stock < 0) return { ok: false, error: "مقادیر منفی مجاز نیست" };
-    var prod = {
-      id: uid("p"), userId: u.id, name: name,
-      buyPrice: buyPrice, sellPrice: sellPrice, stock: stock,
-      updatedAt: Date.now()
-    };
-    DB.data.products.push(prod);
-    Auth.logActivity(u.id, "product_add", "کالای جدید: " + name);
-    DB.save();
-    return { ok: true, product: prod };
-  },
-  userProducts: function(userId) {
-    return DB.data.products.filter(function(p) { return p.userId === userId; });
-  },
-  updateProduct: function(id, patch) {
-    var u = Auth.currentUser();
-    if (!u) return false;
-    var p = DB.data.products.find(function(x) { return x.id === id && x.userId === u.id; });
-    if (!p) return false;
-    if (patch.buyPrice != null) p.buyPrice = parseInt(patch.buyPrice, 10) || 0;
-    if (patch.sellPrice != null) p.sellPrice = parseInt(patch.sellPrice, 10) || 0;
-    if (patch.stock != null) p.stock = parseFloat(patch.stock) || 0;
-    p.updatedAt = Date.now();
-    DB.save();
-    return true;
-  },
-  deleteProduct: function(id) {
-    var u = Auth.currentUser();
-    if (!u) return false;
-    var idx = DB.data.products.findIndex(function(p) { return p.id === id && p.userId === u.id; });
-    if (idx === -1) return false;
-    DB.data.products.splice(idx, 1);
-    DB.save();
-    return true;
-  },
-  requestSubscription: function(tier, receiptData) {
-    var u = Auth.currentUser();
-    if (!u) return { ok: false, error: "ابتدا وارد شوید" };
-    var TIERS = { pro: { price: 299000 }, enterprise: { price: 999000 } };
-    if (!TIERS[tier]) return { ok: false, error: "سطح نامعتبر" };
-    var pending = DB.data.subscriptions.find(function(s) { return s.userId === u.id && s.status === "pending"; });
-    if (pending) return { ok: false, error: "شما یک درخواست در انتظار تأیید دارید" };
-    if (!receiptData) return { ok: false, error: "تصویر رسید الزامی است" };
-    var sub = {
-      id: uid("s"), userId: u.id, tier: tier, status: "pending",
-      amount: TIERS[tier].price, receipt: receiptData,
-      requestedAt: Date.now(), reviewedAt: null
-    };
-    DB.data.subscriptions.push(sub);
-    Auth.logActivity(u.id, "sub_request", "درخواست اشتراک " + tier);
-    DB.save();
-    return { ok: true, subscription: sub };
-  },
-  mySubscriptions: function(userId) {
-    return DB.data.subscriptions
-      .filter(function(s) { return s.userId === userId; })
-      .sort(function(a, b) { return b.requestedAt - a.requestedAt; });
-  },
-  approveSubscription: function(id) {
-    var sub = DB.data.subscriptions.find(function(s) { return s.id === id; });
-    if (!sub || sub.status !== "pending") return { ok: false, error: "درخواست معتبر نیست" };
-    sub.status = "approved";
-    sub.reviewedAt = Date.now();
-    var user = DB.data.users.find(function(u) { return u.id === sub.userId; });
-    if (user) {
-      user.tier = sub.tier;
-      user.tierExpiresAt = Date.now() + 30 * 86400000;
-    }
-    Auth.logActivity(sub.userId, "sub_approved", "اشتراک " + sub.tier + " تأیید شد");
-    DB.save();
-    return { ok: true };
-  },
-  rejectSubscription: function(id) {
-    var sub = DB.data.subscriptions.find(function(s) { return s.id === id; });
-    if (!sub || sub.status !== "pending") return { ok: false, error: "درخواست معتبر نیست" };
-    sub.status = "rejected";
-    sub.reviewedAt = Date.now();
-    Auth.logActivity(sub.userId, "sub_rejected", "درخواست اشتراک رد شد");
-    DB.save();
-    return { ok: true };
-  },
-  cancelUserSubscription: function(userId) {
-    var user = DB.data.users.find(function(u) { return u.id === userId; });
-    if (!user) return false;
-    user.tier = "free";
-    user.tierExpiresAt = null;
-    DB.data.subscriptions.forEach(function(s) {
-      if (s.userId === userId && s.status === "approved") {
-        s.status = "cancelled";
-        s.reviewedAt = Date.now();
-      }
-    });
-    Auth.logActivity(userId, "sub_cancelled", "لغو اشتراک توسط مدیر");
-    DB.save();
-    return true;
-  },
-  toggleBlock: function(userId) {
-    var user = DB.data.users.find(function(u) { return u.id === userId; });
-    if (!user) return false;
-    user.blocked = !user.blocked;
-    DB.save();
-    return true;
-  },
-  changeTier: function(userId, tier) {
-    var user = DB.data.users.find(function(u) { return u.id === userId; });
-    if (!user) return false;
-    user.tier = tier;
-    user.tierExpiresAt = tier === "free" ? null : Date.now() + 30 * 86400000;
-    Auth.logActivity(userId, "tier_change", "تغییر سطح به " + tier + " توسط مدیر");
-    DB.save();
-    return true;
+  function addMessage(role, text) {
+    var h = getHistory();
+    h.push({ role: role, text: text, time: Date.now() });
+    if (h.length > 200) h = h.slice(-200);
+    setHistory(h);
+    renderOne({ role: role, text: text });
   }
-};
 
-// ============================================================
-// CONSULTANT (Chat Bot Engine)
-// ============================================================
-var Consultant = {
-  parseAmounts: function(text) {
-    var map = { "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9" };
-    var t = String(text || "").replace(/[۰-۹٠-٩]/g, function(d) { return map[d]; }).replace(/,/g, " ");
-    var results = [];
-    var re = /(\d+(?:\.\d+)?)\s*(هزار|میلیون|میلیارد|تومان|ریال)?/gi;
-    var m;
-    while ((m = re.exec(t)) !== null) {
-      var n = parseFloat(m[1]);
-      var u = (m[2] || "").toLowerCase();
-      if (u === "هزار") n *= 1000;
-      else if (u === "میلیون") n *= 1000000;
-      else if (u === "میلیارد") n *= 1000000000;
-      if (n >= 100) results.push(n);
-    }
-    return results;
-  },
-  getContext: function(userId) {
-    var now = new Date();
-    var currentMonth = now.getMonth();
-    var currentYear = now.getFullYear();
-    var txs = Data.userTransactions(userId, 0);
-    var prods = Data.userProducts(userId);
-    var income = 0, expense = 0;
-    var monthIncome = 0, monthExpense = 0;
-    var maxExpense = 0, maxIncome = 0;
-    var maxExpenseTx = null, maxIncomeTx = null;
-    txs.forEach(function(t) {
-      var d = new Date(t.createdAt);
-      var isThisMonth = d.getMonth() === currentMonth && d.getFullYear() === currentYear;
-      if (t.type === "income") {
-        income += t.amount;
-        if (isThisMonth) monthIncome += t.amount;
-        if (t.amount > maxIncome) { maxIncome = t.amount; maxIncomeTx = t; }
-      } else {
-        expense += t.amount;
-        if (isThisMonth) monthExpense += t.amount;
-        if (t.amount > maxExpense) { maxExpense = t.amount; maxExpenseTx = t; }
-      }
-    });
-    var profit = income - expense;
-    var margin = income > 0 ? (profit / income) * 100 : 0;
-    return {
-      income: income, expense: expense, profit: profit, margin: margin,
-      monthIncome: monthIncome, monthExpense: monthExpense,
-      txCount: txs.length, prods: prods, txs: txs,
-      maxExpense: maxExpense, maxExpenseTx: maxExpenseTx,
-      maxIncome: maxIncome, maxIncomeTx: maxIncomeTx
-    };
-  },
-  respond: function(userId, message) {
-    var text = String(message || "").trim().toLowerCase();
-    if (!text) return "پیام خالی است.";
-    var amounts = this.parseAmounts(text);
-    var ctx = this.getContext(userId);
+  function renderOne(msg) {
+    var chat = $('#chat');
+    if (!chat) return;
+    var el = document.createElement('div');
+    el.className = 'msg ' + (msg.role === 'user' ? 'user' : 'ai');
+    el.textContent = msg.text;
+    chat.appendChild(el);
+    chat.scrollTop = chat.scrollHeight;
+  }
 
-    // 1. Two numbers with buy/sell context
-    if (amounts.length >= 2 && (text.indexOf("خرید") !== -1 || text.indexOf("فروش") !== -1 || text.indexOf("قیمت") !== -1 || text.indexOf("سود") !== -1)) {
-      var buy = amounts[0], sell = amounts[1];
-      if (buy > 0 && sell > 0) {
-        var ppu = sell - buy;
-        var margin = (ppu / sell) * 100;
-        var markup = (ppu / buy) * 100;
-        var verdict = "", emoji = "";
-        if (ppu < 0) { verdict = "شما در این معامله در ضرر هستید."; emoji = "🔴"; }
-        else if (margin < 10) { verdict = "حاشیه سود پایین است."; emoji = "🟡"; }
-        else if (margin < 25) { verdict = "حاشیه سود قابل قبول است."; emoji = "🟢"; }
-        else { verdict = "حاشیه سود بسیار خوبی دارید."; emoji = "🌟"; }
-        return emoji + " تحلیل معامله:\n\n" +
-          "• قیمت خرید: " + fmtMoney(buy) + "\n" +
-          "• قیمت فروش: " + fmtMoney(sell) + "\n" +
-          "• سود هر واحد: " + fmtMoney(ppu) + "\n" +
-          "• حاشیه سود: " + margin.toFixed(1) + "٪\n" +
-          "• نرخ افزایش: " + markup.toFixed(1) + "٪\n\n" + verdict;
-      }
-    }
+  function renderChat() {
+    var chat = $('#chat');
+    if (!chat) return;
+    chat.innerHTML = '';
+    var h = getHistory();
+    for (var i = 0; i < h.length; i++) renderOne(h[i]);
+  }
 
-    // 2. Percentage calculation
-    if (text.indexOf("درصد") !== -1 || text.indexOf("%") !== -1) {
-      var pctMatch = text.match(/(\d+)\s*(درصد|%)/);
-      if (pctMatch) {
-        var pct = parseInt(pctMatch[1], 10);
-        if (amounts.length > 0) {
-          var base = amounts[0];
-          return "💡 " + pct + " درصد از " + fmtMoney(base) + " برابر است با: " + fmtMoney(Math.round(base * (pct/100)));
-        }
-        if (text.indexOf("درآمد") !== -1) {
-          return "💡 " + pct + " درصد از کل درآمد شما: " + fmtMoney(Math.round(ctx.income * (pct/100))) + "\n\n(کل درآمد: " + fmtMoney(ctx.income) + ")";
-        }
-        if (text.indexOf("هزینه") !== -1) {
-          return "💡 " + pct + " درصد از کل هزینه‌های شما: " + fmtMoney(Math.round(ctx.expense * (pct/100))) + "\n\n(کل هزینه: " + fmtMoney(ctx.expense) + ")";
-        }
-        if (text.indexOf("سود") !== -1) {
-          return "💡 " + pct + " درصد از سود خالص شما: " + fmtMoney(Math.round(ctx.profit * (pct/100))) + "\n\n(کل سود: " + fmtMoney(ctx.profit) + ")";
+  function processMessage(text) {
+    var t = String(text || '').trim();
+    if (!t) return 'پیام خالی است.';
+    var n = t.toLowerCase();
+
+    // Math — convert Persian digits
+    var tEn = t.replace(/[۰-۹]/g, function(d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/×/g, '*').replace(/÷/g, '/');
+    var mathMatch = tEn.match(/[\d\s\.\+\-\*\/\(\)]+/g);
+    if (mathMatch) {
+      for (var m = 0; m < mathMatch.length; m++) {
+        var expr = mathMatch[m].trim();
+        if (/\d/.test(expr) && /[\+\-\*\/]/.test(expr)) {
+          try {
+            var result = Function('"use strict";return (' + expr + ')')();
+            if (typeof result === 'number' && isFinite(result)) {
+              var pretty = Number.isInteger(result) ? result : result.toFixed(2);
+              return '🧮 ' + expr + ' = ' + pretty;
+            }
+          } catch(e) {}
         }
       }
     }
 
-    // 3. This month
-    if (text.indexOf("این ماه") !== -1 || text.indexOf("ماه جاری") !== -1) {
-      return "📅 گزارش این ماه:\n\n• درآمد: " + fmtMoney(ctx.monthIncome) + "\n• هزینه: " + fmtMoney(ctx.monthExpense) + "\n• سود خالص: " + fmtMoney(ctx.monthIncome - ctx.monthExpense);
+    // Memory save
+    var memMatch = t.match(/یادت باشه(?:\s+که)?\s+(.+)/);
+    if (memMatch) {
+      var u = getSession();
+      var mem = DB.get('memory_' + u, []) || [];
+      mem.push({ value: memMatch[1], time: Date.now() });
+      DB.set('memory_' + u, mem);
+      return '✓ در حافظه ذخیره شد:\n«' + memMatch[1] + '»';
     }
 
-    // 4. Max expense
-    if (text.indexOf("بیشترین هزینه") !== -1 || text.indexOf("گرانترین") !== -1) {
-      if (!ctx.maxExpenseTx) return "📉 هیچ هزینه‌ای ثبت نکرده‌اید.";
-      return "🔍 بزرگترین هزینه شما:\n\n• مبلغ: " + fmtMoney(ctx.maxExpense) + "\n• بابت: " + esc(ctx.maxExpenseTx.category || ctx.maxExpenseTx.description || "نامشخص") + "\n• تاریخ: " + fmtDate(ctx.maxExpenseTx.createdAt);
+    // Memory show
+    if (/حافظه(?:‌|\s)?(?:من|ام)?\s*(?:رو|را)?\s*(?:نشان|ببین|نمایش)/.test(n)) {
+      var u2 = getSession();
+      var mem2 = DB.get('memory_' + u2, []) || [];
+      if (mem2.length === 0) return 'حافظه شما خالی است.';
+      return '📋 حافظه شما:\n' + mem2.map(function(m, i) { return (i + 1) + '. «' + m.value + '»'; }).join('\n');
     }
 
-    // 5. Max income
-    if (text.indexOf("بیشترین درآمد") !== -1 || text.indexOf("بهترین فروش") !== -1) {
-      if (!ctx.maxIncomeTx) return "📈 هیچ درآمدی ثبت نکرده‌اید.";
-      return "🔍 بزرگترین درآمد شما:\n\n• مبلغ: " + fmtMoney(ctx.maxIncome) + "\n• بابت: " + esc(ctx.maxIncomeTx.category || ctx.maxIncomeTx.description || "نامشخص") + "\n• تاریخ: " + fmtDate(ctx.maxIncomeTx.createdAt);
+    // Summary
+    var sumMatch = t.match(/خلاصه(?:\s*کن)?[:\s]+([\s\S]+)/);
+    if (sumMatch && sumMatch[1].trim().length > 15) {
+      var sumText = sumMatch[1].trim();
+      var sents = sumText.split(/[.!?؟]+/).filter(function(s) { return s.trim().length > 3; });
+      if (sents.length > 2) return '📝 خلاصه:\n' + sents.slice(0, 2).join('. ').trim() + '.';
+      return '📝 خلاصه:\n' + sumText;
     }
 
-    // 6. Average
-    if (text.indexOf("میانگین") !== -1) {
-      if (ctx.txCount === 0) return "📊 هنوز تراکنشی ثبت نکرده‌اید.";
-      var avgIncome = ctx.income / Math.max(1, ctx.txCount);
-      return "📊 میانگین هر تراکنش:\n\n• میانگین: " + fmtMoney(Math.round((ctx.income + ctx.expense) / ctx.txCount)) + "\n• از " + ctx.txCount + " تراکنش";
+    // Plan
+    if (/برنامه.*(?:بساز|بریز|بده)|(?:پلن|زمان.?بندی|todo)/.test(n)) {
+      return '▤ برنامه پیشنهادی:\n\n۱. تعریف دقیق هدف\n۲. شناسایی منابع (زمان، ابزار)\n۳. تقسیم به گام‌های کوچک\n۴. اولویت‌بندی\n۵. اجرای روزانه\n۶. بازبینی هفتگی\n۷. تثبیت عادت\n\nبرای جزئیات بیشتر بگویید.';
     }
 
-    // 7. Specific expense category
-    var categories = ["اجاره", "حقوق", "خرید", "حمل", "قبض", "مالیات", "غذا", "سوخت"];
-    for (var i = 0; i < categories.length; i++) {
-      var cat = categories[i];
-      if (text.indexOf(cat) !== -1 && (text.indexOf("چقدر") !== -1 || text.indexOf("هزینه") !== -1 || text.indexOf("خرج") !== -1)) {
-        var catTxs = ctx.txs.filter(function(t) { return t.type === "expense" && (t.category || "").indexOf(cat) !== -1; });
-        var total = catTxs.reduce(function(sum, t) { return sum + t.amount; }, 0);
-        if (total > 0) return "💸 مجموع هزینه‌های «" + cat + "»: " + fmtMoney(total) + "\n(در " + catTxs.length + " تراکنش)";
-        return "هیچ هزینه‌ای با دسته «" + cat + "» ثبت نکرده‌اید.";
+    // Idea
+    if (/(?:^|\s)(?:ایده|پیشنهاد|اسم برند|شعار)/.test(n)) {
+      var topic = t.replace(/.*?(?:ایده|پیشنهاد|اسم برند|شعار)\s*(?:برای|درباره)?\s*/i, '').trim();
+      if (topic.length < 2) return 'برای چه موضوعی ایده می‌خواهید؟ مثال: «۳ ایده برای اسم برند»';
+      return '✦ ۵ ایده برای «' + topic + '»:\n\n۱. روی زاویه «سادگی» تمرکز کنید\n۲. از داستان‌سرایی استفاده کنید\n۳. زاویه کاربرمحوری\n۴. ترکیب دو حوزه\n۵. حرکت معکوس';
+    }
+
+    // Code
+    if (/کد|برنامه.?نویسی|javascript|python|html|css|تابع|function/.test(n)) {
+      if (/جمع|sum/i.test(n)) return 'function sum(a, b) {\n  return a + b;\n}\n\nconsole.log(sum(3, 5)); // 8';
+      if (/فاکتوریل|factorial/i.test(n)) return 'function factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\n\nconsole.log(factorial(5)); // 120';
+      if (/فیبوناچی|fibonacci/i.test(n)) return 'function fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}\n\nconsole.log(fib(10)); // 55';
+      return 'بفرمایید چه کدی می‌خواهید:\n• «تابع جمع بنویس»\n• «فاکتوریل»\n• «فیبوناچی»';
+    }
+
+    // Education
+    if (/آموزش|یاد بده|توضیح بده|ریاضی|فیزیک|شیمی/.test(n)) {
+      return '◉ روش یادگیری:\n۱. تعریف کوتاه بنویسید\n۲. یک مثال ساده پیدا کنید\n۳. با صدای بلند توضیح دهید (فاینمن)\n۴. از خودتان سؤال بپرسید\n۵. مرور در ۲۴ ساعت بعد\n\nموضوع دقیق را بگویید.';
+    }
+
+    // KB
+    var kb = [
+      { kw: ['سلام', 'درود', 'hi', 'hello'], ans: 'سلام! چه کمکی می‌توانم بکنم؟' },
+      { kw: ['چطوری', 'خوبی'], ans: 'خوبم ممنون! شما چطورید؟' },
+      { kw: ['ممنون', 'مرسی', 'تشکر', 'سپاس'], ans: 'خواهش می‌کنم! اگر کار دیگری هست در خدمتم.' },
+      { kw: ['خداحافظ', 'خدافظ', 'بای'], ans: 'خداحافظ! هر وقت خواستید برگردید.' },
+      { kw: ['کی هستی', 'اسمت'], ans: 'من NEXORA هستم — دستیار هوشمند شما.' },
+      { kw: ['چیکار', 'قابلیت', 'توانایی', 'help'], ans: 'می‌توانم:\n• محاسبه (۲۳×۴۵)\n• خلاصه‌سازی\n• برنامه‌ریزی\n• ایده‌پردازی\n• کدنویسی\n• آموزش' },
+      { kw: ['هوا', 'آب و هوا'], ans: 'به اینترنت دسترسی ندارم.' },
+      { kw: ['خبر', 'اخبار'], ans: 'به اخبار زنده دسترسی ندارم.' },
+      { kw: ['امنیت', 'ذخیره'], ans: 'اطلاعات فقط در مرورگر شما ذخیره می‌شود.' },
+      { kw: ['ساعت چند', 'تاریخ'], ans: 'الان: ' + new Date().toLocaleString('fa-IR') },
+      { kw: ['جوک', 'لطیفه'], ans: 'برنامه‌نویس رفت رستوران، دید «همه چیز ۱۰ تومان». گفت: «یکی از همه چیز بیار!» 🍔' }
+    ];
+    for (var i = 0; i < kb.length; i++) {
+      for (var j = 0; j < kb[i].kw.length; j++) {
+        if (n.indexOf(kb[i].kw[j]) !== -1) return kb[i].ans;
       }
     }
 
-    // 8. Compare products
-    if ((text.indexOf("مقایسه") !== -1 || text.indexOf("کدام") !== -1 || text.indexOf("بهترین") !== -1) && ctx.prods.length >= 2) {
-      var list = ctx.prods.map(function(p) {
-        return { name: p.name, margin: p.sellPrice > 0 ? ((p.sellPrice - p.buyPrice) / p.sellPrice * 100) : 0 };
-      }).sort(function(a, b) { return b.margin - a.margin; });
-      var r = "🔍 مقایسه کالاها:\n\n";
-      list.forEach(function(p, i) { r += (i + 1) + ". " + esc(p.name) + " — حاشیه: " + p.margin.toFixed(1) + "٪\n"; });
-      return r;
-    }
-
-    // 9. Specific product
-    var found = null;
-    for (var j = 0; j < ctx.prods.length; j++) {
-      if (text.indexOf(ctx.prods[j].name.toLowerCase()) !== -1) { found = ctx.prods[j]; break; }
-    }
-    if (found) {
-      var fmargin = found.sellPrice > 0 ? ((found.sellPrice - found.buyPrice) / found.sellPrice * 100) : 0;
-      return "📦 مشخصات کالای «" + esc(found.name) + "»:\n\n• قیمت خرید: " + fmtMoney(found.buyPrice) + "\n• قیمت فروش: " + fmtMoney(found.sellPrice) + "\n• حاشیه سود: " + fmargin.toFixed(1) + "٪\n• موجودی: " + fmtNum(found.stock) + " واحد";
-    }
-
-    // 10. Inventory
-    if (text.indexOf("موجودی") !== -1 || text.indexOf("انبار") !== -1) {
-      if (ctx.prods.length === 0) return "📦 هنوز کالایی ثبت نکرده‌اید.";
-      var r = "📦 وضعیت انبار:\n\n";
-      ctx.prods.forEach(function(p) { r += "• " + esc(p.name) + ": " + fmtNum(p.stock) + " عدد\n"; });
-      return r;
-    }
-
-    // 11. Overall status
-    if (text.indexOf("وضعیت") !== -1 || text.indexOf("چطور") !== -1 || text.indexOf("گزارش") !== -1 || text.indexOf("سود") !== -1 || text.indexOf("زیان") !== -1) {
-      if (ctx.txCount === 0) return "برای تحلیل، ابتدا تراکنش‌های خود را ثبت کنید.";
-      var health = ctx.profit < 0 ? "🔴 در حال ضرر" : ctx.margin < 10 ? "🟡 حاشیه پایین" : ctx.margin < 30 ? "🟢 متعادل" : "🌟 عالی";
-      return "📊 گزارش کل:\n\n• درآمد: " + fmtMoney(ctx.income) + "\n• هزینه: " + fmtMoney(ctx.expense) + "\n• سود خالص: " + fmtMoney(ctx.profit) + "\n• حاشیه: " + ctx.margin.toFixed(1) + "٪\n\nوضعیت: " + health;
-    }
-
-    // 12. Suggestions
-    if (text.indexOf("پیشنهاد") !== -1 || text.indexOf("چه کنم") !== -1 || text.indexOf("بهبود") !== -1) {
-      var tips = [];
-      if (ctx.txCount === 0) tips.push("ابتدا تراکنش‌های مالی خود را ثبت کنید.");
-      else {
-        if (ctx.profit < 0) tips.push("کسب‌وکار در ضرر است. هزینه‌های غیرضروری را حذف کنید.");
-        if (ctx.margin < 20 && ctx.margin >= 0) tips.push("حاشیه سود پایین است. با تأمین‌کننده مذاکره کنید.");
-        if (ctx.expense > 0 && ctx.income > 0 && ctx.expense / ctx.income > 0.7) tips.push("نسبت هزینه به درآمد بالاست.");
-        if (ctx.profit > 0) tips.push("سود را در بازاریابی سرمایه‌گذاری کنید.");
+    var customKB = getKB();
+    for (var c = 0; c < customKB.length; c++) {
+      var ck = customKB[c];
+      for (var ckk = 0; ckk < ck.kw.length; ckk++) {
+        if (n.indexOf(ck.kw[ckk].toLowerCase()) !== -1) return (ck.answers && ck.answers[0]) || 'پاسخ ثبت نشده.';
       }
-      return "💡 پیشنهادها:\n\n" + tips.map(function(t, i) { return (i + 1) + ". " + t; }).join("\n\n");
     }
 
-    // Default
-    return "سلام! من مشاور هوشمند شما هستم. می‌توانم در این موارد کمک کنم:\n\n• تحلیل معامله — «خرید ۲۰۰ هزار، فروش ۲۷۰ هزار»\n• درصدگیری — «۱۰ درصد از درآمدم چقدره؟»\n• هزینه دسته — «چقدر اجاره دادم؟»\n• این ماه — «درآمد این ماه چقدره؟»\n• بیشترین هزینه — «بیشترین هزینه من چیه؟»\n• بررسی انبار — «موجودی انبار»\n• مقایسه — «کالاها را مقایسه کن»";
+    return 'متوجه نشدم. مثال‌ها:\n• «۱۲۳×۴۵» — محاسبه\n• «خلاصه کن: ...» — خلاصه\n• «برنامه ۷ روزه بساز» — برنامه\n• «۳ ایده بده» — ایده\n• «یادت باشه که ...» — حافظه';
   }
-};
 
-// ============================================================
-// IMAGE COMPRESSION
-// ============================================================
-function compressImage(file, maxSize) {
-  maxSize = maxSize || 1000;
-  return new Promise(function(resolve, reject) {
-    if (!file.type.startsWith("image/")) {
-      reject(new Error("فقط فایل تصویری مجاز است"));
-      return;
-    }
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      var img = new Image();
-      img.onload = function() {
-        var width = img.width, height = img.height;
-        if (width > maxSize || height > maxSize) {
-          var ratio = Math.min(maxSize / width, maxSize / height);
-          width = Math.round(width * ratio);
-          height = Math.round(height * ratio);
-        }
-        var canvas = document.createElement("canvas");
-        canvas.width = width; canvas.height = height;
-        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-        try {
-          resolve(canvas.toDataURL("image/jpeg", 0.72));
-        } catch (err) { reject(new Error("خطا در تبدیل تصویر")); }
-      };
-      img.onerror = function() { reject(new Error("فایل تصویری معتبر نیست")); };
-      img.src = e.target.result;
-    };
-    reader.onerror = function() { reject(new Error("خطا در خواندن فایل")); };
-    reader.readAsDataURL(file);
-  });
-}
-
-// ============================================================
-// ROUTER
-// ============================================================
-var ROUTES = [
-  { id: "dashboard", icon: "◈", label: "داشبورد" },
-  { id: "consultant", icon: "◉", label: "مشاور هوشمند" },
-  { id: "products", icon: "▤", label: "کالاها" },
-  { id: "transactions", icon: "⇄", label: "تراکنش‌ها" },
-  { id: "subscription", icon: "♛", label: "اشتراک" },
-  { id: "settings", icon: "⚙", label: "تنظیمات" }
-];
-var ADMIN_ROUTE = { id: "admin", icon: "✦", label: "مدیریت" };
-var currentRoute = "dashboard";
-
-function renderNav() {
-  var isUser = Auth.isLoggedIn();
-  var isAdmin = Admin.isLoggedIn();
-  var routes = [];
-  if (isUser) routes = ROUTES.slice();
-  if (isAdmin) {
-    if (!isUser) routes = [];
-    routes = routes.concat([ADMIN_ROUTE]);
-  }
-  if (routes.length === 0) routes = ROUTES;
-
-  var side = $("#sideNav");
-  var mob = $("#mobileNav");
-  var pendingCount = isAdmin ? DB.data.subscriptions.filter(function(s) { return s.status === "pending"; }).length : 0;
-
-  side.innerHTML = routes.map(function(r) {
-    var badge = r.id === "admin" && pendingCount > 0 ? '<span style="margin-right:auto;background:var(--accent);color:#000;font-size:10px;padding:2px 8px;border-radius:99px;">' + pendingCount + '</span>' : "";
-    return '<button class="nav-item ' + (r.id === currentRoute ? "active" : "") + '" data-route="' + r.id + '"><i>' + r.icon + '</i><span>' + r.label + '</span>' + badge + '</button>';
-  }).join("");
-
-  mob.innerHTML = routes.slice(0, 5).map(function(r) {
-    return '<button class="mobile-nav-item ' + (r.id === currentRoute ? "active" : "") + '" data-route="' + r.id + '"><i>' + r.icon + '</i><span>' + r.label + '</span></button>';
-  }).join("");
-
-  $$("[data-route]").forEach(function(b) {
-    b.addEventListener("click", function() { navigate(b.dataset.route); });
-  });
-}
-
-function navigate(route) {
-  var isUser = Auth.isLoggedIn();
-  var isAdmin = Admin.isLoggedIn();
-  if (!isUser && !isAdmin) return;
-  if (route === "admin" && !isAdmin) { toast("دسترسی مدیریتی لازم است", "error"); return; }
-  if (!isUser && route !== "admin") return;
-  currentRoute = route;
-  renderNav();
-  renderPage();
-}
-
-function renderPage() {
-  var user = Auth.currentUser();
-  var isAdmin = Admin.isLoggedIn();
-  var c = $("#pageContent");
-  if (!user && !isAdmin) return;
-
-  var renderers = {
-    dashboard: renderDashboard,
-    consultant: renderConsultant,
-    products: renderProducts,
-    transactions: renderTransactions,
-    subscription: renderSubscription,
-    settings: renderSettings,
-    admin: renderAdmin
-  };
-
-  var fn = renderers[currentRoute];
-  if (!user && currentRoute !== "admin") {
-    currentRoute = "admin";
-    fn = renderAdmin;
-  }
-  if (!fn) fn = renderDashboard;
-
-  c.innerHTML = "";
-  var fallbackUser = { name: "مدیر سیستم", email: "admin", tier: "enterprise", createdAt: Date.now() };
-  fn(c, user || fallbackUser);
-  updateUserChip(user || { name: "مدیر", tier: "enterprise" });
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function updateUserChip(user) {
-  $("#userAvatar").textContent = (user.name || "U").charAt(0).toUpperCase();
-  $("#userName").textContent = user.name;
-  var tierLabel = { free: "Free", pro: "Pro", enterprise: "Enterprise" }[user.tier] || "Free";
-  $("#userTier").textContent = tierLabel;
-}
-
-// ============================================================
-// PAGE: DASHBOARD
-// ============================================================
-function renderDashboard(container, user) {
-  var ctx = Consultant.getContext(user.id);
-  var subs = Data.mySubscriptions(user.id);
-  var pendingSub = subs.find(function(s) { return s.status === "pending"; });
-  var recentTx = Data.userTransactions(user.id, 30).slice(0, 5);
-  var hour = new Date().getHours();
-  var greeting = hour < 12 ? "صبح بخیر" : hour < 18 ? "ظهر بخیر" : "شب بخیر";
-
-  container.innerHTML =
-    '<div class="page-head">' +
-      '<div><h1 class="page-title">' + greeting + '، ' + esc(user.name) + '</h1>' +
-      '<p class="page-sub">خلاصه وضعیت کسب‌وکار شما</p></div>' +
-      '<div class="page-actions">' +
-        '<button class="btn btn-ghost btn-sm" data-goto="transactions">+ تراکنش جدید</button>' +
-        '<button class="btn btn-primary btn-sm" data-goto="consultant">گفتگو با مشاور</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="kpi-grid">' +
-      '<div class="kpi"><div class="kpi-icon">💰</div><div class="kpi-label">کل درآمد</div><div class="kpi-value cyan">' + fmtNum(ctx.income) + '</div><div class="kpi-meta">تومان</div></div>' +
-      '<div class="kpi"><div class="kpi-icon">📉</div><div class="kpi-label">کل هزینه</div><div class="kpi-value err">' + fmtNum(ctx.expense) + '</div><div class="kpi-meta">تومان</div></div>' +
-      '<div class="kpi"><div class="kpi-icon">📊</div><div class="kpi-label">سود خالص</div><div class="kpi-value ' + (ctx.profit >= 0 ? "ok" : "err") + '">' + fmtNum(ctx.profit) + '</div><div class="kpi-meta">' + ctx.margin.toFixed(1) + '٪ حاشیه</div></div>' +
-      '<div class="kpi"><div class="kpi-icon">⇄</div><div class="kpi-label">تراکنش‌ها</div><div class="kpi-value gold">' + fmtNum(ctx.txCount) + '</div><div class="kpi-meta">کل</div></div>' +
-    '</div>' +
-    (pendingSub ? '<div class="admin-banner">⏳ درخواست اشتراک در انتظار تأیید دارید.</div>' : '') +
-    '<div class="card glass">' +
-      '<div class="card-head"><h3 class="card-title">تراکنش‌های اخیر</h3><button class="btn btn-ghost btn-sm" data-goto="transactions">مشاهده همه</button></div>' +
-      (recentTx.length === 0 ? '<div class="empty">هنوز تراکنشی ثبت نکرده‌اید.</div>' :
-        '<div class="table-wrap"><table class="data-table"><thead><tr><th>نوع</th><th>مبلغ</th><th>توضیح</th><th>تاریخ</th></tr></thead><tbody>' +
-        recentTx.map(function(t) {
-          return '<tr><td><span class="badge badge-' + (t.type === "income" ? "approved" : "rejected") + '">' + (t.type === "income" ? "درآمد" : "هزینه") + '</span></td><td class="name-cell">' + fmtNum(t.amount) + '</td><td>' + esc(t.category || t.description || "—") + '</td><td>' + fmtDate(t.createdAt) + '</td></tr>';
-        }).join("") + '</tbody></table></div>') +
-    '</div>';
-
-  $$("[data-goto]", container).forEach(function(b) {
-    b.addEventListener("click", function() { navigate(b.dataset.goto); });
-  });
-}
-
-// ============================================================
-// PAGE: CONSULTANT (Chat)
-// ============================================================
-function renderConsultant(container, user) {
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">مشاور هوشمند</h1><p class="page-sub">دستیار مالی شما — بر اساس داده‌های واقعی</p></div></div>' +
-    '<div class="chat-wrap glass">' +
-      '<div class="chat-head"><div class="chat-head-dot"></div><div><div class="chat-head-title">NEXORA Consultant <span>AI</span></div><div class="chat-head-sub">آنلاین · آماده پاسخ‌گویی</div></div></div>' +
-      '<div class="chat-body" id="chatBody"></div>' +
-      '<div class="chat-input-wrap"><textarea id="chatInput" class="chat-input" placeholder="مثلاً: ۱۰ درصد از درآمدم چقدره؟" rows="1"></textarea><button class="chat-send" id="chatSend" type="button">ارسال</button></div>' +
-    '</div>';
-
-  var body = $("#chatBody");
-  addBotMessage(body, "سلام " + user.name + " 👋\n\nمن مشاور هوشمند شما هستم. می‌توانم در تحلیل معاملات، بررسی موجودی، محاسبه درصد و ارائه پیشنهاد کمکتان کنم.\n\nیکی از این‌ها را امتحان کنید:\n• «خرید ۲۰۰ هزار، فروش ۲۷۰ هزار»\n• «۱۰ درصد از درآمدم چقدره؟»\n• «چقدر اجاره دادم؟»\n• «درآمد این ماه چقدره؟»\n• «بیشترین هزینه من چیه؟»\n• «موجودی انبار»");
-
-  var input = $("#chatInput");
-  var send = $("#chatSend");
-
-  function submit() {
-    var text = input.value.trim();
+  function sendMessage() {
+    var inp = $('#input');
+    if (!inp) return;
+    var text = inp.value.trim();
     if (!text) return;
-    addUserMessage(body, text);
-    input.value = "";
-    input.style.height = "auto";
-    send.disabled = true;
-    var typing = document.createElement("div");
-    typing.className = "msg bot";
-    typing.innerHTML = '<div class="msg-avatar">N</div><div class="msg-bubble chat-typing"><span></span><span></span><span></span></div>';
-    body.appendChild(typing);
-    body.scrollTop = body.scrollHeight;
+    inp.value = '';
+    inp.style.height = 'auto';
+    addMessage('user', text);
     setTimeout(function() {
-      typing.remove();
-      try {
-        var reply = Consultant.respond(user.id, text);
-        addBotMessage(body, reply);
-        Auth.logActivity(user.id, "consultant_chat", text.slice(0, 100));
-        DB.save();
-      } catch (e) {
-        console.error(e);
-        addBotMessage(body, "متأسفانه خطایی رخ داد.");
-      }
-      send.disabled = false;
-      input.focus();
-    }, 500);
+      try { addMessage('ai', processMessage(text)); }
+      catch(e) { console.error(e); addMessage('ai', 'خطایی رخ داد.'); }
+    }, 300);
   }
 
-  send.addEventListener("click", submit);
-  input.addEventListener("keydown", function(e) {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); }
-  });
-  input.addEventListener("input", function() {
-    input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 120) + "px";
-  });
-  setTimeout(function() { input.focus(); }, 100);
-}
-
-function addUserMessage(body, text) {
-  var div = document.createElement("div");
-  div.className = "msg user";
-  div.innerHTML = '<div class="msg-avatar">ش</div><div class="msg-bubble">' + esc(text) + '</div>';
-  body.appendChild(div);
-  body.scrollTop = body.scrollHeight;
-}
-
-function addBotMessage(body, text) {
-  var div = document.createElement("div");
-  div.className = "msg bot";
-  div.innerHTML = '<div class="msg-avatar">N</div><div class="msg-bubble">' + esc(text) + '</div>';
-  body.appendChild(div);
-  body.scrollTop = body.scrollHeight;
-}
-
-// ============================================================
-// PAGE: PRODUCTS
-// ============================================================
-function renderProducts(container, user) {
-  var products = Data.userProducts(user.id);
-  var rows = products.length === 0
-    ? '<div class="empty">هنوز کالایی ثبت نکرده‌اید.</div>'
-    : '<div class="table-wrap"><table class="data-table"><thead><tr><th>نام</th><th>قیمت خرید</th><th>قیمت فروش</th><th>حاشیه</th><th>موجودی</th><th>عملیات</th></tr></thead><tbody>' +
-      products.map(function(p) {
-        var margin = p.sellPrice > 0 ? ((p.sellPrice - p.buyPrice) / p.sellPrice * 100).toFixed(1) : "0.0";
-        var badgeCls = parseFloat(margin) >= 20 ? "approved" : parseFloat(margin) >= 0 ? "pending" : "rejected";
-        return '<tr><td class="name-cell">' + esc(p.name) + '</td><td>' + fmtNum(p.buyPrice) + '</td><td>' + fmtNum(p.sellPrice) + '</td><td><span class="badge badge-' + badgeCls + '">' + margin + '٪</span></td><td>' + fmtNum(p.stock) + '</td><td><div class="actions"><button class="tiny-btn" data-edit="' + p.id + '">ویرایش</button><button class="tiny-btn danger" data-del="' + p.id + '">حذف</button></div></td></tr>';
-      }).join("") + '</tbody></table></div>';
-
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">کالاها و موجودی</h1><p class="page-sub">مدیریت کالاها و قیمت‌ها</p></div><button class="btn btn-primary btn-sm" id="addProductBtn">+ کالای جدید</button></div>' +
-    '<div class="card glass">' + rows + '</div>';
-
-  $("#addProductBtn").addEventListener("click", function() { showProductModal(); });
-  $$("[data-edit]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      var p = products.find(function(x) { return x.id === b.dataset.edit; });
-      if (p) showProductModal(p);
-    });
-  });
-  $$("[data-del]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      if (!confirm("این کالا حذف شود؟")) return;
-      Data.deleteProduct(b.dataset.del);
-      toast("کالا حذف شد", "success");
-      renderPage();
-    });
-  });
-}
-
-function showProductModal(existing) {
-  var isEdit = !!existing;
-  var p = existing || { name: "", buyPrice: "", sellPrice: "", stock: "" };
-  openGenericModal(
-    '<button class="modal-close" id="modalCloseBtn">×</button>' +
-    '<h3>' + (isEdit ? "ویرایش کالا" : "کالای جدید") + '</h3>' +
-    '<form id="productForm">' +
-      '<div class="field"><label>نام کالا</label><input id="pName" type="text" maxlength="60" value="' + esc(p.name) + '" required></div>' +
-      '<div class="field"><label>قیمت خرید (تومان)</label><input id="pBuy" type="number" min="0" value="' + (p.buyPrice || "") + '" required></div>' +
-      '<div class="field"><label>قیمت فروش (تومان)</label><input id="pSell" type="number" min="0" value="' + (p.sellPrice || "") + '" required></div>' +
-      '<div class="field"><label>موجودی</label><input id="pStock" type="number" min="0" step="0.01" value="' + (p.stock || "") + '" required></div>' +
-      '<div class="auth-error" id="pError" hidden></div>' +
-      '<div class="modal-actions"><button type="button" class="btn btn-ghost" id="pCancel">انصراف</button><button type="submit" class="btn btn-primary">' + (isEdit ? "ذخیره" : "افزودن") + '</button></div>' +
-    '</form>'
-  );
-  $("#modalCloseBtn").addEventListener("click", closeGenericModal);
-  $("#pCancel").addEventListener("click", closeGenericModal);
-  $("#productForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    var data = { name: $("#pName").value, buyPrice: $("#pBuy").value, sellPrice: $("#pSell").value, stock: $("#pStock").value };
-    var result;
-    if (isEdit) { Data.updateProduct(existing.id, data); result = { ok: true }; }
-    else { result = Data.addProduct(data); }
-    if (!result.ok) { var err = $("#pError"); err.textContent = result.error; err.hidden = false; return; }
-    closeGenericModal();
-    toast(isEdit ? "کالا ویرایش شد" : "کالا اضافه شد", "success");
-    renderPage();
-  });
-}
-
-// ============================================================
-// PAGE: TRANSACTIONS
-// ============================================================
-function renderTransactions(container, user) {
-  var txs = Data.userTransactions(user.id, 90);
-  var rows = txs.length === 0
-    ? '<div class="empty">هنوز تراکنشی ثبت نکرده‌اید.</div>'
-    : '<div class="table-wrap"><table class="data-table"><thead><tr><th>نوع</th><th>مبلغ</th><th>دسته</th><th>توضیح</th><th>تاریخ</th><th></th></tr></thead><tbody>' +
-      txs.map(function(t) {
-        return '<tr><td><span class="badge badge-' + (t.type === "income" ? "approved" : "rejected") + '">' + (t.type === "income" ? "درآمد" : "هزینه") + '</span></td><td class="name-cell">' + fmtNum(t.amount) + '</td><td>' + esc(t.category || "—") + '</td><td>' + esc(t.description || "—") + '</td><td>' + fmtDate(t.createdAt) + '</td><td><button class="tiny-btn danger" data-del-tx="' + t.id + '">حذف</button></td></tr>';
-      }).join("") + '</tbody></table></div>';
-
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">تراکنش‌ها</h1><p class="page-sub">مدیریت درآمد و هزینه‌ها</p></div><button class="btn btn-primary btn-sm" id="addTxBtn">+ تراکنش جدید</button></div>' +
-    '<div class="card glass">' + rows + '</div>';
-
-  $("#addTxBtn").addEventListener("click", showTransactionModal);
-  $$("[data-del-tx]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      if (!confirm("این تراکنش حذف شود؟")) return;
-      Data.deleteTransaction(b.dataset.delTx);
-      toast("تراکنش حذف شد", "success");
-      renderPage();
-    });
-  });
-}
-
-function showTransactionModal() {
-  openGenericModal(
-    '<button class="modal-close" id="modalCloseBtn">×</button>' +
-    '<h3>تراکنش جدید</h3>' +
-    '<form id="txForm">' +
-      '<div class="field"><label>نوع تراکنش</label><select id="txType"><option value="income">درآمد</option><option value="expense">هزینه</option></select></div>' +
-      '<div class="field"><label>مبلغ (تومان)</label><input id="txAmount" type="number" min="1" required></div>' +
-      '<div class="field"><label>دسته (اختیاری)</label><input id="txCategory" type="text" maxlength="40" placeholder="مثلاً: اجاره، حقوق، فروش"></div>' +
-      '<div class="field"><label>توضیح (اختیاری)</label><input id="txDesc" type="text" maxlength="100"></div>' +
-      '<div class="auth-error" id="txError" hidden></div>' +
-      '<div class="modal-actions"><button type="button" class="btn btn-ghost" id="txCancel">انصراف</button><button type="submit" class="btn btn-primary">ثبت</button></div>' +
-    '</form>'
-  );
-  $("#modalCloseBtn").addEventListener("click", closeGenericModal);
-  $("#txCancel").addEventListener("click", closeGenericModal);
-  $("#txForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    var result = Data.addTransaction({
-      type: $("#txType").value,
-      amount: $("#txAmount").value,
-      category: $("#txCategory").value,
-      description: $("#txDesc").value
-    });
-    if (!result.ok) { var err = $("#txError"); err.textContent = result.error; err.hidden = false; return; }
-    closeGenericModal();
-    toast("تراکنش ثبت شد", "success");
-    renderPage();
-  });
-}
-
-// ============================================================
-// PAGE: SUBSCRIPTION
-// ============================================================
-function renderSubscription(container, user) {
-  var subs = Data.mySubscriptions(user.id);
-  var pending = subs.find(function(s) { return s.status === "pending"; });
-  var TIERS = {
-    free: { label: "Free", price: 0, desc: "شروع رایگان", features: ["۱۰ تراکنش", "مشاور پایه", "پشتیبانی فارسی"] },
-    pro: { label: "Pro", price: 299000, desc: "برای رشد", featured: true, features: ["تراکنش نامحدود", "مشاور هوشمند", "پیش‌بین مالی"] },
-    enterprise: { label: "Enterprise", price: 999000, desc: "برای سازمان‌ها", features: ["همه امکانات Pro", "کاربران نامحدود", "گزارش‌های سفارشی"] }
+  $('#sendBtn').onclick = sendMessage;
+  $('#input').onkeydown = function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
   };
 
-  var cards = Object.keys(TIERS).map(function(key) {
-    var t = TIERS[key];
-    var isCurrent = user.tier === key;
-    var cls = "tier-card" + (t.featured ? " featured" : "") + (isCurrent ? " current" : "");
-    var btn;
-    if (isCurrent) btn = '<button class="btn btn-ghost btn-block" disabled>سطح فعلی شما</button>';
-    else if (t.price === 0) btn = '<button class="btn btn-ghost btn-block" disabled>رایگان</button>';
-    else btn = '<button class="btn ' + (t.featured ? "btn-gold" : "btn-primary") + ' btn-block" data-request="' + key + '">درخواست ' + t.label + '</button>';
-    return '<div class="' + cls + '">' +
-      '<div class="tier-name">' + t.label + '</div>' +
-      '<div class="tier-price">' + (t.price === 0 ? "رایگان" : fmtNum(t.price) + ' <small>تومان / ماه</small>') + '</div>' +
-      '<div class="tier-desc">' + t.desc + '</div>' +
-      '<ul class="tier-features">' + t.features.map(function(f) { return '<li>' + esc(f) + '</li>'; }).join("") + '</ul>' +
-      btn + '</div>';
-  }).join("");
-
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">اشتراک</h1><p class="page-sub">مدیریت سطح اشتراک</p></div></div>' +
-    (pending ? '<div class="admin-banner">⏳ درخواست شما در انتظار بررسی است.</div>' : '') +
-    '<div class="tier-grid">' + cards + '</div>';
-
-  $$("[data-request]", container).forEach(function(b) {
-    b.addEventListener("click", function() { showSubscriptionRequestModal(b.dataset.request, TIERS[b.dataset.request]); });
-  });
-}
-
-function showSubscriptionRequestModal(tierKey, tierInfo) {
-  openGenericModal(
-    '<button class="modal-close" id="modalCloseBtn">×</button>' +
-    '<h3>درخواست اشتراک ' + tierInfo.label + '</h3>' +
-    '<p class="modal-sub">مبلغ: ' + fmtNum(tierInfo.price) + ' تومان</p>' +
-    '<div class="field"><label>تصویر رسید</label><input type="file" id="receiptFile" accept="image/*"></div>' +
-    '<div id="receiptPreviewWrap" hidden><img id="receiptPreviewImg" class="receipt-preview" alt="پیش‌نمایش"></div>' +
-    '<div class="auth-error" id="subError" hidden></div>' +
-    '<div class="modal-actions"><button type="button" class="btn btn-ghost" id="subCancel">انصراف</button><button type="button" class="btn btn-primary" id="subSubmit">ثبت</button></div>'
-  );
-  var compressedData = null;
-  $("#modalCloseBtn").addEventListener("click", closeGenericModal);
-  $("#subCancel").addEventListener("click", closeGenericModal);
-  $("#receiptFile").addEventListener("change", function(e) {
-    var file = e.target.files[0];
-    if (!file) { compressedData = null; $("#receiptPreviewWrap").hidden = true; return; }
-    compressImage(file, 1000).then(function(data) {
-      compressedData = data;
-      $("#receiptPreviewImg").src = data;
-      $("#receiptPreviewWrap").hidden = false;
-      $("#subError").hidden = true;
-    }).catch(function(err) {
-      var er = $("#subError");
-      er.textContent = err.message || "خطا";
-      er.hidden = false;
-    });
-  });
-  $("#subSubmit").addEventListener("click", function() {
-    if (!compressedData) { var err = $("#subError"); err.textContent = "تصویر رسید را آپلود کنید"; err.hidden = false; return; }
-    var result = Data.requestSubscription(tierKey, compressedData);
-    if (!result.ok) { var err2 = $("#subError"); err2.textContent = result.error; err2.hidden = false; return; }
-    closeGenericModal();
-    toast("درخواست ثبت شد", "success");
-    renderPage();
-  });
-}
-
-// ============================================================
-// PAGE: SETTINGS
-// ============================================================
-function renderSettings(container, user) {
-  var currentTheme = DB.data.settings.theme || "gold";
-
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">تنظیمات</h1><p class="page-sub">شخصی‌سازی برنامه</p></div></div>' +
-
-    // THEME SWITCHER
-    '<div class="card glass">' +
-      '<h3 class="card-title" style="margin-bottom:8px">🎨 تم رنگی برنامه</h3>' +
-      '<p class="muted" style="margin-bottom:8px">روی هر تم بزنید تا کل رنگ برنامه فوراً عوض شود</p>' +
-      '<div class="theme-row">' +
-        '<div class="theme-opt' + (currentTheme === "gold" ? " selected" : "") + '" data-theme="gold">طلایی<small>GOLD</small></div>' +
-        '<div class="theme-opt' + (currentTheme === "cyber" ? " selected" : "") + '" data-theme="cyber">نئون<small>CYBER</small></div>' +
-        '<div class="theme-opt' + (currentTheme === "crimson" ? " selected" : "") + '" data-theme="crimson">قرمز<small>CRIMSON</small></div>' +
-        '<div class="theme-opt' + (currentTheme === "emerald" ? " selected" : "") + '" data-theme="emerald">زمرد<small>EMERALD</small></div>' +
-      '</div>' +
-    '</div>' +
-
-    // SECURITY
-    '<div class="card glass">' +
-      '<h3 class="card-title" style="margin-bottom:12px">🔒 امنیت</h3>' +
-      '<div class="row row-between" style="padding:12px 0"><div style="font-size:13.5px;font-weight:600">تغییر رمز عبور</div><button class="btn btn-ghost btn-sm" id="changePwBtn">تغییر رمز</button></div>' +
-    '</div>' +
-
-    // DATA
-    '<div class="card glass">' +
-      '<h3 class="card-title" style="margin-bottom:12px">💾 داده‌ها</h3>' +
-      '<div class="row row-between" style="padding:12px 0;border-bottom:1px solid var(--border)"><div style="font-size:13.5px;font-weight:600">خروجی پشتیبان</div><button class="btn btn-ghost btn-sm" id="exportBtn">دانلود JSON</button></div>' +
-      '<div class="row row-between" style="padding:12px 0"><div style="font-size:13.5px;font-weight:600;color:var(--err)">حذف کامل داده‌ها</div><button class="btn btn-danger btn-sm" id="wipeBtn">حذف همه</button></div>' +
-    '</div>';
-
-  // Theme click handlers
-  $$(".theme-opt").forEach(function(el) {
-    el.addEventListener("click", function() {
-      var theme = el.dataset.theme;
-      document.body.setAttribute("data-theme", theme);
-      DB.data.settings.theme = theme;
-      DB.save();
-      // Update selected visual
-      $$(".theme-opt").forEach(function(t) { t.classList.remove("selected"); });
-      el.classList.add("selected");
-      toast("تم تغییر کرد به " + el.textContent.trim(), "success");
-    });
-  });
-
-  // Change password
-  $("#changePwBtn").addEventListener("click", function() {
-    openGenericModal(
-      '<button class="modal-close" id="modalCloseBtn">×</button>' +
-      '<h3>تغییر رمز</h3>' +
-      '<form id="pwForm">' +
-        '<div class="field"><label>رمز فعلی</label><input id="pwCurrent" type="password" required></div>' +
-        '<div class="field"><label>رمز جدید</label><input id="pwNew" type="password" minlength="6" required></div>' +
-        '<div class="auth-error" id="pwError" hidden></div>' +
-        '<div class="modal-actions"><button type="button" class="btn btn-ghost" id="pwCancel">انصراف</button><button type="submit" class="btn btn-primary">تغییر</button></div>' +
-      '</form>'
-    );
-    $("#modalCloseBtn").addEventListener("click", closeGenericModal);
-    $("#pwCancel").addEventListener("click", closeGenericModal);
-    $("#pwForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      var result = Auth.changePassword($("#pwCurrent").value, $("#pwNew").value);
-      if (!result.ok) { var err = $("#pwError"); err.textContent = result.error; err.hidden = false; return; }
-      closeGenericModal();
-      toast("رمز تغییر کرد", "success");
-    });
-  });
-
-  // Export
-  $("#exportBtn").addEventListener("click", function() {
-    var data = { exportedAt: new Date().toISOString(), data: DB.data };
-    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url; a.download = "nexora-backup.json"; a.click();
-    setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
-    toast("دانلود شد", "success");
-  });
-
-  // Wipe
-  $("#wipeBtn").addEventListener("click", function() {
-    if (!confirm("همه داده‌ها حذف شوند؟")) return;
-    DB.reset();
-    toast("حذف شد");
-    setTimeout(function() { location.reload(); }, 1200);
-  });
-}
-
-// ============================================================
-// PAGE: ADMIN
-// ============================================================
-function renderAdmin(container, user) {
-  if (!Admin.isLoggedIn()) { navigate("dashboard"); return; }
-  var stats = Admin.stats();
-  var pendingSubs = DB.data.subscriptions
-    .filter(function(s) { return s.status === "pending"; })
-    .map(function(s) {
-      var u = DB.data.users.find(function(x) { return x.id === s.userId; });
-      return u ? Object.assign({}, s, { user: u }) : null;
-    })
-    .filter(function(s) { return s; });
-
-  var pendingRows = pendingSubs.length === 0
-    ? '<div class="empty">درخواستی نیست.</div>'
-    : '<div class="table-wrap"><table class="data-table"><thead><tr><th>کاربر</th><th>سطح</th><th>رسید</th><th>عملیات</th></tr></thead><tbody>' +
-      pendingSubs.map(function(s) {
-        return '<tr><td class="name-cell">' + esc(s.user.name) + '</td><td><span class="badge badge-' + s.tier + '">' + esc(s.tier) + '</span></td><td><img src="' + s.receipt + '" class="receipt-thumb" data-view="' + s.id + '"></td><td><div class="actions"><button class="tiny-btn ok" data-approve="' + s.id + '">تأیید</button><button class="tiny-btn danger" data-reject="' + s.id + '">رد</button></div></td></tr>';
-      }).join("") + '</tbody></table></div>';
-
-  var userRows = DB.data.users.length === 0
-    ? '<div class="empty">کاربری ثبت نشده.</div>'
-    : '<div class="table-wrap"><table class="data-table"><thead><tr><th>نام</th><th>ایمیل</th><th>سطح</th><th>عملیات</th></tr></thead><tbody>' +
-      DB.data.users.map(function(u) {
-        return '<tr><td class="name-cell">' + esc(u.name) + (u.blocked ? ' <span class="badge badge-blocked">مسدود</span>' : "") + '</td><td>' + esc(u.email) + '</td><td><span class="badge badge-' + u.tier + '">' + esc(u.tier) + '</span></td><td><div class="actions"><button class="tiny-btn" data-tier-user="' + u.id + '">سطح</button>' + (u.tier !== "free" ? '<button class="tiny-btn danger" data-cancel-sub="' + u.id + '">لغو اشتراک</button>' : "") + '<button class="tiny-btn ' + (u.blocked ? "ok" : "danger") + '" data-block="' + u.id + '">' + (u.blocked ? "رفع" : "مسدود") + '</button></div></td></tr>';
-      }).join("") + '</tbody></table></div>';
-
-  container.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">پنل مدیریت</h1><p class="page-sub">مدیریت سیستم</p></div><button class="btn btn-ghost btn-sm" id="adminLogout">خروج</button></div>' +
-    '<div class="kpi-grid">' +
-      '<div class="kpi"><div class="kpi-label">کل کاربران</div><div class="kpi-value cyan">' + fmtNum(stats.totalUsers) + '</div></div>' +
-      '<div class="kpi"><div class="kpi-label">اشتراک فعال</div><div class="kpi-value gold">' + fmtNum(stats.subscribedUsers) + '</div></div>' +
-      '<div class="kpi"><div class="kpi-label">در انتظار</div><div class="kpi-value err">' + fmtNum(stats.pendingSubs) + '</div></div>' +
-      '<div class="kpi"><div class="kpi-label">درآمد</div><div class="kpi-value ok">' + fmtNum(stats.revenue) + '</div></div>' +
-    '</div>' +
-    '<div class="card glass"><h3 class="card-title" style="margin-bottom:14px">درخواست‌های اشتراک</h3>' + pendingRows + '</div>' +
-    '<div class="card glass"><h3 class="card-title" style="margin-bottom:14px">کاربران</h3>' + userRows + '</div>';
-
-  $("#adminLogout").addEventListener("click", function() {
-    Admin.clearSession();
-    toast("خارج شدید");
-    if (Auth.isLoggedIn()) navigate("dashboard");
-    else { $("#appShell").hidden = true; $("#authScreen").hidden = false; }
-  });
-
-  $$("[data-approve]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      Data.approveSubscription(b.dataset.approve);
-      toast("تأیید شد", "success");
-      renderPage();
-    });
-  });
-
-  $$("[data-reject]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      Data.rejectSubscription(b.dataset.reject);
-      toast("رد شد");
-      renderPage();
-    });
-  });
-
-  $$("[data-view]", container).forEach(function(img) {
-    img.addEventListener("click", function() {
-      var s = DB.data.subscriptions.find(function(x) { return x.id === img.dataset.view; });
-      if (s) {
-        openGenericModal('<button class="modal-close" id="modalCloseBtn">×</button><h3>رسید</h3><img src="' + s.receipt + '" class="receipt-preview">');
-        $("#modalCloseBtn").addEventListener("click", closeGenericModal);
-      }
-    });
-  });
-
-  $$("[data-tier-user]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      var u = DB.data.users.find(function(x) { return x.id === b.dataset.tierUser; });
-      var newTier = prompt("سطح جدید (free/pro/enterprise):", u.tier);
-      if (newTier && ["free", "pro", "enterprise"].indexOf(newTier) !== -1) {
-        Data.changeTier(u.id, newTier);
-        toast("تغییر کرد", "success");
-        renderPage();
-      }
-    });
-  });
-
-  $$("[data-cancel-sub]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      if (!confirm("اشتراک این کاربر لغو شود؟")) return;
-      Data.cancelUserSubscription(b.dataset.cancelSub);
-      toast("اشتراک لغو شد", "success");
-      renderPage();
-    });
-  });
-
-  $$("[data-block]", container).forEach(function(b) {
-    b.addEventListener("click", function() {
-      Data.toggleBlock(b.dataset.block);
-      toast("وضعیت تغییر کرد", "success");
-      renderPage();
-    });
-  });
-}
-
-// ============================================================
-// MODAL HELPERS
-// ============================================================
-function openModal(id) { var el = $("#" + id); if (el) el.hidden = false; }
-function closeModal(id) { var el = $("#" + id); if (el) el.hidden = true; }
-function openGenericModal(html) {
-  var c = $("#genericModalCard");
-  c.innerHTML = html;
-  openModal("genericModal");
-}
-function closeGenericModal() { closeModal("genericModal"); }
-
-// ============================================================
-// AUTH UI
-// ============================================================
-var authMode = "login";
-function setAuthMode(mode) {
-  authMode = mode;
-  $$(".auth-tab").forEach(function(t) { t.classList.toggle("active", t.dataset.mode === mode); });
-  $("#authNameField").hidden = mode !== "signup";
-  $("#authSubmit").textContent = mode === "signup" ? "ساخت حساب" : "ورود به حساب";
-  $("#authError").hidden = true;
-}
-
-function handleAuthSubmit(e) {
-  e.preventDefault();
-  var email = $("#authEmail").value;
-  var password = $("#authPassword").value;
-  var name = $("#authName").value;
-  var submitBtn = $("#authSubmit");
-  submitBtn.disabled = true;
-  submitBtn.textContent = "در حال پردازش…";
-  try {
-    var result = authMode === "signup" ? Auth.register(name, email, password) : Auth.login(email, password);
-    if (!result.ok) {
-      $("#authError").textContent = result.error;
-      $("#authError").hidden = false;
-      submitBtn.disabled = false;
-      submitBtn.textContent = authMode === "signup" ? "ساخت حساب" : "ورود به حساب";
-      return;
+  $('#btnLogout').onclick = function() {
+    if (confirm('از حساب خارج می‌شوید؟')) {
+      log('logout', getSession());
+      clearSession();
+      location.reload();
     }
-    $("#authForm").reset();
-    $("#authScreen").hidden = true;
-    document.body.setAttribute("data-theme", DB.data.settings.theme || "gold");
-    showWelcome(result.user);
-  } catch (err) {
-    console.error(err);
-    $("#authError").textContent = "خطای سیستمی: " + (err.message || "ناشناخته");
-    $("#authError").hidden = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = authMode === "signup" ? "ساخت حساب" : "ورود به حساب";
-  }
-}
-
-function showWelcome(user) {
-  $("#welcomeName").textContent = user.name;
-  $("#welcomeOverlay").hidden = false;
-  $("#welcomeEnter").onclick = function() {
-    $("#welcomeOverlay").hidden = true;
-    enterApp(user);
   };
-}
 
-function enterApp(user) {
-  $("#appShell").hidden = false;
-  currentRoute = "dashboard";
-  renderNav();
-  renderPage();
-}
-
-// ============================================================
-// ADMIN LOGIN
-// ============================================================
-function openAdminLogin() {
-  if (Admin.isLoggedIn()) { navigate("admin"); return; }
-  $("#adminPassword").value = "";
-  $("#adminError").hidden = true;
-  openModal("adminModal");
-  setTimeout(function() { $("#adminPassword").focus(); }, 150);
-}
-
-function handleAdminSubmit() {
-  var pw = $("#adminPassword").value;
-  if (!pw) {
-    $("#adminError").textContent = "رمز را وارد کنید";
-    $("#adminError").hidden = false;
-    return;
-  }
-  var submitBtn = $("#adminSubmit");
-  submitBtn.disabled = true;
-  submitBtn.textContent = "بررسی…";
-  try {
-    if (!Admin.verifyPassword(pw)) {
-      $("#adminError").textContent = "رمز اشتباه است";
-      $("#adminError").hidden = false;
-      $("#adminPassword").value = "";
-      submitBtn.disabled = false;
-      submitBtn.textContent = "ورود";
-      return;
-    }
-    Admin.setSession();
-    closeModal("adminModal");
-    toast("به پنل مدیریت خوش آمدید", "success");
-    if (!Auth.isLoggedIn()) {
-      $("#authScreen").hidden = true;
-      $("#appShell").hidden = false;
-    }
-    navigate("admin");
-  } catch (err) {
-    console.error(err);
-    $("#adminError").textContent = "خطا: " + (err.message || "ناشناخته");
-    $("#adminError").hidden = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = "ورود";
-  }
-}
-
-// ============================================================
-// BOOTSTRAP
-// ============================================================
-function bootstrap() {
-  try {
-    DB.load();
-    document.body.setAttribute("data-theme", DB.data.settings.theme || "gold");
-
-    // Auth tabs
-    $$(".auth-tab").forEach(function(t) {
-      t.addEventListener("click", function() { setAuthMode(t.dataset.mode); });
-    });
-    $("#authForm").addEventListener("submit", handleAuthSubmit);
-
-    // Logout
-    $("#logoutBtn").addEventListener("click", function() {
-      if (!confirm("از حساب خارج می‌شوید؟")) return;
-      Auth.logout();
-      Admin.clearSession();
-      $("#appShell").hidden = true;
-      $("#authScreen").hidden = false;
-      setAuthMode("login");
-      toast("خارج شدید");
-    });
-    $("#mobileLogout").addEventListener("click", function() {
-      if (!confirm("از حساب خارج می‌شوید؟")) return;
-      Auth.logout();
-      Admin.clearSession();
-      $("#appShell").hidden = true;
-      $("#authScreen").hidden = false;
-      setAuthMode("login");
-      toast("خارج شدید");
-    });
-
-    // ==========================================
-    // ADMIN ACCESS - MULTIPLE RELIABLE METHODS
-    // ==========================================
-
-    // Method 1: 5 clicks on auth footer
-    var authFootClicks = 0;
-    var authFootTimer = null;
-    $("#authFoot").addEventListener("click", function() {
-      authFootClicks++;
-      clearTimeout(authFootTimer);
-      authFootTimer = setTimeout(function() { authFootClicks = 0; }, 3000);
-      if (authFootClicks === 3) toast("2 کلیک دیگر...", "success");
-      if (authFootClicks >= 5) {
-        authFootClicks = 0;
-        openAdminLogin();
-      }
-    });
-
-    // Method 2: 5 clicks on sidebar version
-    var versionClicks = 0;
-    var versionTimer = null;
-    $("#versionTrigger").addEventListener("click", function() {
-      versionClicks++;
-      clearTimeout(versionTimer);
-      versionTimer = setTimeout(function() { versionClicks = 0; }, 3000);
-      if (versionClicks >= 5) {
-        versionClicks = 0;
-        openAdminLogin();
-      }
-    });
-
-    // Method 3: Ctrl+Shift+A keyboard shortcut
-    document.addEventListener("keydown", function(e) {
-      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
-        e.preventDefault();
-        openAdminLogin();
-      }
-    });
-
-    // Method 4: Type "admin" in email field
-    $("#authEmail").addEventListener("input", function(e) {
-      if (e.target.value.toLowerCase().trim() === "admin") {
-        e.target.value = "";
-        openAdminLogin();
-      }
-    });
-
-    // Admin modal buttons
-    $("#adminSubmit").addEventListener("click", handleAdminSubmit);
-    $("#adminPassword").addEventListener("keydown", function(e) {
-      if (e.key === "Enter") handleAdminSubmit();
-    });
-    $("#adminCancel").addEventListener("click", function() { closeModal("adminModal"); });
-    $("#adminModalClose").addEventListener("click", function() { closeModal("adminModal"); });
-    $("#adminModal").addEventListener("click", function(e) {
-      if (e.target === $("#adminModal")) closeModal("adminModal");
-    });
-    $("#genericModal").addEventListener("click", function(e) {
-      if (e.target === $("#genericModal")) closeGenericModal();
-    });
-
-    // Auto-login if session exists
-    var user = Auth.currentUser();
-    if (user) {
-      $("#authScreen").hidden = true;
-      enterApp(user);
+  // ========== MEMORY MODAL ==========
+  $('#btnMemory').onclick = function() {
+    var u = getSession();
+    var mem = DB.get('memory_' + u, []) || [];
+    var html = '<h3>◫ حافظه من</h3>';
+    if (mem.length === 0) {
+      html += '<p style="color:#8a92b0">حافظه شما خالی است.<br>برای ذخیره بنویسید: «یادت باشه که ...»</p>';
     } else {
-      $("#authScreen").hidden = false;
-      setAuthMode("login");
+      html += '<ul>';
+      for (var i = 0; i < mem.length; i++) html += '<li>' + escapeHtml(mem[i].value) + '</li>';
+      html += '</ul>';
+      html += '<button onclick="window.__clearMem()" style="margin-top:12px;width:100%;padding:10px;background:#c00;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit">پاک کردن همه</button>';
     }
-  } catch (err) {
-    console.error("Bootstrap error:", err);
-    var authScreen = document.getElementById("authScreen");
-    var authError = document.getElementById("authError");
-    if (authScreen) authScreen.hidden = false;
-    if (authError) {
-      authError.textContent = "خطا در راه‌اندازی: " + (err.message || "ناشناخته");
-      authError.hidden = false;
+    openModal(html);
+  };
+  window.__clearMem = function() {
+    if (!confirm('همه حافظه پاک شود؟')) return;
+    DB.del('memory_' + getSession());
+    closeModal();
+    showToast('پاک شد');
+  };
+
+  // ========== SETTINGS MODAL ==========
+  $('#btnSettings').onclick = function() {
+    var u = getSession();
+    var user = getUsers()[u] || {};
+    var html = '<h3>⚙ تنظیمات</h3>';
+    html += '<div style="margin-bottom:12px"><label style="display:block;font-size:12px;color:#8a92b0;margin-bottom:5px">نام نمایشی</label>';
+    html += '<input id="settingsName" type="text" value="' + escapeHtml(user.name || '') + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit"></div>';
+    html += '<button onclick="window.__saveSettings()" style="width:100%;padding:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700;margin-bottom:12px">ذخیره</button>';
+    html += '<button onclick="window.__clearHistory()" style="width:100%;padding:10px;background:rgba(255,77,109,.15);color:#ff8fa3;border:1px solid rgba(255,77,109,.35);border-radius:8px;cursor:pointer;font-family:inherit">پاک کردن تاریخچه گفتگو</button>';
+    openModal(html);
+  };
+  window.__saveSettings = function() {
+    var u = getSession();
+    var name = document.getElementById('settingsName').value.trim();
+    if (!name) return showToast('نام نمی‌تواند خالی باشد');
+    var users = getUsers();
+    users[u].name = name;
+    setUsers(users);
+    $('#userInfo').textContent = name + ' · ' + (users[u].plan || 'free');
+    closeModal();
+    showToast('ذخیره شد');
+  };
+  window.__clearHistory = function() {
+    if (!confirm('تاریخچه پاک شود؟')) return;
+    DB.del('history_' + getSession());
+    closeModal();
+    renderChat();
+    showToast('پاک شد');
+  };
+
+  // ========== MODAL ==========
+  function openModal(html) {
+    var box = $('#modalBox');
+    if (!box) return;
+    box.innerHTML = '<button onclick="window.__closeModal()" style="float:left;width:28px;height:28px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(255,255,255,.05);color:#8a92b0;cursor:pointer;font-size:14px">✕</button><div style="clear:both"></div>' + html;
+    show('modal');
+  }
+  function closeModal() { hide('modal'); }
+  window.__closeModal = closeModal;
+
+  // ========== ADMIN ==========
+  var clickCount = 0;
+  var clickTimer = null;
+  var brandEl = $('#brand');
+  if (brandEl) {
+    brandEl.onclick = function() {
+      clickCount++;
+      if (clickTimer) clearTimeout(clickTimer);
+      clickTimer = setTimeout(function() { clickCount = 0; }, 5000);
+      if (clickCount === 5) showToast('۵ کلیک...');
+      else if (clickCount === 10) showToast('۱۰ کلیک...');
+      else if (clickCount === 14) showToast('یک کلیک دیگر!');
+      if (clickCount >= 15) {
+        clickCount = 0;
+        clearTimeout(clickTimer);
+        showAdminLogin();
+      }
+    };
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+      e.preventDefault();
+      showAdminLogin();
+    }
+  });
+
+  function showAdminLogin() {
+    openModal(
+      '<h3>🔒 ورود مدیریت</h3>' +
+      '<div style="margin-bottom:12px"><label style="display:block;font-size:12px;color:#8a92b0;margin-bottom:5px">رمز عبور</label>' +
+      '<input id="adminPassInput" type="password" placeholder="رمز را وارد کنید" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit"></div>' +
+      '<button onclick="window.__tryAdmin()" style="width:100%;padding:11px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700">ورود</button>' +
+      '<p style="margin-top:14px;font-size:11px;color:#8a92b0">کلید میان‌بر: Ctrl+Shift+A</p>'
+    );
+    setTimeout(function() {
+      var el = document.getElementById('adminPassInput');
+      if (el) {
+        el.focus();
+        el.onkeydown = function(ev) { if (ev.key === 'Enter') window.__tryAdmin(); };
+      }
+    }, 100);
+  }
+
+  window.__tryAdmin = function() {
+    var input = document.getElementById('adminPassInput');
+    if (!input) return;
+    if (input.value.trim() !== getAdminPass()) {
+      showToast('رمز اشتباه است');
+      log('admin_fail', '');
+      return;
+    }
+    closeModal();
+    show('adminPanel');
+    renderAdmin('dash');
+    showToast('به پنل مدیریت خوش آمدید');
+    log('admin_login', '');
+  };
+
+  $('#adminClose').onclick = function() { hide('adminPanel'); };
+
+  $$('#adminTabs button').forEach(function(tab) {
+    tab.onclick = function() {
+      $$('#adminTabs button').forEach(function(t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      renderAdmin(tab.getAttribute('data-tab'));
+    };
+  });
+
+  function renderAdmin(tab) {
+    var body = $('#adminBody');
+    if (!body) return;
+    var users = getUsers();
+
+    if (tab === 'dash') {
+      var totalMsgs = 0, totalMem = 0;
+      for (var u in users) {
+        totalMsgs += (DB.get('history_' + u, []) || []).length;
+        totalMem += (DB.get('memory_' + u, []) || []).length;
+      }
+      var pending = getReceipts().filter(function(r) { return r.status === 'pending'; }).length;
+      body.innerHTML = '<h3>داشبورد</h3>' +
+        '<div class="stats">' +
+        '<div class="stat"><label>کاربران</label><strong>' + Object.keys(users).length + '</strong></div>' +
+        '<div class="stat"><label>پیام‌ها</label><strong>' + totalMsgs + '</strong></div>' +
+        '<div class="stat"><label>حافظه‌ها</label><strong>' + totalMem + '</strong></div>' +
+        '<div class="stat"><label>رسیدهای انتظار</label><strong>' + pending + '</strong></div>' +
+        '<div class="stat"><label>لاگ‌ها</label><strong>' + getLogs().length + '</strong></div>' +
+        '</div>' +
+        '<h3 style="margin-top:20px;font-size:14px">آخرین فعالیت‌ها</h3>' +
+        (getLogs().length > 0 ?
+          '<table><thead><tr><th>زمان</th><th>عملیات</th><th>توضیح</th></tr></thead><tbody>' +
+          getLogs().slice(0, 10).map(function(l) {
+            return '<tr><td>' + escapeHtml(l.time) + '</td><td>' + escapeHtml(l.action) + '</td><td>' + escapeHtml(l.extra) + '</td></tr>';
+          }).join('') + '</tbody></table>'
+          : '<p style="color:#8a92b0">لاگی موجود نیست.</p>');
+    }
+    else if (tab === 'users') {
+      var entries = [];
+      for (var u2 in users) entries.push([u2, users[u2]]);
+      body.innerHTML = '<h3>کاربران (' + entries.length + ')</h3>' +
+        (entries.length > 0 ?
+          '<table><thead><tr><th>نام کاربری</th><th>نام</th><th>اشتراک</th><th>عملیات</th></tr></thead><tbody>' +
+          entries.map(function(e) {
+            return '<tr><td>' + escapeHtml(e[0]) + '</td><td>' + escapeHtml(e[1].name || '—') + '</td><td>' + escapeHtml(e[1].plan || 'free') + '</td><td><button data-del-user="' + escapeHtml(e[0]) + '">حذف</button></td></tr>';
+          }).join('') + '</tbody></table>'
+          : '<p style="color:#8a92b0">کاربری ثبت نشده.</p>') +
+        '<button style="margin-top:20px" data-reset-users>حذف همه کاربران</button>';
+
+      $$('[data-del-user]').forEach(function(btn) {
+        btn.onclick = function() {
+          var uname = btn.getAttribute('data-del-user');
+          if (!confirm('کاربر «' + uname + '» حذف شود؟')) return;
+          var us = getUsers(); delete us[uname]; setUsers(us);
+          DB.del('history_' + uname); DB.del('memory_' + uname);
+          log('user_deleted', uname);
+          renderAdmin('users');
+          showToast('حذف شد');
+        };
+      });
+      var rb = document.querySelector('[data-reset-users]');
+      if (rb) rb.onclick = function() {
+        if (!confirm('همه کاربران حذف شوند؟')) return;
+        for (var u4 in users) { DB.del('history_' + u4); DB.del('memory_' + u4); }
+        setUsers({}); clearSession();
+        renderAdmin('users');
+        showToast('همه حذف شدند');
+      };
+    }
+    else if (tab === 'plans') {
+      var plans = getPlans();
+      body.innerHTML = '<h3>اشتراک‌ها</h3>' +
+        '<table><thead><tr><th>نام</th><th>قیمت</th><th>مدت</th><th>فعال</th><th>عملیات</th></tr></thead><tbody>' +
+        plans.map(function(p) {
+          return '<tr><td>' + escapeHtml(p.name) + '</td>' +
+            '<td><input type="number" value="' + p.price + '" data-plan-price="' + p.id + '" style="width:100px"></td>' +
+            '<td><input type="number" value="' + p.days + '" data-plan-days="' + p.id + '" style="width:70px"></td>' +
+            '<td><input type="checkbox" ' + (p.active ? 'checked' : '') + ' data-plan-active="' + p.id + '"></td>' +
+            '<td><button data-save-plan="' + p.id + '">ذخیره</button></td></tr>';
+        }).join('') + '</tbody></table>' +
+        '<button style="margin-top:20px" data-add-plan>+ افزودن اشتراک</button>';
+
+      $$('[data-save-plan]').forEach(function(btn) {
+        btn.onclick = function() {
+          var id = btn.getAttribute('data-save-plan');
+          var plans = getPlans();
+          for (var i = 0; i < plans.length; i++) {
+            if (plans[i].id === id) {
+              plans[i].price = Number(document.querySelector('[data-plan-price="' + id + '"]').value) || 0;
+              plans[i].days = Number(document.querySelector('[data-plan-days="' + id + '"]').value) || 30;
+              plans[i].active = document.querySelector('[data-plan-active="' + id + '"]').checked;
+              break;
+            }
+          }
+          setPlans(plans); log('plan_updated', id); showToast('ذخیره شد');
+        };
+      });
+      var ap = document.querySelector('[data-add-plan]');
+      if (ap) ap.onclick = function() {
+        var name = prompt('نام اشتراک:'); if (!name) return;
+        var price = Number(prompt('قیمت (تومان):', '0')) || 0;
+        var plans = getPlans();
+        plans.push({ id: 'p' + Date.now(), name: name, price: price, days: 30, active: true });
+        setPlans(plans); renderAdmin('plans'); showToast('افزوده شد');
+      };
+    }
+    else if (tab === 'receipts') {
+      var receipts = getReceipts();
+      body.innerHTML = '<h3>رسیدها (' + receipts.length + ')</h3>' +
+        (receipts.length > 0 ?
+          '<table><thead><tr><th>کاربر</th><th>اشتراک</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>' +
+          receipts.map(function(r) {
+            var st = r.status === 'pending' ? 'در انتظار' : r.status === 'approved' ? 'تأیید' : 'رد';
+            var actions = r.status === 'pending' ? '<button data-approve="' + r.id + '">تأیید</button> <button data-reject="' + r.id + '">رد</button>' : '';
+            return '<tr><td>' + escapeHtml(r.user) + '</td><td>' + escapeHtml(r.planName) + '</td><td>' + (r.amount || 0).toLocaleString() + '</td><td>' + st + '</td><td>' + actions + '</td></tr>';
+          }).join('') + '</tbody></table>'
+          : '<p style="color:#8a92b0">رسیدی موجود نیست.</p>');
+
+      $$('[data-approve]').forEach(function(btn) {
+        btn.onclick = function() {
+          var id = btn.getAttribute('data-approve');
+          var rs = getReceipts();
+          for (var i = 0; i < rs.length; i++) {
+            if (rs[i].id === id) {
+              rs[i].status = 'approved';
+              var us = getUsers();
+              if (us[rs[i].user]) { us[rs[i].user].plan = rs[i].planId; setUsers(us); }
+              break;
+            }
+          }
+          setReceipts(rs); log('receipt_approved', id); renderAdmin('receipts'); showToast('تأیید شد');
+        };
+      });
+      $$('[data-reject]').forEach(function(btn) {
+        btn.onclick = function() {
+          var id = btn.getAttribute('data-reject');
+          var rs = getReceipts();
+          for (var i = 0; i < rs.length; i++) {
+            if (rs[i].id === id) { rs[i].status = 'rejected'; break; }
+          }
+          setReceipts(rs); log('receipt_rejected', id); renderAdmin('receipts'); showToast('رد شد');
+        };
+      });
+    }
+    else if (tab === 'staff') {
+      var staff = getStaff();
+      body.innerHTML = '<h3>کارمندان (' + staff.length + ')</h3>' +
+        '<div style="margin-bottom:15px;display:flex;gap:8px;flex-wrap:wrap">' +
+        '<input id="staffName" placeholder="نام" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit">' +
+        '<input id="staffUser" placeholder="نام کاربری" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit">' +
+        '<select id="staffLevel" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit">' +
+        '<option value="viewer">viewer</option><option value="editor">editor</option><option value="manager">manager</option><option value="owner">owner</option>' +
+        '</select>' +
+        '<button data-add-staff>افزودن</button></div>' +
+        (staff.length > 0 ?
+          '<table><thead><tr><th>نام</th><th>کاربری</th><th>سطح</th><th>عملیات</th></tr></thead><tbody>' +
+          staff.map(function(s) {
+            return '<tr><td>' + escapeHtml(s.name) + '</td><td>' + escapeHtml(s.user) + '</td><td>' + escapeHtml(s.level) + '</td><td><button data-del-staff="' + s.id + '">حذف</button></td></tr>';
+          }).join('') + '</tbody></table>'
+          : '<p style="color:#8a92b0">کارمندی ثبت نشده.</p>');
+
+      var asb = document.querySelector('[data-add-staff]');
+      if (asb) asb.onclick = function() {
+        var n = document.getElementById('staffName').value.trim();
+        var u = document.getElementById('staffUser').value.trim();
+        var l = document.getElementById('staffLevel').value;
+        if (!n || !u) return showToast('نام و کاربری الزامی');
+        var st = getStaff();
+        st.push({ id: 's' + Date.now(), name: n, user: u, level: l });
+        setStaff(st); log('staff_added', u); renderAdmin('staff'); showToast('افزوده شد');
+      };
+      $$('[data-del-staff]').forEach(function(btn) {
+        btn.onclick = function() {
+          if (!confirm('حذف شود؟')) return;
+          var id = btn.getAttribute('data-del-staff');
+          setStaff(getStaff().filter(function(s) { return s.id !== id; }));
+          renderAdmin('staff'); showToast('حذف شد');
+        };
+      });
+    }
+    else if (tab === 'kb') {
+      var kb = getKB();
+      body.innerHTML = '<h3>پایگاه دانش (' + kb.length + ')</h3>' +
+        '<div style="margin-bottom:15px;display:flex;gap:8px;flex-wrap:wrap">' +
+        '<input id="kbKw" placeholder="کلیدواژه‌ها (با ویرگول)" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit;flex:1;min-width:150px">' +
+        '<input id="kbAns" placeholder="پاسخ" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit;flex:1;min-width:150px">' +
+        '<button data-add-kb>افزودن</button></div>' +
+        (kb.length > 0 ?
+          '<table><thead><tr><th>کلیدواژه‌ها</th><th>پاسخ</th><th>عملیات</th></tr></thead><tbody>' +
+          kb.map(function(k) {
+            return '<tr><td>' + escapeHtml((k.kw || []).join(', ')) + '</td><td>' + escapeHtml((k.answers || [])[0] || '') + '</td><td><button data-del-kb="' + k.id + '">حذف</button></td></tr>';
+          }).join('') + '</tbody></table>'
+          : '<p style="color:#8a92b0">ورودی سفارشی نیست.</p>');
+
+      var akb = document.querySelector('[data-add-kb]');
+      if (akb) akb.onclick = function() {
+        var kw = document.getElementById('kbKw').value.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+        var ans = document.getElementById('kbAns').value.trim();
+        if (!kw.length || !ans) return showToast('الزامی');
+        var kb = getKB();
+        kb.push({ id: 'k' + Date.now(), kw: kw, answers: [ans] });
+        setKB(kb); log('kb_added', kw.join(',')); renderAdmin('kb'); showToast('افزوده شد');
+      };
+      $$('[data-del-kb]').forEach(function(btn) {
+        btn.onclick = function() {
+          if (!confirm('حذف شود؟')) return;
+          var id = btn.getAttribute('data-del-kb');
+          setKB(getKB().filter(function(k) { return k.id !== id; }));
+          renderAdmin('kb'); showToast('حذف شد');
+        };
+      });
+    }
+    else if (tab === 'logs') {
+      var logs = getLogs();
+      body.innerHTML = '<h3>گزارش‌ها (' + logs.length + ')</h3>' +
+        (logs.length > 0 ?
+          '<table><thead><tr><th>زمان</th><th>عملیات</th><th>توضیح</th></tr></thead><tbody>' +
+          logs.slice(0, 50).map(function(l) {
+            return '<tr><td>' + escapeHtml(l.time) + '</td><td>' + escapeHtml(l.action) + '</td><td>' + escapeHtml(l.extra) + '</td></tr>';
+          }).join('') + '</tbody></table>'
+          : '<p style="color:#8a92b0">لاگی موجود نیست.</p>') +
+        '<button style="margin-top:20px" data-clear-logs>پاک کردن لاگ‌ها</button>';
+
+      var cl = document.querySelector('[data-clear-logs]');
+      if (cl) cl.onclick = function() {
+        if (!confirm('همه لاگ‌ها پاک شوند؟')) return;
+        DB.set('logs', []); renderAdmin('logs'); showToast('پاک شد');
+      };
+    }
+    else if (tab === 'features') {
+      var f = getFeatures();
+      var labels = { chat: 'گفتگو', registration: 'ثبت‌نام', memory: 'حافظه', math: 'محاسبات', analysis: 'تحلیل', planning: 'برنامه‌ریزی' };
+      body.innerHTML = '<h3>قابلیت‌های سیستم</h3>' +
+        '<table><thead><tr><th>قابلیت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>' +
+        Object.keys(labels).map(function(k) {
+          return '<tr><td>' + labels[k] + '</td><td>' + (f[k] ? '✅ فعال' : '❌ غیرفعال') + '</td><td><button data-toggle-feat="' + k + '">تغییر</button></td></tr>';
+        }).join('') + '</tbody></table>';
+
+      $$('[data-toggle-feat]').forEach(function(btn) {
+        btn.onclick = function() {
+          var k = btn.getAttribute('data-toggle-feat');
+          var f = getFeatures();
+          f[k] = !f[k];
+          setFeatures(f);
+          log('feature_toggle', k + '=' + f[k]);
+          renderAdmin('features');
+          showToast('تغییر کرد');
+        };
+      });
+    }
+    else if (tab === 'settings') {
+      body.innerHTML = '<h3>تنظیمات کلی</h3>' +
+        '<div style="margin-bottom:20px">' +
+        '<label style="display:block;font-size:12px;color:#8a92b0;margin-bottom:6px">شماره کارت (برای خرید اشتراک)</label>' +
+        '<input id="cardInput" value="' + escapeHtml(getCard()) + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit" dir="ltr">' +
+        '<button style="margin-top:10px" data-save-card>ذخیره</button></div>' +
+        '<div style="margin-bottom:20px;padding-top:16px;border-top:1px solid rgba(150,160,210,.2)">' +
+        '<label style="display:block;font-size:12px;color:#8a92b0;margin-bottom:6px">رمز جدید مدیر (حداقل ۶ کاراکتر)</label>' +
+        '<input id="newPass" type="password" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit">' +
+        '<button style="margin-top:10px" data-save-pass>تغییر رمز</button></div>' +
+        '<div style="padding-top:16px;border-top:1px solid rgba(150,160,210,.2)">' +
+        '<button style="width:100%;padding:12px;background:rgba(255,77,109,.15);color:#ff8fa3;border:1px solid rgba(255,77,109,.35);border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700" data-nuke>🗑 پاک کردن کل داده‌ها</button></div>';
+
+      var sc = document.querySelector('[data-save-card]');
+      if (sc) sc.onclick = function() {
+        var c = document.getElementById('cardInput').value.trim();
+        setCard(c); log('card_updated', c); showToast('ذخیره شد');
+      };
+      var sp = document.querySelector('[data-save-pass]');
+      if (sp) sp.onclick = function() {
+        var p = document.getElementById('newPass').value.trim();
+        if (p.length < 6) return showToast('حداقل ۶ کاراکتر');
+        setAdminPass(p); log('admin_pass_changed', ''); showToast('رمز تغییر کرد');
+      };
+      var nb = document.querySelector('[data-nuke]');
+      if (nb) nb.onclick = function() {
+        if (!confirm('⚠️ همه داده‌ها پاک شوند؟')) return;
+        if (!confirm('مطمئنید؟')) return;
+        var keys = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var key = localStorage.key(i);
+          if (key && key.indexOf('nx_') === 0) keys.push(key);
+        }
+        for (var j = 0; j < keys.length; j++) localStorage.removeItem(keys[j]);
+        showToast('پاک شد...');
+        setTimeout(function() { location.reload(); }, 800);
+      };
     }
   }
-}
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", bootstrap);
-} else {
-  bootstrap();
-}
+  // ========== BOOT ==========
+  try {
+    if (getSession() && getUsers()[getSession()]) enterApp();
+  } catch(e) { console.error('Boot:', e); }
+
+  console.log('%c NEXORA ', 'background:linear-gradient(90deg,#7c5cff,#22d3ee);color:#fff;padding:4px 8px;border-radius:4px;font-weight:bold', 'بارگذاری شد | ۱۵ کلیک روی لوگو یا Ctrl+Shift+A | رمز: 1528313211528');
 
 })();
 </script>
 </body>
-  </html>
+                                        </html>
