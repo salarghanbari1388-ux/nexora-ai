@@ -3,868 +3,879 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXORA</title>
+<title>NEXORA · Scientific Intelligence</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Vazirmatn,sans-serif;background:#05060a;color:#eef1fb;height:100vh;overflow:hidden}
+:root{--bg:#07080e;--card:#12141f;--card2:#181b2a;--bd:rgba(140,150,200,.15);--t:#eef1fb;--m:#7c86a3;--p:#7c5cff;--p2:#a08bff;--ac:#22d3ee;--ok:#22c55e;--warn:#fbbf24;--err:#ef4444}
+body{font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;font-size:14px}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(900px 500px at 20% 10%,rgba(124,92,255,.1),transparent 60%),radial-gradient(800px 500px at 80% 90%,rgba(34,211,238,.08),transparent 60%);pointer-events:none;z-index:0}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;outline:0}
+input,select{font-family:inherit;color:inherit;outline:0}
 .hidden{display:none!important}
-#auth{display:flex;align-items:center;justify-content:center;height:100vh;padding:20px;background:radial-gradient(1200px 800px at 15% 10%,rgba(124,92,255,.10),transparent 60%),radial-gradient(1000px 700px at 85% 90%,rgba(34,211,238,.08),transparent 60%)}
-.box{width:400px;background:linear-gradient(160deg,rgba(28,30,48,.95),rgba(14,16,28,.95));border:1px solid rgba(150,160,210,.3);border-radius:20px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.box h1{text-align:center;font-size:26px;letter-spacing:2px;background:linear-gradient(90deg,#fff,#a08bff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:20px}
-.tabs{display:flex;gap:4px;padding:4px;background:rgba(255,255,255,.04);border-radius:10px;margin-bottom:20px;border:1px solid rgba(150,160,210,.2)}
-.tab{flex:1;padding:10px;border:none;background:none;color:#8a92b0;cursor:pointer;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700}
-.tab.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));color:#fff}
-#auth input{width:100%;padding:12px;margin-bottom:12px;border:1px solid rgba(150,160,210,.2);border-radius:10px;background:rgba(10,12,22,.6);color:#fff;font-family:inherit;font-size:14px}
-#auth input:focus{outline:none;border-color:#a08bff}
-#auth form button{width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #3a2696;margin-top:8px}
-#auth form button:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2696}
-#authMsg{margin-top:12px;font-size:12px;text-align:center;min-height:18px;color:#ff6b8a}
-#app{display:grid;grid-template-columns:240px 1fr;height:100vh}
-#app>aside{background:linear-gradient(180deg,rgba(18,20,32,.95),rgba(10,12,20,.95));border-left:1px solid rgba(150,160,210,.2);padding:20px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
-#brand{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer;font-weight:900;font-size:15px;letter-spacing:1px}
-#brand:hover{background:rgba(124,92,255,.1)}
-#brand span{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#a08bff,#7c5cff);color:#05060a;font-family:system-ui}
-#userInfo{padding:10px;background:rgba(255,255,255,.04);border-radius:10px;font-size:12px;color:#c3cbe0;border:1px solid rgba(150,160,210,.2)}
-#app aside>button{padding:10px 12px;border:1px solid rgba(150,160,210,.2);background:rgba(255,255,255,.04);border-radius:10px;color:#c3cbe0;font-family:inherit;font-size:12px;text-align:right;cursor:pointer}
-#app aside>button:hover{background:rgba(124,92,255,.15);color:#fff}
-#app>main{display:flex;flex-direction:column;overflow:hidden;background:rgba(5,6,10,.5)}
-#chat{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:75%;padding:12px 16px;border-radius:14px;font-size:13.5px;line-height:1.8;white-space:pre-wrap;word-wrap:break-word}
-.msg.ai{align-self:flex-start;background:rgba(22,24,38,.85);border:1px solid rgba(150,160,210,.2)}
-.msg.user{align-self:flex-end;background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(34,211,238,.2));border:1px solid rgba(124,92,255,.4)}
-.input-row{display:flex;gap:8px;padding:14px 20px;border-top:1px solid rgba(150,160,210,.2);background:rgba(10,12,20,.7)}
-#input{flex:1;padding:12px;border:1px solid rgba(150,160,210,.3);border-radius:10px;background:rgba(10,12,22,.6);color:#fff;font-family:inherit;font-size:14px;resize:none;max-height:120px;min-height:44px}
-#input:focus{outline:none;border-color:#a08bff}
-#sendBtn{width:44px;border:none;border-radius:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 3px 0 #3a2696}
-#sendBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2696}
-#adminPanel{position:fixed;inset:0;z-index:100;background:#0a0c14;display:flex;flex-direction:column}
-#adminPanel>header{padding:16px 24px;border-bottom:1px solid rgba(150,160,210,.2);display:flex;justify-content:space-between;align-items:center;background:rgba(10,12,20,.9)}
-#adminPanel>header h2{font-size:16px;color:#ff4d6d;letter-spacing:1px}
-#adminClose{width:32px;height:32px;border:1px solid rgba(150,160,210,.3);border-radius:8px;background:rgba(255,255,255,.05);color:#8a92b0;cursor:pointer;font-size:16px}
-#adminTabs{display:flex;gap:6px;padding:12px 24px;border-bottom:1px solid rgba(150,160,210,.2);overflow-x:auto}
-#adminTabs button{padding:8px 14px;border:1px solid transparent;background:none;color:#8a92b0;cursor:pointer;border-radius:8px;font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap}
-#adminTabs button:hover{background:rgba(255,255,255,.05);color:#fff}
-#adminTabs button.active{background:rgba(124,92,255,.2);border-color:rgba(124,92,255,.4);color:#c0b0ff}
-#adminBody{flex:1;overflow-y:auto;padding:24px}
-#adminBody h3{font-size:16px;margin-bottom:16px}
-#adminBody table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
-#adminBody th{text-align:right;padding:10px;border-bottom:1px solid rgba(150,160,210,.2);color:#8a92b0;font-weight:600;font-size:11px}
-#adminBody td{padding:10px;border-bottom:1px solid rgba(255,255,255,.04)}
-#adminBody button{padding:6px 12px;border:1px solid rgba(150,160,210,.3);background:rgba(255,255,255,.05);color:#fff;border-radius:6px;cursor:pointer;font-family:inherit;font-size:11px}
-#adminBody button:hover{background:rgba(124,92,255,.2)}
-#adminBody input,#adminBody select{padding:6px 10px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;border-radius:6px;font-family:inherit;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
-.stat{padding:16px;background:linear-gradient(160deg,rgba(124,92,255,.1),rgba(34,211,238,.05));border:1px solid rgba(150,160,210,.3);border-radius:12px}
-.stat label{display:block;font-size:11px;color:#8a92b0;margin-bottom:6px}
-.stat strong{font-size:22px;color:#a08bff}
-#modal{position:fixed;inset:0;z-index:200;background:rgba(3,4,8,.8);display:grid;place-items:center;padding:20px}
-#modalBox{width:400px;max-height:90vh;overflow-y:auto;background:#1a1c30;border:1px solid rgba(150,160,210,.3);border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-#modalBox h3{margin-bottom:16px;font-size:16px}
-#modalBox ul{padding-right:20px;line-height:2}
-.toast{position:fixed;top:20px;left:20px;padding:12px 20px;background:#1a1c30;border:1px solid rgba(124,92,255,.5);border-radius:10px;color:#c0b0ff;font-size:12px;font-weight:600;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-thumb{background:rgba(140,150,200,.2);border-radius:8px}
+
+#app{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:20px}
+header{text-align:center;margin-bottom:24px}
+#logo{font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#fff,#a08bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer;user-select:none}
+.sub{font-size:10px;letter-spacing:4px;color:var(--m);margin-top:4px}
+
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;background:rgba(255,255,255,.03);border-radius:12px;margin-bottom:22px;border:1px solid var(--bd)}
+.tab{padding:12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--m);transition:.15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.tab:hover{color:#fff}
+.tab.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));color:#fff;box-shadow:0 4px 12px rgba(124,92,255,.25)}
+
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.search-box{display:flex;gap:8px;margin-bottom:14px}
+.search-box input{flex:1;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--bd);color:#fff;font-size:14px}
+.search-box input:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
+.search-box button{padding:0 24px;border-radius:12px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:14px;box-shadow:0 3px 0 #3a2696;transition:.1s}
+.search-box button:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2696}
+.search-box button:disabled{opacity:.5;cursor:not-allowed}
+
+.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.sug{padding:7px 13px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:12px;color:#b0b8d0;transition:.15s;cursor:pointer}
+.sug:hover{background:rgba(124,92,255,.15);border-color:rgba(124,92,255,.4);color:#fff}
+
+#qaResults{display:flex;flex-direction:column;gap:10px}
+.result{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;transition:.2s}
+.result.top{border-color:rgba(124,92,255,.5);box-shadow:0 8px 24px rgba(124,92,255,.15)}
+.result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.result-topic{font-size:10px;letter-spacing:1px;color:var(--ac);font-weight:700;text-transform:uppercase}
+.result-question{font-size:15px;font-weight:800;line-height:1.5;margin-bottom:8px}
+.result-answer{font-size:13.5px;line-height:1.9;color:#c8d0e6}
+.result-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05);align-items:center}
+.confidence{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--m);font-weight:700}
+.conf-bar{width:60px;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.conf-fill{height:100%;border-radius:3px;transition:width .4s ease}
+.tag{padding:3px 9px;border-radius:10px;background:rgba(124,92,255,.15);border:1px solid rgba(124,92,255,.3);color:#c0b0ff;font-size:11px;font-weight:600;cursor:pointer;transition:.15s}
+.tag:hover{background:rgba(124,92,255,.25)}
+
+.explain-toggle{margin-top:10px;font-size:11px;color:var(--ac);cursor:pointer;font-weight:600;user-select:none}
+.explain-box{margin-top:8px;padding:10px;background:rgba(34,211,238,.05);border:1px solid rgba(34,211,238,.2);border-radius:8px;font-size:11.5px;color:#9ac9d4;line-height:1.8}
+.explain-box strong{color:var(--ac)}
+.explain-box code{background:rgba(0,0,0,.3);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px;color:#7fd6e4}
+
+.empty-state{text-align:center;padding:50px 20px;color:var(--m);font-size:13px;line-height:1.9}
+.empty-state .big{font-size:48px;opacity:.4;margin-bottom:12px}
+
+.calc-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px}
+.calc-input{width:100%;padding:16px;border-radius:11px;background:rgba(0,0,0,.4);border:1px solid var(--bd);color:#fff;font-size:18px;font-family:monospace;text-align:left;direction:ltr}
+.calc-input:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
+.calc-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.calc-btn{padding:12px 6px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--bd);color:#fff;font-size:14px;font-weight:700;font-family:monospace;transition:.1s;cursor:pointer}
+.calc-btn:hover{background:rgba(255,255,255,.1)}
+.calc-btn:active{transform:scale(.95)}
+.calc-btn.fn{font-size:11px;color:#a08bff}
+.calc-btn.op{color:#fbbf24}
+.calc-btn.eq{background:linear-gradient(180deg,#22c55e,#16a34a);box-shadow:0 2px 0 #14532d}
+.calc-btn.eq:active{transform:translateY(2px);box-shadow:none}
+.calc-btn.clr{color:#ff6b8a}
+.calc-result{margin-top:14px;padding:18px;border-radius:11px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.3);font-size:22px;font-weight:900;color:#c0b0ff;font-family:monospace;text-align:left;direction:ltr;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.calc-result.error{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#fca5a5;font-size:13px;font-family:inherit;text-align:right;direction:rtl}
+.calc-result .copy{margin-left:auto;padding:6px 12px;border-radius:7px;background:rgba(255,255,255,.1);font-size:11px;color:#fff;cursor:pointer;font-family:inherit;direction:rtl}
+.calc-help{font-size:11px;color:var(--m);line-height:1.8;margin-top:12px}
+
+.convert-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px}
+.conv-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-bottom:14px}
+.conv-col label{display:block;font-size:11px;color:var(--m);margin-bottom:5px;font-weight:600;letter-spacing:.5px}
+.conv-col input,.conv-col select{width:100%;padding:12px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid var(--bd);color:#fff;font-size:14px}
+.conv-col input:focus,.conv-col select:focus{border-color:var(--p2)}
+.conv-col select{cursor:pointer}
+.conv-col input{font-family:monospace;direction:ltr;text-align:left}
+.conv-arrow{font-size:24px;color:var(--m);padding-bottom:10px}
+.conv-result{padding:16px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);border-radius:11px;font-family:monospace;font-size:16px;color:#86efac;direction:ltr;text-align:left}
+.conv-result.error{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.3);color:#fca5a5;font-family:inherit;direction:rtl;font-size:13px;text-align:right}
+.conv-categories{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cat-btn{padding:7px 14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:12px;color:#b0b8d0;transition:.15s;cursor:pointer}
+.cat-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.cat-btn.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));border-color:rgba(124,92,255,.5);color:#fff;font-weight:700}
+
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:12px 22px;background:#1a1d2e;border:1px solid rgba(124,92,255,.5);border-radius:10px;color:#fff;font-size:13px;font-weight:700;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.6);animation:drop .3s ease}
+#toast.success{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.5);color:#86efac}
+#toast.error{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.5);color:#fca5a5}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-15px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Admin */
+#admin{position:fixed;inset:0;background:rgba(3,4,8,.92);backdrop-filter:blur(10px);z-index:300;display:grid;place-items:center;padding:20px;overflow-y:auto}
+.admin-box{width:min(480px,100%);max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid rgba(150,160,210,.3);border-radius:18px;padding:26px;position:relative}
+.admin-box h2{font-size:17px;font-weight:900;text-align:center;margin-bottom:20px;color:#ff8fa3}
+.admin-close{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:grid;place-items:center;color:var(--m);font-size:16px}
+.admin-close:hover{background:rgba(255,77,109,.15);color:#ff8fa3}
+.admin-field{margin-bottom:14px}
+.admin-field label{display:block;font-size:12px;color:var(--m);margin-bottom:6px;font-weight:600}
+.admin-field input{width:100%;padding:11px 14px;background:rgba(10,12,22,.7);border:1px solid var(--bd);border-radius:10px;color:#fff;font-size:13px}
+.admin-field input:focus{border-color:var(--p2)}
+.admin-btn{width:100%;padding:12px;border-radius:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:13.5px;font-family:inherit;margin-top:6px;border:0;cursor:pointer}
+.admin-btn.danger{background:rgba(255,77,109,.15);border:1px solid rgba(255,77,109,.4);color:#ff8fa3;margin-top:12px}
+.admin-stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+.admin-stat span:last-child{color:var(--p2);font-weight:800}
+
+@media(max-width:600px){
+  #app{padding:14px}
+  #logo{font-size:20px}
+  .tab{font-size:11px;padding:10px 6px}
+  .calc-buttons{grid-template-columns:repeat(4,1fr)}
+  .conv-row{grid-template-columns:1fr}
+  .conv-arrow{display:none}
+}
 </style>
 </head>
 <body>
 
-<div id="auth">
-  <div class="box">
-    <h1>NEXORA</h1>
-    <div class="tabs">
-      <button class="tab active" id="tabLogin">ورود</button>
-      <button class="tab" id="tabRegister">ثبت‌نام</button>
-    </div>
-    <form id="loginForm">
-      <input id="loginUser" placeholder="نام کاربری" required>
-      <input id="loginPass" type="password" placeholder="رمز عبور" required>
-      <button type="submit">ورود</button>
-    </form>
-    <form id="registerForm" class="hidden">
-      <input id="regName" placeholder="نام نمایشی" required>
-      <input id="regUser" placeholder="نام کاربری" required>
-      <input id="regPass" type="password" placeholder="رمز عبور" required>
-      <button type="submit">ساخت حساب</button>
-    </form>
-    <div id="authMsg"></div>
-  </div>
-</div>
-
-<div id="app" class="hidden">
-  <aside>
-    <div id="brand"><span>N</span> NEXORA</div>
-    <div id="userInfo"></div>
-    <button id="btnMemory">◫ حافظه</button>
-    <button id="btnSettings">⚙ تنظیمات</button>
-    <button id="btnLogout">⏻ خروج</button>
-  </aside>
-  <main>
-    <div id="chat"></div>
-    <div class="input-row">
-      <textarea id="input" placeholder="پیام خود را بنویسید..." rows="1"></textarea>
-      <button id="sendBtn">▲</button>
-    </div>
-  </main>
-</div>
-
-<div id="adminPanel" class="hidden">
+<div id="app">
   <header>
-    <h2>ADMIN PANEL</h2>
-    <button id="adminClose">✕</button>
+    <div id="logo">NEXORA</div>
+    <div class="sub">SCIENTIFIC INTELLIGENCE</div>
   </header>
-  <div id="adminTabs">
-    <button data-tab="dash" class="active">داشبورد</button>
-    <button data-tab="users">کاربران</button>
-    <button data-tab="plans">اشتراک‌ها</button>
-    <button data-tab="receipts">رسیدها</button>
-    <button data-tab="staff">کارمندان</button>
-    <button data-tab="kb">پایگاه دانش</button>
-    <button data-tab="logs">گزارش‌ها</button>
-    <button data-tab="features">قابلیت‌ها</button>
-    <button data-tab="settings">تنظیمات</button>
+
+  <div id="tabs">
+    <button class="tab active" data-view="qa">🔬 جستجوی علمی</button>
+    <button class="tab" data-view="math">🧮 ریاضی</button>
+    <button class="tab" data-view="convert">📏 تبدیل واحد</button>
   </div>
-  <div id="adminBody"></div>
+
+  <!-- Q&A VIEW -->
+  <div id="view-qa" class="view active">
+    <div class="search-box">
+      <input id="qaInput" placeholder="سؤال علمی خود را بپرسید..." autocomplete="off">
+      <button id="qaBtn">جستجو</button>
+    </div>
+    <div class="suggestions" id="qaSuggestions"></div>
+    <div id="qaResults">
+      <div class="empty-state">
+        <div class="big">🔬</div>
+        یک سؤال علمی بپرسید<br>
+        موتور NEXORA با TF-IDF جستجو می‌کند و نتیجه را با امتیاز اطمینان نشان می‌دهد.
+      </div>
+    </div>
+  </div>
+
+  <!-- MATH VIEW -->
+  <div id="view-math" class="view">
+    <div class="calc-box">
+      <input id="calcInput" class="calc-input" placeholder="مثلاً: 2+3*4 یا sin(pi/2) یا sqrt(16)" autocomplete="off">
+      <div class="calc-buttons" id="calcButtons"></div>
+      <div class="calc-result" id="calcResult">نتیجه اینجا نمایش داده می‌شود</div>
+      <div class="calc-help">
+        <strong>پشتیبانی:</strong> + - * / ^ ( ) و توابع sin، cos، tan، sqrt، abs، log، ln، exp، pi، e<br>
+        <strong>مثال‌ها:</strong> <code>2^10</code> · <code>sqrt(144)</code> · <code>sin(pi/2)</code> · <code>log(100)</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONVERT VIEW -->
+  <div id="view-convert" class="view">
+    <div class="convert-box">
+      <div class="conv-categories" id="convCats"></div>
+      <div class="conv-row">
+        <div class="conv-col">
+          <label>مقدار</label>
+          <input id="convValue" type="number" value="1" step="any">
+          <select id="convFrom" style="margin-top:6px"></select>
+        </div>
+        <div class="conv-arrow">←</div>
+        <div class="conv-col">
+          <label>نتیجه</label>
+          <input id="convResult" type="text" readonly>
+          <select id="convTo" style="margin-top:6px"></select>
+        </div>
+      </div>
+      <div class="conv-result" id="convDisplay">—</div>
+    </div>
+  </div>
 </div>
 
-<div id="modal" class="hidden">
-  <div id="modalBox"></div>
+<div id="admin" class="hidden">
+  <div class="admin-box" id="adminContent"></div>
 </div>
 
 <script>
-(function() {
-  'use strict';
+(function(){
+'use strict';
 
-  var $ = function(s) { return document.querySelector(s); };
-  var $$ = function(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+var DB = {
+  get: function(k, d){ try { var v = localStorage.getItem('nx_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } },
+  set: function(k, v){ try { localStorage.setItem('nx_' + k, JSON.stringify(v)); } catch(e){} },
+  del: function(k){ try { localStorage.removeItem('nx_' + k); } catch(e){} }
+};
 
-  function show(id) { var e = document.getElementById(id); if (e) e.classList.remove('hidden'); }
-  function hide(id) { var e = document.getElementById(id); if (e) e.classList.add('hidden'); }
+function toast(msg, type){
+  var old = document.getElementById('toast');
+  if(old) old.remove();
+  var el = document.createElement('div');
+  el.id = 'toast';
+  el.textContent = msg;
+  if(type) el.className = type;
+  document.body.appendChild(el);
+  setTimeout(function(){ el.style.opacity = '0'; el.style.transition = '.3s'; setTimeout(function(){ el.remove(); }, 300); }, 2200);
+}
 
-  function showToast(msg) {
-    var t = document.createElement('div');
-    t.className = 'toast';
-    t.textContent = msg;
-    document.body.appendChild(t);
-    setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 2500);
+/* ============ TABS ============ */
+$$('.tab').forEach(function(t){
+  t.onclick = function(){
+    $$('.tab').forEach(function(x){ x.classList.remove('active'); });
+    t.classList.add('active');
+    $$('.view').forEach(function(v){ v.classList.remove('active'); });
+    var view = document.getElementById('view-' + t.getAttribute('data-view'));
+    if(view) view.classList.add('active');
+  };
+});
+
+/* ============ KNOWLEDGE BASE ============ */
+var KB = [
+  { q: 'جاذبه چیست و چگونه کار می‌کند؟', a: 'جاذبه نیرویی است که بین همه اجرام دارای جرم وجود دارد. طبق قانون نیوتن، هر جسم با نیرویی متناسب با جرمش و به‌طور معکوس با مربع فاصله، جسم دیگر را جذب می‌کند. اینشتین در نسبیت عام نشان داد جاذبه در واقع انحنای فضا-زمان توسط جرم است.', tags: ['فیزیک','نیوتن','اینشتین','فضا-زمان'], topic: 'فیزیک' },
+  { q: 'سرعت نور چقدر است؟', a: 'سرعت نور در خلأ دقیقاً ۲۹۹,۷۹۲,۴۵۸ متر بر ثانیه است (حدود ۳۰۰,۰۰۰ کیلومتر بر ثانیه). این بالاترین سرعت ممکن در جهان است و طبق نسبیت خاص هیچ جسمی نمی‌تواند به آن برسد.', tags: ['فیزیک','نسبیت','نور'], topic: 'فیزیک' },
+  { q: 'اتم چیست و از چه چیزی ساخته شده؟', a: 'اتم کوچک‌ترین واحد سازنده ماده است که خواص عنصر را حفظ می‌کند. از یک هسته (شامل پروتون و نوترون) و الکترون‌هایی که به دور آن می‌گردند ساخته شده. اندازه اتم در حدود ۱۰⁻¹⁰ متر است.', tags: ['شیمی','فیزیک','اتم','الکترون'], topic: 'شیمی' },
+  { q: 'DNA چیست و چه کاری انجام می‌دهد؟', a: 'DNA (دئوکسی‌ریبو‌نوکلئیک اسید) مولکولی است که اطلاعات ژنتیکی همه موجودات زنده را حمل می‌کند. ساختار آن مارپیچ دوگانه است و از چهار باز آلی (A، T، G، C) ساخته شده. DNA دستور ساخت پروتئین‌ها را می‌دهد.', tags: ['زیست','ژنتیک','مولکول'], topic: 'زیست‌شناسی' },
+  { q: 'فتوسنتز چگونه انجام می‌شود؟', a: 'فتوسنتز فرآیندی است که گیاهان با استفاده از نور خورشید، آب و دی‌اکسید کربن، گلوکز و اکسیژن تولید می‌کنند. این فرآیند در کلروپلاست‌ها انجام می‌شود و معادله کلی آن: 6CO₂ + 6H₂O + نور → C₆H₁₂O₆ + 6O₂', tags: ['زیست','گیاه','انرژی','کلروپلاست'], topic: 'زیست‌شناسی' },
+  { q: 'سیاه‌چاله چیست؟', a: 'سیاه‌چاله ناحیه‌ای از فضا-زمان است که گرانش آنقدر قوی است که هیچ‌چیز، حتی نور، نمی‌تواند از آن فرار کند. زمانی تشکیل می‌شود که یک ستاره بسیار پرجرم در پایان عمرش فرو بپاشد. مرز آن "افق رویداد" نام دارد.', tags: ['نجوم','فیزیک','گرانش'], topic: 'نجوم' },
+  { q: 'عدد پی چیست؟', a: 'پی (π) ثابتی ریاضی است که نسبت محیط دایره به قطر آن را نشان می‌دهد. مقدار آن تقریباً ۳.۱۴۱۵۹۲۶۵ است و عددی گنگ است (اعشار آن پایان‌ناپذیر و تکرارناشدنی است).', tags: ['ریاضی','هندسه','دایره'], topic: 'ریاضی' },
+  { q: 'نظریه نسبیت چیست؟', a: 'نسبیت اینشتین دو بخش دارد: نسبیت خاص (۱۹۰۵) که نشان می‌دهد قوانین فیزیک برای همه ناظران یکسان است و زمان و فضا نسبی هستند؛ نسبیت عام (۱۹۱۵) که جاذبه را انحنای فضا-زمان توسط جرم می‌داند.', tags: ['فیزیک','اینشتین','فضا-زمان'], topic: 'فیزیک' },
+  { q: 'انرژی چیست و چه انواعی دارد؟', a: 'انرژی توانایی انجام کار است. انواع آن شامل: جنبشی (حرکت)، پتانسیل (موقعیت)، گرمایی، شیمیایی، الکتریکی، نورانی و هسته‌ای. طبق قانون پایستگی، انرژی نه خلق می‌شود نه نابود، فقط تبدیل می‌شود.', tags: ['فیزیک','انرژی','ترمودینامیک'], topic: 'فیزیک' },
+  { q: 'مولکول آب چه ویژگی‌هایی دارد؟', a: 'آب (H₂O) از دو اتم هیدروژن و یک اتم اکسیژن ساخته شده. مولکول آن قطبی است و پیوندهای هیدروژنی قوی بین مولکول‌ها ایجاد می‌شود. به همین دلیل نقطه جوش بالایی دارد (۱۰۰ درجه) و حلالیت بالایی برای مواد قطبی دارد.', tags: ['شیمی','آب','مولکول','قطبی'], topic: 'شیمی' },
+  { q: 'جدول تناوبی چیست؟', a: 'جدول تناوبی عناصر شیمیایی را بر اساس عدد اتمی و آرایش الکترونی مرتب می‌کند. ۱۱۸ عنصر شناخته‌شده دارد و در ۱۸ ستون (گروه) و ۷ ردیف (دوره) چیده شده. عناصر هم‌گروه خواص شیمیایی مشابهی دارند.', tags: ['شیمی','عناصر','مندلیف'], topic: 'شیمی' },
+  { q: 'قانون دوم ترمودینامیک چیست؟', a: 'قانون دوم ترمودینامیک می‌گوید آنتروپی یک سیستم منزوی همیشه افزایش می‌یابد یا ثابت می‌ماند. به عبارت دیگر، گرما به‌طور خودبه‌خود از جسم گرم به سرد جریان می‌یابد، نه برعکس. این قانون جهت زمان را تعیین می‌کند.', tags: ['فیزیک','ترمودینامیک','آنتروپی'], topic: 'فیزیک' },
+  { q: 'مغز انسان چگونه کار می‌کند؟', a: 'مغز از حدود ۸۶ میلیارد نورون تشکیل شده که از طریق سیناپس‌ها با هم ارتباط دارند. سیگنال‌های الکتریکی و شیمیایی بین نورون‌ها منتقل می‌شوند. مغز بخش‌های مختلفی دارد: قشر مغز (تفکر)، مخچه (تعادل)، ساقه مغز (تنفس) و دستگاه لیمبیک (احساسات).', tags: ['زیست','مغز','نورون','عصب'], topic: 'زیست‌شناسی' },
+  { q: 'چرخه آب در طبیعت چگونه است؟', a: 'چرخه آب شامل تبخیر (از سطح اقیانوس‌ها و گیاهان)، میعان (تشکیل ابرها)، بارش (باران/برف) و جاری شدن (به سمت دریاها) است. این چرخه میلیاردها سال است که ادامه دارد و مقدار کل آب زمین ثابت است.', tags: ['زمین','آب','اقلیم'], topic: 'زمین‌شناسی' },
+  { q: 'الکتریسیته چگونه تولید می‌شود؟', a: 'الکتریسیته از حرکت الکترون‌ها تولید می‌شود. روش‌های اصلی: نیروگاه‌های حرارتی (سوزاندن سوخت)، برق‌آبی (جریان آب)، بادی (توربین بادی)، خورشیدی (فتوولتائیک)، هسته‌ای (شکافت اورانیوم). همه در نهایت یک ژنراتور را می‌چرخانند یا مستقیماً الکترون آزاد می‌کنند.', tags: ['فیزیک','الکتریسیته','انرژی'], topic: 'فیزیک' },
+  { q: 'عدد طلایی چیست؟', a: 'عدد طلایی (φ) تقریباً ۱.۶۱۸ است و از نسبت طلایی به دست می‌آید. در طبیعت در نسبت‌های مارپیچ صدف، دانه‌های آفتابگردان و نسبت‌های بدن دیده می‌شود. در هنر و معماری هم استفاده می‌شود. رابطه آن با دنباله فیبوناچی: نسبت دو جمله متوالی به آن نزدیک می‌شود.', tags: ['ریاضی','هندسه','هنر','فیبوناچی'], topic: 'ریاضی' },
+  { q: 'قانون اهم چیست؟', a: 'قانون اهم می‌گوید: V = I × R، که V ولتاژ (ولت)، I جریان (آمپر) و R مقاومت (اهم) است. این قانون پایه همه مدارهای الکتریکی است. یعنی برای یک مقاومت ثابت، جریان متناسب با ولتاژ است.', tags: ['فیزیک','الکتریسیته','مدار'], topic: 'فیزیک' },
+  { q: 'سلول چیست و چه اجزایی دارد؟', a: 'سلول کوچک‌ترین واحد زنده است. اجزای اصلی: غشا (محافظ)، سیتوپلاسم (مایع درون‌سلولی)، هسته (اطلاعات ژنتیکی)، میتوکندری (تولید انرژی)، ریبوزوم (ساخت پروتئین). سلول‌های پروکاریوت هسته ندارند، یوکاریوت‌ها دارند.', tags: ['زیست','سلول','هسته','میتوکندری'], topic: 'زیست‌شناسی' },
+  { q: 'الگوریتم چیست؟', a: 'الگوریتم مجموعه‌ای متناهی از دستورالعمل‌های دقیق برای حل یک مسئله یا انجام یک محاسبه است. ویژگی‌ها: ورودی، خروجی، قطعیت، متناهی بودن، کارآمدی. مرتب‌سازی، جستجو، مسیریابی همه با الگوریتم انجام می‌شوند.', tags: ['کامپیوتر','ریاضی','برنامه‌نویسی'], topic: 'کامپیوتر' },
+  { q: 'زمان چیست؟', a: 'زمان مفهومی است که توالی رویدادها را می‌سنجد. در فیزیک کلاسیک مطلق و یکنواخت است، ولی در نسبیت اینشتین نسبی است: با سرعت و گرانش تغییر می‌کند. جهت زمان با آنتروپی تعریف می‌شود (فلش زمان).', tags: ['فیزیک','نسبیت','فلسفه'], topic: 'فیزیک' },
+  { q: 'چرا آسمان آبی است؟', a: 'نور خورشید از ذرات جو زمین عبور می‌کند و به دلیل پراکندگی رایلی، نور آبی (طول موج کوتاه‌تر) بیشتر از نور قرمز پراکنده می‌شود. پس نور آبی از همه جهت‌ها به چشم ما می‌رسد و آسمان آبی دیده می‌شود. در غروب، نور مسیر طولانی‌تری طی می‌کند و آبی پراکنده شده، قرمز می‌بینیم.', tags: ['فیزیک','نور','جو','پراکندگی'], topic: 'فیزیک' },
+  { q: 'ماه چگونه به وجود آمد؟', a: 'طبق فرضیه برخورد بزرگ، حدود ۴.۵ میلیارد سال پیش یک جسم به اندازه مریخ به نام "تیا" با زمین اولیه برخورد کرد و موادی به فضا پرتاب شد که در مدار جمع شدند و ماه را ساختند.', tags: ['نجوم','ماه','زمین'], topic: 'نجوم' },
+  { q: 'پروتئین چیست و چه نقشی دارد؟', a: 'پروتئین‌ها زنجیره‌های آمینواسیدی هستند که ساختار و عملکرد سلول را تعیین می‌کنند. نقش‌ها: آنزیم (تسریع واکنش)، ساختاری (کلاژن)، انتقالی (هموگلوبین)، دفاعی (آنتی‌بادی)، هورمونی (انسولین). ساختار آنها چهار سطح دارد: اول، دوم، سوم، چهارم.', tags: ['زیست','پروتئین','آنزیم','آمینواسید'], topic: 'زیست‌شناسی' },
+  { q: 'سیاره چیست و چند سیاره داریم؟', a: 'سیاره جسمی است که به دور ستاره می‌گردد، جرم کافی برای شکل کروی دارد، و مدار خود را از اجرام دیگر پاک کرده. منظومه شمسی ۸ سیاره دارد: عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس، نپو‌تون.', tags: ['نجوم','منظومه شمسی','سیارات'], topic: 'نجوم' },
+  { q: 'خون چه کاری انجام می‌دهد؟', a: 'خون اکسیژن و مواد غذایی را به بافت‌ها می‌رساند، دی‌اکسید کربن و مواد زائد را می‌برد، دمای بدن را تنظیم می‌کند، هورمون‌ها را انتقال می‌دهد و در برابر عفونت دفاع می‌کند. اجزای آن: پلاسما، گلبول قرمز، گلبول سفید، پلاکت.', tags: ['زیست','خون','گردش'], topic: 'زیست‌شناسی' },
+  { q: 'نیروی اصطکاک چیست؟', a: 'اصطکاک نیرویی است که در برابر حرکت نسبی دو سطح مقاومت می‌کند. دو نوع: ایستایی (سطح در حال سکون) و جنبشی (در حال حرکت). اصطکاک به جنس سطوح و نیروی عمودی بستگی دارد: F = μN که μ ضریب اصطکاک است.', tags: ['فیزیک','نیرو','مکانیک'], topic: 'فیزیک' },
+  { q: 'دنباله فیبوناچی چیست؟', a: 'دنباله فیبوناچی: ۰، ۱، ۱، ۲، ۳، ۵، ۸، ۱۳، ۲۱... هر جمله مجموع دو جمله قبلی است. در طبیعت (آرایش برگ‌ها، دانه‌های آفتابگردان) و در ریاضیات و هنر کاربرد دارد. نسبت دو جمله متوالی به عدد طلایی نزدیک می‌شود.', tags: ['ریاضی','دنباله','طبیعت'], topic: 'ریاضی' },
+  { q: 'مغناطیس چیست؟', a: 'مغناطیس نیرویی است که توسط میدان مغناطیسی ایجاد می‌شود. از حرکت بارهای الکتریکی ناشی می‌شود. آهنرباها دو قطب شمال و جنوب دارند (برخلاف قطب‌ها جذب، همسان دفع). زمین هم میدان مغناطیسی دارد که از ما در برابر باد خورشیدی محافظت می‌کند.', tags: ['فیزیک','مغناطیس','آهنربا'], topic: 'فیزیک' },
+  { q: 'عدد اول چیست؟', a: 'عدد اول عددی طبیعی بزرگ‌تر از ۱ است که فقط بر ۱ و خودش بخش‌پذیر است. مثال: ۲، ۳، ۵، ۷، ۱۱، ۱۳، ۱۷... بی‌نهایت عدد اول وجود دارد (اثبات اقلیدس). در رمزنگاری (RSA) و نظریه اعداد نقش اساسی دارند.', tags: ['ریاضی','اعداد','رمزنگاری'], topic: 'ریاضی' },
+  { q: 'واکنش شیمیایی چیست؟', a: 'واکنش شیمیایی فرآیندی است که در آن پیوندهای بین اتم‌ها شکسته و پیوندهای جدید ساخته می‌شود. واکنش‌دهنده‌ها به محصولات تبدیل می‌شوند. انواع: ترکیب، تجزیه، جانشینی، سوختن، اسید-باز. همه واکنش‌ها انرژی مصرف یا آزاد می‌کنند.', tags: ['شیمی','واکنش','پیوند'], topic: 'شیمی' },
+  { q: 'فوتون چیست؟', a: 'فوتون ذره بنیادی نور و همه امواج الکترومغناطیس است. جرم سکون آن صفر است و با سرعت نور حرکت می‌کند. انرژی آن با فرکانس رابطه دارد: E = hf (h ثابت پلانک). دوگانگی موج-ذره دارد: هم موج است هم ذره.', tags: ['فیزیک','کوانتوم','نور'], topic: 'فیزیک' },
+  { q: 'دایناسورها چرا منقرض شدند؟', a: 'حدود ۶۶ میلیون سال پیش، یک سیارک به قطر حدود ۱۰ کیلومتر به شبه‌جزیره یوکاتان (مکزیک) برخورد کرد. گرد و غبار جو را پر کرد، فتوسنتز متوقف شد، زنجیره غذایی فروپاشید و ۷۵٪ گونه‌ها از جمله دایناسورهای غیرپرنده منقرض شدند.', tags: ['زمین','تاریخ','انقراض'], topic: 'زمین‌شناسی' },
+  { q: 'قانون بویل چیست؟', a: 'قانون بویل: در دمای ثابت، حجم یک گاز با فشار آن نسبت معکوس دارد. یعنی P₁V₁ = P₂V₂. اگر حجم کم شود، فشار زیاد می‌شود و برعکس. این یکی از قوانین گازهاست (در کنار شارل و گی-لوساک).', tags: ['شیمی','گاز','فشار'], topic: 'شیمی' },
+  { q: 'اسید و باز چیست؟', a: 'طبق تعریف آرنیوس، اسید در آب یون H⁺ آزاد می‌کند و باز یون OH⁻. تعریف برونستد-لوری کامل‌تر است: اسید دهنده پروتون، باز گیرنده پروتون. pH (۰ تا ۱۴) اسیدی بودن را نشان می‌دهد: کمتر از ۷ اسید، ۷ خنثی، بیشتر از ۷ باز.', tags: ['شیمی','اسید','باز','pH'], topic: 'شیمی' },
+  { q: 'فتون یا موج نور؟ دوگانگی چیست؟', a: 'نور هم رفتار موجی دارد (تداخل، پراش) و هم ذره‌ای (اثر فوتوالکتریک). این "دوگانگی موج-ذره" یکی از اصول بنیادی مکانیک کوانتومی است. الکترون‌ها هم همین دوگانگی را دارند (آزمایش دو شکاف).', tags: ['فیزیک','کوانتوم','نور'], topic: 'فیزیک' },
+  { q: 'کهکشان راه شیری چیست؟', a: 'راه شیری یک کهکشان مارپیچی میله‌ای است که منظومه شمسی ما در آن قرار دارد. حدود ۱۰۰ تا ۴۰۰ میلیارد ستاره دارد. قطر آن حدود ۱۰۰,۰۰۰ سال نوری است. مرکز آن یک سیاه‌چاله کلان‌جرم به نام کمان A* است.', tags: ['نجوم','کهکشان','فضا'], topic: 'نجوم' },
+  { q: 'مشتق چیست؟', a: 'مشتق تغییر لحظه‌ای یک تابع را نشان می‌دهد. برای تابع f(x)، مشتق f\'(x) شیب خط مماس در هر نقطه است. تعریف: f\'(x) = lim[h→0] (f(x+h) - f(x))/h. مثال: مشتق x² برابر 2x است، مشتق sin(x) برابر cos(x).', tags: ['ریاضی','حسابان','تابع'], topic: 'ریاضی' },
+  { q: 'انتگرال چیست؟', a: 'انتگرال دو مفهوم اصلی دارد: انتگرال معین = مساحت زیر نمودار تابع بین دو نقطه. انتگرال نامعین = تابع اولیه (پادمشتق). قضیه اساسی حسابان این دو را به هم مرتبط می‌کند. مثال: انتگرال x² برابر x³/3 + C است.', tags: ['ریاضی','حسابان','مساحت'], topic: 'ریاضی' },
+  { q: 'نورون چیست و چطور کار می‌کند؟', a: 'نورون واحد اصلی سیستم عصبی است. ساختار: دندریت (دریافت سیگنال)، جسم سلولی (پردازش)، آکسون (انتقال)، سیناپس (اتصال). وقتی سیگنال به آستانه برسد، پتانسیل عمل ایجاد می‌شود و به نورون بعدی منتقل می‌شود.', tags: ['زیست','عصب','مغز'], topic: 'زیست‌شناسی' },
+  { q: 'قانون نیوتن چند قانون است؟', a: 'نیوتن سه قانون حرکت دارد: (۱) قانون اینرسی: جسم ساکن ساکن می‌ماند و متحرک با سرعت ثابت حرکت می‌کند مگر نیرویی بر آن اثر کند. (۲) F = ma: نیرو مساوی جرم ضربدر شتاب. (۳) کنش و واکنش: هر عملی عکس‌العملی دارد.', tags: ['فیزیک','نیوتن','مکانیک'], topic: 'فیزیک' },
+  { q: 'نیمه‌عمر رادیواکتیو چیست؟', a: 'نیمه‌عمر زمانی است که در آن نیمی از اتم‌های یک ماده رادیواکتیو تجزیه می‌شوند. مثلاً نیمه‌عمر کربن-۱۴ حدود ۵۷۳۰ سال است. در باستان‌شناسی، پزشکی و تاریخ‌گذاری کاربرد دارد.', tags: ['فیزیک','هسته','رادیواکتیو'], topic: 'فیزیک' },
+  { q: 'شبکه عصبی مصنوعی چیست؟', a: 'شبکه عصبی مصنوعی مدلی الهام‌گرفته از مغز است که از لایه‌هایی از "نورون"های ساده ساخته شده. هر نورون ورودی‌ها را با وزن جمع می‌کند، تابع فعال‌سازی اعمال می‌کند و خروجی می‌دهد. با آموزش (backpropagation) وزن‌ها تنظیم می‌شوند تا الگوها را یاد بگیرد.', tags: ['کامپیوتر','هوش مصنوعی','یادگیری'], topic: 'کامپیوتر' },
+  { q: 'تاریخچه اینترنت چگونه است؟', a: 'اینترنت از پروژه ARPANET در سال ۱۹۶۹ شروع شد. در ۱۹۸۹ تیم برنرز لی وب را اختراع کرد. در دهه ۹۰ وب جهانی شد. امروز بیش از ۵ میلیارد کاربر دارد. پروتکل‌های اصلی: TCP/IP، HTTP، DNS.', tags: ['کامپیوتر','اینترنت','وب'], topic: 'کامپیوتر' },
+  { q: 'میتوز و میوز چه تفاوتی دارند؟', a: 'میتوز تقسیم سلولی است که دو سلول یکسان می‌سازد (رشد و ترمیم). میوز تقسیم سلولی است که چهار سلول با نصف کروموزوم می‌سازد (تولید مثل جنسی). میتوز در همه سلول‌های بدنی، میوز فقط در سلول‌های جنسی.', tags: ['زیست','سلول','تقسیم'], topic: 'زیست‌شناسی' },
+  { q: 'قانون پایستگی انرژی چیست؟', a: 'انرژی نه خلق می‌شود نه نابود، فقط از شکلی به شکل دیگر تبدیل می‌شود. مجموع انرژی در یک سیستم منزوی همیشه ثابت است. این قانون در همه پدیده‌های فیزیکی، شیمیایی و زیستی صادق است.', tags: ['فیزیک','انرژی','قانون'], topic: 'فیزیک' },
+  { q: 'آنتیموتر و پروتون چیستند؟', a: 'پروتون ذره با بار مثبت در هسته اتم است، جرم آن ۱۸۳۶ برابر الکترون. نوترون ذره بدون بار در هسته است. هر دو از کوارک‌ها ساخته شده‌اند: پروتون (uud) و نوترون (udd). نیروی قوی هسته‌ای آنها را کنار هم نگه می‌دارد.', tags: ['فیزیک','هسته','کوارک'], topic: 'فیزیک' },
+  { q: 'الگوریتم‌های مرتب‌سازی کدامند؟', a: 'مرتب‌سازی‌ها: حبابی (O(n²))، انتخابی (O(n²))، درجی (O(n²))، ادغامی (O(n log n))، سریع (O(n log n) متوسط)، هرمی (O(n log n)). سریع و ادغامی برای داده‌های بزرگ بهترند. سریع در عمل پرکاربردترین است.', tags: ['کامپیوتر','الگوریتم','برنامه‌نویسی'], topic: 'کامپیوتر' },
+  { q: 'نظریه بیگ‌بنگ چیست؟', a: 'بیگ‌بنگ (انفجار بزرگ) مدل کیهان‌شناسی غالب است: جهان حدود ۱۳.۸ میلیارد سال پیش از حالت بسیار داغ و چگال شروع به انبساط کرد. شواهد: انبساط کهکشان‌ها (هابل)، تابش زمینه کیهانی (CMB)، فراوانی عناصر سبک.', tags: ['نجوم','کیهان‌شناسی','جهان'], topic: 'نجوم' },
+  { q: 'آنزیم چیست؟', a: 'آنزیم‌ها پروتئین‌هایی هستند که واکنش‌های شیمیایی را تسریع می‌کنند بدون اینکه مصرف شوند. هر آنزیم سوبسترای خاص خود را دارد (ویژگی قفل-کلید). فعالیت آنزیم به دما و pH وابسته است. بدون آنزیم، واکنش‌های زیستی میلیون‌ها برابر کندتر می‌شدند.', tags: ['زیست','شیمی','پروتئین'], topic: 'زیست‌شناسی' },
+  { q: 'پایگاه داده رابطه‌ای چیست؟', a: 'پایگاه داده رابطه‌ای داده را در جدول‌هایی با سطر و ستون نگه می‌دارد که با کلید به هم مرتبط می‌شوند. زبان SQL برای پرس‌وجو استفاده می‌شود. ACID (اتمی بودن، سازگاری، جداسازی، پایداری) ویژگی آن است. مثال‌ها: MySQL، PostgreSQL، Oracle.', tags: ['کامپیوتر','پایگاه داده','SQL'], topic: 'کامپیوتر' },
+  { q: 'رمزنگاری چگونه کار می‌کند؟', a: 'رمزنگاری داده را به شکل غیرقابل‌فهم تبدیل می‌کند تا فقط افراد مجاز بخوانند. دو نوع: متقارن (کلید مشترک، مثل AES) و نامتقارن (کلید عمومی/خصوصی، مثل RSA). در HTTPS از ترکیب هر دو استفاده می‌شود. اصل امنیت: کلید رمز مخفی بماند.', tags: ['کامپیوتر','امنیت','رمزنگاری'], topic: 'کامپیوتر' },
+  { q: 'فتوسنتز و تنفس سلولی چه رابطه‌ای دارند؟', a: 'دو فرآیند متضاد و مکمل هستند. فتوسنتز: CO₂ + H₂O + نور → گلوکز + O₂ (در کلروپلاست گیاهان). تنفس سلولی: گلوکز + O₂ → CO₂ + H₂O + انرژی (در میتوکندری همه سلول‌های زنده). فتوسنتز انرژی می‌سازد، تنفس انرژی آزاد می‌کند.', tags: ['زیست','گیاه','انرژی','سلول'], topic: 'زیست‌شناسی' },
+  { q: 'نظریه تکامل چیست؟', a: 'نظریه تکامل داروین توضیح می‌دهد چگونه گونه‌ها در طول نسل‌ها تغییر می‌کنند. سه اصل: تنوع (افراد متفاوتند)، انتخاب طبیعی (سازگارترها بیشتر زنده می‌مانند)، وراثت (صفات به نسل بعد منتقل می‌شوند). شواهد: فسیل‌ها، DNA، تشریح مقایسه‌ای.', tags: ['زیست','تکامل','داروین'], topic: 'زیست‌شناسی' },
+  { q: 'انرژی خورشیدی چگونه تولید می‌شود؟', a: 'دو روش اصلی: (۱) فتوولتائیک: پنل‌های خورشیدی نور را مستقیماً به برق تبدیل می‌کنند (اثر فوتوالکتریک). (۲) حرارتی: آینه‌ها نور را متمرکز می‌کنند تا آب را گرم کنند و توربین را بچرخانند. خورشید منبع عظیم انرژی پاک است.', tags: ['فیزیک','انرژی','خورشید'], topic: 'فیزیک' }
+];
+
+var STOPWORDS = new Set(['و','در','به','از','که','این','را','با','برای','است','آن','یک','می','هم','یا','تا','بر','چه','چی','چگونه','چرا','کجا','کی','کدام','چند','آیا','است','هست','بود','شد','کرد','می‌شود','می‌کند','هایی','های','ها','ای','اما','اگر','چون','پس','همه','نیز','فقط','شده','دارد','دارند']);
+
+/* ============ TF-IDF ENGINE ============ */
+var Engine = (function(){
+  var df = {};
+  var docs = [];
+  var N = 0;
+
+  function tokenize(text){
+    return String(text).toLowerCase()
+      .replace(/[^\u0600-\u06FF\u200c a-z0-9]/g, ' ')
+      .split(/\s+/)
+      .filter(function(w){ return w.length > 1 && !STOPWORDS.has(w); });
   }
 
-  function escapeHtml(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  function build(){
+    df = {};
+    docs = [];
+    N = KB.length;
+    KB.forEach(function(entry){
+      var text = entry.q + ' ' + entry.a + ' ' + entry.tags.join(' ') + ' ' + entry.topic;
+      var tokens = tokenize(text);
+      var tf = {};
+      tokens.forEach(function(t){ tf[t] = (tf[t] || 0) + 1; });
+      var seen = {};
+      tokens.forEach(function(t){ if(!seen[t]){ df[t] = (df[t] || 0) + 1; seen[t] = true; } });
+      docs.push({ tf: tf, entry: entry });
     });
   }
 
-  var DB = {
-    get: function(k, d) {
-      try { var v = localStorage.getItem('nx_' + k); return v ? JSON.parse(v) : d; }
-      catch(e) { return d; }
-    },
-    set: function(k, v) { try { localStorage.setItem('nx_' + k, JSON.stringify(v)); } catch(e) {} },
-    del: function(k) { try { localStorage.removeItem('nx_' + k); } catch(e) {} }
-  };
+  function idf(term){
+    var d = df[term] || 0;
+    return Math.log((N + 1) / (d + 1)) + 1;
+  }
 
-  var getUsers = function() { return DB.get('users', {}) || {}; };
-  var setUsers = function(u) { DB.set('users', u); };
-  var getSession = function() { var s = DB.get('session', null); return typeof s === 'string' ? s : null; };
-  var setSession = function(u) { DB.set('session', u); };
-  var clearSession = function() { DB.del('session'); };
+  function search(query){
+    var qtokens = tokenize(query);
+    if(!qtokens.length) return [];
+    var qtf = {};
+    qtokens.forEach(function(t){ qtf[t] = (qtf[t] || 0) + 1; });
+    var qvec = {};
+    var qnorm = 0;
+    Object.keys(qtf).forEach(function(t){
+      qvec[t] = qtf[t] * idf(t);
+      qnorm += qvec[t] * qvec[t];
+    });
+    qnorm = Math.sqrt(qnorm);
+    if(!qnorm) return [];
 
-  var hash = function(p) {
-    var h = 0;
-    for (var i = 0; i < p.length; i++) { h = ((h << 5) - h) + p.charCodeAt(i); h = h | 0; }
-    return Math.abs(h).toString(36);
-  };
+    var results = docs.map(function(doc){
+      var dot = 0, dnorm = 0;
+      Object.keys(doc.tf).forEach(function(t){
+        var w = doc.tf[t] * idf(t);
+        dnorm += w * w;
+        if(qvec[t]) dot += qvec[t] * w;
+      });
+      dnorm = Math.sqrt(dnorm);
+      var sim = dnorm ? dot / (qnorm * dnorm) : 0;
+      var matched = [];
+      Object.keys(qvec).forEach(function(t){
+        if(doc.tf[t]) matched.push({ term: t, weight: qvec[t] * (doc.tf[t] * idf(t)) });
+      });
+      matched.sort(function(a, b){ return b.weight - a.weight; });
+      return { entry: doc.entry, score: sim, matched: matched.slice(0, 5) };
+    });
 
-  var getPlans = function() {
-    return DB.get('plans', [
-      { id: 'free', name: 'رایگان', price: 0, days: 365, active: true },
-      { id: 'pro', name: 'حرفه‌ای', price: 99000, days: 30, active: true },
-      { id: 'elite', name: 'ویژه', price: 299000, days: 90, active: true }
-    ]);
+    return results.sort(function(a, b){ return b.score - a.score; }).filter(function(r){ return r.score > 0.03; });
+  }
+
+  build();
+  return { search: search, tokenize: tokenize };
+})();
+
+/* ============ Q&A UI ============ */
+var qaInput = $('#qaInput');
+var qaBtn = $('#qaBtn');
+var qaResults = $('#qaResults');
+
+var SUGGESTIONS = ['جاذبه چیست', 'سرعت نور', 'DNA', 'سیاه‌چاله', 'فتوسنتز', 'نسبیت', 'عدد پی', 'مغز انسان', 'بیگ‌بنگ', 'الگوریتم'];
+
+function renderSuggestions(){
+  var el = $('#qaSuggestions');
+  el.innerHTML = '';
+  SUGGESTIONS.forEach(function(s){
+    var b = document.createElement('button');
+    b.className = 'sug';
+    b.textContent = s;
+    b.onclick = function(){ qaInput.value = s; doSearch(); };
+    el.appendChild(b);
+  });
+}
+
+function doSearch(){
+  var q = qaInput.value.trim();
+  if(!q) return;
+  qaBtn.disabled = true;
+  qaResults.innerHTML = '<div class="empty-state">در حال جستجو...</div>';
+  setTimeout(function(){
+    try{
+      var results = Engine.search(q);
+      renderResults(results, q);
+    }catch(e){
+      console.error(e);
+      qaResults.innerHTML = '<div class="empty-state">خطا در جستجو</div>';
+    }
+    qaBtn.disabled = false;
+  }, 100);
+}
+
+function renderResults(results, query){
+  if(!results.length){
+    qaResults.innerHTML = '<div class="empty-state"><div class="big">🔍</div>نتیجه‌ای پیدا نشد.<br>سؤال را با کلمات کلیدی‌تر بپرسید.</div>';
+    return;
+  }
+  qaResults.innerHTML = '';
+  results.slice(0, 3).forEach(function(r, idx){
+    var pct = Math.round(r.score * 100);
+    var color = pct > 60 ? '#22c55e' : pct > 30 ? '#fbbf24' : '#ef4444';
+    var div = document.createElement('div');
+    div.className = 'result' + (idx === 0 ? ' top' : '');
+    var tagsHtml = r.entry.tags.map(function(t){ return '<span class="tag" data-tag="' + t + '">' + t + '</span>'; }).join('');
+    var matchedHtml = r.matched.map(function(m){ return '<code>' + m.term + '</code>'; }).join(' ');
+    div.innerHTML =
+      '<div class="result-head"><div class="result-topic">' + r.entry.topic + '</div></div>' +
+      '<div class="result-question">' + r.entry.q + '</div>' +
+      '<div class="result-answer">' + r.entry.a + '</div>' +
+      '<div class="result-meta">' +
+        '<span class="confidence">اطمینان: ' + pct + '٪ <span class="conf-bar"><span class="conf-fill" style="width:' + pct + '%;background:' + color + '"></span></span></span>' +
+        tagsHtml +
+      '</div>' +
+      '<div class="explain-toggle" data-explain>چرا این نتیجه؟ ▼</div>' +
+      '<div class="explain-box hidden"><strong>الگوریتم:</strong> شباهت کسینوسی بین بردار TF-IDF سؤال شما و هر ورودی.<br><strong>کلمات کلیدی مؤثر:</strong> ' + (matchedHtml || '—') + '</div>';
+    qaResults.appendChild(div);
+    var toggle = div.querySelector('[data-explain]');
+    var box = div.querySelector('.explain-box');
+    toggle.onclick = function(){
+      box.classList.toggle('hidden');
+      toggle.textContent = box.classList.contains('hidden') ? 'چرا این نتیجه؟ ▼' : 'چرا این نتیجه؟ ▲';
+    };
+    div.querySelectorAll('[data-tag]').forEach(function(t){
+      t.onclick = function(){ qaInput.value = t.getAttribute('data-tag'); doSearch(); };
+    });
+  });
+}
+
+qaBtn.onclick = doSearch;
+qaInput.onkeydown = function(e){ if(e.key === 'Enter') doSearch(); };
+renderSuggestions();
+
+/* ============ MATH PARSER ============ */
+var MathEngine = (function(){
+  var FUNCS = {
+    sin: Math.sin, cos: Math.cos, tan: Math.tan,
+    sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp,
+    ln: Math.log, log: function(x){ return Math.log10(x); },
+    asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    floor: Math.floor, ceil: Math.ceil, round: Math.round
   };
-  var setPlans = function(p) { DB.set('plans', p); };
-  var getStaff = function() { return DB.get('staff', []); };
-  var setStaff = function(s) { DB.set('staff', s); };
-  var getReceipts = function() { return DB.get('receipts', []); };
-  var setReceipts = function(r) { DB.set('receipts', r); };
-  var getCard = function() { return DB.get('card', '6037-9977-0000-0000'); };
-  var setCard = function(c) { DB.set('card', c); };
-  var getLogs = function() { return DB.get('logs', []); };
-  var log = function(a, e) {
-    var l = getLogs();
-    l.unshift({ time: new Date().toLocaleString('fa-IR'), action: a, extra: e || '' });
-    DB.set('logs', l.slice(0, 200));
-  };
-  var getAdminPass = function() { return DB.get('admin_pass', '1528313211528'); };
-  var setAdminPass = function(p) { DB.set('admin_pass', p); };
-  var getKB = function() { return DB.get('kb_custom', []); };
-  var setKB = function(k) { DB.set('kb_custom', k); };
-  var getFeatures = function() {
-    var base = { chat: true, registration: true, memory: true, math: true, analysis: true, planning: true };
-    var stored = DB.get('features', {}) || {};
-    var result = {};
-    for (var k in base) result[k] = (k in stored) ? stored[k] : base[k];
+  var CONSTS = { pi: Math.PI, e: Math.E };
+
+  function tokenize(s){
+    s = s.replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+    s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+    var tokens = [];
+    var i = 0;
+    while(i < s.length){
+      var c = s[i];
+      if(/\s/.test(c)){ i++; continue; }
+      if(/[0-9.]/.test(c)){
+        var num = '';
+        while(i < s.length && /[0-9.]/.test(s[i])){ num += s[i]; i++; }
+        tokens.push({ type: 'num', value: parseFloat(num) });
+        continue;
+      }
+      if(/[a-zA-Z_]/.test(c)){
+        var name = '';
+        while(i < s.length && /[a-zA-Z_0-9]/.test(s[i])){ name += s[i]; i++; }
+        tokens.push({ type: 'id', value: name.toLowerCase() });
+        continue;
+      }
+      if('+-*/^()'.indexOf(c) !== -1){
+        tokens.push({ type: 'op', value: c });
+        i++;
+        continue;
+      }
+      throw new Error('کاراکتر ناشناخته: ' + c);
+    }
+    return tokens;
+  }
+
+  function toRPN(tokens){
+    var output = [];
+    var stack = [];
+    var prec = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 3 };
+    var rightAssoc = { '^': true };
+    for(var i = 0; i < tokens.length; i++){
+      var t = tokens[i];
+      if(t.type === 'num'){ output.push(t); continue; }
+      if(t.type === 'id'){
+        if(i + 1 < tokens.length && tokens[i+1].type === 'op' && tokens[i+1].value === '('){
+          stack.push({ type: 'func', value: t.value });
+        } else if(CONSTS.hasOwnProperty(t.value)){
+          output.push({ type: 'num', value: CONSTS[t.value] });
+        } else {
+          throw new Error('نام ناشناخته: ' + t.value);
+        }
+        continue;
+      }
+      if(t.value === '('){ stack.push(t); continue; }
+      if(t.value === ')'){
+        var found = false;
+        while(stack.length){
+          var top = stack.pop();
+          if(top.type === 'op' && top.value === '('){ found = true; break; }
+          if(top.type === 'func'){ output.push(top); }
+          else { output.push(top); }
+        }
+        if(!found) throw new Error('پرانتز نامتوازن');
+        continue;
+      }
+      if(t.value in prec){
+        while(stack.length){
+          var topOp = stack[stack.length - 1];
+          if(topOp.type === 'op' && topOp.value in prec){
+            if((!rightAssoc[t.value] && prec[topOp.value] >= prec[t.value]) || (rightAssoc[t.value] && prec[topOp.value] > prec[t.value])){
+              output.push(stack.pop());
+            } else break;
+          } else break;
+        }
+        stack.push(t);
+        continue;
+      }
+    }
+    while(stack.length){
+      var op = stack.pop();
+      if(op.type === 'op' && op.value === '(') throw new Error('پرانتز نامتوازن');
+      output.push(op);
+    }
+    return output;
+  }
+
+  function evalRPN(rpn){
+    var stack = [];
+    for(var i = 0; i < rpn.length; i++){
+      var t = rpn[i];
+      if(t.type === 'num'){ stack.push(t.value); continue; }
+      if(t.type === 'func'){
+        if(!stack.length) throw new Error('تابع بدون ورودی');
+        var x = stack.pop();
+        if(!FUNCS[t.value]) throw new Error('تابع ناشناخته: ' + t.value);
+        stack.push(FUNCS[t.value](x));
+        continue;
+      }
+      if(t.type === 'op'){
+        if(stack.length < 2) throw new Error('عملگر بدون عملوند');
+        var b = stack.pop(), a = stack.pop();
+        if(t.value === '+') stack.push(a + b);
+        else if(t.value === '-') stack.push(a - b);
+        else if(t.value === '*') stack.push(a * b);
+        else if(t.value === '/') stack.push(a / b);
+        else if(t.value === '^') stack.push(Math.pow(a, b));
+      }
+    }
+    if(stack.length !== 1) throw new Error('عبارت نامعتبر');
+    return stack[0];
+  }
+
+  function evaluate(expr){
+    if(!expr.trim()) throw new Error('عبارت خالی است');
+    var tokens = tokenize(expr);
+    var rpn = toRPN(tokens);
+    var result = evalRPN(rpn);
+    if(typeof result !== 'number' || !isFinite(result)) throw new Error('نتیجه نامعتبر');
     return result;
-  };
-  var setFeatures = function(f) { DB.set('features', f); };
-
-  // ========== AUTH TABS ==========
-  var tabLogin = $('#tabLogin');
-  var tabRegister = $('#tabRegister');
-  if (tabLogin) tabLogin.onclick = function() {
-    tabLogin.classList.add('active');
-    tabRegister.classList.remove('active');
-    $('#loginForm').classList.remove('hidden');
-    $('#registerForm').classList.add('hidden');
-    $('#authMsg').textContent = '';
-  };
-  if (tabRegister) tabRegister.onclick = function() {
-    tabRegister.classList.add('active');
-    tabLogin.classList.remove('active');
-    $('#loginForm').classList.add('hidden');
-    $('#registerForm').classList.remove('hidden');
-    $('#authMsg').textContent = '';
-  };
-
-  // ========== LOGIN ==========
-  $('#loginForm').onsubmit = function(e) {
-    e.preventDefault();
-    var u = $('#loginUser').value.trim();
-    var p = $('#loginPass').value;
-    var users = getUsers();
-    if (!users[u]) { $('#authMsg').textContent = 'کاربری با این نام یافت نشد'; return; }
-    if (users[u].pass !== hash(p)) { $('#authMsg').textContent = 'رمز عبور اشتباه است'; return; }
-    setSession(u);
-    enterApp();
-  };
-
-  // ========== REGISTER ==========
-  $('#registerForm').onsubmit = function(e) {
-    e.preventDefault();
-    if (!getFeatures().registration) { $('#authMsg').textContent = 'ثبت‌نام غیرفعال است'; return; }
-    var n = $('#regName').value.trim();
-    var u = $('#regUser').value.trim();
-    var p = $('#regPass').value;
-    if (u.length < 3) { $('#authMsg').textContent = 'نام کاربری حداقل ۳ کاراکتر'; return; }
-    if (p.length < 4) { $('#authMsg').textContent = 'رمز حداقل ۴ کاراکتر'; return; }
-    var users = getUsers();
-    if (users[u]) { $('#authMsg').textContent = 'نام کاربری قبلاً ثبت شده'; return; }
-    users[u] = { name: n || u, pass: hash(p), created: Date.now(), plan: 'free' };
-    setUsers(users);
-    setSession(u);
-    log('register', u);
-    enterApp();
-  };
-
-  // ========== ENTER APP ==========
-  function enterApp() {
-    try {
-      var u = getSession();
-      var users = getUsers();
-      if (!u || !users[u]) { show('auth'); hide('app'); return; }
-      var user = users[u];
-      hide('auth');
-      show('app');
-      var info = $('#userInfo');
-      if (info) info.textContent = (user.name || u) + ' · ' + (user.plan || 'free');
-      renderChat();
-      addMessage('ai', 'سلام ' + (user.name || u) + ' عزیز 👋\nبه NEXORA خوش آمدید.\n\nمی‌توانم:\n• محاسبه کنم (مثال: ۲۳×۴۵)\n• متن را خلاصه کنم\n• برنامه‌ریزی کنم\n• ایده بدهم\n• در کدنویسی کمک کنم\n\nبپرسید!');
-      log('login', u);
-    } catch(e) {
-      console.error('enterApp:', e);
-      show('auth'); hide('app');
-    }
   }
 
-  // ========== CHAT ==========
-  function getHistory() {
-    var u = getSession();
-    if (!u) return [];
-    return DB.get('history_' + u, []) || [];
-  }
-  function setHistory(h) {
-    var u = getSession();
-    if (!u) return;
-    DB.set('history_' + u, h);
-  }
+  return { evaluate: evaluate };
+})();
 
-  function addMessage(role, text) {
-    var h = getHistory();
-    h.push({ role: role, text: text, time: Date.now() });
-    if (h.length > 200) h = h.slice(-200);
-    setHistory(h);
-    renderOne({ role: role, text: text });
-  }
+/* ============ CALCULATOR UI ============ */
+var calcInput = $('#calcInput');
+var calcResult = $('#calcResult');
+var calcButtons = $('#calcButtons');
 
-  function renderOne(msg) {
-    var chat = $('#chat');
-    if (!chat) return;
-    var el = document.createElement('div');
-    el.className = 'msg ' + (msg.role === 'user' ? 'user' : 'ai');
-    el.textContent = msg.text;
-    chat.appendChild(el);
-    chat.scrollTop = chat.scrollHeight;
-  }
+var CALC_BTNS = [
+  { l: 'C', c: 'clr', v: 'C' }, { l: '(', c: 'op', v: '(' }, { l: ')', c: 'op', v: ')' }, { l: '^', c: 'op', v: '^' }, { l: '⌫', c: 'clr', v: 'DEL' },
+  { l: '7', c: '', v: '7' }, { l: '8', c: '', v: '8' }, { l: '9', c: '', v: '9' }, { l: '/', c: 'op', v: '/' }, { l: 'π', c: 'fn', v: 'pi' },
+  { l: '4', c: '', v: '4' }, { l: '5', c: '', v: '5' }, { l: '6', c: '', v: '6' }, { l: '*', c: 'op', v: '*' }, { l: 'sin', c: 'fn', v: 'sin(' },
+  { l: '1', c: '', v: '1' }, { l: '2', c: '', v: '2' }, { l: '3', c: '', v: '3' }, { l: '-', c: 'op', v: '-' }, { l: 'cos', c: 'fn', v: 'cos(' },
+  { l: '0', c: '', v: '0' }, { l: '.', c: '', v: '.' }, { l: '=', c: 'eq', v: '=' }, { l: '+', c: 'op', v: '+' }, { l: '√', c: 'fn', v: 'sqrt(' }
+];
 
-  function renderChat() {
-    var chat = $('#chat');
-    if (!chat) return;
-    chat.innerHTML = '';
-    var h = getHistory();
-    for (var i = 0; i < h.length; i++) renderOne(h[i]);
-  }
-
-  function processMessage(text) {
-    var t = String(text || '').trim();
-    if (!t) return 'پیام خالی است.';
-    var n = t.toLowerCase();
-
-    // Math — convert Persian digits
-    var tEn = t.replace(/[۰-۹]/g, function(d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/×/g, '*').replace(/÷/g, '/');
-    var mathMatch = tEn.match(/[\d\s\.\+\-\*\/\(\)]+/g);
-    if (mathMatch) {
-      for (var m = 0; m < mathMatch.length; m++) {
-        var expr = mathMatch[m].trim();
-        if (/\d/.test(expr) && /[\+\-\*\/]/.test(expr)) {
-          try {
-            var result = Function('"use strict";return (' + expr + ')')();
-            if (typeof result === 'number' && isFinite(result)) {
-              var pretty = Number.isInteger(result) ? result : result.toFixed(2);
-              return '🧮 ' + expr + ' = ' + pretty;
-            }
-          } catch(e) {}
-        }
-      }
-    }
-
-    // Memory save
-    var memMatch = t.match(/یادت باشه(?:\s+که)?\s+(.+)/);
-    if (memMatch) {
-      var u = getSession();
-      var mem = DB.get('memory_' + u, []) || [];
-      mem.push({ value: memMatch[1], time: Date.now() });
-      DB.set('memory_' + u, mem);
-      return '✓ در حافظه ذخیره شد:\n«' + memMatch[1] + '»';
-    }
-
-    // Memory show
-    if (/حافظه(?:‌|\s)?(?:من|ام)?\s*(?:رو|را)?\s*(?:نشان|ببین|نمایش)/.test(n)) {
-      var u2 = getSession();
-      var mem2 = DB.get('memory_' + u2, []) || [];
-      if (mem2.length === 0) return 'حافظه شما خالی است.';
-      return '📋 حافظه شما:\n' + mem2.map(function(m, i) { return (i + 1) + '. «' + m.value + '»'; }).join('\n');
-    }
-
-    // Summary
-    var sumMatch = t.match(/خلاصه(?:\s*کن)?[:\s]+([\s\S]+)/);
-    if (sumMatch && sumMatch[1].trim().length > 15) {
-      var sumText = sumMatch[1].trim();
-      var sents = sumText.split(/[.!?؟]+/).filter(function(s) { return s.trim().length > 3; });
-      if (sents.length > 2) return '📝 خلاصه:\n' + sents.slice(0, 2).join('. ').trim() + '.';
-      return '📝 خلاصه:\n' + sumText;
-    }
-
-    // Plan
-    if (/برنامه.*(?:بساز|بریز|بده)|(?:پلن|زمان.?بندی|todo)/.test(n)) {
-      return '▤ برنامه پیشنهادی:\n\n۱. تعریف دقیق هدف\n۲. شناسایی منابع (زمان، ابزار)\n۳. تقسیم به گام‌های کوچک\n۴. اولویت‌بندی\n۵. اجرای روزانه\n۶. بازبینی هفتگی\n۷. تثبیت عادت\n\nبرای جزئیات بیشتر بگویید.';
-    }
-
-    // Idea
-    if (/(?:^|\s)(?:ایده|پیشنهاد|اسم برند|شعار)/.test(n)) {
-      var topic = t.replace(/.*?(?:ایده|پیشنهاد|اسم برند|شعار)\s*(?:برای|درباره)?\s*/i, '').trim();
-      if (topic.length < 2) return 'برای چه موضوعی ایده می‌خواهید؟ مثال: «۳ ایده برای اسم برند»';
-      return '✦ ۵ ایده برای «' + topic + '»:\n\n۱. روی زاویه «سادگی» تمرکز کنید\n۲. از داستان‌سرایی استفاده کنید\n۳. زاویه کاربرمحوری\n۴. ترکیب دو حوزه\n۵. حرکت معکوس';
-    }
-
-    // Code
-    if (/کد|برنامه.?نویسی|javascript|python|html|css|تابع|function/.test(n)) {
-      if (/جمع|sum/i.test(n)) return 'function sum(a, b) {\n  return a + b;\n}\n\nconsole.log(sum(3, 5)); // 8';
-      if (/فاکتوریل|factorial/i.test(n)) return 'function factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\n\nconsole.log(factorial(5)); // 120';
-      if (/فیبوناچی|fibonacci/i.test(n)) return 'function fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}\n\nconsole.log(fib(10)); // 55';
-      return 'بفرمایید چه کدی می‌خواهید:\n• «تابع جمع بنویس»\n• «فاکتوریل»\n• «فیبوناچی»';
-    }
-
-    // Education
-    if (/آموزش|یاد بده|توضیح بده|ریاضی|فیزیک|شیمی/.test(n)) {
-      return '◉ روش یادگیری:\n۱. تعریف کوتاه بنویسید\n۲. یک مثال ساده پیدا کنید\n۳. با صدای بلند توضیح دهید (فاینمن)\n۴. از خودتان سؤال بپرسید\n۵. مرور در ۲۴ ساعت بعد\n\nموضوع دقیق را بگویید.';
-    }
-
-    // KB
-    var kb = [
-      { kw: ['سلام', 'درود', 'hi', 'hello'], ans: 'سلام! چه کمکی می‌توانم بکنم؟' },
-      { kw: ['چطوری', 'خوبی'], ans: 'خوبم ممنون! شما چطورید؟' },
-      { kw: ['ممنون', 'مرسی', 'تشکر', 'سپاس'], ans: 'خواهش می‌کنم! اگر کار دیگری هست در خدمتم.' },
-      { kw: ['خداحافظ', 'خدافظ', 'بای'], ans: 'خداحافظ! هر وقت خواستید برگردید.' },
-      { kw: ['کی هستی', 'اسمت'], ans: 'من NEXORA هستم — دستیار هوشمند شما.' },
-      { kw: ['چیکار', 'قابلیت', 'توانایی', 'help'], ans: 'می‌توانم:\n• محاسبه (۲۳×۴۵)\n• خلاصه‌سازی\n• برنامه‌ریزی\n• ایده‌پردازی\n• کدنویسی\n• آموزش' },
-      { kw: ['هوا', 'آب و هوا'], ans: 'به اینترنت دسترسی ندارم.' },
-      { kw: ['خبر', 'اخبار'], ans: 'به اخبار زنده دسترسی ندارم.' },
-      { kw: ['امنیت', 'ذخیره'], ans: 'اطلاعات فقط در مرورگر شما ذخیره می‌شود.' },
-      { kw: ['ساعت چند', 'تاریخ'], ans: 'الان: ' + new Date().toLocaleString('fa-IR') },
-      { kw: ['جوک', 'لطیفه'], ans: 'برنامه‌نویس رفت رستوران، دید «همه چیز ۱۰ تومان». گفت: «یکی از همه چیز بیار!» 🍔' }
-    ];
-    for (var i = 0; i < kb.length; i++) {
-      for (var j = 0; j < kb[i].kw.length; j++) {
-        if (n.indexOf(kb[i].kw[j]) !== -1) return kb[i].ans;
-      }
-    }
-
-    var customKB = getKB();
-    for (var c = 0; c < customKB.length; c++) {
-      var ck = customKB[c];
-      for (var ckk = 0; ckk < ck.kw.length; ckk++) {
-        if (n.indexOf(ck.kw[ckk].toLowerCase()) !== -1) return (ck.answers && ck.answers[0]) || 'پاسخ ثبت نشده.';
-      }
-    }
-
-    return 'متوجه نشدم. مثال‌ها:\n• «۱۲۳×۴۵» — محاسبه\n• «خلاصه کن: ...» — خلاصه\n• «برنامه ۷ روزه بساز» — برنامه\n• «۳ ایده بده» — ایده\n• «یادت باشه که ...» — حافظه';
-  }
-
-  function sendMessage() {
-    var inp = $('#input');
-    if (!inp) return;
-    var text = inp.value.trim();
-    if (!text) return;
-    inp.value = '';
-    inp.style.height = 'auto';
-    addMessage('user', text);
-    setTimeout(function() {
-      try { addMessage('ai', processMessage(text)); }
-      catch(e) { console.error(e); addMessage('ai', 'خطایی رخ داد.'); }
-    }, 300);
-  }
-
-  $('#sendBtn').onclick = sendMessage;
-  $('#input').onkeydown = function(e) {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+CALC_BTNS.forEach(function(b){
+  var btn = document.createElement('button');
+  btn.className = 'calc-btn ' + b.c;
+  btn.textContent = b.l;
+  btn.onclick = function(){
+    if(b.v === '='){ calcEval(); }
+    else if(b.v === 'C'){ calcInput.value = ''; calcResult.textContent = 'نتیجه اینجا نمایش داده می‌شود'; calcResult.className = 'calc-result'; }
+    else if(b.v === 'DEL'){ calcInput.value = calcInput.value.slice(0, -1); }
+    else { calcInput.value += b.v; calcInput.focus(); }
   };
+  calcButtons.appendChild(btn);
+});
 
-  $('#btnLogout').onclick = function() {
-    if (confirm('از حساب خارج می‌شوید؟')) {
-      log('logout', getSession());
-      clearSession();
-      location.reload();
-    }
-  };
-
-  // ========== MEMORY MODAL ==========
-  $('#btnMemory').onclick = function() {
-    var u = getSession();
-    var mem = DB.get('memory_' + u, []) || [];
-    var html = '<h3>◫ حافظه من</h3>';
-    if (mem.length === 0) {
-      html += '<p style="color:#8a92b0">حافظه شما خالی است.<br>برای ذخیره بنویسید: «یادت باشه که ...»</p>';
-    } else {
-      html += '<ul>';
-      for (var i = 0; i < mem.length; i++) html += '<li>' + escapeHtml(mem[i].value) + '</li>';
-      html += '</ul>';
-      html += '<button onclick="window.__clearMem()" style="margin-top:12px;width:100%;padding:10px;background:#c00;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit">پاک کردن همه</button>';
-    }
-    openModal(html);
-  };
-  window.__clearMem = function() {
-    if (!confirm('همه حافظه پاک شود؟')) return;
-    DB.del('memory_' + getSession());
-    closeModal();
-    showToast('پاک شد');
-  };
-
-  // ========== SETTINGS MODAL ==========
-  $('#btnSettings').onclick = function() {
-    var u = getSession();
-    var user = getUsers()[u] || {};
-    var html = '<h3>⚙ تنظیمات</h3>';
-    html += '<div style="margin-bottom:12px"><label style="display:block;font-size:12px;color:#8a92b0;margin-bottom:5px">نام نمایشی</label>';
-    html += '<input id="settingsName" type="text" value="' + escapeHtml(user.name || '') + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit"></div>';
-    html += '<button onclick="window.__saveSettings()" style="width:100%;padding:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700;margin-bottom:12px">ذخیره</button>';
-    html += '<button onclick="window.__clearHistory()" style="width:100%;padding:10px;background:rgba(255,77,109,.15);color:#ff8fa3;border:1px solid rgba(255,77,109,.35);border-radius:8px;cursor:pointer;font-family:inherit">پاک کردن تاریخچه گفتگو</button>';
-    openModal(html);
-  };
-  window.__saveSettings = function() {
-    var u = getSession();
-    var name = document.getElementById('settingsName').value.trim();
-    if (!name) return showToast('نام نمی‌تواند خالی باشد');
-    var users = getUsers();
-    users[u].name = name;
-    setUsers(users);
-    $('#userInfo').textContent = name + ' · ' + (users[u].plan || 'free');
-    closeModal();
-    showToast('ذخیره شد');
-  };
-  window.__clearHistory = function() {
-    if (!confirm('تاریخچه پاک شود؟')) return;
-    DB.del('history_' + getSession());
-    closeModal();
-    renderChat();
-    showToast('پاک شد');
-  };
-
-  // ========== MODAL ==========
-  function openModal(html) {
-    var box = $('#modalBox');
-    if (!box) return;
-    box.innerHTML = '<button onclick="window.__closeModal()" style="float:left;width:28px;height:28px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(255,255,255,.05);color:#8a92b0;cursor:pointer;font-size:14px">✕</button><div style="clear:both"></div>' + html;
-    show('modal');
-  }
-  function closeModal() { hide('modal'); }
-  window.__closeModal = closeModal;
-
-  // ========== ADMIN ==========
-  var clickCount = 0;
-  var clickTimer = null;
-  var brandEl = $('#brand');
-  if (brandEl) {
-    brandEl.onclick = function() {
-      clickCount++;
-      if (clickTimer) clearTimeout(clickTimer);
-      clickTimer = setTimeout(function() { clickCount = 0; }, 5000);
-      if (clickCount === 5) showToast('۵ کلیک...');
-      else if (clickCount === 10) showToast('۱۰ کلیک...');
-      else if (clickCount === 14) showToast('یک کلیک دیگر!');
-      if (clickCount >= 15) {
-        clickCount = 0;
-        clearTimeout(clickTimer);
-        showAdminLogin();
-      }
+function calcEval(){
+  var expr = calcInput.value.trim();
+  if(!expr) return;
+  try{
+    var result = MathEngine.evaluate(expr);
+    var display = Number.isInteger(result) ? result : parseFloat(result.toFixed(10));
+    calcResult.className = 'calc-result';
+    calcResult.innerHTML = '';
+    var span = document.createElement('span');
+    span.textContent = display;
+    calcResult.appendChild(span);
+    var copyBtn = document.createElement('button');
+    copyBtn.className = 'copy';
+    copyBtn.textContent = 'کپی';
+    copyBtn.onclick = function(){
+      navigator.clipboard.writeText(String(display)).then(function(){ toast('کپی شد', 'success'); }).catch(function(){ toast('کپی نشد', 'error'); });
     };
+    calcResult.appendChild(copyBtn);
+  }catch(e){
+    calcResult.className = 'calc-result error';
+    calcResult.textContent = 'خطا: ' + e.message;
   }
+}
 
-  document.addEventListener('keydown', function(e) {
-    if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-      e.preventDefault();
-      showAdminLogin();
+calcInput.onkeydown = function(e){ if(e.key === 'Enter') calcEval(); };
+
+/* ============ UNIT CONVERSION ============ */
+var UNITS = {
+  length: {
+    label: 'طول',
+    units: {
+      m:   { name: 'متر', factor: 1, dim: { L: 1 } },
+      km:  { name: 'کیلومتر', factor: 1000, dim: { L: 1 } },
+      cm:  { name: 'سانتی‌متر', factor: 0.01, dim: { L: 1 } },
+      mm:  { name: 'میلی‌متر', factor: 0.001, dim: { L: 1 } },
+      in:  { name: 'اینچ', factor: 0.0254, dim: { L: 1 } },
+      ft:  { name: 'فوت', factor: 0.3048, dim: { L: 1 } },
+      mi:  { name: 'مایل', factor: 1609.344, dim: { L: 1 } }
     }
+  },
+  mass: {
+    label: 'جرم',
+    units: {
+      g:  { name: 'گرم', factor: 1, dim: { M: 1 } },
+      kg: { name: 'کیلوگرم', factor: 1000, dim: { M: 1 } },
+      mg: { name: 'میلی‌گرم', factor: 0.001, dim: { M: 1 } },
+      lb: { name: 'پوند', factor: 453.592, dim: { M: 1 } },
+      oz: { name: 'اونس', factor: 28.3495, dim: { M: 1 } }
+    }
+  },
+  time: {
+    label: 'زمان',
+    units: {
+      s:   { name: 'ثانیه', factor: 1, dim: { T: 1 } },
+      ms:  { name: 'میلی‌ثانیه', factor: 0.001, dim: { T: 1 } },
+      min: { name: 'دقیقه', factor: 60, dim: { T: 1 } },
+      h:   { name: 'ساعت', factor: 3600, dim: { T: 1 } },
+      day: { name: 'روز', factor: 86400, dim: { T: 1 } }
+    }
+  },
+  speed: {
+    label: 'سرعت',
+    units: {
+      'm/s':  { name: 'متر بر ثانیه', factor: 1, dim: { L: 1, T: -1 } },
+      'km/h': { name: 'کیلومتر بر ساعت', factor: 0.277778, dim: { L: 1, T: -1 } },
+      'mph':  { name: 'مایل بر ساعت', factor: 0.44704, dim: { L: 1, T: -1 } }
+    }
+  },
+  energy: {
+    label: 'انرژی',
+    units: {
+      J:    { name: 'ژول', factor: 1, dim: { E: 1 } },
+      kJ:   { name: 'کیلوژول', factor: 1000, dim: { E: 1 } },
+      cal:  { name: 'کالری', factor: 4.184, dim: { E: 1 } },
+      kcal: { name: 'کیلوکالری', factor: 4184, dim: { E: 1 } },
+      kWh:  { name: 'کیلووات‌ساعت', factor: 3600000, dim: { E: 1 } }
+    }
+  },
+  data: {
+    label: 'داده',
+    units: {
+      B:   { name: 'بایت', factor: 1, dim: { D: 1 } },
+      KB:  { name: 'کیلوبایت', factor: 1024, dim: { D: 1 } },
+      MB:  { name: 'مگابایت', factor: 1048576, dim: { D: 1 } },
+      GB:  { name: 'گیگابایت', factor: 1073741824, dim: { D: 1 } },
+      TB:  { name: 'ترابایت', factor: 1099511627776, dim: { D: 1 } }
+    }
+  },
+  temp: {
+    label: 'دما',
+    units: {
+      C: { name: 'سلسیوس', special: 'C' },
+      F: { name: 'فارنهایت', special: 'F' },
+      K: { name: 'کلوین', special: 'K' }
+    }
+  }
+};
+
+var currentCat = 'length';
+
+function renderConvCats(){
+  var el = $('#convCats');
+  el.innerHTML = '';
+  Object.keys(UNITS).forEach(function(k){
+    var b = document.createElement('button');
+    b.className = 'cat-btn' + (k === currentCat ? ' active' : '');
+    b.textContent = UNITS[k].label;
+    b.onclick = function(){ currentCat = k; renderConvCats(); renderConvSelects(); doConvert(); };
+    el.appendChild(b);
   });
+}
 
-  function showAdminLogin() {
-    openModal(
-      '<h3>🔒 ورود مدیریت</h3>' +
-      '<div style="margin-bottom:12px"><label style="display:block;font-size:12px;color:#8a92b0;margin-bottom:5px">رمز عبور</label>' +
-      '<input id="adminPassInput" type="password" placeholder="رمز را وارد کنید" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit"></div>' +
-      '<button onclick="window.__tryAdmin()" style="width:100%;padding:11px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700">ورود</button>' +
-      '<p style="margin-top:14px;font-size:11px;color:#8a92b0">کلید میان‌بر: Ctrl+Shift+A</p>'
-    );
-    setTimeout(function() {
-      var el = document.getElementById('adminPassInput');
-      if (el) {
-        el.focus();
-        el.onkeydown = function(ev) { if (ev.key === 'Enter') window.__tryAdmin(); };
-      }
-    }, 100);
+function renderConvSelects(){
+  var cat = UNITS[currentCat];
+  var keys = Object.keys(cat.units);
+  var fromSel = $('#convFrom');
+  var toSel = $('#convTo');
+  fromSel.innerHTML = '';
+  toSel.innerHTML = '';
+  keys.forEach(function(k){
+    var opt1 = document.createElement('option');
+    opt1.value = k;
+    opt1.textContent = cat.units[k].name + ' (' + k + ')';
+    fromSel.appendChild(opt1);
+    var opt2 = document.createElement('option');
+    opt2.value = k;
+    opt2.textContent = cat.units[k].name + ' (' + k + ')';
+    toSel.appendChild(opt2);
+  });
+  if(keys.length > 1) toSel.selectedIndex = 1;
+}
+
+function doConvert(){
+  var val = parseFloat($('#convValue').value);
+  if(isNaN(val)){ $('#convDisplay').textContent = '—'; return; }
+  var fromKey = $('#convFrom').value;
+  var toKey = $('#convTo').value;
+  var cat = UNITS[currentCat];
+  var from = cat.units[fromKey];
+  var to = cat.units[toKey];
+
+  if(currentCat === 'temp'){
+    var c;
+    if(fromKey === 'C') c = val;
+    else if(fromKey === 'F') c = (val - 32) * 5/9;
+    else if(fromKey === 'K') c = val - 273.15;
+    var result;
+    if(toKey === 'C') result = c;
+    else if(toKey === 'F') result = c * 9/5 + 32;
+    else if(toKey === 'K') result = c + 273.15;
+    $('#convResult').value = result.toFixed(2);
+    $('#convDisplay').className = 'conv-result';
+    $('#convDisplay').textContent = val + ' ' + fromKey + ' = ' + result.toFixed(2) + ' ' + toKey;
+    return;
   }
 
-  window.__tryAdmin = function() {
-    var input = document.getElementById('adminPassInput');
-    if (!input) return;
-    if (input.value.trim() !== getAdminPass()) {
-      showToast('رمز اشتباه است');
-      log('admin_fail', '');
-      return;
-    }
-    closeModal();
-    show('adminPanel');
-    renderAdmin('dash');
-    showToast('به پنل مدیریت خوش آمدید');
-    log('admin_login', '');
+  var fDim = JSON.stringify(from.dim);
+  var tDim = JSON.stringify(to.dim);
+  if(fDim !== tDim){
+    $('#convDisplay').className = 'conv-result error';
+    $('#convDisplay').textContent = 'خطا: واحدها از یک بعد نیستند و قابل تبدیل نیستند.';
+    $('#convResult').value = '';
+    return;
+  }
+
+  var inBase = val * from.factor;
+  var result2 = inBase / to.factor;
+  var display = Math.abs(result2) < 0.01 ? result2.toExponential(3) : (result2 % 1 === 0 ? result2 : result2.toFixed(6).replace(/\.?0+$/, ''));
+  $('#convResult').value = display;
+  $('#convDisplay').className = 'conv-result';
+  $('#convDisplay').textContent = val + ' ' + fromKey + ' = ' + display + ' ' + toKey;
+}
+
+$('#convValue').oninput = doConvert;
+$('#convFrom').onchange = doConvert;
+$('#convTo').onchange = doConvert;
+renderConvCats();
+renderConvSelects();
+doConvert();
+
+/* ============ ADMIN (15 clicks on logo) ============ */
+var clickCount = 0;
+var clickTimer = null;
+
+$('#logo').onclick = function(){
+  clickCount++;
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(function(){ clickCount = 0; }, 4000);
+  if(clickCount === 5) toast('۵ کلیک...');
+  else if(clickCount === 10) toast('۱۰ کلیک...');
+  else if(clickCount === 14) toast('یک کلیک دیگر!');
+  if(clickCount >= 15){
+    clickCount = 0;
+    clearTimeout(clickTimer);
+    showAdminLogin();
+  }
+};
+
+document.addEventListener('keydown', function(e){
+  if(e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')){ e.preventDefault(); showAdminLogin(); }
+});
+
+function showAdminLogin(){
+  var box = $('#adminContent');
+  box.innerHTML =
+    '<button class="admin-close" id="admClose">✕</button>' +
+    '<h2>🔒 NEXORA ADMIN</h2>' +
+    '<div class="admin-field"><label>رمز مدیریت</label><input id="admPw" type="password" placeholder="رمز را وارد کنید"></div>' +
+    '<button class="admin-btn" id="admLogin">ورود</button>' +
+    '<p style="font-size:11px;color:var(--m);margin-top:14px;text-align:center">میان‌بر: Ctrl+Shift+A</p>';
+  $('#admin').classList.remove('hidden');
+  setTimeout(function(){ var el = $('#admPw'); if(el) el.focus(); }, 100);
+  $('#admClose').onclick = function(){ $('#admin').classList.add('hidden'); };
+  var login = function(){
+    var pw = $('#admPw').value.trim();
+    var expected = DB.get('admin_pass', '1528313211528');
+    if(pw !== expected){ toast('رمز اشتباه', 'error'); return; }
+    showAdminPanel();
   };
+  $('#admLogin').onclick = login;
+  $('#admPw').onkeydown = function(e){ if(e.key === 'Enter') login(); };
+}
 
-  $('#adminClose').onclick = function() { hide('adminPanel'); };
-
-  $$('#adminTabs button').forEach(function(tab) {
-    tab.onclick = function() {
-      $$('#adminTabs button').forEach(function(t) { t.classList.remove('active'); });
-      tab.classList.add('active');
-      renderAdmin(tab.getAttribute('data-tab'));
-    };
-  });
-
-  function renderAdmin(tab) {
-    var body = $('#adminBody');
-    if (!body) return;
-    var users = getUsers();
-
-    if (tab === 'dash') {
-      var totalMsgs = 0, totalMem = 0;
-      for (var u in users) {
-        totalMsgs += (DB.get('history_' + u, []) || []).length;
-        totalMem += (DB.get('memory_' + u, []) || []).length;
-      }
-      var pending = getReceipts().filter(function(r) { return r.status === 'pending'; }).length;
-      body.innerHTML = '<h3>داشبورد</h3>' +
-        '<div class="stats">' +
-        '<div class="stat"><label>کاربران</label><strong>' + Object.keys(users).length + '</strong></div>' +
-        '<div class="stat"><label>پیام‌ها</label><strong>' + totalMsgs + '</strong></div>' +
-        '<div class="stat"><label>حافظه‌ها</label><strong>' + totalMem + '</strong></div>' +
-        '<div class="stat"><label>رسیدهای انتظار</label><strong>' + pending + '</strong></div>' +
-        '<div class="stat"><label>لاگ‌ها</label><strong>' + getLogs().length + '</strong></div>' +
-        '</div>' +
-        '<h3 style="margin-top:20px;font-size:14px">آخرین فعالیت‌ها</h3>' +
-        (getLogs().length > 0 ?
-          '<table><thead><tr><th>زمان</th><th>عملیات</th><th>توضیح</th></tr></thead><tbody>' +
-          getLogs().slice(0, 10).map(function(l) {
-            return '<tr><td>' + escapeHtml(l.time) + '</td><td>' + escapeHtml(l.action) + '</td><td>' + escapeHtml(l.extra) + '</td></tr>';
-          }).join('') + '</tbody></table>'
-          : '<p style="color:#8a92b0">لاگی موجود نیست.</p>');
+function showAdminPanel(){
+  var stats = DB.get('stats', { qa: 0, calc: 0, conv: 0 });
+  var box = $('#adminContent');
+  box.innerHTML =
+    '<button class="admin-close" id="admClose2">✕</button>' +
+    '<h2>🎛 پنل مدیریت</h2>' +
+    '<div class="admin-stat"><span>جستجوهای علمی</span><span>' + (stats.qa || 0) + '</span></div>' +
+    '<div class="admin-stat"><span>محاسبات ریاضی</span><span>' + (stats.calc || 0) + '</span></div>' +
+    '<div class="admin-stat"><span>تبدیل واحد</span><span>' + (stats.conv || 0) + '</span></div>' +
+    '<div class="admin-stat" style="margin-bottom:20px"><span>دانش‌های موجود</span><span>' + KB.length + '</span></div>' +
+    '<div class="admin-field"><label>رمز جدید مدیر (حداقل ۶ کاراکتر)</label><input id="admNewPw" type="password"></div>' +
+    '<button class="admin-btn" id="admSavePw">ذخیره رمز</button>' +
+    '<button class="admin-btn danger" id="admNuke">🗑 پاک کردن کل داده‌ها</button>';
+  $('#admClose2').onclick = function(){ $('#admin').classList.add('hidden'); };
+  $('#admSavePw').onclick = function(){
+    var p = $('#admNewPw').value.trim();
+    if(p.length < 6){ toast('حداقل ۶ کاراکتر', 'error'); return; }
+    DB.set('admin_pass', p);
+    toast('رمز تغییر کرد', 'success');
+  };
+  $('#admNuke').onclick = function(){
+    if(!confirm('همه داده‌ها پاک شوند؟')) return;
+    var keys = [];
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(k && k.indexOf('nx_') === 0) keys.push(k);
     }
-    else if (tab === 'users') {
-      var entries = [];
-      for (var u2 in users) entries.push([u2, users[u2]]);
-      body.innerHTML = '<h3>کاربران (' + entries.length + ')</h3>' +
-        (entries.length > 0 ?
-          '<table><thead><tr><th>نام کاربری</th><th>نام</th><th>اشتراک</th><th>عملیات</th></tr></thead><tbody>' +
-          entries.map(function(e) {
-            return '<tr><td>' + escapeHtml(e[0]) + '</td><td>' + escapeHtml(e[1].name || '—') + '</td><td>' + escapeHtml(e[1].plan || 'free') + '</td><td><button data-del-user="' + escapeHtml(e[0]) + '">حذف</button></td></tr>';
-          }).join('') + '</tbody></table>'
-          : '<p style="color:#8a92b0">کاربری ثبت نشده.</p>') +
-        '<button style="margin-top:20px" data-reset-users>حذف همه کاربران</button>';
+    keys.forEach(function(k){ localStorage.removeItem(k); });
+    toast('پاک شد', 'success');
+    setTimeout(function(){ location.reload(); }, 800);
+  };
+}
 
-      $$('[data-del-user]').forEach(function(btn) {
-        btn.onclick = function() {
-          var uname = btn.getAttribute('data-del-user');
-          if (!confirm('کاربر «' + uname + '» حذف شود؟')) return;
-          var us = getUsers(); delete us[uname]; setUsers(us);
-          DB.del('history_' + uname); DB.del('memory_' + uname);
-          log('user_deleted', uname);
-          renderAdmin('users');
-          showToast('حذف شد');
-        };
-      });
-      var rb = document.querySelector('[data-reset-users]');
-      if (rb) rb.onclick = function() {
-        if (!confirm('همه کاربران حذف شوند؟')) return;
-        for (var u4 in users) { DB.del('history_' + u4); DB.del('memory_' + u4); }
-        setUsers({}); clearSession();
-        renderAdmin('users');
-        showToast('همه حذف شدند');
-      };
-    }
-    else if (tab === 'plans') {
-      var plans = getPlans();
-      body.innerHTML = '<h3>اشتراک‌ها</h3>' +
-        '<table><thead><tr><th>نام</th><th>قیمت</th><th>مدت</th><th>فعال</th><th>عملیات</th></tr></thead><tbody>' +
-        plans.map(function(p) {
-          return '<tr><td>' + escapeHtml(p.name) + '</td>' +
-            '<td><input type="number" value="' + p.price + '" data-plan-price="' + p.id + '" style="width:100px"></td>' +
-            '<td><input type="number" value="' + p.days + '" data-plan-days="' + p.id + '" style="width:70px"></td>' +
-            '<td><input type="checkbox" ' + (p.active ? 'checked' : '') + ' data-plan-active="' + p.id + '"></td>' +
-            '<td><button data-save-plan="' + p.id + '">ذخیره</button></td></tr>';
-        }).join('') + '</tbody></table>' +
-        '<button style="margin-top:20px" data-add-plan>+ افزودن اشتراک</button>';
+$('#admin').onclick = function(e){ if(e.target.id === 'admin') $('#admin').classList.add('hidden'); };
 
-      $$('[data-save-plan]').forEach(function(btn) {
-        btn.onclick = function() {
-          var id = btn.getAttribute('data-save-plan');
-          var plans = getPlans();
-          for (var i = 0; i < plans.length; i++) {
-            if (plans[i].id === id) {
-              plans[i].price = Number(document.querySelector('[data-plan-price="' + id + '"]').value) || 0;
-              plans[i].days = Number(document.querySelector('[data-plan-days="' + id + '"]').value) || 30;
-              plans[i].active = document.querySelector('[data-plan-active="' + id + '"]').checked;
-              break;
-            }
-          }
-          setPlans(plans); log('plan_updated', id); showToast('ذخیره شد');
-        };
-      });
-      var ap = document.querySelector('[data-add-plan]');
-      if (ap) ap.onclick = function() {
-        var name = prompt('نام اشتراک:'); if (!name) return;
-        var price = Number(prompt('قیمت (تومان):', '0')) || 0;
-        var plans = getPlans();
-        plans.push({ id: 'p' + Date.now(), name: name, price: price, days: 30, active: true });
-        setPlans(plans); renderAdmin('plans'); showToast('افزوده شد');
-      };
-    }
-    else if (tab === 'receipts') {
-      var receipts = getReceipts();
-      body.innerHTML = '<h3>رسیدها (' + receipts.length + ')</h3>' +
-        (receipts.length > 0 ?
-          '<table><thead><tr><th>کاربر</th><th>اشتراک</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>' +
-          receipts.map(function(r) {
-            var st = r.status === 'pending' ? 'در انتظار' : r.status === 'approved' ? 'تأیید' : 'رد';
-            var actions = r.status === 'pending' ? '<button data-approve="' + r.id + '">تأیید</button> <button data-reject="' + r.id + '">رد</button>' : '';
-            return '<tr><td>' + escapeHtml(r.user) + '</td><td>' + escapeHtml(r.planName) + '</td><td>' + (r.amount || 0).toLocaleString() + '</td><td>' + st + '</td><td>' + actions + '</td></tr>';
-          }).join('') + '</tbody></table>'
-          : '<p style="color:#8a92b0">رسیدی موجود نیست.</p>');
+/* ============ STATS TRACKING ============ */
+var origDoSearch = doSearch;
+doSearch = function(){
+  var s = DB.get('stats', {});
+  s.qa = (s.qa || 0) + 1;
+  DB.set('stats', s);
+  origDoSearch();
+};
 
-      $$('[data-approve]').forEach(function(btn) {
-        btn.onclick = function() {
-          var id = btn.getAttribute('data-approve');
-          var rs = getReceipts();
-          for (var i = 0; i < rs.length; i++) {
-            if (rs[i].id === id) {
-              rs[i].status = 'approved';
-              var us = getUsers();
-              if (us[rs[i].user]) { us[rs[i].user].plan = rs[i].planId; setUsers(us); }
-              break;
-            }
-          }
-          setReceipts(rs); log('receipt_approved', id); renderAdmin('receipts'); showToast('تأیید شد');
-        };
-      });
-      $$('[data-reject]').forEach(function(btn) {
-        btn.onclick = function() {
-          var id = btn.getAttribute('data-reject');
-          var rs = getReceipts();
-          for (var i = 0; i < rs.length; i++) {
-            if (rs[i].id === id) { rs[i].status = 'rejected'; break; }
-          }
-          setReceipts(rs); log('receipt_rejected', id); renderAdmin('receipts'); showToast('رد شد');
-        };
-      });
-    }
-    else if (tab === 'staff') {
-      var staff = getStaff();
-      body.innerHTML = '<h3>کارمندان (' + staff.length + ')</h3>' +
-        '<div style="margin-bottom:15px;display:flex;gap:8px;flex-wrap:wrap">' +
-        '<input id="staffName" placeholder="نام" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit">' +
-        '<input id="staffUser" placeholder="نام کاربری" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit">' +
-        '<select id="staffLevel" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit">' +
-        '<option value="viewer">viewer</option><option value="editor">editor</option><option value="manager">manager</option><option value="owner">owner</option>' +
-        '</select>' +
-        '<button data-add-staff>افزودن</button></div>' +
-        (staff.length > 0 ?
-          '<table><thead><tr><th>نام</th><th>کاربری</th><th>سطح</th><th>عملیات</th></tr></thead><tbody>' +
-          staff.map(function(s) {
-            return '<tr><td>' + escapeHtml(s.name) + '</td><td>' + escapeHtml(s.user) + '</td><td>' + escapeHtml(s.level) + '</td><td><button data-del-staff="' + s.id + '">حذف</button></td></tr>';
-          }).join('') + '</tbody></table>'
-          : '<p style="color:#8a92b0">کارمندی ثبت نشده.</p>');
+var origCalcEval = calcEval;
+calcEval = function(){
+  var s = DB.get('stats', {});
+  s.calc = (s.calc || 0) + 1;
+  DB.set('stats', s);
+  origCalcEval();
+};
 
-      var asb = document.querySelector('[data-add-staff]');
-      if (asb) asb.onclick = function() {
-        var n = document.getElementById('staffName').value.trim();
-        var u = document.getElementById('staffUser').value.trim();
-        var l = document.getElementById('staffLevel').value;
-        if (!n || !u) return showToast('نام و کاربری الزامی');
-        var st = getStaff();
-        st.push({ id: 's' + Date.now(), name: n, user: u, level: l });
-        setStaff(st); log('staff_added', u); renderAdmin('staff'); showToast('افزوده شد');
-      };
-      $$('[data-del-staff]').forEach(function(btn) {
-        btn.onclick = function() {
-          if (!confirm('حذف شود؟')) return;
-          var id = btn.getAttribute('data-del-staff');
-          setStaff(getStaff().filter(function(s) { return s.id !== id; }));
-          renderAdmin('staff'); showToast('حذف شد');
-        };
-      });
-    }
-    else if (tab === 'kb') {
-      var kb = getKB();
-      body.innerHTML = '<h3>پایگاه دانش (' + kb.length + ')</h3>' +
-        '<div style="margin-bottom:15px;display:flex;gap:8px;flex-wrap:wrap">' +
-        '<input id="kbKw" placeholder="کلیدواژه‌ها (با ویرگول)" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit;flex:1;min-width:150px">' +
-        '<input id="kbAns" placeholder="پاسخ" style="padding:8px;border-radius:6px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit;flex:1;min-width:150px">' +
-        '<button data-add-kb>افزودن</button></div>' +
-        (kb.length > 0 ?
-          '<table><thead><tr><th>کلیدواژه‌ها</th><th>پاسخ</th><th>عملیات</th></tr></thead><tbody>' +
-          kb.map(function(k) {
-            return '<tr><td>' + escapeHtml((k.kw || []).join(', ')) + '</td><td>' + escapeHtml((k.answers || [])[0] || '') + '</td><td><button data-del-kb="' + k.id + '">حذف</button></td></tr>';
-          }).join('') + '</tbody></table>'
-          : '<p style="color:#8a92b0">ورودی سفارشی نیست.</p>');
+var origDoConvert = doConvert;
+doConvert = function(){
+  var s = DB.get('stats', {});
+  s.conv = (s.conv || 0) + 1;
+  DB.set('stats', s);
+  origDoConvert();
+};
 
-      var akb = document.querySelector('[data-add-kb]');
-      if (akb) akb.onclick = function() {
-        var kw = document.getElementById('kbKw').value.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
-        var ans = document.getElementById('kbAns').value.trim();
-        if (!kw.length || !ans) return showToast('الزامی');
-        var kb = getKB();
-        kb.push({ id: 'k' + Date.now(), kw: kw, answers: [ans] });
-        setKB(kb); log('kb_added', kw.join(',')); renderAdmin('kb'); showToast('افزوده شد');
-      };
-      $$('[data-del-kb]').forEach(function(btn) {
-        btn.onclick = function() {
-          if (!confirm('حذف شود؟')) return;
-          var id = btn.getAttribute('data-del-kb');
-          setKB(getKB().filter(function(k) { return k.id !== id; }));
-          renderAdmin('kb'); showToast('حذف شد');
-        };
-      });
-    }
-    else if (tab === 'logs') {
-      var logs = getLogs();
-      body.innerHTML = '<h3>گزارش‌ها (' + logs.length + ')</h3>' +
-        (logs.length > 0 ?
-          '<table><thead><tr><th>زمان</th><th>عملیات</th><th>توضیح</th></tr></thead><tbody>' +
-          logs.slice(0, 50).map(function(l) {
-            return '<tr><td>' + escapeHtml(l.time) + '</td><td>' + escapeHtml(l.action) + '</td><td>' + escapeHtml(l.extra) + '</td></tr>';
-          }).join('') + '</tbody></table>'
-          : '<p style="color:#8a92b0">لاگی موجود نیست.</p>') +
-        '<button style="margin-top:20px" data-clear-logs>پاک کردن لاگ‌ها</button>';
-
-      var cl = document.querySelector('[data-clear-logs]');
-      if (cl) cl.onclick = function() {
-        if (!confirm('همه لاگ‌ها پاک شوند؟')) return;
-        DB.set('logs', []); renderAdmin('logs'); showToast('پاک شد');
-      };
-    }
-    else if (tab === 'features') {
-      var f = getFeatures();
-      var labels = { chat: 'گفتگو', registration: 'ثبت‌نام', memory: 'حافظه', math: 'محاسبات', analysis: 'تحلیل', planning: 'برنامه‌ریزی' };
-      body.innerHTML = '<h3>قابلیت‌های سیستم</h3>' +
-        '<table><thead><tr><th>قابلیت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>' +
-        Object.keys(labels).map(function(k) {
-          return '<tr><td>' + labels[k] + '</td><td>' + (f[k] ? '✅ فعال' : '❌ غیرفعال') + '</td><td><button data-toggle-feat="' + k + '">تغییر</button></td></tr>';
-        }).join('') + '</tbody></table>';
-
-      $$('[data-toggle-feat]').forEach(function(btn) {
-        btn.onclick = function() {
-          var k = btn.getAttribute('data-toggle-feat');
-          var f = getFeatures();
-          f[k] = !f[k];
-          setFeatures(f);
-          log('feature_toggle', k + '=' + f[k]);
-          renderAdmin('features');
-          showToast('تغییر کرد');
-        };
-      });
-    }
-    else if (tab === 'settings') {
-      body.innerHTML = '<h3>تنظیمات کلی</h3>' +
-        '<div style="margin-bottom:20px">' +
-        '<label style="display:block;font-size:12px;color:#8a92b0;margin-bottom:6px">شماره کارت (برای خرید اشتراک)</label>' +
-        '<input id="cardInput" value="' + escapeHtml(getCard()) + '" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit" dir="ltr">' +
-        '<button style="margin-top:10px" data-save-card>ذخیره</button></div>' +
-        '<div style="margin-bottom:20px;padding-top:16px;border-top:1px solid rgba(150,160,210,.2)">' +
-        '<label style="display:block;font-size:12px;color:#8a92b0;margin-bottom:6px">رمز جدید مدیر (حداقل ۶ کاراکتر)</label>' +
-        '<input id="newPass" type="password" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(150,160,210,.3);background:rgba(10,12,22,.6);color:#fff;font-family:inherit">' +
-        '<button style="margin-top:10px" data-save-pass>تغییر رمز</button></div>' +
-        '<div style="padding-top:16px;border-top:1px solid rgba(150,160,210,.2)">' +
-        '<button style="width:100%;padding:12px;background:rgba(255,77,109,.15);color:#ff8fa3;border:1px solid rgba(255,77,109,.35);border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700" data-nuke>🗑 پاک کردن کل داده‌ها</button></div>';
-
-      var sc = document.querySelector('[data-save-card]');
-      if (sc) sc.onclick = function() {
-        var c = document.getElementById('cardInput').value.trim();
-        setCard(c); log('card_updated', c); showToast('ذخیره شد');
-      };
-      var sp = document.querySelector('[data-save-pass]');
-      if (sp) sp.onclick = function() {
-        var p = document.getElementById('newPass').value.trim();
-        if (p.length < 6) return showToast('حداقل ۶ کاراکتر');
-        setAdminPass(p); log('admin_pass_changed', ''); showToast('رمز تغییر کرد');
-      };
-      var nb = document.querySelector('[data-nuke]');
-      if (nb) nb.onclick = function() {
-        if (!confirm('⚠️ همه داده‌ها پاک شوند؟')) return;
-        if (!confirm('مطمئنید؟')) return;
-        var keys = [];
-        for (var i = 0; i < localStorage.length; i++) {
-          var key = localStorage.key(i);
-          if (key && key.indexOf('nx_') === 0) keys.push(key);
-        }
-        for (var j = 0; j < keys.length; j++) localStorage.removeItem(keys[j]);
-        showToast('پاک شد...');
-        setTimeout(function() { location.reload(); }, 800);
-      };
-    }
-  }
-
-  // ========== BOOT ==========
-  try {
-    if (getSession() && getUsers()[getSession()]) enterApp();
-  } catch(e) { console.error('Boot:', e); }
-
-  console.log('%c NEXORA ', 'background:linear-gradient(90deg,#7c5cff,#22d3ee);color:#fff;padding:4px 8px;border-radius:4px;font-weight:bold', 'بارگذاری شد | ۱۵ کلیک روی لوگو یا Ctrl+Shift+A | رمز: 1528313211528');
+console.log('%c NEXORA ', 'background:linear-gradient(90deg,#7c5cff,#22d3ee);color:#fff;padding:4px 10px;border-radius:4px;font-weight:bold', 'Scientific Intelligence | ' + KB.length + ' دانش علمی | ادمین: ۱۵ کلیک روی NEXORA یا Ctrl+Shift+A | رمز: 1528313211528');
 
 })();
 </script>
 </body>
-                                        </html>
+  </html>
