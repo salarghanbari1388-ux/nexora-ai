@@ -3,101 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXORA · Math Intelligence v2</title>
+<title>NEXORA · Math Intelligence v3</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#07080e;--card:#12141f;--card2:#181b2a;--bd:rgba(140,150,200,.15);--t:#eef1fb;--m:#7c86a3;--p:#7c5cff;--p2:#a08bff;--ac:#22d3ee;--ok:#22c55e;--err:#ef4444;--warn:#fbbf24}
+:root{--bg:#07080e;--card:#12141f;--card2:#181b2a;--bd:rgba(140,150,200,.15);--t:#eef1fb;--m:#7c86a3;--p:#7c5cff;--p2:#a08bff;--ac:#22d3ee;--ok:#22c55e;--err:#ef4444;--warn:#fbbf24;--vip:#fbbf24;--pro:#22d3ee;--free:#a0a8c0}
 body{font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;font-size:14px}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(900px 500px at 20% 10%,rgba(124,92,255,.1),transparent 60%),radial-gradient(800px 500px at 80% 90%,rgba(34,211,238,.08),transparent 60%);pointer-events:none;z-index:0}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;outline:0}
-input,textarea{font-family:inherit;color:inherit;outline:0}
+input,textarea,select{font-family:inherit;color:inherit;outline:0}
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:8px}
 ::-webkit-scrollbar-thumb{background:rgba(140,150,200,.2);border-radius:8px}
-#app{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:24px 20px 60px}
-header{text-align:center;margin-bottom:26px}
+#app{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:20px 20px 60px}
+header{margin-bottom:22px}
+.header-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.header-left{text-align:right}
 #logo{font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#fff,#a08bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer;user-select:none;display:inline-block}
 .sub{font-size:10px;letter-spacing:4px;color:var(--m);margin-top:4px}
-.input-card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:20px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-#mathInput{width:100%;min-height:60px;max-height:200px;padding:14px;background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:11px;color:#fff;font-size:17px;font-family:'SF Mono',Consolas,monospace;line-height:1.7;resize:vertical;direction:ltr;text-align:left}
+.header-right{display:flex;gap:8px;align-items:center}
+.login-btn{padding:9px 18px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);border:none;border-radius:20px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #3a2696}
+.login-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2696}
+.user-badge{display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--card);border:1px solid var(--bd);border-radius:20px;font-size:12px;cursor:pointer;transition:.15s}
+.user-badge:hover{background:var(--card2);border-color:rgba(124,92,255,.4)}
+.user-badge .level-tag{padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700}
+.level-tag.lv-free{background:rgba(160,168,192,.2);color:var(--free)}
+.level-tag.lv-pro{background:rgba(34,211,238,.2);color:var(--pro)}
+.level-tag.lv-vip{background:rgba(251,191,36,.2);color:var(--vip)}
+.level-tag.lv-guest{background:rgba(124,134,163,.2);color:var(--m)}
+.usage-mini{color:var(--m);font-size:10px;font-family:monospace}
+.input-card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:18px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+#mathInput{width:100%;min-height:60px;max-height:200px;padding:14px;background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:11px;color:#fff;font-size:16px;font-family:'SF Mono',Consolas,monospace;line-height:1.7;resize:vertical;direction:rtl;text-align:right}
 #mathInput:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
-#mathInput::placeholder{color:var(--m);font-family:system-ui;direction:rtl;text-align:right}
+#mathInput::placeholder{color:var(--m);font-family:system-ui}
 .input-actions{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
-#solveBtn{flex:1;min-width:140px;padding:14px 24px;border-radius:11px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:15px;letter-spacing:1px;box-shadow:0 4px 0 #3a2696,0 12px 25px rgba(124,92,255,.35);transition:.1s;display:flex;align-items:center;justify-content:center;gap:8px}
+#solveBtn{flex:1;min-width:140px;padding:14px 24px;border-radius:11px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:15px;letter-spacing:1px;box-shadow:0 4px 0 #3a2696;transition:.1s}
 #solveBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2696}
 #solveBtn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .hint-btn{padding:14px 18px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--bd);color:#b0b8d0;font-weight:700;font-size:13px}
 .hint-btn:hover{background:rgba(255,255,255,.1);color:#fff}
-.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.sug{padding:7px 13px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:11.5px;color:#b0b8d0;transition:.15s;cursor:pointer;direction:ltr;font-family:monospace}
+.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.sug{padding:7px 13px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:11.5px;color:#b0b8d0;transition:.15s;cursor:pointer;font-family:monospace;direction:ltr}
+.sug.fa{direction:rtl;font-family:system-ui}
 .sug:hover{background:rgba(124,92,255,.15);border-color:rgba(124,92,255,.4);color:#fff}
 .sug.new{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.3);color:#7fd6e4}
-.sug.new:hover{background:rgba(34,211,238,.15)}
 #result{display:flex;flex-direction:column;gap:14px}
 .solution{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.sol-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;gap:10px}
+.sol-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;gap:10px;flex-wrap:wrap}
 .sol-type{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);color:#7fd6e4;font-size:11px;font-weight:700;letter-spacing:1px}
 .sol-method{font-size:11px;color:var(--m);margin-top:6px}
-.sol-input{font-family:monospace;font-size:14px;color:#c8d0e6;background:rgba(0,0,0,.3);padding:8px 12px;border-radius:8px;display:inline-block;direction:ltr;word-break:break-all}
+.sol-input{font-family:monospace;font-size:13px;color:#c8d0e6;background:rgba(0,0,0,.3);padding:7px 12px;border-radius:8px;display:inline-block;direction:ltr;word-break:break-all;max-width:100%}
 .step{padding:12px 0 12px 20px;border-right:2px solid rgba(124,92,255,.3);margin-right:-20px;position:relative}
 .step:last-child{border-right-color:transparent}
 .step::before{content:'';position:absolute;right:-5px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--p2);box-shadow:0 0 10px var(--p2)}
 .step-label{font-size:11px;color:var(--m);font-weight:700;letter-spacing:1px;margin-bottom:5px}
 .step-content{font-size:14px;line-height:1.9;color:#d0d6e8}
-.step-content .math{display:inline-block;font-family:'SF Mono',Consolas,monospace;background:rgba(124,92,255,.1);padding:2px 8px;border-radius:6px;color:#c0b0ff;direction:ltr;font-size:13.5px;margin:2px 0}
-.step-content strong{color:#fff}
+.step-content .math{display:inline-block;font-family:monospace;background:rgba(124,92,255,.1);padding:2px 8px;border-radius:6px;color:#c0b0ff;direction:ltr;font-size:13.5px;margin:2px 0}
 .answer-box{margin-top:18px;padding:18px;background:linear-gradient(135deg,rgba(34,197,94,.12),rgba(34,197,94,.05));border:1px solid rgba(34,197,94,.4);border-radius:14px;text-align:center;position:relative;overflow:hidden}
 .answer-box::before{content:'';position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,#22c55e,transparent)}
 .answer-label{font-size:11px;color:#86efac;letter-spacing:2px;font-weight:700;margin-bottom:8px}
-.answer-value{font-size:26px;font-weight:900;color:#fff;font-family:'SF Mono',Consolas,monospace;direction:ltr;letter-spacing:1px;line-height:1.4;word-break:break-all}
-.answer-value .frac{display:inline-flex;flex-direction:column;vertical-align:middle;margin:0 4px;text-align:center}
-.answer-value .frac .num{border-bottom:1px solid currentColor;padding:0 4px}
-.answer-value .frac .den{padding:0 4px}
+.answer-value{font-size:26px;font-weight:900;color:#fff;font-family:monospace;direction:ltr;letter-spacing:1px;line-height:1.4;word-break:break-all}
 .err-box{padding:18px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);border-radius:14px;color:#fca5a5;font-size:13.5px;line-height:1.8}
 .err-box strong{color:#fff;display:block;margin-bottom:6px}
-.history{margin-top:30px;padding-top:20px;border-top:1px solid var(--bd)}
+.warn-box{padding:18px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);border-radius:14px;color:#fbbf24;font-size:13.5px;line-height:1.9}
+.warn-box strong{color:#fff;display:block;margin-bottom:6px;font-size:15px}
+.upgrade-btn{margin-top:12px;padding:10px 20px;background:linear-gradient(180deg,#fbbf24,#d97706);border:none;border-radius:10px;color:#000;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 3px 0 #92400e}
+.upgrade-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #92400e}
+.history{margin-top:26px;padding-top:18px;border-top:1px solid var(--bd)}
 .history-title{font-size:12px;color:var(--m);font-weight:700;letter-spacing:1px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .history-item{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--card);border:1px solid var(--bd);border-radius:9px;margin-bottom:6px;font-size:12.5px;cursor:pointer;transition:.15s}
 .history-item:hover{background:var(--card2);border-color:rgba(124,92,255,.3)}
-.history-input{font-family:monospace;color:#c8d0e6;direction:ltr;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:10px}
+.history-input{font-family:monospace;color:#c8d0e6;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:10px}
 .history-type{font-size:10px;color:var(--m);flex-shrink:0}
-#helpModal{position:fixed;inset:0;background:rgba(3,4,8,.88);backdrop-filter:blur(8px);z-index:100;display:grid;place-items:center;padding:20px;overflow-y:auto}
-.help-box{width:min(560px,100%);max-height:90vh;overflow-y:auto;background:var(--card2);border:1px solid rgba(150,160,210,.3);border-radius:18px;padding:24px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.7)}
-.help-close{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:grid;place-items:center;color:var(--m);font-size:16px;cursor:pointer}
+#helpModal,#authModal{position:fixed;inset:0;background:rgba(3,4,8,.88);backdrop-filter:blur(8px);z-index:100;display:grid;place-items:center;padding:20px;overflow-y:auto}
+.help-box,.auth-box{width:min(560px,100%);max-height:90vh;overflow-y:auto;background:var(--card2);border:1px solid rgba(150,160,210,.3);border-radius:18px;padding:24px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.auth-box{width:min(400px,100%)}
+.help-close{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:grid;place-items:center;color:var(--m);font-size:16px;cursor:pointer;z-index:2}
 .help-close:hover{background:rgba(255,77,109,.15);color:#ff8fa3}
-.help-box h2{font-size:17px;font-weight:900;margin-bottom:16px;text-align:center;color:var(--p2)}
+.help-box h2,.auth-box h2{font-size:17px;font-weight:900;margin-bottom:16px;text-align:center;color:var(--p2)}
 .help-section{margin-bottom:16px}
 .help-section h3{font-size:12px;color:var(--ac);font-weight:700;letter-spacing:1px;margin-bottom:8px}
-.help-ex{background:rgba(0,0,0,.3);padding:8px 12px;border-radius:8px;font-family:monospace;font-size:12px;color:#c0b0ff;margin-bottom:5px;direction:ltr;cursor:pointer;transition:.15s}
+.help-ex{background:rgba(0,0,0,.3);padding:8px 12px;border-radius:8px;font-family:monospace;font-size:12px;color:#c0b0ff;margin-bottom:5px;cursor:pointer;transition:.15s}
 .help-ex:hover{background:rgba(124,92,255,.15)}
-#admin{position:fixed;inset:0;background:rgba(3,4,8,.92);backdrop-filter:blur(10px);z-index:300;display:grid;place-items:center;padding:20px}
-.admin-box{width:min(460px,100%);background:var(--card);border:1px solid rgba(150,160,210,.3);border-radius:18px;padding:24px;position:relative}
+.help-ex.fa{font-family:system-ui;direction:rtl;text-align:right}
+.auth-tabs{display:flex;gap:4px;padding:4px;background:rgba(255,255,255,.04);border-radius:10px;margin-bottom:16px;border:1px solid var(--bd)}
+.auth-tab{flex:1;padding:10px;border:none;background:none;color:var(--m);border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700}
+.auth-tab.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));color:#fff}
+.auth-form{display:flex;flex-direction:column;gap:10px}
+.auth-form input{padding:12px 14px;background:rgba(0,0,0,.4);border:1px solid var(--bd);border-radius:10px;color:#fff;font-size:14px;font-family:inherit}
+.auth-form input:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
+.auth-form button{padding:12px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);border:none;border-radius:10px;color:#fff;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #3a2696;margin-top:6px}
+.auth-form button:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2696}
+.guest-btn{width:100%;padding:12px;background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:10px;color:#b0b8d0;font-weight:700;font-size:13px;margin-top:10px;cursor:pointer;font-family:inherit}
+.guest-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.auth-msg{min-height:18px;font-size:12px;text-align:center;color:var(--err);margin-top:8px}
+.auth-msg.ok{color:var(--ok)}
+#admin{position:fixed;inset:0;background:rgba(3,4,8,.92);backdrop-filter:blur(10px);z-index:300;display:grid;place-items:center;padding:20px;overflow-y:auto}
+.admin-box{width:min(640px,100%);max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid rgba(150,160,210,.3);border-radius:18px;padding:24px;position:relative}
 .admin-box h2{font-size:17px;font-weight:900;text-align:center;margin-bottom:18px;color:#ff8fa3}
-.admin-close{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:grid;place-items:center;color:var(--m);font-size:16px;cursor:pointer}
+.admin-close{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:grid;place-items:center;color:var(--m);font-size:16px;cursor:pointer;z-index:2}
+.admin-tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.admin-tabs button{padding:8px 14px;border-radius:8px;background:none;border:1px solid transparent;color:var(--m);font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer;font-family:inherit}
+.admin-tabs button.active{background:rgba(124,92,255,.2);border-color:rgba(124,92,255,.4);color:#c0b0ff}
 .admin-field{margin-bottom:12px}
 .admin-field label{display:block;font-size:12px;color:var(--m);margin-bottom:5px;font-weight:600}
-.admin-field input{width:100%;padding:10px 12px;background:rgba(10,12,22,.7);border:1px solid var(--bd);border-radius:9px;color:#fff;font-size:13px}
+.admin-field input{width:100%;padding:10px 12px;background:rgba(10,12,22,.7);border:1px solid var(--bd);border-radius:9px;color:#fff;font-size:13px;font-family:inherit}
 .admin-field input:focus{border-color:var(--p2)}
 .admin-btn{width:100%;padding:11px;border-radius:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:13px;margin-top:6px;border:0;cursor:pointer;font-family:inherit}
 .admin-btn.danger{background:rgba(255,77,109,.15);border:1px solid rgba(255,77,109,.4);color:#ff8fa3;margin-top:12px}
 .admin-stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12.5px}
 .admin-stat span:last-child{color:var(--p2);font-weight:800}
+.user-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.user-table th{text-align:right;padding:9px 8px;color:var(--m);font-weight:600;border-bottom:1px solid var(--bd);font-size:11px}
+.user-table td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.04)}
+.role-select{padding:5px 8px;background:rgba(10,12,22,.7);border:1px solid var(--bd);border-radius:6px;color:#fff;font-size:11.5px;font-family:inherit;cursor:pointer;min-width:80px}
+.role-select:focus{border-color:var(--p2)}
 #toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:11px 20px;background:#1a1d2e;border:1px solid rgba(124,92,255,.5);border-radius:10px;color:#fff;font-size:12.5px;font-weight:700;z-index:400;box-shadow:0 12px 30px rgba(0,0,0,.6);animation:drop .3s ease}
 #toast.success{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.5);color:#86efac}
 #toast.error{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.5);color:#fca5a5}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-15px)}to{opacity:1;transform:translate(-50%,0)}}
-@media(max-width:600px){#app{padding:16px 12px 40px}#logo{font-size:20px}.answer-value{font-size:20px}.sol-header{flex-direction:column}}
+@media(max-width:600px){#app{padding:14px 12px 40px}#logo{font-size:20px}.answer-value{font-size:20px}.header-row{gap:8px}.user-badge{padding:6px 10px;font-size:11px}.usage-mini{display:none}}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div id="logo">NEXORA</div>
-    <div class="sub">MATH INTELLIGENCE v2</div>
+    <div class="header-row">
+      <div class="header-left">
+        <div id="logo">NEXORA</div>
+        <div class="sub">MATH INTELLIGENCE v3</div>
+      </div>
+      <div class="header-right" id="userArea"></div>
+    </div>
   </header>
   <div class="input-card">
-    <textarea id="mathInput" placeholder="مسئله ریاضی خود را بنویسید... (مثلاً: x^2-5x+6=0 یا d/dx(x^3+2x) یا plot(sin(x)))"></textarea>
+    <textarea id="mathInput" placeholder="مسئله ریاضی خود را بنویسید... (فارسی یا انگلیسی: x^2-5x+6=0 یا دو ایکس به علاوه ۵ مساوی ۱۳)"></textarea>
     <div class="input-actions">
       <button id="solveBtn">✦ حل کن</button>
       <button class="hint-btn" id="helpBtn">؟ راهنما</button>
@@ -116,8 +156,30 @@ header{text-align:center;margin-bottom:26px}
 <div id="helpModal" class="hidden">
   <div class="help-box">
     <button class="help-close" id="helpClose">✕</button>
-    <h2>📚 راهنمای NEXORA v2</h2>
+    <h2>📚 راهنمای NEXORA v3</h2>
     <div id="helpContent"></div>
+  </div>
+</div>
+<div id="authModal" class="hidden">
+  <div class="auth-box">
+    <button class="help-close" onclick="hideAuthModal()">✕</button>
+    <h2>👤 حساب کاربری</h2>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">ورود</button>
+      <button class="auth-tab" data-tab="register">ثبت‌نام</button>
+    </div>
+    <form class="auth-form" id="loginForm">
+      <input id="loginUser" placeholder="نام کاربری" autocomplete="username">
+      <input id="loginPass" type="password" placeholder="رمز عبور" autocomplete="current-password">
+      <button type="submit">ورود</button>
+    </form>
+    <form class="auth-form hidden" id="registerForm">
+      <input id="regUser" placeholder="نام کاربری (حداقل ۳ کاراکتر)" autocomplete="username">
+      <input id="regPass" type="password" placeholder="رمز عبور (حداقل ۴ کاراکتر)" autocomplete="new-password">
+      <button type="submit">ساخت حساب رایگان</button>
+    </form>
+    <div class="auth-msg" id="authMsg"></div>
+    <button class="guest-btn" onclick="hideAuthModal()">ادامه به عنوان مهمان (۱۰ مسئله/روز)</button>
   </div>
 </div>
 <div id="admin" class="hidden">
@@ -133,7 +195,8 @@ var $ = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
 var DB = {
   get: function(k, d){ try { var v = localStorage.getItem('nx_' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
-  set: function(k, v){ try { localStorage.setItem('nx_' + k, JSON.stringify(v)); } catch(e){} }
+  set: function(k, v){ try { localStorage.setItem('nx_' + k, JSON.stringify(v)); } catch(e){} },
+  del: function(k){ try { localStorage.removeItem('nx_' + k); } catch(e){} }
 };
 function toast(msg, type){
   var old = document.getElementById('toast');
@@ -148,19 +211,244 @@ function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
 }
 
+/* ============ LEVELS / USER SYSTEM ============ */
+var LEVELS = {
+  guest: { name:'مهمان', label:'مهمان', badge:'👤', cls:'lv-guest', dailyLimit: 10 },
+  free:  { name:'رایگان', label:'رایگان', badge:'🆓', cls:'lv-free', dailyLimit: 30 },
+  pro:   { name:'حرفه‌ای', label:'حرفه‌ای', badge:'⭐', cls:'lv-pro', dailyLimit: 200 },
+  vip:   { name:'ویژه', label:'VIP', badge:'👑', cls:'lv-vip', dailyLimit: 9999 }
+};
+
+function getUsers(){ return DB.get('users', {}) || {}; }
+function saveUsers(u){ DB.set('users', u); }
+function getSession(){ var s = DB.get('session', null); return typeof s === 'string' ? s : null; }
+function setSession(u){ DB.set('session', u); }
+function clearSession(){ DB.del('session'); }
+
+function getCurrentUser(){
+  var sess = getSession();
+  if(!sess) return { username: 'guest', level: 'guest' };
+  var users = getUsers();
+  if(!users[sess]) return { username: 'guest', level: 'guest' };
+  return { username: sess, level: users[sess].level || 'free', created: users[sess].created };
+}
+
+function hashPass(p){
+  var h = 0;
+  for(var i = 0; i < p.length; i++){ h = ((h << 5) - h) + p.charCodeAt(i); h |= 0; }
+  return Math.abs(h).toString(36);
+}
+
+function registerUser(username, password){
+  if(!username || username.length < 3) throw new Error('نام کاربری حداقل ۳ کاراکتر');
+  if(!password || password.length < 4) throw new Error('رمز حداقل ۴ کاراکتر');
+  if(!/^[\u0600-\u06FF\u200c a-zA-Z0-9_]{3,20}$/.test(username)) throw new Error('نام کاربری: حروف/اعداد فارسی یا انگلیسی');
+  var users = getUsers();
+  if(users[username]) throw new Error('این نام کاربری قبلاً ثبت شده');
+  users[username] = { password: hashPass(password), level:'free', created: Date.now(), usage: 0, lastReset: new Date().toDateString() };
+  saveUsers(users);
+  setSession(username);
+  return username;
+}
+
+function loginUser(username, password){
+  var users = getUsers();
+  if(!users[username]) throw new Error('کاربری با این نام یافت نشد');
+  if(users[username].password !== hashPass(password)) throw new Error('رمز اشتباه است');
+  setSession(username);
+  return username;
+}
+
+function logoutUser(){ clearSession(); }
+
+function checkLimit(){
+  var user = getCurrentUser();
+  var level = LEVELS[user.level] || LEVELS.guest;
+  var today = new Date().toDateString();
+  if(user.username !== 'guest'){
+    var users = getUsers();
+    var u = users[user.username];
+    if(!u) return { allowed: true, usage: 0, limit: level.dailyLimit };
+    if(u.lastReset !== today){
+      u.usage = 0; u.lastReset = today; saveUsers(users);
+    }
+    if((u.usage || 0) >= level.dailyLimit){
+      return { allowed: false, reason: 'سقف روزانه ' + level.name + ' پر شده', usage: u.usage, limit: level.dailyLimit, level: user.level };
+    }
+    return { allowed: true, usage: u.usage || 0, limit: level.dailyLimit, level: user.level };
+  }
+  var g = DB.get('guest_usage', null);
+  if(!g || g.date !== today){ g = { date: today, count: 0 }; DB.set('guest_usage', g); }
+  if(g.count >= level.dailyLimit){
+    return { allowed: false, reason: 'سقف مهمان پر شده', usage: g.count, limit: level.dailyLimit, level: 'guest' };
+  }
+  return { allowed: true, usage: g.count, limit: level.dailyLimit, level: 'guest' };
+}
+
+function incrementUsage(){
+  var user = getCurrentUser();
+  var today = new Date().toDateString();
+  if(user.username !== 'guest'){
+    var users = getUsers();
+    if(users[user.username]){
+      users[user.username].usage = (users[user.username].usage || 0) + 1;
+      users[user.username].lastReset = today;
+      saveUsers(users);
+    }
+  } else {
+    var g = DB.get('guest_usage', null);
+    if(!g || g.date !== today) g = { date: today, count: 0 };
+    g.count = (g.count || 0) + 1;
+    DB.set('guest_usage', g);
+  }
+  var stats = DB.get('stats', { total: 0 });
+  stats.total = (stats.total || 0) + 1;
+  DB.set('stats', stats);
+}
+
+function getActiveToday(){
+  var users = getUsers();
+  var today = new Date().toDateString();
+  var count = 0;
+  Object.keys(users).forEach(function(u){
+    if(users[u].lastReset === today && (users[u].usage || 0) > 0) count++;
+  });
+  return count;
+}
+
+/* ============ UI: USER AREA ============ */
+function renderUserArea(){
+  var area = document.getElementById('userArea');
+  if(!area) return;
+  var user = getCurrentUser();
+  var level = LEVELS[user.level] || LEVELS.guest;
+  var limitInfo = checkLimit();
+  if(user.username === 'guest'){
+    area.innerHTML = '<button class="login-btn" onclick="showAuthModal()">ورود / ثبت‌نام</button>';
+  } else {
+    var usage = (limitInfo.usage || 0) + '/' + level.dailyLimit;
+    area.innerHTML = '<div class="user-badge" onclick="showAccountMenu()">' +
+      '<span>' + level.badge + '</span>' +
+      '<span>' + escapeHtml(user.username) + '</span>' +
+      '<span class="level-tag ' + level.cls + '">' + level.label + '</span>' +
+      '<span class="usage-mini">' + usage + '</span>' +
+      '</div>';
+  }
+}
+
+function showAccountMenu(){
+  var user = getCurrentUser();
+  var level = LEVELS[user.level] || LEVELS.guest;
+  var limitInfo = checkLimit();
+  var users = getUsers();
+  var created = users[user.username] ? new Date(users[user.username].created).toLocaleDateString('fa-IR') : '—';
+  document.getElementById('adminContent').innerHTML =
+    '<button class="admin-close" onclick="document.getElementById(\'admin\').classList.add(\'hidden\')">✕</button>' +
+    '<h2>' + level.badge + ' ' + escapeHtml(user.username) + '</h2>' +
+    '<div class="admin-stat"><span>سطح</span><span>' + level.badge + ' ' + level.label + '</span></div>' +
+    '<div class="admin-stat"><span>استفاده امروز</span><span>' + (limitInfo.usage || 0) + ' / ' + level.dailyLimit + '</span></div>' +
+    '<div class="admin-stat" style="margin-bottom:18px"><span>عضویت از</span><span>' + created + '</span></div>' +
+    '<button class="admin-btn danger" onclick="logoutUser(); location.reload()">🚪 خروج از حساب</button>';
+  document.getElementById('admin').classList.remove('hidden');
+}
+
+/* ============ AUTH MODAL ============ */
+window.showAuthModal = function(){
+  document.getElementById('authModal').classList.remove('hidden');
+  document.getElementById('authMsg').textContent = '';
+  setTimeout(function(){ var el = document.getElementById('loginUser'); if(el) el.focus(); }, 100);
+};
+window.hideAuthModal = function(){
+  document.getElementById('authModal').classList.add('hidden');
+};
+window.logoutUser = logoutUser;
+
+$$('#authModal .auth-tab').forEach(function(tab){
+  tab.onclick = function(){
+    $$('#authModal .auth-tab').forEach(function(t){ t.classList.remove('active'); });
+    tab.classList.add('active');
+    var v = tab.dataset.tab;
+    document.getElementById('loginForm').classList.toggle('hidden', v !== 'login');
+    document.getElementById('registerForm').classList.toggle('hidden', v !== 'register');
+    document.getElementById('authMsg').textContent = '';
+  };
+});
+
+document.getElementById('loginForm').onsubmit = function(e){
+  e.preventDefault();
+  try {
+    var u = document.getElementById('loginUser').value.trim();
+    var p = document.getElementById('loginPass').value;
+    loginUser(u, p);
+    hideAuthModal();
+    renderUserArea();
+    toast('خوش آمدید، ' + u, 'success');
+  } catch(err){
+    document.getElementById('authMsg').textContent = err.message;
+    document.getElementById('authMsg').className = 'auth-msg';
+  }
+};
+
+document.getElementById('registerForm').onsubmit = function(e){
+  e.preventDefault();
+  try {
+    var u = document.getElementById('regUser').value.trim();
+    var p = document.getElementById('regPass').value;
+    registerUser(u, p);
+    hideAuthModal();
+    renderUserArea();
+    toast('✓ حساب ساخته شد — ' + LEVELS.free.dailyLimit + ' مسئله/روز', 'success');
+  } catch(err){
+    document.getElementById('authMsg').textContent = err.message;
+    document.getElementById('authMsg').className = 'auth-msg';
+  }
+};
+
+/* ============ PERSIAN NORMALIZE ============ */
+function normalize(s){
+  s = String(s);
+  s = s.replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+  s = s.replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+  var terms = [
+    ['بزرگتر یا مساوی', '>='],['کوچکتر یا مساوی', '<='],
+    ['بزرگتر مساوی', '>='],['کوچکتر مساوی', '<='],
+    ['بزرگتر از', ' > '],['کوچکتر از', ' < '],
+    ['به علاوه', ' + '],['به‌علاوه', ' + '],
+    ['تقسیم بر', ' / '],['ضربدر', ' * '],['ضرب در', ' * '],
+    ['به توان', ' ^ '],['لگاریتم طبیعی', ' ln '],['لگاریتم', ' log '],
+    ['مساوی', ' = '],['برابر است با', ' = '],['برابر', ' = '],['می‌شود', ' = '],['میشود', ' = '],
+    ['منهای', ' - '],['منها', ' - '],['تفریق', ' - '],
+    ['جمع', ' + '],['ضرب', ' * '],['تقسیم', ' / '],
+    ['جذر', ' sqrt '],['رادیکال', ' sqrt '],
+    ['سینوس', ' sin '],['کسینوس', ' cos '],['تانژانت', ' tan '],['تانجانت', ' tan '],
+    ['فاکتوریل', ' factorial '],['مشتق', ' diff '],['انتگرال', ' integral '],['حد', ' limit '],
+    ['درصد', ' % '],['ب.م.م', ' gcd '],['ک.م.م', ' lcm '],['عدد اول', ' prime ']
+  ];
+  for(var i = 0; i < terms.length; i++){
+    s = s.replace(new RegExp(terms[i][0], 'g'), terms[i][1]);
+  }
+  s = s.replace(/ایکس/g, 'x').replace(/ایگرگ/g, 'y').replace(/زِد/g, 'z');
+  var words = {
+    'بیست':20,'سیزده':13,'چهارده':14,'پانزده':15,'شانزده':16,'هفده':17,'هجده':18,'نوزده':19,
+    'یازده':11,'دوازده':12,'هشتاد':80,'هفتاد':70,'پنجاه':50,'چهل':40,'سی':30,'نود':90,
+    'صفر':0,'یک':1,'دو':2,'سه':3,'چهار':4,'پنج':5,'شش':6,'هفت':7,'هشت':8,'نه':9,'ده':10,
+    'صد':100,'هزار':1000
+  };
+  Object.keys(words).sort(function(a,b){ return b.length - a.length; }).forEach(function(w){
+    s = s.replace(new RegExp(w, 'g'), String(words[w]));
+  });
+  s = s.replace(/ و /g, ' + ');
+  s = s.replace(/[؟?!]/g, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/–/g, '-');
+  s = s.replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/٪/g, '%');
+  s = s.replace(/(sin|cos|tan|sqrt|log|ln|exp|abs)\s+(\d+(?:\.\d+)?)/g, '$1($2)');
+  return s;
+}
+
 /* ============ FRACTIONS ============ */
-function gcd(a, b){
-  a = a < 0n ? -a : a; b = b < 0n ? -b : b;
-  while(b) { var t = a % b; a = b; b = t; }
-  return a || 1n;
-}
-function F(n, d){
-  d = (d === undefined) ? 1n : d;
-  if(d === 0n) throw new Error('تقسیم بر صفر');
-  if(d < 0n) { n = -n; d = -d; }
-  var g = gcd(n, d);
-  return { n: n / g, d: d / g };
-}
+function gcd(a, b){ a = a < 0n ? -a : a; b = b < 0n ? -b : b; while(b){ var t = a % b; a = b; b = t; } return a || 1n; }
+function F(n, d){ d = (d === undefined) ? 1n : d; if(d === 0n) throw new Error('تقسیم بر صفر'); if(d < 0n){ n = -n; d = -d; } var g = gcd(n, d); return { n: n / g, d: d / g }; }
 function fAdd(a, b){ return F(a.n * b.d + b.n * a.d, a.d * b.d); }
 function fSub(a, b){ return F(a.n * b.d - b.n * a.d, a.d * b.d); }
 function fMul(a, b){ return F(a.n * b.n, a.d * b.d); }
@@ -171,32 +459,14 @@ function fIsZero(a){ return a.n === 0n; }
 function fIsInt(a){ return a.d === 1n; }
 
 /* ============ TOKENIZER ============ */
-function normalize(s){
-  s = String(s).replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
-  s = s.replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
-  s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/–/g, '-');
-  s = s.replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/٪/g, '%');
-  return s;
-}
 function tokenize(input){
   var s = normalize(input);
-  var tokens = [];
-  var i = 0;
+  var tokens = [], i = 0;
   while(i < s.length){
     var c = s[i];
     if(/\s/.test(c)){ i++; continue; }
-    if(/[0-9.]/.test(c)){
-      var num = '';
-      while(i < s.length && /[0-9.]/.test(s[i])){ num += s[i]; i++; }
-      tokens.push({ t:'num', v:num });
-      continue;
-    }
-    if(/[a-zA-Z_]/.test(c)){
-      var name = '';
-      while(i < s.length && /[a-zA-Z_0-9]/.test(s[i])){ name += s[i]; i++; }
-      tokens.push({ t:'id', v:name });
-      continue;
-    }
+    if(/[0-9.]/.test(c)){ var num = ''; while(i < s.length && /[0-9.]/.test(s[i])){ num += s[i]; i++; } tokens.push({ t:'num', v:num }); continue; }
+    if(/[a-zA-Z_]/.test(c)){ var name = ''; while(i < s.length && /[a-zA-Z_0-9]/.test(s[i])){ name += s[i]; i++; } tokens.push({ t:'id', v:name }); continue; }
     if('+-*/^(),[]=<>!%{}'.indexOf(c) !== -1){
       if(c === '<' && s[i+1] === '='){ tokens.push({ t:'op', v:'<=' }); i += 2; continue; }
       if(c === '>' && s[i+1] === '='){ tokens.push({ t:'op', v:'>=' }); i += 2; continue; }
@@ -213,31 +483,15 @@ function tokenize(input){
 function Parser(tokens){ this.tokens = tokens; this.pos = 0; }
 Parser.prototype.peek = function(){ return this.tokens[this.pos]; };
 Parser.prototype.next = function(){ return this.tokens[this.pos++]; };
-Parser.prototype.eat = function(type, val){
-  var t = this.peek(); if(!t) return false;
-  if(t.t !== type) return false;
-  if(val !== undefined && t.v !== val) return false;
-  this.pos++; return t;
-};
-Parser.prototype.expect = function(type, val){
-  var t = this.eat(type, val);
-  if(!t) throw new Error('انتظار ' + (val || type) + ' بود');
-  return t;
-};
-Parser.prototype.parse = function(){
-  var node = this.parseExpr();
-  if(this.pos < this.tokens.length) throw new Error('عبارت اضافی: ' + this.peek().v);
-  return node;
-};
+Parser.prototype.eat = function(type, val){ var t = this.peek(); if(!t || t.t !== type) return false; if(val !== undefined && t.v !== val) return false; this.pos++; return t; };
+Parser.prototype.expect = function(type, val){ var t = this.eat(type, val); if(!t) throw new Error('انتظار ' + (val || type) + ' بود'); return t; };
+Parser.prototype.parse = function(){ var node = this.parseExpr(); if(this.pos < this.tokens.length) throw new Error('عبارت اضافی: ' + this.peek().v); return node; };
 Parser.prototype.parseExpr = function(){
   var node = this.parseTerm();
   while(true){
     var t = this.peek(); if(!t) break;
-    if(t.t === 'op' && (t.v === '+' || t.v === '-')){
-      this.next();
-      var rhs = this.parseTerm();
-      node = { kind:'op', op:t.v, left:node, right:rhs };
-    } else break;
+    if(t.t === 'op' && (t.v === '+' || t.v === '-')){ this.next(); node = { kind:'op', op:t.v, left:node, right:this.parseTerm() }; }
+    else break;
   }
   return node;
 };
@@ -245,70 +499,34 @@ Parser.prototype.parseTerm = function(){
   var node = this.parseFactor();
   while(true){
     var t = this.peek(); if(!t) break;
-    if(t.t === 'op' && (t.v === '*' || t.v === '/')){
-      this.next();
-      var rhs = this.parseFactor();
-      node = { kind:'op', op:t.v, left:node, right:rhs };
-    } else if(t.t === 'id' || t.t === 'num' || (t.t === 'op' && t.v === '(')){
-      var rhs2 = this.parseFactor();
-      node = { kind:'op', op:'*', left:node, right:rhs2 };
-    } else break;
+    if(t.t === 'op' && (t.v === '*' || t.v === '/')){ this.next(); node = { kind:'op', op:t.v, left:node, right:this.parseFactor() }; }
+    else if(t.t === 'id' || t.t === 'num' || (t.t === 'op' && t.v === '(')){ node = { kind:'op', op:'*', left:node, right:this.parseFactor() }; }
+    else break;
   }
   return node;
 };
 Parser.prototype.parseFactor = function(){
-  var node = this.parseUnary();
-  var t = this.peek();
-  if(t && t.t === 'op' && t.v === '^'){
-    this.next();
-    var rhs = this.parseFactor();
-    node = { kind:'op', op:'^', left:node, right:rhs };
-  }
+  var node = this.parseUnary(), t = this.peek();
+  if(t && t.t === 'op' && t.v === '^'){ this.next(); node = { kind:'op', op:'^', left:node, right:this.parseFactor() }; }
   return node;
 };
 Parser.prototype.parseUnary = function(){
   var t = this.peek();
-  if(t && t.t === 'op' && (t.v === '-' || t.v === '+')){
-    this.next();
-    var arg = this.parseUnary();
-    if(t.v === '-') return { kind:'neg', arg:arg };
-    return arg;
-  }
+  if(t && t.t === 'op' && (t.v === '-' || t.v === '+')){ this.next(); var arg = this.parseUnary(); return t.v === '-' ? { kind:'neg', arg:arg } : arg; }
   return this.parsePrimary();
 };
 Parser.prototype.parsePrimary = function(){
   var t = this.peek();
   if(!t) throw new Error('پایان غیرمنتظره');
-  if(t.t === 'num'){
-    this.next();
-    return { kind:'num', value:F(BigInt(t.v.split('.')[0] || '0')) };
-  }
-  if(t.t === 'op' && t.v === '('){
-    this.next(); var inner = this.parseExpr();
-    this.expect('op', ')');
-    return inner;
-  }
-  if(t.t === 'op' && t.v === '['){
-    this.next(); var items = [];
-    if(!this.peek() || this.peek().v !== ']'){
-      items.push(this.parseExpr());
-      while(this.peek() && this.peek().v === ','){
-        this.next(); items.push(this.parseExpr());
-      }
-    }
-    this.expect('op', ']');
-    return { kind:'list', items:items };
-  }
+  if(t.t === 'num'){ this.next(); return { kind:'num', value:F(BigInt(t.v.split('.')[0] || '0')) }; }
+  if(t.t === 'op' && t.v === '('){ this.next(); var inner = this.parseExpr(); this.expect('op', ')'); return inner; }
+  if(t.t === 'op' && t.v === '['){ this.next(); var items = []; if(!this.peek() || this.peek().v !== ']'){ items.push(this.parseExpr()); while(this.peek() && this.peek().v === ','){ this.next(); items.push(this.parseExpr()); } } this.expect('op', ']'); return { kind:'list', items:items }; }
   if(t.t === 'id'){
     this.next();
     var name = t.v.toLowerCase();
-    if(name === 'pi') return { kind:'num', value:F(0n,1n), pi:true };
-    if(name === 'e') return { kind:'num', value:F(0n,1n), e:true };
-    if(this.peek() && this.peek().v === '('){
-      this.next(); var arg = this.parseExpr();
-      this.expect('op', ')');
-      return { kind:'func', name:name, arg:arg };
-    }
+    if(name === 'pi') return { kind:'num', value:F(0n, 1n), pi:true };
+    if(name === 'e') return { kind:'num', value:F(0n, 1n), e:true };
+    if(this.peek() && this.peek().v === '('){ this.next(); var arg = this.parseExpr(); this.expect('op', ')'); return { kind:'func', name:name, arg:arg }; }
     return { kind:'var', name:name };
   }
   throw new Error('توکن غیرمنتظره: ' + t.v);
@@ -340,122 +558,46 @@ function getVarName(node){
 function simplify(node){
   if(!node) return node;
   if(node.kind === 'num' || node.kind === 'var') return node;
-  if(node.kind === 'neg'){
-    var inner = simplify(node.arg);
-    if(inner.kind === 'num' && !inner.pi && !inner.e) return num(fNeg(inner.value));
-    if(inner.kind === 'neg') return inner.arg;
-    return { kind:'neg', arg:inner };
-  }
+  if(node.kind === 'neg'){ var inner = simplify(node.arg); if(inner.kind === 'num' && !inner.pi && !inner.e) return num(fNeg(inner.value)); if(inner.kind === 'neg') return inner.arg; return { kind:'neg', arg:inner }; }
   if(node.kind === 'func'){
     var arg = simplify(node.arg);
-    if(arg.kind === 'num' && !arg.pi && !arg.e){
-      var v = fNum(arg.value);
-      var res = evalFuncNumeric(node.name, v);
-      if(res !== null && isFinite(res)){
-        if(Number.isInteger(res)) return fromInt(res);
-        return { kind:'num', value:F(0n,1n), floatValue:res };
-      }
-    }
-    if(arg.kind === 'num' && arg.value.n === 0n){
-      if(node.name === 'sin') return fromInt(0);
-      if(node.name === 'cos') return fromInt(1);
-      if(node.name === 'tan') return fromInt(0);
-      if(node.name === 'exp') return fromInt(1);
-      if(node.name === 'sqrt') return fromInt(0);
-    }
+    if(arg.kind === 'num' && !arg.pi && !arg.e){ var v = fNum(arg.value); var res = evalFuncNumeric(node.name, v); if(res !== null && isFinite(res)){ if(Number.isInteger(res)) return fromInt(res); return { kind:'num', value:F(0n,1n), floatValue:res }; } }
+    if(arg.kind === 'num' && arg.value.n === 0n){ if(node.name === 'sin') return fromInt(0); if(node.name === 'cos') return fromInt(1); if(node.name === 'tan') return fromInt(0); if(node.name === 'exp') return fromInt(1); if(node.name === 'sqrt') return fromInt(0); }
     return { kind:'func', name:node.name, arg:arg };
   }
   if(node.kind === 'list') return { kind:'list', items:node.items.map(simplify) };
   if(node.kind === 'op'){
-    var L = simplify(node.left), R = simplify(node.right);
-    var op = node.op;
-    if(op === '+'){
-      if(isNum(L) && fIsZero(L.value)) return R;
-      if(isNum(R) && fIsZero(R.value)) return L;
-      if(isNum(L) && isNum(R)) return num(fAdd(L.value, R.value));
-    }
-    if(op === '-'){
-      if(isNum(R) && fIsZero(R.value)) return L;
-      if(isNum(L) && isNum(R)) return num(fSub(L.value, R.value));
-      if(isNum(L) && fIsZero(L.value)) return { kind:'neg', arg:R };
-    }
-    if(op === '*'){
-      if(isNum(L) && fIsZero(L.value)) return fromInt(0);
-      if(isNum(R) && fIsZero(R.value)) return fromInt(0);
-      if(isNum(L) && L.value.n === 1n && L.value.d === 1n) return R;
-      if(isNum(R) && R.value.n === 1n && R.value.d === 1n) return L;
-      if(isNum(L) && isNum(R)) return num(fMul(L.value, R.value));
-      if(isNum(L) && L.value.n === -1n && L.value.d === 1n) return { kind:'neg', arg:R };
-    }
-    if(op === '/'){
-      if(isNum(L) && fIsZero(L.value)) return fromInt(0);
-      if(isNum(R) && R.value.n === 1n && R.value.d === 1n) return L;
-      if(isNum(L) && isNum(R)) return num(fDiv(L.value, R.value));
-    }
-    if(op === '^'){
-      if(isNum(R)){
-        if(R.value.n === 0n) return fromInt(1);
-        if(R.value.n === 1n && R.value.d === 1n) return L;
-      }
-      if(isNum(L)){
-        if(L.value.n === 1n && L.value.d === 1n) return fromInt(1);
-        if(L.value.n === 0n && R.kind === 'num' && R.value.n > 0n) return fromInt(0);
-      }
-      if(isNum(L) && isNum(R) && fIsInt(R.value) && R.value.n >= 0n && R.value.n <= 20n){
-        var base = L.value, exp = Number(R.value.n);
-        var res = F(1n, 1n);
-        for(var i = 0; i < exp; i++) res = fMul(res, base);
-        return num(res);
-      }
-    }
+    var L = simplify(node.left), R = simplify(node.right), op = node.op;
+    if(op === '+'){ if(isNum(L) && fIsZero(L.value)) return R; if(isNum(R) && fIsZero(R.value)) return L; if(isNum(L) && isNum(R)) return num(fAdd(L.value, R.value)); }
+    if(op === '-'){ if(isNum(R) && fIsZero(R.value)) return L; if(isNum(L) && isNum(R)) return num(fSub(L.value, R.value)); if(isNum(L) && fIsZero(L.value)) return { kind:'neg', arg:R }; }
+    if(op === '*'){ if(isNum(L) && fIsZero(L.value)) return fromInt(0); if(isNum(R) && fIsZero(R.value)) return fromInt(0); if(isNum(L) && L.value.n === 1n && L.value.d === 1n) return R; if(isNum(R) && R.value.n === 1n && R.value.d === 1n) return L; if(isNum(L) && isNum(R)) return num(fMul(L.value, R.value)); if(isNum(L) && L.value.n === -1n && L.value.d === 1n) return { kind:'neg', arg:R }; }
+    if(op === '/'){ if(isNum(L) && fIsZero(L.value)) return fromInt(0); if(isNum(R) && R.value.n === 1n && R.value.d === 1n) return L; if(isNum(L) && isNum(R)) return num(fDiv(L.value, R.value)); }
+    if(op === '^'){ if(isNum(R)){ if(R.value.n === 0n) return fromInt(1); if(R.value.n === 1n && R.value.d === 1n) return L; } if(isNum(L)){ if(L.value.n === 1n && L.value.d === 1n) return fromInt(1); if(L.value.n === 0n && R.kind === 'num' && R.value.n > 0n) return fromInt(0); } if(isNum(L) && isNum(R) && fIsInt(R.value) && R.value.n >= 0n && R.value.n <= 20n){ var base = L.value, exp = Number(R.value.n), res = F(1n, 1n); for(var i = 0; i < exp; i++) res = fMul(res, base); return num(res); } }
     return { kind:'op', op:op, left:L, right:R };
   }
   return node;
 }
 function evalFuncNumeric(name, x){
   switch(name){
-    case 'sin': return Math.sin(x);
-    case 'cos': return Math.cos(x);
-    case 'tan': return Math.tan(x);
-    case 'asin': return Math.asin(x);
-    case 'acos': return Math.acos(x);
-    case 'atan': return Math.atan(x);
-    case 'sqrt': if(x < 0) return null; return Math.sqrt(x);
+    case 'sin': return Math.sin(x); case 'cos': return Math.cos(x); case 'tan': return Math.tan(x);
+    case 'asin': return Math.asin(x); case 'acos': return Math.acos(x); case 'atan': return Math.atan(x);
+    case 'sqrt': return x < 0 ? null : Math.sqrt(x);
     case 'abs': return Math.abs(x);
     case 'exp': return Math.exp(x);
-    case 'ln': if(x <= 0) return null; return Math.log(x);
-    case 'log': if(x <= 0) return null; return Math.log10(x);
-    case 'log2': if(x <= 0) return null; return Math.log2(x);
+    case 'ln': return x <= 0 ? null : Math.log(x);
+    case 'log': return x <= 0 ? null : Math.log10(x);
+    case 'log2': return x <= 0 ? null : Math.log2(x);
     default: return null;
   }
 }
 
 /* ============ EVAL ============ */
 function toFloat(node){
-  if(node.kind === 'num'){
-    if(node.pi) return Math.PI;
-    if(node.e) return Math.E;
-    if(node.floatValue !== undefined) return node.floatValue;
-    return fNum(node.value);
-  }
+  if(node.kind === 'num'){ if(node.pi) return Math.PI; if(node.e) return Math.E; if(node.floatValue !== undefined) return node.floatValue; return fNum(node.value); }
   if(node.kind === 'var') throw new Error('متغیر در عبارت عددی: ' + node.name);
   if(node.kind === 'neg') return -toFloat(node.arg);
-  if(node.kind === 'func'){
-    var x = toFloat(node.arg);
-    var r = evalFuncNumeric(node.name, x);
-    if(r === null) throw new Error('تابع نامعتبر: ' + node.name);
-    return r;
-  }
-  if(node.kind === 'op'){
-    var a = toFloat(node.left), b = toFloat(node.right);
-    switch(node.op){
-      case '+': return a + b;
-      case '-': return a - b;
-      case '*': return a * b;
-      case '/': if(b === 0) throw new Error('تقسیم بر صفر'); return a / b;
-      case '^': return Math.pow(a, b);
-    }
-  }
+  if(node.kind === 'func'){ var x = toFloat(node.arg); var r = evalFuncNumeric(node.name, x); if(r === null) throw new Error('تابع نامعتبر: ' + node.name); return r; }
+  if(node.kind === 'op'){ var a = toFloat(node.left), b = toFloat(node.right); switch(node.op){ case '+': return a+b; case '-': return a-b; case '*': return a*b; case '/': if(b === 0) throw new Error('تقسیم بر صفر'); return a/b; case '^': return Math.pow(a, b); } }
   throw new Error('ارزیابی ناممکن');
 }
 
@@ -463,37 +605,23 @@ function toFloat(node){
 function astToString(node, parentPrec){
   if(!node) return '';
   parentPrec = parentPrec || 0;
-  if(node.kind === 'num'){
-    if(node.pi) return 'π';
-    if(node.e) return 'e';
-    if(node.floatValue !== undefined) return formatFloat(node.floatValue);
-    return fracToString(node.value);
-  }
+  if(node.kind === 'num'){ if(node.pi) return 'π'; if(node.e) return 'e'; if(node.floatValue !== undefined) return formatFloat(node.floatValue); return fracToString(node.value); }
   if(node.kind === 'var') return node.name;
   if(node.kind === 'neg') return '-' + astToString(node.arg, 3);
   if(node.kind === 'func') return node.name + '(' + astToString(node.arg) + ')';
   if(node.kind === 'list') return '[' + node.items.map(function(x){ return astToString(x); }).join(', ') + ']';
   if(node.kind === 'op'){
     var prec = { '+':1, '-':1, '*':2, '/':2, '^':3 }[node.op] || 0;
-    var ls = astToString(node.left, prec);
-    var rs = astToString(node.right, prec + 1);
+    var ls = astToString(node.left, prec), rs = astToString(node.right, prec + 1);
     var s = ls + node.op + rs;
     return (prec < parentPrec) ? '(' + s + ')' : s;
   }
   return '?';
 }
 function fracToString(f){ return f.d === 1n ? String(f.n) : f.n + '/' + f.d; }
-function fmtNum(x){
-  if(typeof x === 'bigint') return String(x);
-  if(Number.isInteger(x)) return String(x);
-  return x.toFixed(6).replace(/\.?0+$/, '');
-}
+function fmtNum(x){ if(typeof x === 'bigint') return String(x); if(Number.isInteger(x)) return String(x); return x.toFixed(6).replace(/\.?0+$/, ''); }
 function fmtFrac(f){ return f.d === 1n ? String(f.n) : f.n + '/' + f.d; }
-function formatFloat(x){
-  if(!isFinite(x)) return String(x);
-  if(Number.isInteger(x)) return String(x);
-  return x.toFixed(10).replace(/\.?0+$/, '');
-}
+function formatFloat(x){ if(!isFinite(x)) return String(x); if(Number.isInteger(x)) return String(x); return x.toFixed(10).replace(/\.?0+$/, ''); }
 
 /* ============ DIFFERENTIATOR ============ */
 function diff(node, v){
@@ -503,8 +631,7 @@ function diff(node, v){
   if(node.kind === 'var') return node.name === v ? fromInt(1) : fromInt(0);
   if(node.kind === 'neg') return { kind:'neg', arg:diff(node.arg, v) };
   if(node.kind === 'func'){
-    var u = node.arg, du = diff(u, v);
-    var outer;
+    var u = node.arg, du = diff(u, v), outer;
     switch(node.name){
       case 'sin': outer = { kind:'func', name:'cos', arg:u }; break;
       case 'cos': outer = { kind:'neg', arg:{ kind:'func', name:'sin', arg:u } }; break;
@@ -512,175 +639,56 @@ function diff(node, v){
       case 'exp': outer = { kind:'func', name:'exp', arg:u }; break;
       case 'ln': outer = { kind:'op', op:'/', left:fromInt(1), right:u }; break;
       case 'sqrt': outer = { kind:'op', op:'/', left:fromInt(1), right:{ kind:'op', op:'*', left:fromInt(2), right:{ kind:'func', name:'sqrt', arg:u } } }; break;
-      default: throw new Error('مشتق تابع پشتیبانی نمی‌شود: ' + node.name);
+      default: throw new Error('مشتق پشتیبانی نمی‌شود: ' + node.name);
     }
     return simplify({ kind:'op', op:'*', left:outer, right:du });
   }
   if(node.kind === 'op'){
-    if(node.op === '+' || node.op === '-'){
-      return { kind:'op', op:node.op, left:diff(node.left, v), right:diff(node.right, v) };
-    }
-    if(node.op === '*'){
-      var f = node.left, g = node.right;
-      return { kind:'op', op:'+',
-        left:{ kind:'op', op:'*', left:diff(f, v), right:g },
-        right:{ kind:'op', op:'*', left:f, right:diff(g, v) }
-      };
-    }
-    if(node.op === '/'){
-      var fn = node.left, gn = node.right;
-      return { kind:'op', op:'/',
-        left:{ kind:'op', op:'-',
-          left:{ kind:'op', op:'*', left:diff(fn, v), right:gn },
-          right:{ kind:'op', op:'*', left:fn, right:diff(gn, v) }
-        },
-        right:{ kind:'op', op:'^', left:gn, right:fromInt(2) }
-      };
-    }
+    if(node.op === '+' || node.op === '-') return { kind:'op', op:node.op, left:diff(node.left, v), right:diff(node.right, v) };
+    if(node.op === '*'){ var f = node.left, g = node.right; return { kind:'op', op:'+', left:{ kind:'op', op:'*', left:diff(f, v), right:g }, right:{ kind:'op', op:'*', left:f, right:diff(g, v) } }; }
+    if(node.op === '/'){ var fn = node.left, gn = node.right; return { kind:'op', op:'/', left:{ kind:'op', op:'-', left:{ kind:'op', op:'*', left:diff(fn, v), right:gn }, right:{ kind:'op', op:'*', left:fn, right:diff(gn, v) } }, right:{ kind:'op', op:'^', left:gn, right:fromInt(2) } }; }
     if(node.op === '^'){
-      if(node.left.kind === 'num' && !hasVar(node.left, v)){
-        return { kind:'op', op:'*',
-          left:{ kind:'op', op:'*', left:node, right:{ kind:'func', name:'ln', arg:node.left } },
-          right:diff(node.right, v)
-        };
-      }
-      if(node.right.kind === 'num'){
-        var n = node.right;
-        return { kind:'op', op:'*',
-          left:{ kind:'op', op:'*',
-            left:n,
-            right:{ kind:'op', op:'^', left:node.left, right:num(fSub(n.value, F(1n))) }
-          },
-          right:diff(node.left, v)
-        };
-      }
+      if(node.left.kind === 'num' && !hasVar(node.left, v)) return { kind:'op', op:'*', left:{ kind:'op', op:'*', left:node, right:{ kind:'func', name:'ln', arg:node.left } }, right:diff(node.right, v) };
+      if(node.right.kind === 'num'){ var n = node.right; return { kind:'op', op:'*', left:{ kind:'op', op:'*', left:n, right:{ kind:'op', op:'^', left:node.left, right:num(fSub(n.value, F(1n))) } }, right:diff(node.left, v) }; }
       var ff = node.left, gg = node.right;
-      return { kind:'op', op:'*',
-        left:node,
-        right:{ kind:'op', op:'+',
-          left:{ kind:'op', op:'*', left:diff(gg, v), right:{ kind:'func', name:'ln', arg:ff } },
-          right:{ kind:'op', op:'/', left:{ kind:'op', op:'*', left:gg, right:diff(ff, v) }, right:ff }
-        }
-      };
+      return { kind:'op', op:'*', left:node, right:{ kind:'op', op:'+', left:{ kind:'op', op:'*', left:diff(gg, v), right:{ kind:'func', name:'ln', arg:ff } }, right:{ kind:'op', op:'/', left:{ kind:'op', op:'*', left:gg, right:diff(ff, v) }, right:ff } } };
     }
   }
-  throw new Error('مشتق‌گیری پشتیبانی نمی‌شود');
+  throw new Error('مشتق پشتیبانی نمی‌شود');
 }
 
 /* ============ POLYNOMIAL ============ */
 function toPolynomial(node, v){
   v = v || 'x';
   if(node.kind === 'num') return { 0: node.value };
-  if(node.kind === 'var'){
-    if(node.name !== v) throw new Error('فقط یک متغیر مجاز است: ' + v);
-    return { 1: F(1n) };
-  }
-  if(node.kind === 'neg'){
-    var p = toPolynomial(node.arg, v);
-    var r = {};
-    Object.keys(p).forEach(function(k){ r[k] = fNeg(p[k]); });
-    return r;
-  }
+  if(node.kind === 'var'){ if(node.name !== v) throw new Error('فقط یک متغیر مجاز: ' + v); return { 1: F(1n) }; }
+  if(node.kind === 'neg'){ var p = toPolynomial(node.arg, v); var r = {}; Object.keys(p).forEach(function(k){ r[k] = fNeg(p[k]); }); return r; }
   if(node.kind === 'op'){
-    var L = toPolynomial(node.left, v);
-    var R = toPolynomial(node.right, v);
-    if(node.op === '+'){
-      var res = {};
-      [L, R].forEach(function(p){
-        Object.keys(p).forEach(function(k){
-          var d = parseInt(k);
-          res[d] = res[d] ? fAdd(res[d], p[k]) : p[k];
-        });
-      });
-      return res;
-    }
-    if(node.op === '-'){
-      var res2 = {};
-      [L, R].forEach(function(p, idx){
-        Object.keys(p).forEach(function(k){
-          var d = parseInt(k);
-          var val = idx === 0 ? p[k] : fNeg(p[k]);
-          res2[d] = res2[d] ? fAdd(res2[d], val) : val;
-        });
-      });
-      return res2;
-    }
-    if(node.op === '*'){
-      var res3 = {};
-      Object.keys(L).forEach(function(a){
-        Object.keys(R).forEach(function(b){
-          var deg = parseInt(a) + parseInt(b);
-          var coef = fMul(L[a], R[b]);
-          res3[deg] = res3[deg] ? fAdd(res3[deg], coef) : coef;
-        });
-      });
-      return res3;
-    }
-    if(node.op === '/'){
-      if(Object.keys(R).length !== 1 || R[0] === undefined) throw new Error('تقسیم بر چندجمله‌ای');
-      var div = R[0];
-      var res4 = {};
-      Object.keys(L).forEach(function(k){ res4[k] = fDiv(L[k], div); });
-      return res4;
-    }
-    if(node.op === '^'){
-      if(R[0] === undefined && Object.keys(R).length === 1 && !hasVar(node.right, v)){
-        var exp = toFloat(R);
-        if(!Number.isInteger(exp) || exp < 0 || exp > 10) throw new Error('توان ۰ تا ۱۰');
-        var result = { 0: F(1n) };
-        for(var i = 0; i < exp; i++){
-          var nxt = {};
-          Object.keys(result).forEach(function(a){
-            Object.keys(L).forEach(function(b){
-              var deg = parseInt(a) + parseInt(b);
-              var coef = fMul(result[a], L[b]);
-              nxt[deg] = nxt[deg] ? fAdd(nxt[deg], coef) : coef;
-            });
-          });
-          result = nxt;
-        }
-        return result;
-      }
-      throw new Error('توان متغیر پشتیبانی نمی‌شود');
-    }
+    var L = toPolynomial(node.left, v), R = toPolynomial(node.right, v);
+    if(node.op === '+'){ var res = {}; [L, R].forEach(function(p){ Object.keys(p).forEach(function(k){ var d = parseInt(k); res[d] = res[d] ? fAdd(res[d], p[k]) : p[k]; }); }); return res; }
+    if(node.op === '-'){ var res2 = {}; [L, R].forEach(function(p, idx){ Object.keys(p).forEach(function(k){ var d = parseInt(k); var val = idx === 0 ? p[k] : fNeg(p[k]); res2[d] = res2[d] ? fAdd(res2[d], val) : val; }); }); return res2; }
+    if(node.op === '*'){ var res3 = {}; Object.keys(L).forEach(function(a){ Object.keys(R).forEach(function(b){ var deg = parseInt(a) + parseInt(b); var coef = fMul(L[a], R[b]); res3[deg] = res3[deg] ? fAdd(res3[deg], coef) : coef; }); }); return res3; }
+    if(node.op === '/'){ if(Object.keys(R).length !== 1 || R[0] === undefined) throw new Error('تقسیم بر چندجمله‌ای'); var div = R[0]; var res4 = {}; Object.keys(L).forEach(function(k){ res4[k] = fDiv(L[k], div); }); return res4; }
+    if(node.op === '^'){ if(R[0] === undefined && Object.keys(R).length === 1 && !hasVar(node.right, v)){ var exp = toFloat(R); if(!Number.isInteger(exp) || exp < 0 || exp > 10) throw new Error('توان ۰ تا ۱۰'); var result = { 0: F(1n) }; for(var i = 0; i < exp; i++){ var nxt = {}; Object.keys(result).forEach(function(a){ Object.keys(L).forEach(function(b){ var deg = parseInt(a) + parseInt(b); var coef = fMul(result[a], L[b]); nxt[deg] = nxt[deg] ? fAdd(nxt[deg], coef) : coef; }); }); result = nxt; } return result; } throw new Error('توان متغیر'); }
   }
-  if(node.kind === 'func') throw new Error('توابع در معادلات چندجمله‌ای پشتیبانی نمی‌شوند');
-  throw new Error('تبدیل به چندجمله‌ای ناممکن');
+  if(node.kind === 'func') throw new Error('توابع در چندجمله‌ای');
+  throw new Error('تبدیل ناممکن');
 }
-function polyDegree(p){
-  var maxDeg = 0;
-  Object.keys(p).forEach(function(k){ maxDeg = Math.max(maxDeg, parseInt(k)); });
-  return maxDeg;
-}
+function polyDegree(p){ var maxDeg = 0; Object.keys(p).forEach(function(k){ maxDeg = Math.max(maxDeg, parseInt(k)); }); return maxDeg; }
 
-/* ============ EQUATION SOLVERS ============ */
-function solveLinear(p){
-  var a = p[1] || F(0n), b = p[0] || F(0n);
-  if(fIsZero(a)){
-    if(fIsZero(b)) return { infinite: true };
-    return { noSolution: true };
-  }
-  return { solutions: [fDiv(fNeg(b), a)] };
-}
+/* ============ SOLVERS ============ */
+function solveLinear(p){ var a = p[1] || F(0n), b = p[0] || F(0n); if(fIsZero(a)){ if(fIsZero(b)) return { infinite: true }; return { noSolution: true }; } return { solutions: [fDiv(fNeg(b), a)] }; }
 function solveQuadratic(p){
   var a = p[2] || F(0n), b = p[1] || F(0n), c = p[0] || F(0n);
   if(fIsZero(a)) return solveLinear(p);
-  var A = fNum(a), B = fNum(b), C = fNum(c);
-  var disc = B*B - 4*A*C;
-  if(disc < 0){
-    var re = -B / (2*A), im = Math.sqrt(-disc) / (2*A);
-    return { complex: true, real: re, imag: Math.abs(im), discriminant: disc, a: A, b: B, c: C };
-  }
-  if(disc === 0){
-    return { solutions: [-B/(2*A)], discriminant: disc, a: A, b: B, c: C, double: true };
-  }
+  var A = fNum(a), B = fNum(b), C = fNum(c), disc = B*B - 4*A*C;
+  if(disc < 0){ var re = -B/(2*A), im = Math.sqrt(-disc)/(2*A); return { complex:true, real:re, imag:Math.abs(im), discriminant:disc, a:A, b:B, c:C }; }
+  if(disc === 0) return { solutions:[-B/(2*A)], discriminant:disc, a:A, b:B, c:C, double:true };
   var sq = Math.sqrt(disc);
-  var x1 = (-B - sq) / (2*A), x2 = (-B + sq) / (2*A);
-  return { solutions: [x1, x2], discriminant: disc, a: A, b: B, c: C };
+  return { solutions:[(-B-sq)/(2*A), (-B+sq)/(2*A)], discriminant:disc, a:A, b:B, c:C };
 }
 function solveSystem(equations, vars){
-  var n = vars.length;
-  var A = [], b = [];
+  var n = vars.length, A = [], b = [];
   for(var i = 0; i < equations.length; i++){
     var row = new Array(n).fill(0);
     for(var j = 0; j < n; j++) row[j] = equations[i].coefficients[vars[j]] || 0;
@@ -690,54 +698,25 @@ function solveSystem(equations, vars){
     var pivotRow = -1;
     for(var r = col; r < A.length; r++) if(Math.abs(A[r][col]) > 1e-10){ pivotRow = r; break; }
     if(pivotRow === -1) continue;
-    if(pivotRow !== col){
-      var tmp = A[col]; A[col] = A[pivotRow]; A[pivotRow] = tmp;
-      var tmpB = b[col]; b[col] = b[pivotRow]; b[pivotRow] = tmpB;
-    }
-    for(var r2 = 0; r2 < A.length; r2++){
-      if(r2 !== col && Math.abs(A[r2][col]) > 1e-10){
-        var factor = A[r2][col] / A[col][col];
-        for(var c2 = 0; c2 < n; c2++) A[r2][c2] -= factor * A[col][c2];
-        b[r2] -= factor * b[col];
-      }
-    }
+    if(pivotRow !== col){ var tmp = A[col]; A[col] = A[pivotRow]; A[pivotRow] = tmp; var tmpB = b[col]; b[col] = b[pivotRow]; b[pivotRow] = tmpB; }
+    for(var r2 = 0; r2 < A.length; r2++) if(r2 !== col && Math.abs(A[r2][col]) > 1e-10){ var factor = A[r2][col]/A[col][col]; for(var c2 = 0; c2 < n; c2++) A[r2][c2] -= factor*A[col][c2]; b[r2] -= factor*b[col]; }
   }
   var solution = {};
   for(var k = 0; k < n; k++){
-    if(Math.abs(A[k][k]) < 1e-10){
-      if(Math.abs(b[k]) < 1e-10) continue;
-      return { inconsistent: true };
-    }
-    solution[vars[k]] = b[k] / A[k][k];
+    if(Math.abs(A[k][k]) < 1e-10){ if(Math.abs(b[k]) < 1e-10) continue; return { inconsistent: true }; }
+    solution[vars[k]] = b[k]/A[k][k];
   }
   return { solution: solution };
 }
 
-/* ============ SPECIAL FUNCTIONS ============ */
-function isPrime(n){
-  if(n < 2) return false;
-  if(n < 4) return true;
-  if(n % 2 === 0) return false;
-  for(var i = 3; i * i <= n; i += 2) if(n % i === 0) return false;
-  return true;
-}
-function factorize(n){
-  var factors = {}, d = 2;
-  while(d * d <= n){ while(n % d === 0){ factors[d] = (factors[d]||0)+1; n /= d; } d++; }
-  if(n > 1) factors[n] = (factors[n]||0)+1;
-  return factors;
-}
+/* ============ SPECIAL ============ */
+function isPrime(n){ if(n < 2) return false; if(n < 4) return true; if(n % 2 === 0) return false; for(var i = 3; i*i <= n; i += 2) if(n % i === 0) return false; return true; }
+function factorize(n){ var f = {}, d = 2; while(d*d <= n){ while(n % d === 0){ f[d] = (f[d]||0)+1; n /= d; } d++; } if(n > 1) f[n] = (f[n]||0)+1; return f; }
 function gcdInt(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t = b; b = a % b; a = t; } return a; }
-function lcmInt(a, b){ return Math.abs(a * b) / gcdInt(a, b); }
-function factorial(n){
-  if(n < 0 || !Number.isInteger(n)) throw new Error('فاکتوریل برای اعداد طبیعی');
-  if(n > 170) throw new Error('بزرگ');
-  var r = 1;
-  for(var i = 2; i <= n; i++) r *= i;
-  return r;
-}
-function combination(n, k){ if(k > n || k < 0) return 0; return factorial(n) / (factorial(k) * factorial(n - k)); }
-function permutation(n, k){ if(k > n || k < 0) return 0; return factorial(n) / factorial(n - k); }
+function lcmInt(a, b){ return Math.abs(a*b)/gcdInt(a, b); }
+function factorial(n){ if(n < 0 || !Number.isInteger(n)) throw new Error('فاکتوریل برای اعداد طبیعی'); if(n > 170) throw new Error('بزرگ'); var r = 1; for(var i = 2; i <= n; i++) r *= i; return r; }
+function combination(n, k){ if(k > n || k < 0) return 0; return factorial(n)/(factorial(k)*factorial(n-k)); }
+function permutation(n, k){ if(k > n || k < 0) return 0; return factorial(n)/factorial(n-k); }
 
 /* ============ MATRIX ============ */
 function matrixDet(m){
@@ -748,1131 +727,61 @@ function matrixDet(m){
   var det = 0;
   for(var j = 0; j < n; j++){
     var minor = [];
-    for(var i = 1; i < n; i++){
-      var row = [];
-      for(var k = 0; k < n; k++) if(k !== j) row.push(m[i][k]);
-      minor.push(row);
-    }
-    det += Math.pow(-1, j) * m[0][j] * matrixDet(minor);
+    for(var i = 1; i < n; i++){ var row = []; for(var k = 0; k < n; k++) if(k !== j) row.push(m[i][k]); minor.push(row); }
+    det += Math.pow(-1, j)*m[0][j]*matrixDet(minor);
   }
   return det;
 }
 function matrixInverse(m){
-  var n = m.length;
-  var det = matrixDet(m);
+  var n = m.length, det = matrixDet(m);
   if(Math.abs(det) < 1e-10) throw new Error('دترمینان صفر');
   var inv = [];
   for(var i = 0; i < n; i++) inv.push(new Array(n).fill(0));
   for(var i2 = 0; i2 < n; i2++){
     for(var j = 0; j < n; j++){
       var minor = [];
-      for(var a = 0; a < n; a++){
-        if(a === i2) continue;
-        var row = [];
-        for(var b = 0; b < n; b++) if(b !== j) row.push(m[a][b]);
-        minor.push(row);
-      }
-      var cofactor = Math.pow(-1, i2 + j) * (minor.length ? matrixDet(minor) : 1);
-      inv[j][i2] = cofactor / det;
+      for(var a = 0; a < n; a++){ if(a === i2) continue; var row = []; for(var b = 0; b < n; b++) if(b !== j) row.push(m[a][b]); minor.push(row); }
+      var cofactor = Math.pow(-1, i2 + j)*(minor.length ? matrixDet(minor) : 1);
+      inv[j][i2] = cofactor/det;
     }
   }
   return inv;
 }
 
-/* ============ MAIN DISPATCHER (v1) ============ */
+/* ============ ORIGINAL SOLVE ============ */
 function originalSolve(input){
   var text = normalize(input).trim();
   if(!text) throw new Error('عبارت خالی است');
-
   var m;
-
-  m = text.match(/^(mean|میانگین|avg|average|median|میانه|mode|مد|sum|جمع|min|max|std|انحراف|variance|var)\s*\(([^)]+)\)$/i);
+  m = text.match(/^(mean|median|mode|sum|min|max|std|variance|var)\s*\(([^)]+)\)$/i);
   if(m){
-    var fn = m[1].toLowerCase();
-    var args = m[2].split(',').map(function(x){ return Number(normalize(x).trim()); });
-    if(args.some(isNaN)) throw new Error('همه ورودی‌ها عدد باشند');
+    var fn = m[1].toLowerCase(), args = m[2].split(',').map(Number);
+    if(args.some(isNaN)) throw new Error('همه اعداد');
     args.sort(function(a,b){ return a-b; });
-    var n = args.length;
-    var sum = args.reduce(function(a,b){ return a+b; }, 0);
-    var mean = sum / n;
-    var sorted = args.slice();
-    var median = n % 2 ? sorted[(n-1)/2] : (sorted[n/2-1] + sorted[n/2]) / 2;
-    var variance = args.reduce(function(a,b){ return a + Math.pow(b - mean, 2); }, 0) / n;
-    var std = Math.sqrt(variance);
-    var res;
-    if(['mean','میانگین','avg','average'].indexOf(fn) !== -1) res = mean;
-    else if(['median','میانه'].indexOf(fn) !== -1) res = median;
-    else if(['sum','جمع'].indexOf(fn) !== -1) res = sum;
-    else if(fn === 'min') res = sorted[0];
-    else if(fn === 'max') res = sorted[n-1];
-    else if(['std','انحراف'].indexOf(fn) !== -1) res = std;
-    else if(['variance','var'].indexOf(fn) !== -1) res = variance;
-    else if(['mode','مد'].indexOf(fn) !== -1){
-      var counts = {};
-      args.forEach(function(x){ counts[x] = (counts[x]||0)+1; });
-      var maxC = 0, mode = args[0];
-      Object.keys(counts).forEach(function(k){ if(counts[k] > maxC){ maxC = counts[k]; mode = Number(k); } });
-      res = mode;
-    }
-    return {
-      type: 'آمار', method: 'محاسبه آماری', input: text,
-      steps: [
-        { label:'داده‌ها', content: args.join(', ') + ' (تعداد ' + n + ')' },
-        { label:'میانگین', content: '<span class="math">' + fmtNum(mean) + '</span>' },
-        { label:'میانه', content: '<span class="math">' + fmtNum(median) + '</span>' },
-        { label:'انحراف معیار', content: '<span class="math">' + fmtNum(std) + '</span>' }
-      ],
-      answer: { display: fmtNum(res), label: 'نتیجه' }
-    };
+    var n = args.length, sum = args.reduce(function(a,b){ return a+b; }, 0), mean = sum/n;
+    var median = n % 2 ? args[(n-1)/2] : (args[n/2-1] + args[n/2])/2;
+    var variance = args.reduce(function(a,b){ return a + Math.pow(b - mean, 2); }, 0)/n;
+    var std = Math.sqrt(variance), res;
+    if(['mean','avg','average'].indexOf(fn) !== -1) res = mean;
+    else if(fn === 'median') res = median;
+    else if(fn === 'sum') res = sum;
+    else if(fn === 'min') res = args[0];
+    else if(fn === 'max') res = args[n-1];
+    else if(fn === 'std') res = std;
+    else if(fn === 'variance' || fn === 'var') res = variance;
+    else if(fn === 'mode'){ var c = {}; args.forEach(function(x){ c[x] = (c[x]||0)+1; }); var mx = 0, mode = args[0]; Object.keys(c).forEach(function(k){ if(c[k] > mx){ mx = c[k]; mode = Number(k); } }); res = mode; }
+    return { type:'آمار', method:'محاسبه آماری', input:text, steps:[{ label:'داده‌ها', content: args.join(', ') }, { label:'میانگین', content:'<span class="math">' + fmtNum(mean) + '</span>' }, { label:'میانه', content:'<span class="math">' + fmtNum(median) + '</span>' }], answer:{ display: fmtNum(res), label:'نتیجه' } };
   }
-
   m = text.match(/^prime\s*\(\s*(\d+)\s*\)$/i);
-  if(m){
-    var nn = parseInt(m[1]);
-    var isP = isPrime(nn);
-    return {
-      type:'نظریه اعداد', method:'آزمون اول‌بودن', input:text,
-      steps:[
-        { label:'عدد', content: String(nn) },
-        { label:'آزمون', content:'بررسی تا √' + nn + ' ≈ ' + Math.sqrt(nn).toFixed(2) }
-      ],
-      answer:{ display: isP ? 'اول است ✓' : 'اول نیست ✗', label:'نتیجه' }
-    };
-  }
+  if(m){ var nn = parseInt(m[1]); var isP = isPrime(nn); return { type:'نظریه اعداد', method:'آزمون اول', input:text, steps:[{ label:'عدد', content: String(nn) }], answer:{ display: isP ? 'اول است ✓' : 'اول نیست ✗', label:'نتیجه' } }; }
   m = text.match(/^factors?\s*\(\s*(\d+)\s*\)$/i);
-  if(m){
-    var nf = parseInt(m[1]);
-    var fac = factorize(nf);
-    var facStr = Object.keys(fac).map(function(p){ return p + (fac[p] > 1 ? '^' + fac[p] : ''); }).join(' × ');
-    return {
-      type:'نظریه اعداد', method:'تجزیه به عوامل اول', input:text,
-      steps:[{ label:'تجزیه', content:'<span class="math">' + nf + ' = ' + facStr + '</span>' }],
-      answer:{ display: facStr, label:'عوامل' }
-    };
-  }
+  if(m){ var nf = parseInt(m[1]); var fac = factorize(nf); var facStr = Object.keys(fac).map(function(p){ return p + (fac[p] > 1 ? '^' + fac[p] : ''); }).join(' × '); return { type:'نظریه اعداد', method:'تجزیه', input:text, steps:[{ label:'تجزیه', content:'<span class="math">' + nf + ' = ' + facStr + '</span>' }], answer:{ display: facStr, label:'عوامل' } }; }
   m = text.match(/^gcd\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)$/i);
-  if(m){
-    var g1 = parseInt(m[1]), g2 = parseInt(m[2]);
-    return {
-      type:'نظریه اعداد', method:'اقلیدس', input:text,
-      steps:[{ label:'الگوریتم', content:'gcd(' + g1 + ', ' + g2 + ')' }],
-      answer:{ display: String(gcdInt(g1, g2)), label:'ب.م.م' }
-    };
-  }
+  if(m){ var g1 = parseInt(m[1]), g2 = parseInt(m[2]); return { type:'نظریه اعداد', method:'اقلیدس', input:text, steps:[], answer:{ display: String(gcdInt(g1, g2)), label:'ب.م.م' } }; }
   m = text.match(/^lcm\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)$/i);
-  if(m){
-    var l1 = parseInt(m[1]), l2 = parseInt(m[2]);
-    return {
-      type:'نظریه اعداد', method:'ک.م.م', input:text,
-      steps:[{ label:'محاسبه', content:'(' + l1 + '×' + l2 + ')÷' + gcdInt(l1,l2) }],
-      answer:{ display: String(lcmInt(l1, l2)), label:'ک.م.م' }
-    };
-  }
+  if(m){ var l1 = parseInt(m[1]), l2 = parseInt(m[2]); return { type:'نظریه اعداد', method:'ک.م.م', input:text, steps:[], answer:{ display: String(lcmInt(l1, l2)), label:'ک.م.م' } }; }
   m = text.match(/^C\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)$/i) || text.match(/^comb\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
-  if(m){
-    var cn = parseInt(m[1]), ck = parseInt(m[2]);
-    return {
-      type:'ترکیبیات', method:'ترکیب', input:text,
-      steps:[{ label:'فرمول', content:'C(' + cn + ',' + ck + ')' }],
-      answer:{ display: String(combination(cn, ck)), label:'ترکیب' }
-    };
-  }
+  if(m){ var cn = parseInt(m[1]), ck = parseInt(m[2]); return { type:'ترکیبیات', method:'ترکیب', input:text, steps:[], answer:{ display: String(combination(cn, ck)), label:'ترکیب' } }; }
   m = text.match(/^P\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)$/i) || text.match(/^perm\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
-  if(m){
-    var pn = parseInt(m[1]), pk = parseInt(m[2]);
-    return {
-      type:'ترکیبیات', method:'جایگشت', input:text,
-      steps:[{ label:'فرمول', content:'P(' + pn + ',' + pk + ')' }],
-      answer:{ display: String(permutation(pn, pk)), label:'جایگشت' }
-    };
-  }
-  m = text.match(/^factorial\s*\(\s*(\d+)\s*\)$/i) || text.match(/^(\d+)!$/);
-  if(m){
-    var fn2 = parseInt(m[1]);
-    return {
-      type:'ترکیبیات', method:'فاکتوریل', input:text,
-      steps:[{ label:'محاسبه', content: fn2 + '!' }],
-      answer:{ display: factorial(fn2).toLocaleString('en-US'), label:'فاکتوریل' }
-    };
-  }
-
-  m = text.match(/^det\s*\(\s*(\[.+\])\s*\)$/i);
-  if(m){
-    var mNode = new Parser(tokenize(m[1])).parse();
-    if(mNode.kind !== 'list') throw new Error('ماتریس نامعتبر');
-    var mVals = mNode.items.map(function(row){
-      if(row.kind !== 'list') throw new Error('سطرها در []');
-      return row.items.map(function(c){ return toFloat(simplify(c)); });
-    });
-    return {
-      type:'ماتریس', method:'دترمینان (لاپلاس)', input:text,
-      steps:[{ label:'مرتبه', content: mVals.length + '×' + mVals[0].length }],
-      answer:{ display: fmtNum(matrixDet(mVals)), label:'دترمینان' }
-    };
-  }
-  m = text.match(/^inv\s*\(\s*(\[.+\])\s*\)$/i);
-  if(m){
-    var mNode2 = new Parser(tokenize(m[1])).parse();
-    if(mNode2.kind !== 'list') throw new Error('ماتریس نامعتبر');
-    var mVals2 = mNode2.items.map(function(row){
-      return row.items.map(function(c){ return toFloat(simplify(c)); });
-    });
-    var invRes = matrixInverse(mVals2);
-    var invStr = invRes.map(function(r){ return '[ ' + r.map(fmtNum).join(' , ') + ' ]'; }).join('\n');
-    return {
-      type:'ماتریس', method:'معکوس', input:text,
-      steps:[{ label:'دترمینان', content: fmtNum(matrixDet(mVals2)) }],
-      answer:{ display: invStr, label:'معکوس' }
-    };
-  }
-
-  var derivMatch = text.match(/^(?:d\/d([a-z])|diff|مشتق)\s*\(\s*(.+?)\s*\)$/i) || text.match(/^(?:مشتق)\s+(.+)$/i);
-  if(derivMatch){
-    var vname = derivMatch[1] && derivMatch[1].length === 1 ? derivMatch[1] : 'x';
-    var exprStr = derivMatch[2] || derivMatch[1];
-    var exprNode = new Parser(tokenize(exprStr)).parse();
-    var deriv = simplify(diff(exprNode, vname));
-    return {
-      type:'حساب دیفرانسیل', method:'مشتق نمادین', input: 'd/d' + vname + '(' + exprStr + ')',
-      steps:[
-        { label:'عبارت', content:'<span class="math">' + astToString(exprNode) + '</span>' },
-        { label:'مشتق', content:'<span class="math">' + astToString(deriv) + '</span>' }
-      ],
-      answer:{ display: astToString(deriv), label:'مشتق' }
-    };
-  }
-
-  if(text.indexOf('=') !== -1){
-    var parts = text.split('=');
-    if(parts.length === 2){
-      var lhs = new Parser(tokenize(parts[0].trim())).parse();
-      var rhs = new Parser(tokenize(parts[1].trim())).parse();
-      var moved = { kind:'op', op:'-', left:lhs, right:rhs };
-      var poly = toPolynomial(simplify(moved));
-      var clean = {};
-      Object.keys(poly).forEach(function(k){ if(!fIsZero(poly[k])) clean[k] = poly[k]; });
-      poly = clean;
-      var deg = polyDegree(poly);
-      if(deg === 0) throw new Error('معادله جواب ندارد');
-      if(deg === 1){
-        var lin = solveLinear(poly);
-        return {
-          type:'معادله خطی', method:'انتقال + تقسیم', input:text,
-          steps:[
-            { label:'شناسایی', content:'معادله <strong>خطی</strong>' },
-            { label:'فرم', content:'<span class="math">' + fmtFrac(poly[1] || F(1n)) + 'x + ' + fmtFrac(poly[0] || F(0n)) + ' = 0</span>' }
-          ],
-          answer:{ display:'x = ' + fmtFrac(lin.solutions[0]), label:'پاسخ', frac: lin.solutions[0] }
-        };
-      }
-      if(deg === 2){
-        var q = solveQuadratic(poly);
-        var A = fNum(poly[2]), B = fNum(poly[1] || F(0n)), C = fNum(poly[0] || F(0n));
-        var steps2 = [
-          { label:'شناسایی', content:'<strong>درجه دو</strong>' },
-          { label:'ضرایب', content:'a=' + fmtNum(A) + ' b=' + fmtNum(B) + ' c=' + fmtNum(C) },
-          { label:'دلتا', content:'Δ = <span class="math">' + fmtNum(q.discriminant) + '</span>' }
-        ];
-        if(q.complex){
-          return {
-            type:'معادله درجه دو', method:'فرمول + دلتا', input:text, steps:steps2,
-            answer:{ display:'x = ' + fmtNum(q.real) + ' ± ' + fmtNum(q.imag) + 'i', label:'مختلط' }
-          };
-        }
-        if(q.double){
-          return {
-            type:'معادله درجه دو', method:'فرمول + دلتا', input:text, steps:steps2,
-            answer:{ display:'x = ' + fmtNum(q.solutions[0]), label:'مضاعف' }
-          };
-        }
-        return {
-          type:'معادله درجه دو', method:'فرمول + دلتا', input:text, steps:steps2,
-          answer:{ display:'x₁=' + fmtNum(q.solutions[0]) + ' , x₂=' + fmtNum(q.solutions[1]), label:'دو جواب' }
-        };
-      }
-      throw new Error('درجه ' + deg + ' — از نسخه v2 برای درجه ۳+ استفاده کنید');
-    }
-    if(parts.length > 2){
-      var eqs = text.split(/[,;،؛]/).map(function(s){ return s.trim(); }).filter(Boolean);
-      var equations = [];
-      var allVars = {};
-      for(var e = 0; e < eqs.length; e++){
-        var pr = eqs[e].split('=');
-        if(pr.length !== 2) throw new Error('هر معادله باید = داشته باشد');
-        var l = new Parser(tokenize(pr[0])).parse();
-        var r = new Parser(tokenize(pr[1])).parse();
-        var polyEq = toPolynomial(simplify({ kind:'op', op:'-', left:l, right:r }));
-        var coefficients = {}, constant = 0;
-        Object.keys(polyEq).forEach(function(deg){
-          if(parseInt(deg) === 0) constant = toFloat({ kind:'num', value:polyEq[deg] });
-          else if(parseInt(deg) > 1) throw new Error('فقط معادلات خطی');
-          else coefficients['x'] = (coefficients['x'] || 0) + toFloat({ kind:'num', value:polyEq[deg] });
-        });
-        allVars['x'] = true;
-        equations.push({ coefficients:coefficients, constant:constant });
-      }
-      var varList = Object.keys(allVars);
-      if(equations.length < varList.length) throw new Error('معادلات کافی نیست');
-      var sys = solveSystem(equations, varList);
-      if(sys.inconsistent) throw new Error('سیستم ناسازگار');
-      var ansStr = '';
-      Object.keys(sys.solution).forEach(function(k){ ansStr += k + ' = ' + fmtNum(sys.solution[k]) + ' '; });
-      return {
-        type:'سیستم معادلات', method:'حذف گاوسی', input:text,
-        steps:[{ label:'روش', content:'حذف گاوسی' }],
-        answer:{ display:ansStr.trim(), label:'جواب' }
-      };
-    }
-  }
-
-  var parser = new Parser(tokenize(text));
-  var ast = parser.parse();
-  var simplified = simplify(ast);
-  if(simplified.kind === 'num' && !simplified.pi && !simplified.e && simplified.floatValue === undefined){
-    return {
-      type:'محاسبه', method:'کسر دقیق', input:text,
-      steps:[{ label:'نتیجه', content:'محاسبه دقیق با کسرها' }],
-      answer:{ display: fracToString(simplified.value), label:'نتیجه' }
-    };
-  }
-  return {
-    type:'محاسبه', method:'محاسبه عددی', input:text,
-    steps:[{ label:'ساده‌سازی', content:'<span class="math">' + astToString(simplified) + '</span>' }],
-    answer:{ display: fmtNum(toFloat(simplified)), label:'نتیجه' }
-  };
-}
-
-/* ============ ADVANCED SOLVERS (v2) ============ */
-function solvePlot(exprStr){
-  var ast = new Parser(tokenize(exprStr)).parse();
-  var W = 600, H = 400;
-  var canvas = document.createElement('canvas');
-  canvas.width = W; canvas.height = H;
-  var ctx = canvas.getContext('2d');
-  var xMin = -10, xMax = 10, samples = [], yMin = Infinity, yMax = -Infinity;
-  for(var i = 0; i <= 400; i++){
-    var x = xMin + (xMax - xMin) * i / 400;
-    var y;
-    try {
-      var xNode = { kind:'num', value:F(BigInt(Math.round(x*1e6)), BigInt(1e6)) };
-      var subst = (function sub(n){
-        if(n.kind === 'var') return xNode;
-        if(n.kind === 'op') return { kind:'op', op:n.op, left:sub(n.left), right:sub(n.right) };
-        if(n.kind === 'neg') return { kind:'neg', arg:sub(n.arg) };
-        if(n.kind === 'func') return { kind:'func', name:n.name, arg:sub(n.arg) };
-        return n;
-      })(ast);
-      y = toFloat(simplify(subst));
-    } catch(e){ y = null; }
-    if(y !== null && isFinite(y) && Math.abs(y) < 1e6){
-      samples.push({ x:x, y:y });
-      if(y < yMin) yMin = y;
-      if(y > yMax) yMax = y;
-    }
-  }
-  if(!samples.length) throw new Error('تابع در بازه قابل رسم نیست');
-  if(yMin === yMax){ yMin -= 1; yMax += 1; }
-  var padY = (yMax - yMin) * 0.1;
-  yMin -= padY; yMax += padY;
-  ctx.fillStyle = '#0a0b12'; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(124,92,255,0.12)'; ctx.lineWidth = 1;
-  for(var gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++){
-    var px = (gx - xMin) / (xMax - xMin) * W;
-    ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
-  }
-  for(var gy = 0; gy <= 8; gy++){
-    var py = gy / 8 * H;
-    ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
-  }
-  ctx.strokeStyle = 'rgba(140,150,210,0.45)'; ctx.lineWidth = 1.5;
-  var zeroY = H - (0 - yMin) / (yMax - yMin) * H;
-  if(zeroY >= 0 && zeroY <= H){ ctx.beginPath(); ctx.moveTo(0, zeroY); ctx.lineTo(W, zeroY); ctx.stroke(); }
-  var zeroX = (0 - xMin) / (xMax - xMin) * W;
-  if(zeroX >= 0 && zeroX <= W){ ctx.beginPath(); ctx.moveTo(zeroX, 0); ctx.lineTo(zeroX, H); ctx.stroke(); }
-  ctx.strokeStyle = '#7c5cff'; ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  var started = false;
-  for(var s = 0; s < samples.length; s++){
-    var pt = samples[s];
-    var px2 = (pt.x - xMin) / (xMax - xMin) * W;
-    var py2 = H - (pt.y - yMin) / (yMax - yMin) * H;
-    if(!started){ ctx.moveTo(px2, py2); started = true; } else ctx.lineTo(px2, py2);
-  }
-  ctx.stroke();
-  ctx.fillStyle = '#7c86a3'; ctx.font = '11px system-ui';
-  ctx.fillText('x: ' + xMin + ' → ' + xMax, 10, H - 10);
-  ctx.fillText('y: ' + fmtNum(yMin) + ' → ' + fmtNum(yMax), W - 150, 20);
-  var dataUrl = canvas.toDataURL('image/png');
-  return {
-    type:'نمودار', method:'نمونه‌گیری + رسم canvas', input:'y = ' + exprStr,
-    steps:[
-      { label:'تابع', content:'<span class="math">y = ' + exprStr + '</span>' },
-      { label:'دامنه', content:'x از ' + xMin + ' تا ' + xMax + ' · ' + samples.length + ' نمونه' },
-      { label:'نمودار', content:'<img src="' + dataUrl + '" style="max-width:100%;border-radius:8px;margin-top:8px;border:1px solid rgba(124,92,255,.3)">' }
-    ],
-    answer:{ display:'✓ نمودار رسم شد', label:'نتیجه' }
-  };
-}
-
-function solveExpand(exprStr){
-  var ast = new Parser(tokenize(exprStr)).parse();
-  var v = getVarName(ast) || 'x';
-  var poly;
-  try { poly = toPolynomial(ast, v); } catch(e){ throw new Error('بسط نیاز به چندجمله‌ای'); }
-  var terms = [];
-  Object.keys(poly).map(Number).sort(function(a,b){ return b-a; }).forEach(function(deg){
-    var c = poly[deg];
-    if(fIsZero(c)) return;
-    var cStr;
-    if(c.d === 1n){
-      if(c.n === 1n && deg > 0) cStr = '';
-      else if(c.n === -1n && deg > 0) cStr = '-';
-      else cStr = String(c.n);
-    } else cStr = c.n + '/' + c.d;
-    var vStr = deg === 0 ? '' : deg === 1 ? v : v + '^' + deg;
-    terms.push(cStr + vStr);
-  });
-  var result = terms.join(' + ').replace(/\+ -/g, '- ') || '0';
-  return {
-    type:'بسط جبری', method:'توزیع + جمع چندجمله‌ای', input:'expand(' + exprStr + ')',
-    steps:[
-      { label:'عبارت', content:'<span class="math">' + astToString(ast) + '</span>' },
-      { label:'نتیجه', content:'<span class="math">' + result + '</span>' }
-    ],
-    answer:{ display:result, label:'بسط‌یافته' }
-  };
-}
-
-function solveFactor(exprStr){
-  var ast = new Parser(tokenize(exprStr)).parse();
-  var v = getVarName(ast) || 'x';
-  var poly;
-  try { poly = toPolynomial(ast, v); } catch(e){ throw new Error('تجزیه نیاز به چندجمله‌ای'); }
-  var clean = {};
-  Object.keys(poly).forEach(function(k){ if(!fIsZero(poly[k])) clean[k] = poly[k]; });
-  poly = clean;
-  var deg = polyDegree(poly);
-  if(deg === 2){
-    var q = solveQuadratic(poly);
-    if(q.solutions && q.solutions.length === 2){
-      var a = poly[2];
-      var r1 = q.solutions[0], r2 = q.solutions[1];
-      var prefix = (a.n === 1n && a.d === 1n) ? '' : (a.d === 1n ? a.n + '·' : '(' + a.n + '/' + a.d + ')·');
-      var s1 = r1 >= 0 ? '(' + v + ' - ' + fmtNum(r1) + ')' : '(' + v + ' + ' + fmtNum(-r1) + ')';
-      var s2 = r2 >= 0 ? '(' + v + ' - ' + fmtNum(r2) + ')' : '(' + v + ' + ' + fmtNum(-r2) + ')';
-      var result = prefix + s1 + s2;
-      return {
-        type:'تجزیه', method:'ریشه‌یابی', input:'factor(' + exprStr + ')',
-        steps:[
-          { label:'ریشه‌ها', content: v + '=' + fmtNum(r1) + ' ، ' + v + '=' + fmtNum(r2) },
-          { label:'تجزیه', content:'<span class="math">' + result + '</span>' }
-        ],
-        answer:{ display:result, label:'تجزیه' }
-      };
-    }
-  }
-  throw new Error('تجزیه فقط برای درجه ۲ با ریشه‌های متمایز');
-}
-
-function solveIntegral(exprStr){
-  var ast = new Parser(tokenize(exprStr)).parse();
-  var v = getVarName(ast) || 'x';
-  var poly;
-  try { poly = toPolynomial(ast, v); } catch(e){ throw new Error('انتگرال فقط برای چندجمله‌ای'); }
-  var terms = [];
-  Object.keys(poly).map(Number).sort(function(a,b){ return a-b; }).forEach(function(deg){
-    var c = poly[deg];
-    if(fIsZero(c)) return;
-    var newDeg = deg + 1;
-    var newCoef = F(c.n, c.d * BigInt(newDeg));
-    var cStr = newCoef.d === 1n ? (newCoef.n === 1n ? '' : String(newCoef.n)) : newCoef.n + '/' + newCoef.d;
-    var vStr = newDeg === 1 ? v : v + '^' + newDeg;
-    terms.push((cStr === '' ? '1·' : cStr) + vStr);
-  });
-  var result = terms.join(' + ').replace(/\+ -/g, '- ') + ' + C';
-  return {
-    type:'انتگرال', method:'قاعده توان', input:'∫ ' + exprStr + ' d' + v,
-    steps:[
-      { label:'عبارت', content:'<span class="math">' + astToString(ast) + '</span>' },
-      { label:'قاعده', content:'∫ xⁿ dx = xⁿ⁺¹/(n+1)' },
-      { label:'نتیجه', content:'<span class="math">' + result + '</span>' }
-    ],
-    answer:{ display:result, label:'انتگرال نامعین' }
-  };
-}
-
-function solveLimit(exprStr, v, targetStr){
-  var ast = new Parser(tokenize(exprStr)).parse();
-  var target = toFloat(new Parser(tokenize(targetStr)).parse());
-  function evalAt(val){
-    var subst = (function sub(n){
-      if(n.kind === 'var') return { kind:'num', value:F(BigInt(Math.round(val*1e12)), BigInt(1e12)) };
-      if(n.kind === 'op') return { kind:'op', op:n.op, left:sub(n.left), right:sub(n.right) };
-      if(n.kind === 'neg') return { kind:'neg', arg:sub(n.arg) };
-      if(n.kind === 'func') return { kind:'func', name:n.name, arg:sub(n.arg) };
-      return n;
-    })(ast);
-    return toFloat(simplify(subst));
-  }
-  var direct;
-  try { direct = evalAt(target); } catch(e){ direct = null; }
-  if(direct !== null && isFinite(direct)){
-    return {
-      type:'حد', method:'جایگذاری مستقیم', input:'lim(' + exprStr + ', ' + v + '→' + targetStr + ')',
-      steps:[{ label:'جایگذاری', content: v + '=' + targetStr + ' → <span class="math">' + fmtNum(direct) + '</span>' }],
-      answer:{ display:fmtNum(direct), label:'حد' }
-    };
-  }
-  var eps = 0.001, left, right;
-  try { left = evalAt(target - eps); } catch(e){ left = NaN; }
-  try { right = evalAt(target + eps); } catch(e){ right = NaN; }
-  if(isFinite(left) && isFinite(right) && Math.abs(left - right) < 0.01){
-    return {
-      type:'حد', method:'تقریب دو طرفه', input:'lim(' + exprStr + ', ' + v + '→' + targetStr + ')',
-      steps:[
-        { label:'چپ', content: fmtNum(left) },
-        { label:'راست', content: fmtNum(right) }
-      ],
-      answer:{ display:fmtNum((left+right)/2), label:'حد' }
-    };
-  }
-  throw new Error('حد تعریف نشده');
-}
-
-function solveQuadraticAnalysis(exprStr){
-  var ast = new Parser(tokenize(exprStr)).parse();
-  var v = getVarName(ast) || 'x';
-  var poly = toPolynomial(ast, v);
-  if(polyDegree(poly) !== 2) throw new Error('درجه ۲ نیست');
-  var A = toFloat({ kind:'num', value:poly[2] });
-  var B = toFloat({ kind:'num', value:poly[1] || F(0n) });
-  var C = toFloat({ kind:'num', value:poly[0] || F(0n) });
-  var disc = B*B - 4*A*C;
-  var vx = -B / (2*A);
-  var vy = A*vx*vx + B*vx + C;
-  var q = solveQuadratic(poly);
-  var rootsStr = q.complex ? 'مختلط: ' + fmtNum(q.real) + ' ± ' + fmtNum(q.imag) + 'i'
-    : (q.solutions || []).map(fmtNum).join(' , ');
-  return {
-    type:'تحلیل درجه ۲', method:'فرمول‌های استاندارد', input:'quadratic(' + exprStr + ')',
-    steps:[
-      { label:'ضرایب', content:'a=' + fmtNum(A) + ' b=' + fmtNum(B) + ' c=' + fmtNum(C) },
-      { label:'دلتا', content:'Δ = <span class="math">' + fmtNum(disc) + '</span>' },
-      { label:'ریشه‌ها', content: rootsStr },
-      { label:'رأس', content:'(' + fmtNum(vx) + ', ' + fmtNum(vy) + ')' },
-      { label:'محور', content: v + ' = ' + fmtNum(vx) },
-      { label:'جهت', content: A > 0 ? 'کمینه' : 'بیشینه' }
-    ],
-    answer:{ display:'Δ=' + fmtNum(disc) + ' | رأس=(' + fmtNum(vx) + ',' + fmtNum(vy) + ')', label:'تحلیل' }
-  };
-}
-
-function solveNextPrime(n){
-  var k = n + 1;
-  while(!isPrime(k) && k < 1e7) k++;
-  return {
-    type:'نظریه اعداد', method:'جستجوی متوالی', input:'nextprime(' + n + ')',
-    steps:[{ label:'جستجو', content:'از ' + (n+1) + ' به بعد' }],
-    answer:{ display: String(k), label:'عدد اول بعدی' }
-  };
-}
-
-function solvePercent(pStr, nStr){
-  var p = Number(pStr), n = Number(nStr);
-  var result = p * n / 100;
-  return {
-    type:'درصد', method:'ضرب درصدی', input: pStr + '% از ' + nStr,
-    steps:[{ label:'فرمول', content:'(' + p + ' ÷ 100) × ' + n }],
-    answer:{ display: fmtNum(result), label:'نتیجه' }
-  };
-}
-
-function parseVec(s){ return s.replace(/[\[\]\s]/g, '').split(',').map(Number); }
-function solveVector(op, v1s, v2s){
-  var op2 = op.toLowerCase();
-  var v1 = parseVec(v1s);
-  var v2 = v2s ? parseVec(v2s) : null;
-  if(op2 === 'norm' || op2 === 'mag'){
-    var mag = Math.sqrt(v1.reduce(function(a, x){ return a + x*x; }, 0));
-    return {
-      type:'بردار', method:'اندازه', input:'norm(' + v1s + ')',
-      steps:[{ label:'فرمول', content:'‖v‖ = √(Σ xᵢ²)' }],
-      answer:{ display: fmtNum(mag), label:'اندازه' }
-    };
-  }
-  if(!v2) throw new Error('دو بردار لازم');
-  if(v1.length !== v2.length) throw new Error('ابعاد یکسان');
-  if(op2 === 'dot'){
-    var sum = 0, terms = [];
-    for(var i = 0; i < v1.length; i++){ sum += v1[i]*v2[i]; terms.push(v1[i] + '×' + v2[i]); }
-    return {
-      type:'بردار', method:'ضرب داخلی', input:'dot(' + v1s + ', ' + v2s + ')',
-      steps:[{ label:'جمع', content: terms.join(' + ') }],
-      answer:{ display: fmtNum(sum), label:'ضرب داخلی' }
-    };
-  }
-  if(op2 === 'cross'){
-    if(v1.length !== 3 || v2.length !== 3) throw new Error('فقط ۳بعدی');
-    var cx = v1[1]*v2[2] - v1[2]*v2[1];
-    var cy = v1[2]*v2[0] - v1[0]*v2[2];
-    var cz = v1[0]*v2[1] - v1[1]*v2[0];
-    return {
-      type:'بردار', method:'ضرب خارجی', input:'cross(' + v1s + ', ' + v2s + ')',
-      steps:[{ label:'فرمول', content:'v×w' }],
-      answer:{ display:'[' + [cx, cy, cz].map(fmtNum).join(', ') + ']', label:'بردار حاصل' }
-    };
-  }
-}
-
-function solveBase(op, numStr, radix){
-  var n = parseInt(numStr);
-  var op2 = op.toLowerCase();
-  var radixNum, prefix;
-  if(op2 === 'hex'){ radixNum = 16; prefix = '0x'; }
-  else if(op2 === 'bin'){ radixNum = 2; prefix = '0b'; }
-  else if(op2 === 'oct'){ radixNum = 8; prefix = '0o'; }
-  else { radixNum = parseInt(radix) || 10; prefix = 'مبنا' + radixNum + ': '; }
-  var result = n.toString(radixNum).toUpperCase();
-  return {
-    type:'تبدیل مبنا', method:'مبنای ' + radixNum, input: op + '(' + numStr + ')',
-    steps:[{ label:'تبدیل', content: n + ' → <span class="math">' + result + '</span>' }],
-    answer:{ display: prefix + result, label:'نتیجه' }
-  };
-}
-
-function solveGeometry(op, argsStr){
-  var args = argsStr.split(',').map(function(x){ return Number(x.trim()); });
-  var op2 = op.toLowerCase();
-  var pi = Math.PI;
-  var F2 = {
-    circle_area: { n:'مساحت دایره', f:function(r){ return pi*r*r; }, fm:'πr²' },
-    circle_perimeter: { n:'محیط دایره', f:function(r){ return 2*pi*r; }, fm:'2πr' },
-    sphere_volume: { n:'حجم کره', f:function(r){ return 4/3*pi*Math.pow(r,3); }, fm:'4/3·πr³' },
-    sphere_area: { n:'مساحت کره', f:function(r){ return 4*pi*r*r; }, fm:'4πr²' },
-    rect_area: { n:'مساحت مستطیل', f:function(a,b){ return a*b; }, fm:'a·b' },
-    rect_perimeter: { n:'محیط مستطیل', f:function(a,b){ return 2*(a+b); }, fm:'2(a+b)' },
-    cube_volume: { n:'حجم مکعب', f:function(a){ return Math.pow(a,3); }, fm:'a³' },
-    cylinder_volume: { n:'حجم استوانه', f:function(r,h){ return pi*r*r*h; }, fm:'πr²h' },
-    cone_volume: { n:'حجم مخروط', f:function(r,h){ return pi*r*r*h/3; }, fm:'πr²h/3' }
-  };
-  if(op2 === 'triangle_area' && args.length === 3){
-    var a = args[0], b = args[1], c = args[2];
-    var s = (a+b+c)/2;
-    var area = Math.sqrt(s*(s-a)*(s-b)*(s-c));
-    if(isNaN(area)) throw new Error('اضلاع نامعتبر');
-    return {
-      type:'هندسه', method:'فرمول هرون', input:'triangle_area(' + argsStr + ')',
-      steps:[
-        { label:'نیم‌محیط', content:'s = ' + fmtNum(s) },
-        { label:'هرون', content:'√(s(s-a)(s-b)(s-c))' }
-      ],
-      answer:{ display: fmtNum(area), label:'مساحت' }
-    };
-  }
-  var fn = F2[op2];
-  if(!fn) throw new Error('ناشناخته');
-  var result = fn.f.apply(null, args);
-  return {
-    type:'هندسه', method:fn.n, input: op + '(' + argsStr + ')',
-    steps:[
-      { label:'فرمول', content: fn.fm },
-      { label:'مقادیر', content: args.join(', ') }
-    ],
-    answer:{ display: fmtNum(result), label: fn.n }
-  };
-}
-
-function solveSequence(op, a1Str, dStr, nStr){
-  var a1 = Number(a1Str), d = Number(dStr), n = parseInt(nStr);
-  var op2 = op.toLowerCase();
-  var isArith = op2 === 'arith' || op2 === 'arithmetic';
-  var terms = [];
-  for(var i = 0; i < Math.min(n, 10); i++) terms.push(isArith ? (a1 + i*d) : (a1 * Math.pow(d, i)));
-  var nth = isArith ? (a1 + (n-1)*d) : (a1 * Math.pow(d, n-1));
-  var sum = isArith ? (n/2 * (2*a1 + (n-1)*d)) : (d !== 1 ? a1 * (Math.pow(d, n) - 1) / (d - 1) : a1 * n);
-  return {
-    type:'دنباله', method: isArith ? 'حسابی' : 'هندسی', input: op + '(' + a1Str + ', ' + dStr + ', ' + nStr + ')',
-    steps:[
-      { label:'چند جمله', content: terms.join(', ') },
-      { label:'جمله ' + n, content:'<span class="math">' + fmtNum(nth) + '</span>' },
-      { label:'مجموع', content:'<span class="math">' + fmtNum(sum) + '</span>' }
-    ],
-    answer:{ display:'a_' + n + '=' + fmtNum(nth) + ' | S_' + n + '=' + fmtNum(sum), label:'نتیجه' }
-  };
-}
-
-function solveMod(aStr, bStr){
-  var a = parseInt(aStr), b = parseInt(bStr);
-  var r = ((a % b) + b) % b;
-  return {
-    type:'نظریه اعداد', method:'باقیمانده', input:'mod(' + aStr + ', ' + bStr + ')',
-    steps:[{ label:'محاسبه', content: a + ' mod ' + b + ' = <span class="math">' + r + '</span>' }],
-    answer:{ display: String(r), label:'باقیمانده' }
-  };
-}
-
-function solveRoot(numStr, nStr){
-  var x = Number(numStr), n = parseInt(nStr);
-  if(n % 2 === 0 && x < 0) throw new Error('ریشه زوج از منفی');
-  var r = n % 2 === 1 && x < 0 ? -Math.pow(-x, 1/n) : Math.pow(x, 1/n);
-  return {
-    type:'ریشه', method:'ریشه nام', input:'root(' + numStr + ', ' + nStr + ')',
-    steps:[{ label:'محاسبه', content: fmtNum(x) + '^(1/' + n + ') = <span class="math">' + fmtNum(r) + '</span>' }],
-    answer:{ display: fmtNum(r), label:'ریشه' }
-  };
-}
-
-function solveCompound(pStr, rStr, tStr, nStr){
-  var P = Number(pStr), r = Number(rStr), t = Number(tStr), n = nStr ? parseInt(nStr) : 1;
-  var amount = P * Math.pow(1 + r/n, n*t);
-  var interest = amount - P;
-  return {
-    type:'مالی', method:'بهره مرکب', input:'compound(' + pStr + ', ' + rStr + ', ' + tStr + ')',
-    steps:[
-      { label:'فرمول', content:'A = P(1 + r/n)^(nt)' },
-      { label:'سود', content:'<span class="math">' + fmtNum(interest) + '</span>' }
-    ],
-    answer:{ display:'A=' + fmtNum(amount) + ' (سود: ' + fmtNum(interest) + ')', label:'نتیجه' }
-  };
-}
-
-function solveInequality(lhsStr, op, rhsStr){
-  var lhs = new Parser(tokenize(lhsStr)).parse();
-  var rhs = new Parser(tokenize(rhsStr)).parse();
-  var v = getVarName(lhs) || getVarName(rhs) || 'x';
-  var diffAst = { kind:'op', op:'-', left:lhs, right:rhs };
-  var poly;
-  try { poly = toPolynomial(simplify(diffAst), v); } catch(e){ throw new Error('نابرابری فقط چندجمله‌ای'); }
-  var clean = {};
-  Object.keys(poly).forEach(function(k){ if(!fIsZero(poly[k])) clean[k] = poly[k]; });
-  poly = clean;
-  var deg = polyDegree(poly);
-  if(deg === 1){
-    var a = toFloat({ kind:'num', value:poly[1] });
-    var b = toFloat({ kind:'num', value:poly[0] || F(0n) });
-    var bound = -b / a;
-    var finalOp = op;
-    if(a < 0) finalOp = { '>':'<', '>=':'<=', '<':'>', '<=':'>=' }[op];
-    return {
-      type:'نابرابری', method:'حل خطی', input: lhsStr + ' ' + op + ' ' + rhsStr,
-      steps:[{ label:'مرتب‌سازی', content:'<span class="math">' + fmtNum(a) + v + ' + ' + fmtNum(b) + ' ' + op + ' 0</span>' }],
-      answer:{ display: v + ' ' + finalOp + ' ' + fmtNum(bound), label:'جواب' }
-    };
-  }
-  if(deg === 2){
-    var q = solveQuadratic(poly);
-    if(!q.solutions || q.solutions.length < 2) throw new Error('دو ریشه متمایز لازم');
-    var r1 = Math.min(q.solutions[0], q.solutions[1]);
-    var r2 = Math.max(q.solutions[0], q.solutions[1]);
-    var lead = toFloat({ kind:'num', value:poly[2] });
-    var outside = (lead > 0 && (op === '>' || op === '>=')) || (lead < 0 && (op === '<' || op === '<='));
-    var resultStr = outside
-      ? v + ' < ' + fmtNum(r1) + ' یا ' + v + ' > ' + fmtNum(r2)
-      : fmtNum(r1) + ' < ' + v + ' < ' + fmtNum(r2);
-    return {
-      type:'نابرابری', method:'تحلیل ریشه', input: lhsStr + ' ' + op + ' ' + rhsStr,
-      steps:[
-        { label:'ریشه‌ها', content: v + '=' + fmtNum(r1) + ' و ' + v + '=' + fmtNum(r2) },
-        { label:'جهت', content: lead > 0 ? 'رو به بالا' : 'رو به پایین' }
-      ],
-      answer:{ display: resultStr, label:'جواب' }
-    };
-  }
-  throw new Error('درجه ' + deg + ' پشتیبانی نمی‌شود');
-}
-
-function tryExpLogEquation(text){
-  var parts = text.split('=');
-  if(parts.length !== 2) return null;
-  var lhs = new Parser(tokenize(parts[0])).parse();
-  var rhs = new Parser(tokenize(parts[1])).parse();
-  var v = getVarName(lhs) || getVarName(rhs);
-  if(!v) return null;
-
-  if(lhs.kind === 'func' && lhs.name === 'ln' && !hasVar(rhs, v)){
-    var val = toFloat(rhs);
-    var ePow = Math.exp(val);
-    return {
-      type:'معادله لگاریتمی', method:'ln(x)=c → x=eᶜ', input:text,
-      steps:[{ label:'تبدیل', content:'e^' + fmtNum(val) + ' = <span class="math">' + fmtNum(ePow) + '</span>' }],
-      answer:{ display: v + ' = ' + fmtNum(ePow), label:'پاسخ' }
-    };
-  }
-  if(lhs.kind === 'func' && lhs.name === 'log' && !hasVar(rhs, v)){
-    var val2 = toFloat(rhs);
-    var p10 = Math.pow(10, val2);
-    return {
-      type:'معادله لگاریتمی', method:'log₁₀(x)=c → x=10ᶜ', input:text,
-      steps:[{ label:'تبدیل', content:'10^' + fmtNum(val2) + ' = <span class="math">' + fmtNum(p10) + '</span>' }],
-      answer:{ display: v + ' = ' + fmtNum(p10), label:'پاسخ' }
-    };
-  }
-  if(lhs.kind === 'op' && lhs.op === '^' && !hasVar(lhs.left, v) && lhs.right.kind === 'var' && lhs.right.name === v){
-    var base = toFloat(lhs.left);
-    var target = toFloat(rhs);
-    if(base > 0 && base !== 1 && target > 0){
-      var x = Math.log(target) / Math.log(base);
-      return {
-        type:'معادله نمایی', method:'aˣ=b → x=ln(b)/ln(a)', input:text,
-        steps:[
-          { label:'لگاریتم', content:'x·ln(' + fmtNum(base) + ') = ln(' + fmtNum(target) + ')' },
-          { label:'حل', content:'x = <span class="math">' + fmtNum(x) + '</span>' }
-        ],
-        answer:{ display: v + ' = ' + fmtNum(x), label:'پاسخ' }
-      };
-    }
-  }
-  return null;
-}
-
-function tryCubicPlus(text){
-  var parts = text.split('=');
-  if(parts.length !== 2) return null;
-  var lhs = new Parser(tokenize(parts[0])).parse();
-  var rhs = new Parser(tokenize(parts[1])).parse();
-  var v = getVarName(lhs) || getVarName(rhs);
-  if(!v) return null;
-  var diffAst = { kind:'op', op:'-', left:lhs, right:rhs };
-  var poly;
-  try { poly = toPolynomial(simplify(diffAst), v); } catch(e){ return null; }
-  var deg = polyDegree(poly);
-  if(deg < 3) return null;
-  if(deg > 10) throw new Error('درجه > ۱۰ پشتیبانی نمی‌شود');
-
-  var coeffs = {};
-  Object.keys(poly).forEach(function(k){ coeffs[parseInt(k)] = toFloat({ kind:'num', value:poly[k] }); });
-
-  function evalPoly(x){
-    var result = 0;
-    for(var d = 0; d <= deg; d++) if(coeffs[d] !== undefined) result += coeffs[d] * Math.pow(x, d);
-    return result;
-  }
-  function evalDeriv(x){
-    var result = 0;
-    for(var d = 1; d <= deg; d++) if(coeffs[d] !== undefined) result += d * coeffs[d] * Math.pow(x, d - 1);
-    return result;
-  }
-
-  var roots = [];
-  var starts = [-20, -10, -5, -3, -1, 0, 1, 3, 5, 10, 20];
-  starts.forEach(function(x0){
-    var x = x0;
-    for(var i = 0; i < 200; i++){
-      var fx = evalPoly(x);
-      if(Math.abs(fx) < 1e-10) break;
-      var dfx = evalDeriv(x);
-      if(Math.abs(dfx) < 1e-14) break;
-      var xNew = x - fx / dfx;
-      if(Math.abs(xNew - x) < 1e-12){ x = xNew; break; }
-      x = xNew;
-    }
-    if(Math.abs(evalPoly(x)) < 1e-6){
-      var isDup = roots.some(function(r){ return Math.abs(r - x) < 1e-6; });
-      if(!isDup) roots.push(x);
-    }
-  });
-
-  if(!roots.length){
-    return {
-      type:'معادله درجه ' + deg, method:'نیوتن-رافسون', input:text,
-      steps:[
-        { label:'درجه', content: String(deg) },
-        { label:'توجه', content:'ریشه حقیقی نیافت — ممکن است مختلط باشند' }
-      ],
-      answer:{ display:'ریشه حقیقی نیافت', label:'نتیجه' }
-    };
-  }
-
-  var rootStr = roots.map(function(r, i){ return v + (i+1) + ' ≈ ' + fmtNum(r); }).join(' | ');
-  return {
-    type:'معادله درجه ' + deg, method:'نیوتن-رافسون', input:text,
-    steps:[
-      { label:'درجه', content: String(deg) },
-      { label:'روش', content:'شروع از ' + starts.length + ' نقطه' },
-      { label:'ریشه‌ها', content: String(roots.length) + ' ریشه حقیقی' }
-    ],
-    answer:{ display: rootStr, label:'ریشه‌های حقیقی (تقریبی)' }
-  };
-}
-
-/* ============ WRAPPER — solve with all extensions ============ */
-function solve(input){
-  var text = normalize(input).trim();
-  if(!text) throw new Error('عبارت خالی است');
-  var m;
-
-  m = text.match(/^plot\s*\(\s*(.+?)\s*\)$/i); if(m) return solvePlot(m[1]);
-  m = text.match(/^expand\s*\(\s*(.+?)\s*\)$/i); if(m) return solveExpand(m[1]);
-  m = text.match(/^factor\s*\(\s*(.+?)\s*\)$/i); if(m) return solveFactor(m[1]);
-  m = text.match(/^(?:integral|integrate|انتگرال)\s*\(\s*(.+?)\s*\)$/i); if(m) return solveIntegral(m[1]);
-  m = text.match(/^limit\s*\(\s*(.+?)\s*,\s*([a-z])\s*,\s*([^)]+)\s*\)$/i); if(m) return solveLimit(m[1], m[2], m[3]);
-  m = text.match(/^quadratic\s*\(\s*(.+?)\s*\)$/i); if(m) return solveQuadraticAnalysis(m[1]);
-  m = text.match(/^nextprime\s*\(\s*(\d+)\s*\)$/i); if(m) return solveNextPrime(parseInt(m[1]));
-  m = text.match(/^(\d+(?:\.\d+)?)\s*%\s*(?:of|از)\s*(\d+(?:\.\d+)?)$/i); if(m) return solvePercent(m[1], m[2]);
-  m = text.match(/^(dot|cross|norm|mag)\s*\(\s*(\[[^\]]+\])\s*(?:,\s*(\[[^\]]+\])\s*)?\)$/i); if(m) return solveVector(m[1], m[2], m[3]);
-  m = text.match(/^(hex|bin|oct|base)\s*\(\s*(\d+)\s*(?:,\s*(\d+)\s*)?\)$/i); if(m) return solveBase(m[1], m[2], m[3]);
-  m = text.match(/^(circle_area|circle_perimeter|sphere_volume|sphere_area|triangle_area|rect_area|rect_perimeter|cube_volume|cylinder_volume|cone_volume)\s*\(([^)]+)\)$/i); if(m) return solveGeometry(m[1], m[2]);
-  m = text.match(/^(arith|arithmetic|geom|geometric)\s*\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*(\d+)\s*\)$/i); if(m) return solveSequence(m[1], m[2], m[3], m[4]);
-  m = text.match(/^(?:mod|remainder)\s*\(\s*([-\d]+)\s*,\s*([-\d]+)\s*\)$/i); if(m) return solveMod(m[1], m[2]);
-  m = text.match(/^root\s*\(\s*([-\d.]+)\s*,\s*(\d+)\s*\)$/i); if(m) return solveRoot(m[1], m[2]);
-  m = text.match(/^compound\s*\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*(\d+)\s*)?\)$/i); if(m) return solveCompound(m[1], m[2], m[3], m[4]);
-
-  m = text.match(/^(.+?)\s*(>=|<=|>|<)\s*(.+)$/);
-  if(m && !/=/.test(m[1]) && !/=/.test(m[3]) && (/[a-z]/.test(m[1]) || /[a-z]/.test(m[3]))){
-    return solveInequality(m[1], m[2], m[3]);
-  }
-
-  if(/=/.test(text)){
-    var expRes = tryExpLogEquation(text);
-    if(expRes) return expRes;
-    var cubicRes = tryCubicPlus(text);
-    if(cubicRes) return cubicRes;
-  }
-
-  return originalSolve(input);
-}
-
-/* ============ UI ============ */
-var SUGGESTIONS = [
-  { v:'2+3*4', n:false },
-  { v:'x^2-5x+6=0', n:false },
-  { v:'d/dx(x^3+2x)', n:false },
-  { v:'det([[1,2],[3,4]])', n:false },
-  { v:'plot(sin(x))', n:true },
-  { v:'expand((x+1)^3)', n:true },
-  { v:'factor(x^2-5x+6)', n:true },
-  { v:'integral(x^2+3x)', n:true },
-  { v:'x^3-6x^2+11x-6=0', n:true },
-  { v:'x^2-5x+6>0', n:true },
-  { v:'2^x=8', n:true },
-  { v:'ln(x)=2', n:true },
-  { v:'dot([1,2,3],[4,5,6])', n:true },
-  { v:'hex(255)', n:true },
-  { v:'circle_area(5)', n:true },
-  { v:'arith(2,3,10)', n:true },
-  { v:'mod(17,5)', n:true },
-  { v:'20% از 500', n:true }
-];
-
-function renderSuggestions(){
-  var el = $('#suggestions');
-  el.innerHTML = '';
-  SUGGESTIONS.forEach(function(item){
-    var b = document.createElement('button');
-    b.className = 'sug' + (item.n ? ' new' : '');
-    b.textContent = item.v;
-    b.onclick = function(){ $('#mathInput').value = item.v; solveInput(); };
-    el.appendChild(b);
-  });
-}
-
-function renderSolution(sol){
-  var html = '<div class="solution">';
-  html += '<div class="sol-header"><div>';
-  html += '<div class="sol-type">' + sol.type + '</div>';
-  html += '<div class="sol-method">روش: ' + sol.method + '</div>';
-  html += '</div><div class="sol-input" dir="ltr">' + escapeHtml(sol.input) + '</div></div>';
-
-  if(sol.steps && sol.steps.length){
-    sol.steps.forEach(function(step){
-      html += '<div class="step">';
-      html += '<div class="step-label">' + step.label + '</div>';
-      html += '<div class="step-content">' + step.content + '</div>';
-      html += '</div>';
-    });
-  }
-  html += '<div class="answer-box">';
-  html += '<div class="answer-label">' + (sol.answer.label || 'پاسخ') + '</div>';
-  if(sol.answer.frac){
-    html += '<div class="answer-value" style="display:flex;align-items:center;justify-content:center;gap:10px">';
-    html += '<span>x = </span>';
-    html += '<span class="frac"><span class="num">' + sol.answer.frac.n + '</span><span class="den">' + sol.answer.frac.d + '</span></span>';
-    html += '</div>';
-  } else {
-    html += '<div class="answer-value">' + escapeHtml(sol.answer.display) + '</div>';
-  }
-  html += '</div></div>';
-  $('#result').innerHTML = html;
-}
-
-function renderError(err){
-  $('#result').innerHTML = '<div class="err-box"><strong>خطا</strong>' + escapeHtml(err.message) + '</div>';
-}
-
-function solveInput(){
-  var input = $('#mathInput').value.trim();
-  if(!input) return;
-  var btn = $('#solveBtn');
-  btn.disabled = true;
-  btn.textContent = '... در حال حل';
-  $('#result').innerHTML = '<div class="solution" style="text-align:center;color:#7c86a3">در حال پردازش...</div>';
-  setTimeout(function(){
-    try {
-      var sol = solve(input);
-      renderSolution(sol);
-      saveHistory(input, sol.type);
-      var s = DB.get('stats', { total: 0 });
-      s.total = (s.total || 0) + 1;
-      DB.set('stats', s);
-    } catch(e) {
-      renderError(e);
-    }
-    btn.disabled = false;
-    btn.textContent = '✦ حل کن';
-  }, 50);
-}
-
-function saveHistory(input, type){
-  var h = DB.get('history', []);
-  h.unshift({ input:input, type:type, time:Date.now() });
-  if(h.length > 20) h = h.slice(0, 20);
-  DB.set('history', h);
-  renderHistory();
-}
-
-function renderHistory(){
-  var h = DB.get('history', []);
-  var el = $('#history');
-  if(!h.length){ el.classList.add('hidden'); return; }
-  el.classList.remove('hidden');
-  var list = $('#historyList');
-  list.innerHTML = '';
-  h.forEach(function(item){
-    var div = document.createElement('div');
-    div.className = 'history-item';
-    div.innerHTML = '<span class="history-input">' + escapeHtml(item.input) + '</span><span class="history-type">' + escapeHtml(item.type) + '</span>';
-    div.onclick = function(){ $('#mathInput').value = item.input; solveInput(); window.scrollTo({ top:0, behavior:'smooth' }); };
-    list.appendChild(div);
-  });
-}
-
-$('#solveBtn').onclick = solveInput;
-$('#mathInput').onkeydown = function(e){
-  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); solveInput(); }
-};
-$('#clearHistory').onclick = function(){
-  if(!confirm('تاریخچه پاک شود؟')) return;
-  DB.set('history', []);
-  renderHistory();
-};
-
-/* ============ HELP ============ */
-var HELP_DATA = [
-  { title:'پایه', examples:['2+3*4', '1/3+1/6', '2^10'] },
-  { title:'معادلات', examples:['2x+5=13', 'x^2-5x+6=0', 'x^2+x+1=0', 'x^3-6x^2+11x-6=0'] },
-  { title:'سیستم', examples:['2x+3y=7, x-y=1'] },
-  { title:'حساب دیفرانسیل', examples:['d/dx(x^3+2x)', 'd/dx(sin(x))'] },
-  { title:'انتگرال (جدید)', examples:['integral(x^2+3x)', 'integral(2x+1)'] },
-  { title:'حد (جدید)', examples:['limit(sin(x)/x, x, 0)'] },
-  { title:'بسط/تجزیه (جدید)', examples:['expand((x+1)^3)', 'factor(x^2-5x+6)'] },
-  { title:'نابرابری (جدید)', examples:['x^2-5x+6>0', '2x+3<7'] },
-  { title:'نمایی/لگاریتمی (جدید)', examples:['2^x=8', 'ln(x)=2', 'log(x)=3'] },
-  { title:'نمودار (جدید)', examples:['plot(sin(x))', 'plot(x^2-4)', 'plot(exp(x))'] },
-  { title:'تحلیل درجه ۲ (جدید)', examples:['quadratic(x^2-5x+6)'] },
-  { title:'ماتریس', examples:['det([[1,2],[3,4]])', 'inv([[1,2],[3,4]])'] },
-  { title:'آمار', examples:['mean(1,2,3,4,5)', 'std(2,4,4,4,5,5,7,9)'] },
-  { title:'نظریه اعداد', examples:['prime(17)', 'factors(60)', 'gcd(12,18)', 'nextprime(100)', 'mod(17,5)'] },
-  { title:'ترکیبیات', examples:['5!', 'C(5,2)', 'P(5,2)'] },
-  { title:'بردار (جدید)', examples:['dot([1,2,3],[4,5,6])', 'cross([1,0,0],[0,1,0])', 'norm([3,4])'] },
-  { title:'تبدیل مبنا (جدید)', examples:['hex(255)', 'bin(10)', 'base(100,7)'] },
-  { title:'هندسه (جدید)', examples:['circle_area(5)', 'sphere_volume(3)', 'triangle_area(3,4,5)', 'cylinder_volume(2,5)'] },
-  { title:'دنباله (جدید)', examples:['arith(2,3,10)', 'geom(2,3,5)'] },
-  { title:'مالی (جدید)', examples:['compound(1000,0.05,10)'] },
-  { title:'ریشه و درصد (جدید)', examples:['root(27,3)', '20% از 500'] }
-];
-
-function renderHelp(){
-  var html = '';
-  HELP_DATA.forEach(function(section){
-    html += '<div class="help-section"><h3>' + section.title + '</h3>';
-    section.examples.forEach(function(ex){
-      html += '<div class="help-ex" data-ex="' + escapeHtml(ex) + '">' + escapeHtml(ex) + '</div>';
-    });
-    html += '</div>';
-  });
-  $('#helpContent').innerHTML = html;
-  $$('.help-ex').forEach(function(el){
-    el.onclick = function(){
-      $('#mathInput').value = el.getAttribute('data-ex');
-      $('#helpModal').classList.add('hidden');
-      solveInput();
-    };
-  });
-}
-$('#helpBtn').onclick = function(){ renderHelp(); $('#helpModal').classList.remove('hidden'); };
-$('#helpClose').onclick = function(){ $('#helpModal').classList.add('hidden'); };
-$('#helpModal').onclick = function(e){ if(e.target.id === 'helpModal') $('#helpModal').classList.add('hidden'); };
-
-/* ============ ADMIN ============ */
-var clickCount = 0, clickTimer = null;
-$('#logo').onclick = function(){
-  clickCount++;
-  clearTimeout(clickTimer);
-  clickTimer = setTimeout(function(){ clickCount = 0; }, 4000);
-  if(clickCount === 5) toast('۵ کلیک...');
-  else if(clickCount === 10) toast('۱۰ کلیک...');
-  else if(clickCount === 14) toast('یک کلیک دیگر!');
-  if(clickCount >= 15){ clickCount = 0; clearTimeout(clickTimer); showAdminLogin(); }
-};
-document.addEventListener('keydown', function(e){
-  if(e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')){ e.preventDefault(); showAdminLogin(); }
-});
-function showAdminLogin(){
-  $('#adminContent').innerHTML =
-    '<button class="admin-close" onclick="document.getElementById(\'admin\').classList.add(\'hidden\')">✕</button>' +
-    '<h2>🔒 NEXORA ADMIN</h2>' +
-    '<div class="admin-field"><label>رمز مدیریت</label><input id="admPw" type="password" placeholder="رمز"></div>' +
-    '<button class="admin-btn" id="admLogin">ورود</button>' +
-    '<p style="font-size:11px;color:var(--m);margin-top:14px;text-align:center">میان‌بر: Ctrl+Shift+A</p>';
-  $('#admin').classList.remove('hidden');
-  setTimeout(function(){ var el = $('#admPw'); if(el) el.focus(); }, 100);
-  var login = function(){
-    var pw = $('#admPw').value.trim();
-    if(pw !== DB.get('admin_pass', '1528313211528')){ toast('رمز اشتباه', 'error'); return; }
-    showAdminPanel();
-  };
-  $('#admLogin').onclick = login;
-  $('#admPw').onkeydown = function(e){ if(e.key === 'Enter') login(); };
-}
-function showAdminPanel(){
-  var stats = DB.get('stats', { total: 0 });
-  var hist = DB.get('history', []);
-  $('#adminContent').innerHTML =
-    '<button class="admin-close" onclick="document.getElementById(\'admin\').classList.add(\'hidden\')">✕</button>' +
-    '<h2>🎛 پنل مدیریت v2</h2>' +
-    '<div class="admin-stat"><span>کل مسائل حل‌شده</span><span>' + (stats.total || 0) + '</span></div>' +
-    '<div class="admin-stat"><span>تاریخچه</span><span>' + hist.length + '</span></div>' +
-    '<div class="admin-stat" style="margin-bottom:18px"><span>موتورها</span><span>v1 + v2 (۳۸ موتور)</span></div>' +
-    '<div class="admin-field"><label>رمز جدید (حداقل ۶)</label><input id="newPw" type="password"></div>' +
-    '<button class="admin-btn" id="savePw">ذخیره رمز</button>' +
-    '<button class="admin-btn danger" id="clearAll">🗑 پاک کردن همه</button>';
-  $('#savePw').onclick = function(){
-    var p = $('#newPw').value.trim();
-    if(p.length < 6){ toast('حداقل ۶ کاراکتر', 'error'); return; }
-    DB.set('admin_pass', p);
-    toast('رمز تغییر کرد', 'success');
-  };
-  $('#clearAll').onclick = function(){
-    if(!confirm('همه داده‌ها پاک شوند؟')) return;
-    if(!confirm('مطمئنید؟')) return;
-    var keys = [];
-    for(var i = 0; i < localStorage.length; i++){
-      var k = localStorage.key(i);
-      if(k && k.indexOf('nx_') === 0) keys.push(k);
-    }
-    keys.forEach(function(k){ localStorage.removeItem(k); });
-    location.reload();
-  };
-}
-$('#admin').onclick = function(e){ if(e.target.id === 'admin') $('#admin').classList.add('hidden'); };
-
-/* ============ INIT ============ */
-renderSuggestions();
-renderHistory();
-
-console.log('%c NEXORA v2 ', 'background:linear-gradient(90deg,#7c5cff,#22d3ee);color:#fff;padding:4px 10px;border-radius:4px;font-weight:bold', '۳۸ موتور | ادمین: ۱۵ کلیک روی NEXORA یا Ctrl+Shift+A | رمز: 1528313211528');
-
-})();
-</script>
-</body>
-  </html>
+  if(m){ var pn = parseInt(m[1]), pk = parseInt(m[2]); return { type:'ترکیبیات', method:'جایگشت', input:text, steps:[], answer:{ display: String(permutation(pn, pk)), label:'جایگشت' } }; }
+  m = text.match(/^factorial\s*\(\s*(\d+)\s*\)$/i) || text.match(/
