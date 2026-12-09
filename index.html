@@ -3,192 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXORA · Scientific Intelligence</title>
+<title>NEXORA · Math Intelligence v2</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#07080e;--card:#12141f;--card2:#181b2a;--bd:rgba(140,150,200,.15);--t:#eef1fb;--m:#7c86a3;--p:#7c5cff;--p2:#a08bff;--ac:#22d3ee;--ok:#22c55e;--warn:#fbbf24;--err:#ef4444}
+:root{--bg:#07080e;--card:#12141f;--card2:#181b2a;--bd:rgba(140,150,200,.15);--t:#eef1fb;--m:#7c86a3;--p:#7c5cff;--p2:#a08bff;--ac:#22d3ee;--ok:#22c55e;--err:#ef4444;--warn:#fbbf24}
 body{font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;font-size:14px}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(900px 500px at 20% 10%,rgba(124,92,255,.1),transparent 60%),radial-gradient(800px 500px at 80% 90%,rgba(34,211,238,.08),transparent 60%);pointer-events:none;z-index:0}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;outline:0}
-input,select{font-family:inherit;color:inherit;outline:0}
+input,textarea{font-family:inherit;color:inherit;outline:0}
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:8px}
 ::-webkit-scrollbar-thumb{background:rgba(140,150,200,.2);border-radius:8px}
-
-#app{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:20px}
-header{text-align:center;margin-bottom:24px}
-#logo{font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#fff,#a08bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer;user-select:none}
+#app{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:24px 20px 60px}
+header{text-align:center;margin-bottom:26px}
+#logo{font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#fff,#a08bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer;user-select:none;display:inline-block}
 .sub{font-size:10px;letter-spacing:4px;color:var(--m);margin-top:4px}
-
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;background:rgba(255,255,255,.03);border-radius:12px;margin-bottom:22px;border:1px solid var(--bd)}
-.tab{padding:12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--m);transition:.15s;display:flex;align-items:center;justify-content:center;gap:6px}
-.tab:hover{color:#fff}
-.tab.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));color:#fff;box-shadow:0 4px 12px rgba(124,92,255,.25)}
-
-.view{display:none}
-.view.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-.search-box{display:flex;gap:8px;margin-bottom:14px}
-.search-box input{flex:1;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--bd);color:#fff;font-size:14px}
-.search-box input:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
-.search-box button{padding:0 24px;border-radius:12px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:14px;box-shadow:0 3px 0 #3a2696;transition:.1s}
-.search-box button:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2696}
-.search-box button:disabled{opacity:.5;cursor:not-allowed}
-
-.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
-.sug{padding:7px 13px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:12px;color:#b0b8d0;transition:.15s;cursor:pointer}
+.input-card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:20px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+#mathInput{width:100%;min-height:60px;max-height:200px;padding:14px;background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:11px;color:#fff;font-size:17px;font-family:'SF Mono',Consolas,monospace;line-height:1.7;resize:vertical;direction:ltr;text-align:left}
+#mathInput:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
+#mathInput::placeholder{color:var(--m);font-family:system-ui;direction:rtl;text-align:right}
+.input-actions{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+#solveBtn{flex:1;min-width:140px;padding:14px 24px;border-radius:11px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:15px;letter-spacing:1px;box-shadow:0 4px 0 #3a2696,0 12px 25px rgba(124,92,255,.35);transition:.1s;display:flex;align-items:center;justify-content:center;gap:8px}
+#solveBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2696}
+#solveBtn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.hint-btn{padding:14px 18px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--bd);color:#b0b8d0;font-weight:700;font-size:13px}
+.hint-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.sug{padding:7px 13px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:11.5px;color:#b0b8d0;transition:.15s;cursor:pointer;direction:ltr;font-family:monospace}
 .sug:hover{background:rgba(124,92,255,.15);border-color:rgba(124,92,255,.4);color:#fff}
-
-#qaResults{display:flex;flex-direction:column;gap:10px}
-.result{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;transition:.2s}
-.result.top{border-color:rgba(124,92,255,.5);box-shadow:0 8px 24px rgba(124,92,255,.15)}
-.result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
-.result-topic{font-size:10px;letter-spacing:1px;color:var(--ac);font-weight:700;text-transform:uppercase}
-.result-question{font-size:15px;font-weight:800;line-height:1.5;margin-bottom:8px}
-.result-answer{font-size:13.5px;line-height:1.9;color:#c8d0e6}
-.result-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05);align-items:center}
-.confidence{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--m);font-weight:700}
-.conf-bar{width:60px;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
-.conf-fill{height:100%;border-radius:3px;transition:width .4s ease}
-.tag{padding:3px 9px;border-radius:10px;background:rgba(124,92,255,.15);border:1px solid rgba(124,92,255,.3);color:#c0b0ff;font-size:11px;font-weight:600;cursor:pointer;transition:.15s}
-.tag:hover{background:rgba(124,92,255,.25)}
-
-.explain-toggle{margin-top:10px;font-size:11px;color:var(--ac);cursor:pointer;font-weight:600;user-select:none}
-.explain-box{margin-top:8px;padding:10px;background:rgba(34,211,238,.05);border:1px solid rgba(34,211,238,.2);border-radius:8px;font-size:11.5px;color:#9ac9d4;line-height:1.8}
-.explain-box strong{color:var(--ac)}
-.explain-box code{background:rgba(0,0,0,.3);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px;color:#7fd6e4}
-
-.empty-state{text-align:center;padding:50px 20px;color:var(--m);font-size:13px;line-height:1.9}
-.empty-state .big{font-size:48px;opacity:.4;margin-bottom:12px}
-
-.calc-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px}
-.calc-input{width:100%;padding:16px;border-radius:11px;background:rgba(0,0,0,.4);border:1px solid var(--bd);color:#fff;font-size:18px;font-family:monospace;text-align:left;direction:ltr}
-.calc-input:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
-.calc-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
-.calc-btn{padding:12px 6px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--bd);color:#fff;font-size:14px;font-weight:700;font-family:monospace;transition:.1s;cursor:pointer}
-.calc-btn:hover{background:rgba(255,255,255,.1)}
-.calc-btn:active{transform:scale(.95)}
-.calc-btn.fn{font-size:11px;color:#a08bff}
-.calc-btn.op{color:#fbbf24}
-.calc-btn.eq{background:linear-gradient(180deg,#22c55e,#16a34a);box-shadow:0 2px 0 #14532d}
-.calc-btn.eq:active{transform:translateY(2px);box-shadow:none}
-.calc-btn.clr{color:#ff6b8a}
-.calc-result{margin-top:14px;padding:18px;border-radius:11px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.3);font-size:22px;font-weight:900;color:#c0b0ff;font-family:monospace;text-align:left;direction:ltr;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.calc-result.error{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#fca5a5;font-size:13px;font-family:inherit;text-align:right;direction:rtl}
-.calc-result .copy{margin-left:auto;padding:6px 12px;border-radius:7px;background:rgba(255,255,255,.1);font-size:11px;color:#fff;cursor:pointer;font-family:inherit;direction:rtl}
-.calc-help{font-size:11px;color:var(--m);line-height:1.8;margin-top:12px}
-
-.convert-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px}
-.conv-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-bottom:14px}
-.conv-col label{display:block;font-size:11px;color:var(--m);margin-bottom:5px;font-weight:600;letter-spacing:.5px}
-.conv-col input,.conv-col select{width:100%;padding:12px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid var(--bd);color:#fff;font-size:14px}
-.conv-col input:focus,.conv-col select:focus{border-color:var(--p2)}
-.conv-col select{cursor:pointer}
-.conv-col input{font-family:monospace;direction:ltr;text-align:left}
-.conv-arrow{font-size:24px;color:var(--m);padding-bottom:10px}
-.conv-result{padding:16px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);border-radius:11px;font-family:monospace;font-size:16px;color:#86efac;direction:ltr;text-align:left}
-.conv-result.error{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.3);color:#fca5a5;font-family:inherit;direction:rtl;font-size:13px;text-align:right}
-.conv-categories{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.cat-btn{padding:7px 14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:12px;color:#b0b8d0;transition:.15s;cursor:pointer}
-.cat-btn:hover{background:rgba(255,255,255,.1);color:#fff}
-.cat-btn.active{background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.18));border-color:rgba(124,92,255,.5);color:#fff;font-weight:700}
-
-#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:12px 22px;background:#1a1d2e;border:1px solid rgba(124,92,255,.5);border-radius:10px;color:#fff;font-size:13px;font-weight:700;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.6);animation:drop .3s ease}
+.sug.new{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.3);color:#7fd6e4}
+.sug.new:hover{background:rgba(34,211,238,.15)}
+#result{display:flex;flex-direction:column;gap:14px}
+.solution{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sol-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;gap:10px}
+.sol-type{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);color:#7fd6e4;font-size:11px;font-weight:700;letter-spacing:1px}
+.sol-method{font-size:11px;color:var(--m);margin-top:6px}
+.sol-input{font-family:monospace;font-size:14px;color:#c8d0e6;background:rgba(0,0,0,.3);padding:8px 12px;border-radius:8px;display:inline-block;direction:ltr;word-break:break-all}
+.step{padding:12px 0 12px 20px;border-right:2px solid rgba(124,92,255,.3);margin-right:-20px;position:relative}
+.step:last-child{border-right-color:transparent}
+.step::before{content:'';position:absolute;right:-5px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--p2);box-shadow:0 0 10px var(--p2)}
+.step-label{font-size:11px;color:var(--m);font-weight:700;letter-spacing:1px;margin-bottom:5px}
+.step-content{font-size:14px;line-height:1.9;color:#d0d6e8}
+.step-content .math{display:inline-block;font-family:'SF Mono',Consolas,monospace;background:rgba(124,92,255,.1);padding:2px 8px;border-radius:6px;color:#c0b0ff;direction:ltr;font-size:13.5px;margin:2px 0}
+.step-content strong{color:#fff}
+.answer-box{margin-top:18px;padding:18px;background:linear-gradient(135deg,rgba(34,197,94,.12),rgba(34,197,94,.05));border:1px solid rgba(34,197,94,.4);border-radius:14px;text-align:center;position:relative;overflow:hidden}
+.answer-box::before{content:'';position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,#22c55e,transparent)}
+.answer-label{font-size:11px;color:#86efac;letter-spacing:2px;font-weight:700;margin-bottom:8px}
+.answer-value{font-size:26px;font-weight:900;color:#fff;font-family:'SF Mono',Consolas,monospace;direction:ltr;letter-spacing:1px;line-height:1.4;word-break:break-all}
+.answer-value .frac{display:inline-flex;flex-direction:column;vertical-align:middle;margin:0 4px;text-align:center}
+.answer-value .frac .num{border-bottom:1px solid currentColor;padding:0 4px}
+.answer-value .frac .den{padding:0 4px}
+.err-box{padding:18px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);border-radius:14px;color:#fca5a5;font-size:13.5px;line-height:1.8}
+.err-box strong{color:#fff;display:block;margin-bottom:6px}
+.history{margin-top:30px;padding-top:20px;border-top:1px solid var(--bd)}
+.history-title{font-size:12px;color:var(--m);font-weight:700;letter-spacing:1px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.history-item{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--card);border:1px solid var(--bd);border-radius:9px;margin-bottom:6px;font-size:12.5px;cursor:pointer;transition:.15s}
+.history-item:hover{background:var(--card2);border-color:rgba(124,92,255,.3)}
+.history-input{font-family:monospace;color:#c8d0e6;direction:ltr;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:10px}
+.history-type{font-size:10px;color:var(--m);flex-shrink:0}
+#helpModal{position:fixed;inset:0;background:rgba(3,4,8,.88);backdrop-filter:blur(8px);z-index:100;display:grid;place-items:center;padding:20px;overflow-y:auto}
+.help-box{width:min(560px,100%);max-height:90vh;overflow-y:auto;background:var(--card2);border:1px solid rgba(150,160,210,.3);border-radius:18px;padding:24px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.help-close{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:grid;place-items:center;color:var(--m);font-size:16px;cursor:pointer}
+.help-close:hover{background:rgba(255,77,109,.15);color:#ff8fa3}
+.help-box h2{font-size:17px;font-weight:900;margin-bottom:16px;text-align:center;color:var(--p2)}
+.help-section{margin-bottom:16px}
+.help-section h3{font-size:12px;color:var(--ac);font-weight:700;letter-spacing:1px;margin-bottom:8px}
+.help-ex{background:rgba(0,0,0,.3);padding:8px 12px;border-radius:8px;font-family:monospace;font-size:12px;color:#c0b0ff;margin-bottom:5px;direction:ltr;cursor:pointer;transition:.15s}
+.help-ex:hover{background:rgba(124,92,255,.15)}
+#admin{position:fixed;inset:0;background:rgba(3,4,8,.92);backdrop-filter:blur(10px);z-index:300;display:grid;place-items:center;padding:20px}
+.admin-box{width:min(460px,100%);background:var(--card);border:1px solid rgba(150,160,210,.3);border-radius:18px;padding:24px;position:relative}
+.admin-box h2{font-size:17px;font-weight:900;text-align:center;margin-bottom:18px;color:#ff8fa3}
+.admin-close{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:grid;place-items:center;color:var(--m);font-size:16px;cursor:pointer}
+.admin-field{margin-bottom:12px}
+.admin-field label{display:block;font-size:12px;color:var(--m);margin-bottom:5px;font-weight:600}
+.admin-field input{width:100%;padding:10px 12px;background:rgba(10,12,22,.7);border:1px solid var(--bd);border-radius:9px;color:#fff;font-size:13px}
+.admin-field input:focus{border-color:var(--p2)}
+.admin-btn{width:100%;padding:11px;border-radius:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:13px;margin-top:6px;border:0;cursor:pointer;font-family:inherit}
+.admin-btn.danger{background:rgba(255,77,109,.15);border:1px solid rgba(255,77,109,.4);color:#ff8fa3;margin-top:12px}
+.admin-stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12.5px}
+.admin-stat span:last-child{color:var(--p2);font-weight:800}
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:11px 20px;background:#1a1d2e;border:1px solid rgba(124,92,255,.5);border-radius:10px;color:#fff;font-size:12.5px;font-weight:700;z-index:400;box-shadow:0 12px 30px rgba(0,0,0,.6);animation:drop .3s ease}
 #toast.success{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.5);color:#86efac}
 #toast.error{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.5);color:#fca5a5}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-15px)}to{opacity:1;transform:translate(-50%,0)}}
-
-/* Admin */
-#admin{position:fixed;inset:0;background:rgba(3,4,8,.92);backdrop-filter:blur(10px);z-index:300;display:grid;place-items:center;padding:20px;overflow-y:auto}
-.admin-box{width:min(480px,100%);max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid rgba(150,160,210,.3);border-radius:18px;padding:26px;position:relative}
-.admin-box h2{font-size:17px;font-weight:900;text-align:center;margin-bottom:20px;color:#ff8fa3}
-.admin-close{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:grid;place-items:center;color:var(--m);font-size:16px}
-.admin-close:hover{background:rgba(255,77,109,.15);color:#ff8fa3}
-.admin-field{margin-bottom:14px}
-.admin-field label{display:block;font-size:12px;color:var(--m);margin-bottom:6px;font-weight:600}
-.admin-field input{width:100%;padding:11px 14px;background:rgba(10,12,22,.7);border:1px solid var(--bd);border-radius:10px;color:#fff;font-size:13px}
-.admin-field input:focus{border-color:var(--p2)}
-.admin-btn{width:100%;padding:12px;border-radius:10px;background:linear-gradient(180deg,#8a6dff,#5f3ddb);color:#fff;font-weight:800;font-size:13.5px;font-family:inherit;margin-top:6px;border:0;cursor:pointer}
-.admin-btn.danger{background:rgba(255,77,109,.15);border:1px solid rgba(255,77,109,.4);color:#ff8fa3;margin-top:12px}
-.admin-stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
-.admin-stat span:last-child{color:var(--p2);font-weight:800}
-
-@media(max-width:600px){
-  #app{padding:14px}
-  #logo{font-size:20px}
-  .tab{font-size:11px;padding:10px 6px}
-  .calc-buttons{grid-template-columns:repeat(4,1fr)}
-  .conv-row{grid-template-columns:1fr}
-  .conv-arrow{display:none}
-}
+@media(max-width:600px){#app{padding:16px 12px 40px}#logo{font-size:20px}.answer-value{font-size:20px}.sol-header{flex-direction:column}}
 </style>
 </head>
 <body>
-
 <div id="app">
   <header>
     <div id="logo">NEXORA</div>
-    <div class="sub">SCIENTIFIC INTELLIGENCE</div>
+    <div class="sub">MATH INTELLIGENCE v2</div>
   </header>
-
-  <div id="tabs">
-    <button class="tab active" data-view="qa">🔬 جستجوی علمی</button>
-    <button class="tab" data-view="math">🧮 ریاضی</button>
-    <button class="tab" data-view="convert">📏 تبدیل واحد</button>
-  </div>
-
-  <!-- Q&A VIEW -->
-  <div id="view-qa" class="view active">
-    <div class="search-box">
-      <input id="qaInput" placeholder="سؤال علمی خود را بپرسید..." autocomplete="off">
-      <button id="qaBtn">جستجو</button>
-    </div>
-    <div class="suggestions" id="qaSuggestions"></div>
-    <div id="qaResults">
-      <div class="empty-state">
-        <div class="big">🔬</div>
-        یک سؤال علمی بپرسید<br>
-        موتور NEXORA با TF-IDF جستجو می‌کند و نتیجه را با امتیاز اطمینان نشان می‌دهد.
-      </div>
+  <div class="input-card">
+    <textarea id="mathInput" placeholder="مسئله ریاضی خود را بنویسید... (مثلاً: x^2-5x+6=0 یا d/dx(x^3+2x) یا plot(sin(x)))"></textarea>
+    <div class="input-actions">
+      <button id="solveBtn">✦ حل کن</button>
+      <button class="hint-btn" id="helpBtn">؟ راهنما</button>
     </div>
   </div>
-
-  <!-- MATH VIEW -->
-  <div id="view-math" class="view">
-    <div class="calc-box">
-      <input id="calcInput" class="calc-input" placeholder="مثلاً: 2+3*4 یا sin(pi/2) یا sqrt(16)" autocomplete="off">
-      <div class="calc-buttons" id="calcButtons"></div>
-      <div class="calc-result" id="calcResult">نتیجه اینجا نمایش داده می‌شود</div>
-      <div class="calc-help">
-        <strong>پشتیبانی:</strong> + - * / ^ ( ) و توابع sin، cos، tan، sqrt، abs، log، ln، exp، pi، e<br>
-        <strong>مثال‌ها:</strong> <code>2^10</code> · <code>sqrt(144)</code> · <code>sin(pi/2)</code> · <code>log(100)</code>
-      </div>
+  <div class="suggestions" id="suggestions"></div>
+  <div id="result"></div>
+  <div class="history hidden" id="history">
+    <div class="history-title">
+      <span>📜 تاریخچه</span>
+      <button style="font-size:11px;color:var(--m)" id="clearHistory">پاک کردن</button>
     </div>
-  </div>
-
-  <!-- CONVERT VIEW -->
-  <div id="view-convert" class="view">
-    <div class="convert-box">
-      <div class="conv-categories" id="convCats"></div>
-      <div class="conv-row">
-        <div class="conv-col">
-          <label>مقدار</label>
-          <input id="convValue" type="number" value="1" step="any">
-          <select id="convFrom" style="margin-top:6px"></select>
-        </div>
-        <div class="conv-arrow">←</div>
-        <div class="conv-col">
-          <label>نتیجه</label>
-          <input id="convResult" type="text" readonly>
-          <select id="convTo" style="margin-top:6px"></select>
-        </div>
-      </div>
-      <div class="conv-result" id="convDisplay">—</div>
-    </div>
+    <div id="historyList"></div>
   </div>
 </div>
-
+<div id="helpModal" class="hidden">
+  <div class="help-box">
+    <button class="help-close" id="helpClose">✕</button>
+    <h2>📚 راهنمای NEXORA v2</h2>
+    <div id="helpContent"></div>
+  </div>
+</div>
 <div id="admin" class="hidden">
   <div class="admin-box" id="adminContent"></div>
 </div>
@@ -197,583 +128,1683 @@ header{text-align:center;margin-bottom:24px}
 (function(){
 'use strict';
 
+/* ============ UTILS ============ */
 var $ = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
 var DB = {
-  get: function(k, d){ try { var v = localStorage.getItem('nx_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } },
-  set: function(k, v){ try { localStorage.setItem('nx_' + k, JSON.stringify(v)); } catch(e){} },
-  del: function(k){ try { localStorage.removeItem('nx_' + k); } catch(e){} }
+  get: function(k, d){ try { var v = localStorage.getItem('nx_' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set: function(k, v){ try { localStorage.setItem('nx_' + k, JSON.stringify(v)); } catch(e){} }
 };
-
 function toast(msg, type){
   var old = document.getElementById('toast');
   if(old) old.remove();
   var el = document.createElement('div');
-  el.id = 'toast';
-  el.textContent = msg;
+  el.id = 'toast'; el.textContent = msg;
   if(type) el.className = type;
   document.body.appendChild(el);
-  setTimeout(function(){ el.style.opacity = '0'; el.style.transition = '.3s'; setTimeout(function(){ el.remove(); }, 300); }, 2200);
+  setTimeout(function(){ el.style.opacity='0'; el.style.transition='.3s'; setTimeout(function(){ el.remove(); }, 300); }, 2200);
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
 }
 
-/* ============ TABS ============ */
-$$('.tab').forEach(function(t){
-  t.onclick = function(){
-    $$('.tab').forEach(function(x){ x.classList.remove('active'); });
-    t.classList.add('active');
-    $$('.view').forEach(function(v){ v.classList.remove('active'); });
-    var view = document.getElementById('view-' + t.getAttribute('data-view'));
-    if(view) view.classList.add('active');
-  };
-});
-
-/* ============ KNOWLEDGE BASE ============ */
-var KB = [
-  { q: 'جاذبه چیست و چگونه کار می‌کند؟', a: 'جاذبه نیرویی است که بین همه اجرام دارای جرم وجود دارد. طبق قانون نیوتن، هر جسم با نیرویی متناسب با جرمش و به‌طور معکوس با مربع فاصله، جسم دیگر را جذب می‌کند. اینشتین در نسبیت عام نشان داد جاذبه در واقع انحنای فضا-زمان توسط جرم است.', tags: ['فیزیک','نیوتن','اینشتین','فضا-زمان'], topic: 'فیزیک' },
-  { q: 'سرعت نور چقدر است؟', a: 'سرعت نور در خلأ دقیقاً ۲۹۹,۷۹۲,۴۵۸ متر بر ثانیه است (حدود ۳۰۰,۰۰۰ کیلومتر بر ثانیه). این بالاترین سرعت ممکن در جهان است و طبق نسبیت خاص هیچ جسمی نمی‌تواند به آن برسد.', tags: ['فیزیک','نسبیت','نور'], topic: 'فیزیک' },
-  { q: 'اتم چیست و از چه چیزی ساخته شده؟', a: 'اتم کوچک‌ترین واحد سازنده ماده است که خواص عنصر را حفظ می‌کند. از یک هسته (شامل پروتون و نوترون) و الکترون‌هایی که به دور آن می‌گردند ساخته شده. اندازه اتم در حدود ۱۰⁻¹⁰ متر است.', tags: ['شیمی','فیزیک','اتم','الکترون'], topic: 'شیمی' },
-  { q: 'DNA چیست و چه کاری انجام می‌دهد؟', a: 'DNA (دئوکسی‌ریبو‌نوکلئیک اسید) مولکولی است که اطلاعات ژنتیکی همه موجودات زنده را حمل می‌کند. ساختار آن مارپیچ دوگانه است و از چهار باز آلی (A، T، G، C) ساخته شده. DNA دستور ساخت پروتئین‌ها را می‌دهد.', tags: ['زیست','ژنتیک','مولکول'], topic: 'زیست‌شناسی' },
-  { q: 'فتوسنتز چگونه انجام می‌شود؟', a: 'فتوسنتز فرآیندی است که گیاهان با استفاده از نور خورشید، آب و دی‌اکسید کربن، گلوکز و اکسیژن تولید می‌کنند. این فرآیند در کلروپلاست‌ها انجام می‌شود و معادله کلی آن: 6CO₂ + 6H₂O + نور → C₆H₁₂O₆ + 6O₂', tags: ['زیست','گیاه','انرژی','کلروپلاست'], topic: 'زیست‌شناسی' },
-  { q: 'سیاه‌چاله چیست؟', a: 'سیاه‌چاله ناحیه‌ای از فضا-زمان است که گرانش آنقدر قوی است که هیچ‌چیز، حتی نور، نمی‌تواند از آن فرار کند. زمانی تشکیل می‌شود که یک ستاره بسیار پرجرم در پایان عمرش فرو بپاشد. مرز آن "افق رویداد" نام دارد.', tags: ['نجوم','فیزیک','گرانش'], topic: 'نجوم' },
-  { q: 'عدد پی چیست؟', a: 'پی (π) ثابتی ریاضی است که نسبت محیط دایره به قطر آن را نشان می‌دهد. مقدار آن تقریباً ۳.۱۴۱۵۹۲۶۵ است و عددی گنگ است (اعشار آن پایان‌ناپذیر و تکرارناشدنی است).', tags: ['ریاضی','هندسه','دایره'], topic: 'ریاضی' },
-  { q: 'نظریه نسبیت چیست؟', a: 'نسبیت اینشتین دو بخش دارد: نسبیت خاص (۱۹۰۵) که نشان می‌دهد قوانین فیزیک برای همه ناظران یکسان است و زمان و فضا نسبی هستند؛ نسبیت عام (۱۹۱۵) که جاذبه را انحنای فضا-زمان توسط جرم می‌داند.', tags: ['فیزیک','اینشتین','فضا-زمان'], topic: 'فیزیک' },
-  { q: 'انرژی چیست و چه انواعی دارد؟', a: 'انرژی توانایی انجام کار است. انواع آن شامل: جنبشی (حرکت)، پتانسیل (موقعیت)، گرمایی، شیمیایی، الکتریکی، نورانی و هسته‌ای. طبق قانون پایستگی، انرژی نه خلق می‌شود نه نابود، فقط تبدیل می‌شود.', tags: ['فیزیک','انرژی','ترمودینامیک'], topic: 'فیزیک' },
-  { q: 'مولکول آب چه ویژگی‌هایی دارد؟', a: 'آب (H₂O) از دو اتم هیدروژن و یک اتم اکسیژن ساخته شده. مولکول آن قطبی است و پیوندهای هیدروژنی قوی بین مولکول‌ها ایجاد می‌شود. به همین دلیل نقطه جوش بالایی دارد (۱۰۰ درجه) و حلالیت بالایی برای مواد قطبی دارد.', tags: ['شیمی','آب','مولکول','قطبی'], topic: 'شیمی' },
-  { q: 'جدول تناوبی چیست؟', a: 'جدول تناوبی عناصر شیمیایی را بر اساس عدد اتمی و آرایش الکترونی مرتب می‌کند. ۱۱۸ عنصر شناخته‌شده دارد و در ۱۸ ستون (گروه) و ۷ ردیف (دوره) چیده شده. عناصر هم‌گروه خواص شیمیایی مشابهی دارند.', tags: ['شیمی','عناصر','مندلیف'], topic: 'شیمی' },
-  { q: 'قانون دوم ترمودینامیک چیست؟', a: 'قانون دوم ترمودینامیک می‌گوید آنتروپی یک سیستم منزوی همیشه افزایش می‌یابد یا ثابت می‌ماند. به عبارت دیگر، گرما به‌طور خودبه‌خود از جسم گرم به سرد جریان می‌یابد، نه برعکس. این قانون جهت زمان را تعیین می‌کند.', tags: ['فیزیک','ترمودینامیک','آنتروپی'], topic: 'فیزیک' },
-  { q: 'مغز انسان چگونه کار می‌کند؟', a: 'مغز از حدود ۸۶ میلیارد نورون تشکیل شده که از طریق سیناپس‌ها با هم ارتباط دارند. سیگنال‌های الکتریکی و شیمیایی بین نورون‌ها منتقل می‌شوند. مغز بخش‌های مختلفی دارد: قشر مغز (تفکر)، مخچه (تعادل)، ساقه مغز (تنفس) و دستگاه لیمبیک (احساسات).', tags: ['زیست','مغز','نورون','عصب'], topic: 'زیست‌شناسی' },
-  { q: 'چرخه آب در طبیعت چگونه است؟', a: 'چرخه آب شامل تبخیر (از سطح اقیانوس‌ها و گیاهان)، میعان (تشکیل ابرها)، بارش (باران/برف) و جاری شدن (به سمت دریاها) است. این چرخه میلیاردها سال است که ادامه دارد و مقدار کل آب زمین ثابت است.', tags: ['زمین','آب','اقلیم'], topic: 'زمین‌شناسی' },
-  { q: 'الکتریسیته چگونه تولید می‌شود؟', a: 'الکتریسیته از حرکت الکترون‌ها تولید می‌شود. روش‌های اصلی: نیروگاه‌های حرارتی (سوزاندن سوخت)، برق‌آبی (جریان آب)، بادی (توربین بادی)، خورشیدی (فتوولتائیک)، هسته‌ای (شکافت اورانیوم). همه در نهایت یک ژنراتور را می‌چرخانند یا مستقیماً الکترون آزاد می‌کنند.', tags: ['فیزیک','الکتریسیته','انرژی'], topic: 'فیزیک' },
-  { q: 'عدد طلایی چیست؟', a: 'عدد طلایی (φ) تقریباً ۱.۶۱۸ است و از نسبت طلایی به دست می‌آید. در طبیعت در نسبت‌های مارپیچ صدف، دانه‌های آفتابگردان و نسبت‌های بدن دیده می‌شود. در هنر و معماری هم استفاده می‌شود. رابطه آن با دنباله فیبوناچی: نسبت دو جمله متوالی به آن نزدیک می‌شود.', tags: ['ریاضی','هندسه','هنر','فیبوناچی'], topic: 'ریاضی' },
-  { q: 'قانون اهم چیست؟', a: 'قانون اهم می‌گوید: V = I × R، که V ولتاژ (ولت)، I جریان (آمپر) و R مقاومت (اهم) است. این قانون پایه همه مدارهای الکتریکی است. یعنی برای یک مقاومت ثابت، جریان متناسب با ولتاژ است.', tags: ['فیزیک','الکتریسیته','مدار'], topic: 'فیزیک' },
-  { q: 'سلول چیست و چه اجزایی دارد؟', a: 'سلول کوچک‌ترین واحد زنده است. اجزای اصلی: غشا (محافظ)، سیتوپلاسم (مایع درون‌سلولی)، هسته (اطلاعات ژنتیکی)، میتوکندری (تولید انرژی)، ریبوزوم (ساخت پروتئین). سلول‌های پروکاریوت هسته ندارند، یوکاریوت‌ها دارند.', tags: ['زیست','سلول','هسته','میتوکندری'], topic: 'زیست‌شناسی' },
-  { q: 'الگوریتم چیست؟', a: 'الگوریتم مجموعه‌ای متناهی از دستورالعمل‌های دقیق برای حل یک مسئله یا انجام یک محاسبه است. ویژگی‌ها: ورودی، خروجی، قطعیت، متناهی بودن، کارآمدی. مرتب‌سازی، جستجو، مسیریابی همه با الگوریتم انجام می‌شوند.', tags: ['کامپیوتر','ریاضی','برنامه‌نویسی'], topic: 'کامپیوتر' },
-  { q: 'زمان چیست؟', a: 'زمان مفهومی است که توالی رویدادها را می‌سنجد. در فیزیک کلاسیک مطلق و یکنواخت است، ولی در نسبیت اینشتین نسبی است: با سرعت و گرانش تغییر می‌کند. جهت زمان با آنتروپی تعریف می‌شود (فلش زمان).', tags: ['فیزیک','نسبیت','فلسفه'], topic: 'فیزیک' },
-  { q: 'چرا آسمان آبی است؟', a: 'نور خورشید از ذرات جو زمین عبور می‌کند و به دلیل پراکندگی رایلی، نور آبی (طول موج کوتاه‌تر) بیشتر از نور قرمز پراکنده می‌شود. پس نور آبی از همه جهت‌ها به چشم ما می‌رسد و آسمان آبی دیده می‌شود. در غروب، نور مسیر طولانی‌تری طی می‌کند و آبی پراکنده شده، قرمز می‌بینیم.', tags: ['فیزیک','نور','جو','پراکندگی'], topic: 'فیزیک' },
-  { q: 'ماه چگونه به وجود آمد؟', a: 'طبق فرضیه برخورد بزرگ، حدود ۴.۵ میلیارد سال پیش یک جسم به اندازه مریخ به نام "تیا" با زمین اولیه برخورد کرد و موادی به فضا پرتاب شد که در مدار جمع شدند و ماه را ساختند.', tags: ['نجوم','ماه','زمین'], topic: 'نجوم' },
-  { q: 'پروتئین چیست و چه نقشی دارد؟', a: 'پروتئین‌ها زنجیره‌های آمینواسیدی هستند که ساختار و عملکرد سلول را تعیین می‌کنند. نقش‌ها: آنزیم (تسریع واکنش)، ساختاری (کلاژن)، انتقالی (هموگلوبین)، دفاعی (آنتی‌بادی)، هورمونی (انسولین). ساختار آنها چهار سطح دارد: اول، دوم، سوم، چهارم.', tags: ['زیست','پروتئین','آنزیم','آمینواسید'], topic: 'زیست‌شناسی' },
-  { q: 'سیاره چیست و چند سیاره داریم؟', a: 'سیاره جسمی است که به دور ستاره می‌گردد، جرم کافی برای شکل کروی دارد، و مدار خود را از اجرام دیگر پاک کرده. منظومه شمسی ۸ سیاره دارد: عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس، نپو‌تون.', tags: ['نجوم','منظومه شمسی','سیارات'], topic: 'نجوم' },
-  { q: 'خون چه کاری انجام می‌دهد؟', a: 'خون اکسیژن و مواد غذایی را به بافت‌ها می‌رساند، دی‌اکسید کربن و مواد زائد را می‌برد، دمای بدن را تنظیم می‌کند، هورمون‌ها را انتقال می‌دهد و در برابر عفونت دفاع می‌کند. اجزای آن: پلاسما، گلبول قرمز، گلبول سفید، پلاکت.', tags: ['زیست','خون','گردش'], topic: 'زیست‌شناسی' },
-  { q: 'نیروی اصطکاک چیست؟', a: 'اصطکاک نیرویی است که در برابر حرکت نسبی دو سطح مقاومت می‌کند. دو نوع: ایستایی (سطح در حال سکون) و جنبشی (در حال حرکت). اصطکاک به جنس سطوح و نیروی عمودی بستگی دارد: F = μN که μ ضریب اصطکاک است.', tags: ['فیزیک','نیرو','مکانیک'], topic: 'فیزیک' },
-  { q: 'دنباله فیبوناچی چیست؟', a: 'دنباله فیبوناچی: ۰، ۱، ۱، ۲، ۳، ۵، ۸، ۱۳، ۲۱... هر جمله مجموع دو جمله قبلی است. در طبیعت (آرایش برگ‌ها، دانه‌های آفتابگردان) و در ریاضیات و هنر کاربرد دارد. نسبت دو جمله متوالی به عدد طلایی نزدیک می‌شود.', tags: ['ریاضی','دنباله','طبیعت'], topic: 'ریاضی' },
-  { q: 'مغناطیس چیست؟', a: 'مغناطیس نیرویی است که توسط میدان مغناطیسی ایجاد می‌شود. از حرکت بارهای الکتریکی ناشی می‌شود. آهنرباها دو قطب شمال و جنوب دارند (برخلاف قطب‌ها جذب، همسان دفع). زمین هم میدان مغناطیسی دارد که از ما در برابر باد خورشیدی محافظت می‌کند.', tags: ['فیزیک','مغناطیس','آهنربا'], topic: 'فیزیک' },
-  { q: 'عدد اول چیست؟', a: 'عدد اول عددی طبیعی بزرگ‌تر از ۱ است که فقط بر ۱ و خودش بخش‌پذیر است. مثال: ۲، ۳، ۵، ۷، ۱۱، ۱۳، ۱۷... بی‌نهایت عدد اول وجود دارد (اثبات اقلیدس). در رمزنگاری (RSA) و نظریه اعداد نقش اساسی دارند.', tags: ['ریاضی','اعداد','رمزنگاری'], topic: 'ریاضی' },
-  { q: 'واکنش شیمیایی چیست؟', a: 'واکنش شیمیایی فرآیندی است که در آن پیوندهای بین اتم‌ها شکسته و پیوندهای جدید ساخته می‌شود. واکنش‌دهنده‌ها به محصولات تبدیل می‌شوند. انواع: ترکیب، تجزیه، جانشینی، سوختن، اسید-باز. همه واکنش‌ها انرژی مصرف یا آزاد می‌کنند.', tags: ['شیمی','واکنش','پیوند'], topic: 'شیمی' },
-  { q: 'فوتون چیست؟', a: 'فوتون ذره بنیادی نور و همه امواج الکترومغناطیس است. جرم سکون آن صفر است و با سرعت نور حرکت می‌کند. انرژی آن با فرکانس رابطه دارد: E = hf (h ثابت پلانک). دوگانگی موج-ذره دارد: هم موج است هم ذره.', tags: ['فیزیک','کوانتوم','نور'], topic: 'فیزیک' },
-  { q: 'دایناسورها چرا منقرض شدند؟', a: 'حدود ۶۶ میلیون سال پیش، یک سیارک به قطر حدود ۱۰ کیلومتر به شبه‌جزیره یوکاتان (مکزیک) برخورد کرد. گرد و غبار جو را پر کرد، فتوسنتز متوقف شد، زنجیره غذایی فروپاشید و ۷۵٪ گونه‌ها از جمله دایناسورهای غیرپرنده منقرض شدند.', tags: ['زمین','تاریخ','انقراض'], topic: 'زمین‌شناسی' },
-  { q: 'قانون بویل چیست؟', a: 'قانون بویل: در دمای ثابت، حجم یک گاز با فشار آن نسبت معکوس دارد. یعنی P₁V₁ = P₂V₂. اگر حجم کم شود، فشار زیاد می‌شود و برعکس. این یکی از قوانین گازهاست (در کنار شارل و گی-لوساک).', tags: ['شیمی','گاز','فشار'], topic: 'شیمی' },
-  { q: 'اسید و باز چیست؟', a: 'طبق تعریف آرنیوس، اسید در آب یون H⁺ آزاد می‌کند و باز یون OH⁻. تعریف برونستد-لوری کامل‌تر است: اسید دهنده پروتون، باز گیرنده پروتون. pH (۰ تا ۱۴) اسیدی بودن را نشان می‌دهد: کمتر از ۷ اسید، ۷ خنثی، بیشتر از ۷ باز.', tags: ['شیمی','اسید','باز','pH'], topic: 'شیمی' },
-  { q: 'فتون یا موج نور؟ دوگانگی چیست؟', a: 'نور هم رفتار موجی دارد (تداخل، پراش) و هم ذره‌ای (اثر فوتوالکتریک). این "دوگانگی موج-ذره" یکی از اصول بنیادی مکانیک کوانتومی است. الکترون‌ها هم همین دوگانگی را دارند (آزمایش دو شکاف).', tags: ['فیزیک','کوانتوم','نور'], topic: 'فیزیک' },
-  { q: 'کهکشان راه شیری چیست؟', a: 'راه شیری یک کهکشان مارپیچی میله‌ای است که منظومه شمسی ما در آن قرار دارد. حدود ۱۰۰ تا ۴۰۰ میلیارد ستاره دارد. قطر آن حدود ۱۰۰,۰۰۰ سال نوری است. مرکز آن یک سیاه‌چاله کلان‌جرم به نام کمان A* است.', tags: ['نجوم','کهکشان','فضا'], topic: 'نجوم' },
-  { q: 'مشتق چیست؟', a: 'مشتق تغییر لحظه‌ای یک تابع را نشان می‌دهد. برای تابع f(x)، مشتق f\'(x) شیب خط مماس در هر نقطه است. تعریف: f\'(x) = lim[h→0] (f(x+h) - f(x))/h. مثال: مشتق x² برابر 2x است، مشتق sin(x) برابر cos(x).', tags: ['ریاضی','حسابان','تابع'], topic: 'ریاضی' },
-  { q: 'انتگرال چیست؟', a: 'انتگرال دو مفهوم اصلی دارد: انتگرال معین = مساحت زیر نمودار تابع بین دو نقطه. انتگرال نامعین = تابع اولیه (پادمشتق). قضیه اساسی حسابان این دو را به هم مرتبط می‌کند. مثال: انتگرال x² برابر x³/3 + C است.', tags: ['ریاضی','حسابان','مساحت'], topic: 'ریاضی' },
-  { q: 'نورون چیست و چطور کار می‌کند؟', a: 'نورون واحد اصلی سیستم عصبی است. ساختار: دندریت (دریافت سیگنال)، جسم سلولی (پردازش)، آکسون (انتقال)، سیناپس (اتصال). وقتی سیگنال به آستانه برسد، پتانسیل عمل ایجاد می‌شود و به نورون بعدی منتقل می‌شود.', tags: ['زیست','عصب','مغز'], topic: 'زیست‌شناسی' },
-  { q: 'قانون نیوتن چند قانون است؟', a: 'نیوتن سه قانون حرکت دارد: (۱) قانون اینرسی: جسم ساکن ساکن می‌ماند و متحرک با سرعت ثابت حرکت می‌کند مگر نیرویی بر آن اثر کند. (۲) F = ma: نیرو مساوی جرم ضربدر شتاب. (۳) کنش و واکنش: هر عملی عکس‌العملی دارد.', tags: ['فیزیک','نیوتن','مکانیک'], topic: 'فیزیک' },
-  { q: 'نیمه‌عمر رادیواکتیو چیست؟', a: 'نیمه‌عمر زمانی است که در آن نیمی از اتم‌های یک ماده رادیواکتیو تجزیه می‌شوند. مثلاً نیمه‌عمر کربن-۱۴ حدود ۵۷۳۰ سال است. در باستان‌شناسی، پزشکی و تاریخ‌گذاری کاربرد دارد.', tags: ['فیزیک','هسته','رادیواکتیو'], topic: 'فیزیک' },
-  { q: 'شبکه عصبی مصنوعی چیست؟', a: 'شبکه عصبی مصنوعی مدلی الهام‌گرفته از مغز است که از لایه‌هایی از "نورون"های ساده ساخته شده. هر نورون ورودی‌ها را با وزن جمع می‌کند، تابع فعال‌سازی اعمال می‌کند و خروجی می‌دهد. با آموزش (backpropagation) وزن‌ها تنظیم می‌شوند تا الگوها را یاد بگیرد.', tags: ['کامپیوتر','هوش مصنوعی','یادگیری'], topic: 'کامپیوتر' },
-  { q: 'تاریخچه اینترنت چگونه است؟', a: 'اینترنت از پروژه ARPANET در سال ۱۹۶۹ شروع شد. در ۱۹۸۹ تیم برنرز لی وب را اختراع کرد. در دهه ۹۰ وب جهانی شد. امروز بیش از ۵ میلیارد کاربر دارد. پروتکل‌های اصلی: TCP/IP، HTTP، DNS.', tags: ['کامپیوتر','اینترنت','وب'], topic: 'کامپیوتر' },
-  { q: 'میتوز و میوز چه تفاوتی دارند؟', a: 'میتوز تقسیم سلولی است که دو سلول یکسان می‌سازد (رشد و ترمیم). میوز تقسیم سلولی است که چهار سلول با نصف کروموزوم می‌سازد (تولید مثل جنسی). میتوز در همه سلول‌های بدنی، میوز فقط در سلول‌های جنسی.', tags: ['زیست','سلول','تقسیم'], topic: 'زیست‌شناسی' },
-  { q: 'قانون پایستگی انرژی چیست؟', a: 'انرژی نه خلق می‌شود نه نابود، فقط از شکلی به شکل دیگر تبدیل می‌شود. مجموع انرژی در یک سیستم منزوی همیشه ثابت است. این قانون در همه پدیده‌های فیزیکی، شیمیایی و زیستی صادق است.', tags: ['فیزیک','انرژی','قانون'], topic: 'فیزیک' },
-  { q: 'آنتیموتر و پروتون چیستند؟', a: 'پروتون ذره با بار مثبت در هسته اتم است، جرم آن ۱۸۳۶ برابر الکترون. نوترون ذره بدون بار در هسته است. هر دو از کوارک‌ها ساخته شده‌اند: پروتون (uud) و نوترون (udd). نیروی قوی هسته‌ای آنها را کنار هم نگه می‌دارد.', tags: ['فیزیک','هسته','کوارک'], topic: 'فیزیک' },
-  { q: 'الگوریتم‌های مرتب‌سازی کدامند؟', a: 'مرتب‌سازی‌ها: حبابی (O(n²))، انتخابی (O(n²))، درجی (O(n²))، ادغامی (O(n log n))، سریع (O(n log n) متوسط)، هرمی (O(n log n)). سریع و ادغامی برای داده‌های بزرگ بهترند. سریع در عمل پرکاربردترین است.', tags: ['کامپیوتر','الگوریتم','برنامه‌نویسی'], topic: 'کامپیوتر' },
-  { q: 'نظریه بیگ‌بنگ چیست؟', a: 'بیگ‌بنگ (انفجار بزرگ) مدل کیهان‌شناسی غالب است: جهان حدود ۱۳.۸ میلیارد سال پیش از حالت بسیار داغ و چگال شروع به انبساط کرد. شواهد: انبساط کهکشان‌ها (هابل)، تابش زمینه کیهانی (CMB)، فراوانی عناصر سبک.', tags: ['نجوم','کیهان‌شناسی','جهان'], topic: 'نجوم' },
-  { q: 'آنزیم چیست؟', a: 'آنزیم‌ها پروتئین‌هایی هستند که واکنش‌های شیمیایی را تسریع می‌کنند بدون اینکه مصرف شوند. هر آنزیم سوبسترای خاص خود را دارد (ویژگی قفل-کلید). فعالیت آنزیم به دما و pH وابسته است. بدون آنزیم، واکنش‌های زیستی میلیون‌ها برابر کندتر می‌شدند.', tags: ['زیست','شیمی','پروتئین'], topic: 'زیست‌شناسی' },
-  { q: 'پایگاه داده رابطه‌ای چیست؟', a: 'پایگاه داده رابطه‌ای داده را در جدول‌هایی با سطر و ستون نگه می‌دارد که با کلید به هم مرتبط می‌شوند. زبان SQL برای پرس‌وجو استفاده می‌شود. ACID (اتمی بودن، سازگاری، جداسازی، پایداری) ویژگی آن است. مثال‌ها: MySQL، PostgreSQL، Oracle.', tags: ['کامپیوتر','پایگاه داده','SQL'], topic: 'کامپیوتر' },
-  { q: 'رمزنگاری چگونه کار می‌کند؟', a: 'رمزنگاری داده را به شکل غیرقابل‌فهم تبدیل می‌کند تا فقط افراد مجاز بخوانند. دو نوع: متقارن (کلید مشترک، مثل AES) و نامتقارن (کلید عمومی/خصوصی، مثل RSA). در HTTPS از ترکیب هر دو استفاده می‌شود. اصل امنیت: کلید رمز مخفی بماند.', tags: ['کامپیوتر','امنیت','رمزنگاری'], topic: 'کامپیوتر' },
-  { q: 'فتوسنتز و تنفس سلولی چه رابطه‌ای دارند؟', a: 'دو فرآیند متضاد و مکمل هستند. فتوسنتز: CO₂ + H₂O + نور → گلوکز + O₂ (در کلروپلاست گیاهان). تنفس سلولی: گلوکز + O₂ → CO₂ + H₂O + انرژی (در میتوکندری همه سلول‌های زنده). فتوسنتز انرژی می‌سازد، تنفس انرژی آزاد می‌کند.', tags: ['زیست','گیاه','انرژی','سلول'], topic: 'زیست‌شناسی' },
-  { q: 'نظریه تکامل چیست؟', a: 'نظریه تکامل داروین توضیح می‌دهد چگونه گونه‌ها در طول نسل‌ها تغییر می‌کنند. سه اصل: تنوع (افراد متفاوتند)، انتخاب طبیعی (سازگارترها بیشتر زنده می‌مانند)، وراثت (صفات به نسل بعد منتقل می‌شوند). شواهد: فسیل‌ها، DNA، تشریح مقایسه‌ای.', tags: ['زیست','تکامل','داروین'], topic: 'زیست‌شناسی' },
-  { q: 'انرژی خورشیدی چگونه تولید می‌شود؟', a: 'دو روش اصلی: (۱) فتوولتائیک: پنل‌های خورشیدی نور را مستقیماً به برق تبدیل می‌کنند (اثر فوتوالکتریک). (۲) حرارتی: آینه‌ها نور را متمرکز می‌کنند تا آب را گرم کنند و توربین را بچرخانند. خورشید منبع عظیم انرژی پاک است.', tags: ['فیزیک','انرژی','خورشید'], topic: 'فیزیک' }
-];
-
-var STOPWORDS = new Set(['و','در','به','از','که','این','را','با','برای','است','آن','یک','می','هم','یا','تا','بر','چه','چی','چگونه','چرا','کجا','کی','کدام','چند','آیا','است','هست','بود','شد','کرد','می‌شود','می‌کند','هایی','های','ها','ای','اما','اگر','چون','پس','همه','نیز','فقط','شده','دارد','دارند']);
-
-/* ============ TF-IDF ENGINE ============ */
-var Engine = (function(){
-  var df = {};
-  var docs = [];
-  var N = 0;
-
-  function tokenize(text){
-    return String(text).toLowerCase()
-      .replace(/[^\u0600-\u06FF\u200c a-z0-9]/g, ' ')
-      .split(/\s+/)
-      .filter(function(w){ return w.length > 1 && !STOPWORDS.has(w); });
-  }
-
-  function build(){
-    df = {};
-    docs = [];
-    N = KB.length;
-    KB.forEach(function(entry){
-      var text = entry.q + ' ' + entry.a + ' ' + entry.tags.join(' ') + ' ' + entry.topic;
-      var tokens = tokenize(text);
-      var tf = {};
-      tokens.forEach(function(t){ tf[t] = (tf[t] || 0) + 1; });
-      var seen = {};
-      tokens.forEach(function(t){ if(!seen[t]){ df[t] = (df[t] || 0) + 1; seen[t] = true; } });
-      docs.push({ tf: tf, entry: entry });
-    });
-  }
-
-  function idf(term){
-    var d = df[term] || 0;
-    return Math.log((N + 1) / (d + 1)) + 1;
-  }
-
-  function search(query){
-    var qtokens = tokenize(query);
-    if(!qtokens.length) return [];
-    var qtf = {};
-    qtokens.forEach(function(t){ qtf[t] = (qtf[t] || 0) + 1; });
-    var qvec = {};
-    var qnorm = 0;
-    Object.keys(qtf).forEach(function(t){
-      qvec[t] = qtf[t] * idf(t);
-      qnorm += qvec[t] * qvec[t];
-    });
-    qnorm = Math.sqrt(qnorm);
-    if(!qnorm) return [];
-
-    var results = docs.map(function(doc){
-      var dot = 0, dnorm = 0;
-      Object.keys(doc.tf).forEach(function(t){
-        var w = doc.tf[t] * idf(t);
-        dnorm += w * w;
-        if(qvec[t]) dot += qvec[t] * w;
-      });
-      dnorm = Math.sqrt(dnorm);
-      var sim = dnorm ? dot / (qnorm * dnorm) : 0;
-      var matched = [];
-      Object.keys(qvec).forEach(function(t){
-        if(doc.tf[t]) matched.push({ term: t, weight: qvec[t] * (doc.tf[t] * idf(t)) });
-      });
-      matched.sort(function(a, b){ return b.weight - a.weight; });
-      return { entry: doc.entry, score: sim, matched: matched.slice(0, 5) };
-    });
-
-    return results.sort(function(a, b){ return b.score - a.score; }).filter(function(r){ return r.score > 0.03; });
-  }
-
-  build();
-  return { search: search, tokenize: tokenize };
-})();
-
-/* ============ Q&A UI ============ */
-var qaInput = $('#qaInput');
-var qaBtn = $('#qaBtn');
-var qaResults = $('#qaResults');
-
-var SUGGESTIONS = ['جاذبه چیست', 'سرعت نور', 'DNA', 'سیاه‌چاله', 'فتوسنتز', 'نسبیت', 'عدد پی', 'مغز انسان', 'بیگ‌بنگ', 'الگوریتم'];
-
-function renderSuggestions(){
-  var el = $('#qaSuggestions');
-  el.innerHTML = '';
-  SUGGESTIONS.forEach(function(s){
-    var b = document.createElement('button');
-    b.className = 'sug';
-    b.textContent = s;
-    b.onclick = function(){ qaInput.value = s; doSearch(); };
-    el.appendChild(b);
-  });
+/* ============ FRACTIONS ============ */
+function gcd(a, b){
+  a = a < 0n ? -a : a; b = b < 0n ? -b : b;
+  while(b) { var t = a % b; a = b; b = t; }
+  return a || 1n;
 }
+function F(n, d){
+  d = (d === undefined) ? 1n : d;
+  if(d === 0n) throw new Error('تقسیم بر صفر');
+  if(d < 0n) { n = -n; d = -d; }
+  var g = gcd(n, d);
+  return { n: n / g, d: d / g };
+}
+function fAdd(a, b){ return F(a.n * b.d + b.n * a.d, a.d * b.d); }
+function fSub(a, b){ return F(a.n * b.d - b.n * a.d, a.d * b.d); }
+function fMul(a, b){ return F(a.n * b.n, a.d * b.d); }
+function fDiv(a, b){ if(b.n === 0n) throw new Error('تقسیم بر صفر'); return F(a.n * b.d, a.d * b.n); }
+function fNeg(a){ return { n: -a.n, d: a.d }; }
+function fNum(a){ return Number(a.n) / Number(a.d); }
+function fIsZero(a){ return a.n === 0n; }
+function fIsInt(a){ return a.d === 1n; }
 
-function doSearch(){
-  var q = qaInput.value.trim();
-  if(!q) return;
-  qaBtn.disabled = true;
-  qaResults.innerHTML = '<div class="empty-state">در حال جستجو...</div>';
-  setTimeout(function(){
-    try{
-      var results = Engine.search(q);
-      renderResults(results, q);
-    }catch(e){
-      console.error(e);
-      qaResults.innerHTML = '<div class="empty-state">خطا در جستجو</div>';
+/* ============ TOKENIZER ============ */
+function normalize(s){
+  s = String(s).replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+  s = s.replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+  s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/–/g, '-');
+  s = s.replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/٪/g, '%');
+  return s;
+}
+function tokenize(input){
+  var s = normalize(input);
+  var tokens = [];
+  var i = 0;
+  while(i < s.length){
+    var c = s[i];
+    if(/\s/.test(c)){ i++; continue; }
+    if(/[0-9.]/.test(c)){
+      var num = '';
+      while(i < s.length && /[0-9.]/.test(s[i])){ num += s[i]; i++; }
+      tokens.push({ t:'num', v:num });
+      continue;
     }
-    qaBtn.disabled = false;
-  }, 100);
+    if(/[a-zA-Z_]/.test(c)){
+      var name = '';
+      while(i < s.length && /[a-zA-Z_0-9]/.test(s[i])){ name += s[i]; i++; }
+      tokens.push({ t:'id', v:name });
+      continue;
+    }
+    if('+-*/^(),[]=<>!%{}'.indexOf(c) !== -1){
+      if(c === '<' && s[i+1] === '='){ tokens.push({ t:'op', v:'<=' }); i += 2; continue; }
+      if(c === '>' && s[i+1] === '='){ tokens.push({ t:'op', v:'>=' }); i += 2; continue; }
+      if(c === '!' && s[i+1] === '='){ tokens.push({ t:'op', v:'!=' }); i += 2; continue; }
+      tokens.push({ t:'op', v:c }); i++;
+      continue;
+    }
+    throw new Error('کاراکتر ناشناخته: ' + c);
+  }
+  return tokens;
 }
 
-function renderResults(results, query){
-  if(!results.length){
-    qaResults.innerHTML = '<div class="empty-state"><div class="big">🔍</div>نتیجه‌ای پیدا نشد.<br>سؤال را با کلمات کلیدی‌تر بپرسید.</div>';
-    return;
+/* ============ PARSER ============ */
+function Parser(tokens){ this.tokens = tokens; this.pos = 0; }
+Parser.prototype.peek = function(){ return this.tokens[this.pos]; };
+Parser.prototype.next = function(){ return this.tokens[this.pos++]; };
+Parser.prototype.eat = function(type, val){
+  var t = this.peek(); if(!t) return false;
+  if(t.t !== type) return false;
+  if(val !== undefined && t.v !== val) return false;
+  this.pos++; return t;
+};
+Parser.prototype.expect = function(type, val){
+  var t = this.eat(type, val);
+  if(!t) throw new Error('انتظار ' + (val || type) + ' بود');
+  return t;
+};
+Parser.prototype.parse = function(){
+  var node = this.parseExpr();
+  if(this.pos < this.tokens.length) throw new Error('عبارت اضافی: ' + this.peek().v);
+  return node;
+};
+Parser.prototype.parseExpr = function(){
+  var node = this.parseTerm();
+  while(true){
+    var t = this.peek(); if(!t) break;
+    if(t.t === 'op' && (t.v === '+' || t.v === '-')){
+      this.next();
+      var rhs = this.parseTerm();
+      node = { kind:'op', op:t.v, left:node, right:rhs };
+    } else break;
   }
-  qaResults.innerHTML = '';
-  results.slice(0, 3).forEach(function(r, idx){
-    var pct = Math.round(r.score * 100);
-    var color = pct > 60 ? '#22c55e' : pct > 30 ? '#fbbf24' : '#ef4444';
-    var div = document.createElement('div');
-    div.className = 'result' + (idx === 0 ? ' top' : '');
-    var tagsHtml = r.entry.tags.map(function(t){ return '<span class="tag" data-tag="' + t + '">' + t + '</span>'; }).join('');
-    var matchedHtml = r.matched.map(function(m){ return '<code>' + m.term + '</code>'; }).join(' ');
-    div.innerHTML =
-      '<div class="result-head"><div class="result-topic">' + r.entry.topic + '</div></div>' +
-      '<div class="result-question">' + r.entry.q + '</div>' +
-      '<div class="result-answer">' + r.entry.a + '</div>' +
-      '<div class="result-meta">' +
-        '<span class="confidence">اطمینان: ' + pct + '٪ <span class="conf-bar"><span class="conf-fill" style="width:' + pct + '%;background:' + color + '"></span></span></span>' +
-        tagsHtml +
-      '</div>' +
-      '<div class="explain-toggle" data-explain>چرا این نتیجه؟ ▼</div>' +
-      '<div class="explain-box hidden"><strong>الگوریتم:</strong> شباهت کسینوسی بین بردار TF-IDF سؤال شما و هر ورودی.<br><strong>کلمات کلیدی مؤثر:</strong> ' + (matchedHtml || '—') + '</div>';
-    qaResults.appendChild(div);
-    var toggle = div.querySelector('[data-explain]');
-    var box = div.querySelector('.explain-box');
-    toggle.onclick = function(){
-      box.classList.toggle('hidden');
-      toggle.textContent = box.classList.contains('hidden') ? 'چرا این نتیجه؟ ▼' : 'چرا این نتیجه؟ ▲';
+  return node;
+};
+Parser.prototype.parseTerm = function(){
+  var node = this.parseFactor();
+  while(true){
+    var t = this.peek(); if(!t) break;
+    if(t.t === 'op' && (t.v === '*' || t.v === '/')){
+      this.next();
+      var rhs = this.parseFactor();
+      node = { kind:'op', op:t.v, left:node, right:rhs };
+    } else if(t.t === 'id' || t.t === 'num' || (t.t === 'op' && t.v === '(')){
+      var rhs2 = this.parseFactor();
+      node = { kind:'op', op:'*', left:node, right:rhs2 };
+    } else break;
+  }
+  return node;
+};
+Parser.prototype.parseFactor = function(){
+  var node = this.parseUnary();
+  var t = this.peek();
+  if(t && t.t === 'op' && t.v === '^'){
+    this.next();
+    var rhs = this.parseFactor();
+    node = { kind:'op', op:'^', left:node, right:rhs };
+  }
+  return node;
+};
+Parser.prototype.parseUnary = function(){
+  var t = this.peek();
+  if(t && t.t === 'op' && (t.v === '-' || t.v === '+')){
+    this.next();
+    var arg = this.parseUnary();
+    if(t.v === '-') return { kind:'neg', arg:arg };
+    return arg;
+  }
+  return this.parsePrimary();
+};
+Parser.prototype.parsePrimary = function(){
+  var t = this.peek();
+  if(!t) throw new Error('پایان غیرمنتظره');
+  if(t.t === 'num'){
+    this.next();
+    return { kind:'num', value:F(BigInt(t.v.split('.')[0] || '0')) };
+  }
+  if(t.t === 'op' && t.v === '('){
+    this.next(); var inner = this.parseExpr();
+    this.expect('op', ')');
+    return inner;
+  }
+  if(t.t === 'op' && t.v === '['){
+    this.next(); var items = [];
+    if(!this.peek() || this.peek().v !== ']'){
+      items.push(this.parseExpr());
+      while(this.peek() && this.peek().v === ','){
+        this.next(); items.push(this.parseExpr());
+      }
+    }
+    this.expect('op', ']');
+    return { kind:'list', items:items };
+  }
+  if(t.t === 'id'){
+    this.next();
+    var name = t.v.toLowerCase();
+    if(name === 'pi') return { kind:'num', value:F(0n,1n), pi:true };
+    if(name === 'e') return { kind:'num', value:F(0n,1n), e:true };
+    if(this.peek() && this.peek().v === '('){
+      this.next(); var arg = this.parseExpr();
+      this.expect('op', ')');
+      return { kind:'func', name:name, arg:arg };
+    }
+    return { kind:'var', name:name };
+  }
+  throw new Error('توکن غیرمنتظره: ' + t.v);
+};
+
+/* ============ AST UTILS ============ */
+function num(v){ return { kind:'num', value:(typeof v === 'object' && v.n !== undefined) ? v : F(BigInt(v)) }; }
+function fromInt(n){ return num(F(BigInt(n))); }
+function isNum(node){ return node.kind === 'num' && !node.pi && !node.e; }
+function hasVar(node, name){
+  if(!node) return false;
+  if(node.kind === 'var') return name ? node.name === name : true;
+  if(node.kind === 'op') return hasVar(node.left, name) || hasVar(node.right, name);
+  if(node.kind === 'neg') return hasVar(node.arg, name);
+  if(node.kind === 'func') return hasVar(node.arg, name);
+  if(node.kind === 'list') return node.items.some(function(n){ return hasVar(n, name); });
+  return false;
+}
+function getVarName(node){
+  if(!node) return null;
+  if(node.kind === 'var') return node.name;
+  if(node.kind === 'op') return getVarName(node.left) || getVarName(node.right);
+  if(node.kind === 'neg') return getVarName(node.arg);
+  if(node.kind === 'func') return getVarName(node.arg);
+  return null;
+}
+
+/* ============ SIMPLIFIER ============ */
+function simplify(node){
+  if(!node) return node;
+  if(node.kind === 'num' || node.kind === 'var') return node;
+  if(node.kind === 'neg'){
+    var inner = simplify(node.arg);
+    if(inner.kind === 'num' && !inner.pi && !inner.e) return num(fNeg(inner.value));
+    if(inner.kind === 'neg') return inner.arg;
+    return { kind:'neg', arg:inner };
+  }
+  if(node.kind === 'func'){
+    var arg = simplify(node.arg);
+    if(arg.kind === 'num' && !arg.pi && !arg.e){
+      var v = fNum(arg.value);
+      var res = evalFuncNumeric(node.name, v);
+      if(res !== null && isFinite(res)){
+        if(Number.isInteger(res)) return fromInt(res);
+        return { kind:'num', value:F(0n,1n), floatValue:res };
+      }
+    }
+    if(arg.kind === 'num' && arg.value.n === 0n){
+      if(node.name === 'sin') return fromInt(0);
+      if(node.name === 'cos') return fromInt(1);
+      if(node.name === 'tan') return fromInt(0);
+      if(node.name === 'exp') return fromInt(1);
+      if(node.name === 'sqrt') return fromInt(0);
+    }
+    return { kind:'func', name:node.name, arg:arg };
+  }
+  if(node.kind === 'list') return { kind:'list', items:node.items.map(simplify) };
+  if(node.kind === 'op'){
+    var L = simplify(node.left), R = simplify(node.right);
+    var op = node.op;
+    if(op === '+'){
+      if(isNum(L) && fIsZero(L.value)) return R;
+      if(isNum(R) && fIsZero(R.value)) return L;
+      if(isNum(L) && isNum(R)) return num(fAdd(L.value, R.value));
+    }
+    if(op === '-'){
+      if(isNum(R) && fIsZero(R.value)) return L;
+      if(isNum(L) && isNum(R)) return num(fSub(L.value, R.value));
+      if(isNum(L) && fIsZero(L.value)) return { kind:'neg', arg:R };
+    }
+    if(op === '*'){
+      if(isNum(L) && fIsZero(L.value)) return fromInt(0);
+      if(isNum(R) && fIsZero(R.value)) return fromInt(0);
+      if(isNum(L) && L.value.n === 1n && L.value.d === 1n) return R;
+      if(isNum(R) && R.value.n === 1n && R.value.d === 1n) return L;
+      if(isNum(L) && isNum(R)) return num(fMul(L.value, R.value));
+      if(isNum(L) && L.value.n === -1n && L.value.d === 1n) return { kind:'neg', arg:R };
+    }
+    if(op === '/'){
+      if(isNum(L) && fIsZero(L.value)) return fromInt(0);
+      if(isNum(R) && R.value.n === 1n && R.value.d === 1n) return L;
+      if(isNum(L) && isNum(R)) return num(fDiv(L.value, R.value));
+    }
+    if(op === '^'){
+      if(isNum(R)){
+        if(R.value.n === 0n) return fromInt(1);
+        if(R.value.n === 1n && R.value.d === 1n) return L;
+      }
+      if(isNum(L)){
+        if(L.value.n === 1n && L.value.d === 1n) return fromInt(1);
+        if(L.value.n === 0n && R.kind === 'num' && R.value.n > 0n) return fromInt(0);
+      }
+      if(isNum(L) && isNum(R) && fIsInt(R.value) && R.value.n >= 0n && R.value.n <= 20n){
+        var base = L.value, exp = Number(R.value.n);
+        var res = F(1n, 1n);
+        for(var i = 0; i < exp; i++) res = fMul(res, base);
+        return num(res);
+      }
+    }
+    return { kind:'op', op:op, left:L, right:R };
+  }
+  return node;
+}
+function evalFuncNumeric(name, x){
+  switch(name){
+    case 'sin': return Math.sin(x);
+    case 'cos': return Math.cos(x);
+    case 'tan': return Math.tan(x);
+    case 'asin': return Math.asin(x);
+    case 'acos': return Math.acos(x);
+    case 'atan': return Math.atan(x);
+    case 'sqrt': if(x < 0) return null; return Math.sqrt(x);
+    case 'abs': return Math.abs(x);
+    case 'exp': return Math.exp(x);
+    case 'ln': if(x <= 0) return null; return Math.log(x);
+    case 'log': if(x <= 0) return null; return Math.log10(x);
+    case 'log2': if(x <= 0) return null; return Math.log2(x);
+    default: return null;
+  }
+}
+
+/* ============ EVAL ============ */
+function toFloat(node){
+  if(node.kind === 'num'){
+    if(node.pi) return Math.PI;
+    if(node.e) return Math.E;
+    if(node.floatValue !== undefined) return node.floatValue;
+    return fNum(node.value);
+  }
+  if(node.kind === 'var') throw new Error('متغیر در عبارت عددی: ' + node.name);
+  if(node.kind === 'neg') return -toFloat(node.arg);
+  if(node.kind === 'func'){
+    var x = toFloat(node.arg);
+    var r = evalFuncNumeric(node.name, x);
+    if(r === null) throw new Error('تابع نامعتبر: ' + node.name);
+    return r;
+  }
+  if(node.kind === 'op'){
+    var a = toFloat(node.left), b = toFloat(node.right);
+    switch(node.op){
+      case '+': return a + b;
+      case '-': return a - b;
+      case '*': return a * b;
+      case '/': if(b === 0) throw new Error('تقسیم بر صفر'); return a / b;
+      case '^': return Math.pow(a, b);
+    }
+  }
+  throw new Error('ارزیابی ناممکن');
+}
+
+/* ============ STRINGIFY ============ */
+function astToString(node, parentPrec){
+  if(!node) return '';
+  parentPrec = parentPrec || 0;
+  if(node.kind === 'num'){
+    if(node.pi) return 'π';
+    if(node.e) return 'e';
+    if(node.floatValue !== undefined) return formatFloat(node.floatValue);
+    return fracToString(node.value);
+  }
+  if(node.kind === 'var') return node.name;
+  if(node.kind === 'neg') return '-' + astToString(node.arg, 3);
+  if(node.kind === 'func') return node.name + '(' + astToString(node.arg) + ')';
+  if(node.kind === 'list') return '[' + node.items.map(function(x){ return astToString(x); }).join(', ') + ']';
+  if(node.kind === 'op'){
+    var prec = { '+':1, '-':1, '*':2, '/':2, '^':3 }[node.op] || 0;
+    var ls = astToString(node.left, prec);
+    var rs = astToString(node.right, prec + 1);
+    var s = ls + node.op + rs;
+    return (prec < parentPrec) ? '(' + s + ')' : s;
+  }
+  return '?';
+}
+function fracToString(f){ return f.d === 1n ? String(f.n) : f.n + '/' + f.d; }
+function fmtNum(x){
+  if(typeof x === 'bigint') return String(x);
+  if(Number.isInteger(x)) return String(x);
+  return x.toFixed(6).replace(/\.?0+$/, '');
+}
+function fmtFrac(f){ return f.d === 1n ? String(f.n) : f.n + '/' + f.d; }
+function formatFloat(x){
+  if(!isFinite(x)) return String(x);
+  if(Number.isInteger(x)) return String(x);
+  return x.toFixed(10).replace(/\.?0+$/, '');
+}
+
+/* ============ DIFFERENTIATOR ============ */
+function diff(node, v){
+  v = v || 'x';
+  if(!node) return fromInt(0);
+  if(node.kind === 'num') return fromInt(0);
+  if(node.kind === 'var') return node.name === v ? fromInt(1) : fromInt(0);
+  if(node.kind === 'neg') return { kind:'neg', arg:diff(node.arg, v) };
+  if(node.kind === 'func'){
+    var u = node.arg, du = diff(u, v);
+    var outer;
+    switch(node.name){
+      case 'sin': outer = { kind:'func', name:'cos', arg:u }; break;
+      case 'cos': outer = { kind:'neg', arg:{ kind:'func', name:'sin', arg:u } }; break;
+      case 'tan': outer = { kind:'op', op:'^', left:{ kind:'func', name:'cos', arg:u }, right:fromInt(-2) }; break;
+      case 'exp': outer = { kind:'func', name:'exp', arg:u }; break;
+      case 'ln': outer = { kind:'op', op:'/', left:fromInt(1), right:u }; break;
+      case 'sqrt': outer = { kind:'op', op:'/', left:fromInt(1), right:{ kind:'op', op:'*', left:fromInt(2), right:{ kind:'func', name:'sqrt', arg:u } } }; break;
+      default: throw new Error('مشتق تابع پشتیبانی نمی‌شود: ' + node.name);
+    }
+    return simplify({ kind:'op', op:'*', left:outer, right:du });
+  }
+  if(node.kind === 'op'){
+    if(node.op === '+' || node.op === '-'){
+      return { kind:'op', op:node.op, left:diff(node.left, v), right:diff(node.right, v) };
+    }
+    if(node.op === '*'){
+      var f = node.left, g = node.right;
+      return { kind:'op', op:'+',
+        left:{ kind:'op', op:'*', left:diff(f, v), right:g },
+        right:{ kind:'op', op:'*', left:f, right:diff(g, v) }
+      };
+    }
+    if(node.op === '/'){
+      var fn = node.left, gn = node.right;
+      return { kind:'op', op:'/',
+        left:{ kind:'op', op:'-',
+          left:{ kind:'op', op:'*', left:diff(fn, v), right:gn },
+          right:{ kind:'op', op:'*', left:fn, right:diff(gn, v) }
+        },
+        right:{ kind:'op', op:'^', left:gn, right:fromInt(2) }
+      };
+    }
+    if(node.op === '^'){
+      if(node.left.kind === 'num' && !hasVar(node.left, v)){
+        return { kind:'op', op:'*',
+          left:{ kind:'op', op:'*', left:node, right:{ kind:'func', name:'ln', arg:node.left } },
+          right:diff(node.right, v)
+        };
+      }
+      if(node.right.kind === 'num'){
+        var n = node.right;
+        return { kind:'op', op:'*',
+          left:{ kind:'op', op:'*',
+            left:n,
+            right:{ kind:'op', op:'^', left:node.left, right:num(fSub(n.value, F(1n))) }
+          },
+          right:diff(node.left, v)
+        };
+      }
+      var ff = node.left, gg = node.right;
+      return { kind:'op', op:'*',
+        left:node,
+        right:{ kind:'op', op:'+',
+          left:{ kind:'op', op:'*', left:diff(gg, v), right:{ kind:'func', name:'ln', arg:ff } },
+          right:{ kind:'op', op:'/', left:{ kind:'op', op:'*', left:gg, right:diff(ff, v) }, right:ff }
+        }
+      };
+    }
+  }
+  throw new Error('مشتق‌گیری پشتیبانی نمی‌شود');
+}
+
+/* ============ POLYNOMIAL ============ */
+function toPolynomial(node, v){
+  v = v || 'x';
+  if(node.kind === 'num') return { 0: node.value };
+  if(node.kind === 'var'){
+    if(node.name !== v) throw new Error('فقط یک متغیر مجاز است: ' + v);
+    return { 1: F(1n) };
+  }
+  if(node.kind === 'neg'){
+    var p = toPolynomial(node.arg, v);
+    var r = {};
+    Object.keys(p).forEach(function(k){ r[k] = fNeg(p[k]); });
+    return r;
+  }
+  if(node.kind === 'op'){
+    var L = toPolynomial(node.left, v);
+    var R = toPolynomial(node.right, v);
+    if(node.op === '+'){
+      var res = {};
+      [L, R].forEach(function(p){
+        Object.keys(p).forEach(function(k){
+          var d = parseInt(k);
+          res[d] = res[d] ? fAdd(res[d], p[k]) : p[k];
+        });
+      });
+      return res;
+    }
+    if(node.op === '-'){
+      var res2 = {};
+      [L, R].forEach(function(p, idx){
+        Object.keys(p).forEach(function(k){
+          var d = parseInt(k);
+          var val = idx === 0 ? p[k] : fNeg(p[k]);
+          res2[d] = res2[d] ? fAdd(res2[d], val) : val;
+        });
+      });
+      return res2;
+    }
+    if(node.op === '*'){
+      var res3 = {};
+      Object.keys(L).forEach(function(a){
+        Object.keys(R).forEach(function(b){
+          var deg = parseInt(a) + parseInt(b);
+          var coef = fMul(L[a], R[b]);
+          res3[deg] = res3[deg] ? fAdd(res3[deg], coef) : coef;
+        });
+      });
+      return res3;
+    }
+    if(node.op === '/'){
+      if(Object.keys(R).length !== 1 || R[0] === undefined) throw new Error('تقسیم بر چندجمله‌ای');
+      var div = R[0];
+      var res4 = {};
+      Object.keys(L).forEach(function(k){ res4[k] = fDiv(L[k], div); });
+      return res4;
+    }
+    if(node.op === '^'){
+      if(R[0] === undefined && Object.keys(R).length === 1 && !hasVar(node.right, v)){
+        var exp = toFloat(R);
+        if(!Number.isInteger(exp) || exp < 0 || exp > 10) throw new Error('توان ۰ تا ۱۰');
+        var result = { 0: F(1n) };
+        for(var i = 0; i < exp; i++){
+          var nxt = {};
+          Object.keys(result).forEach(function(a){
+            Object.keys(L).forEach(function(b){
+              var deg = parseInt(a) + parseInt(b);
+              var coef = fMul(result[a], L[b]);
+              nxt[deg] = nxt[deg] ? fAdd(nxt[deg], coef) : coef;
+            });
+          });
+          result = nxt;
+        }
+        return result;
+      }
+      throw new Error('توان متغیر پشتیبانی نمی‌شود');
+    }
+  }
+  if(node.kind === 'func') throw new Error('توابع در معادلات چندجمله‌ای پشتیبانی نمی‌شوند');
+  throw new Error('تبدیل به چندجمله‌ای ناممکن');
+}
+function polyDegree(p){
+  var maxDeg = 0;
+  Object.keys(p).forEach(function(k){ maxDeg = Math.max(maxDeg, parseInt(k)); });
+  return maxDeg;
+}
+
+/* ============ EQUATION SOLVERS ============ */
+function solveLinear(p){
+  var a = p[1] || F(0n), b = p[0] || F(0n);
+  if(fIsZero(a)){
+    if(fIsZero(b)) return { infinite: true };
+    return { noSolution: true };
+  }
+  return { solutions: [fDiv(fNeg(b), a)] };
+}
+function solveQuadratic(p){
+  var a = p[2] || F(0n), b = p[1] || F(0n), c = p[0] || F(0n);
+  if(fIsZero(a)) return solveLinear(p);
+  var A = fNum(a), B = fNum(b), C = fNum(c);
+  var disc = B*B - 4*A*C;
+  if(disc < 0){
+    var re = -B / (2*A), im = Math.sqrt(-disc) / (2*A);
+    return { complex: true, real: re, imag: Math.abs(im), discriminant: disc, a: A, b: B, c: C };
+  }
+  if(disc === 0){
+    return { solutions: [-B/(2*A)], discriminant: disc, a: A, b: B, c: C, double: true };
+  }
+  var sq = Math.sqrt(disc);
+  var x1 = (-B - sq) / (2*A), x2 = (-B + sq) / (2*A);
+  return { solutions: [x1, x2], discriminant: disc, a: A, b: B, c: C };
+}
+function solveSystem(equations, vars){
+  var n = vars.length;
+  var A = [], b = [];
+  for(var i = 0; i < equations.length; i++){
+    var row = new Array(n).fill(0);
+    for(var j = 0; j < n; j++) row[j] = equations[i].coefficients[vars[j]] || 0;
+    A.push(row); b.push(-equations[i].constant);
+  }
+  for(var col = 0; col < n; col++){
+    var pivotRow = -1;
+    for(var r = col; r < A.length; r++) if(Math.abs(A[r][col]) > 1e-10){ pivotRow = r; break; }
+    if(pivotRow === -1) continue;
+    if(pivotRow !== col){
+      var tmp = A[col]; A[col] = A[pivotRow]; A[pivotRow] = tmp;
+      var tmpB = b[col]; b[col] = b[pivotRow]; b[pivotRow] = tmpB;
+    }
+    for(var r2 = 0; r2 < A.length; r2++){
+      if(r2 !== col && Math.abs(A[r2][col]) > 1e-10){
+        var factor = A[r2][col] / A[col][col];
+        for(var c2 = 0; c2 < n; c2++) A[r2][c2] -= factor * A[col][c2];
+        b[r2] -= factor * b[col];
+      }
+    }
+  }
+  var solution = {};
+  for(var k = 0; k < n; k++){
+    if(Math.abs(A[k][k]) < 1e-10){
+      if(Math.abs(b[k]) < 1e-10) continue;
+      return { inconsistent: true };
+    }
+    solution[vars[k]] = b[k] / A[k][k];
+  }
+  return { solution: solution };
+}
+
+/* ============ SPECIAL FUNCTIONS ============ */
+function isPrime(n){
+  if(n < 2) return false;
+  if(n < 4) return true;
+  if(n % 2 === 0) return false;
+  for(var i = 3; i * i <= n; i += 2) if(n % i === 0) return false;
+  return true;
+}
+function factorize(n){
+  var factors = {}, d = 2;
+  while(d * d <= n){ while(n % d === 0){ factors[d] = (factors[d]||0)+1; n /= d; } d++; }
+  if(n > 1) factors[n] = (factors[n]||0)+1;
+  return factors;
+}
+function gcdInt(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t = b; b = a % b; a = t; } return a; }
+function lcmInt(a, b){ return Math.abs(a * b) / gcdInt(a, b); }
+function factorial(n){
+  if(n < 0 || !Number.isInteger(n)) throw new Error('فاکتوریل برای اعداد طبیعی');
+  if(n > 170) throw new Error('بزرگ');
+  var r = 1;
+  for(var i = 2; i <= n; i++) r *= i;
+  return r;
+}
+function combination(n, k){ if(k > n || k < 0) return 0; return factorial(n) / (factorial(k) * factorial(n - k)); }
+function permutation(n, k){ if(k > n || k < 0) return 0; return factorial(n) / factorial(n - k); }
+
+/* ============ MATRIX ============ */
+function matrixDet(m){
+  var n = m.length;
+  if(n === 0) throw new Error('ماتریس خالی');
+  if(n === 1) return m[0][0];
+  if(n === 2) return m[0][0]*m[1][1] - m[0][1]*m[1][0];
+  var det = 0;
+  for(var j = 0; j < n; j++){
+    var minor = [];
+    for(var i = 1; i < n; i++){
+      var row = [];
+      for(var k = 0; k < n; k++) if(k !== j) row.push(m[i][k]);
+      minor.push(row);
+    }
+    det += Math.pow(-1, j) * m[0][j] * matrixDet(minor);
+  }
+  return det;
+}
+function matrixInverse(m){
+  var n = m.length;
+  var det = matrixDet(m);
+  if(Math.abs(det) < 1e-10) throw new Error('دترمینان صفر');
+  var inv = [];
+  for(var i = 0; i < n; i++) inv.push(new Array(n).fill(0));
+  for(var i2 = 0; i2 < n; i2++){
+    for(var j = 0; j < n; j++){
+      var minor = [];
+      for(var a = 0; a < n; a++){
+        if(a === i2) continue;
+        var row = [];
+        for(var b = 0; b < n; b++) if(b !== j) row.push(m[a][b]);
+        minor.push(row);
+      }
+      var cofactor = Math.pow(-1, i2 + j) * (minor.length ? matrixDet(minor) : 1);
+      inv[j][i2] = cofactor / det;
+    }
+  }
+  return inv;
+}
+
+/* ============ MAIN DISPATCHER (v1) ============ */
+function originalSolve(input){
+  var text = normalize(input).trim();
+  if(!text) throw new Error('عبارت خالی است');
+
+  var m;
+
+  m = text.match(/^(mean|میانگین|avg|average|median|میانه|mode|مد|sum|جمع|min|max|std|انحراف|variance|var)\s*\(([^)]+)\)$/i);
+  if(m){
+    var fn = m[1].toLowerCase();
+    var args = m[2].split(',').map(function(x){ return Number(normalize(x).trim()); });
+    if(args.some(isNaN)) throw new Error('همه ورودی‌ها عدد باشند');
+    args.sort(function(a,b){ return a-b; });
+    var n = args.length;
+    var sum = args.reduce(function(a,b){ return a+b; }, 0);
+    var mean = sum / n;
+    var sorted = args.slice();
+    var median = n % 2 ? sorted[(n-1)/2] : (sorted[n/2-1] + sorted[n/2]) / 2;
+    var variance = args.reduce(function(a,b){ return a + Math.pow(b - mean, 2); }, 0) / n;
+    var std = Math.sqrt(variance);
+    var res;
+    if(['mean','میانگین','avg','average'].indexOf(fn) !== -1) res = mean;
+    else if(['median','میانه'].indexOf(fn) !== -1) res = median;
+    else if(['sum','جمع'].indexOf(fn) !== -1) res = sum;
+    else if(fn === 'min') res = sorted[0];
+    else if(fn === 'max') res = sorted[n-1];
+    else if(['std','انحراف'].indexOf(fn) !== -1) res = std;
+    else if(['variance','var'].indexOf(fn) !== -1) res = variance;
+    else if(['mode','مد'].indexOf(fn) !== -1){
+      var counts = {};
+      args.forEach(function(x){ counts[x] = (counts[x]||0)+1; });
+      var maxC = 0, mode = args[0];
+      Object.keys(counts).forEach(function(k){ if(counts[k] > maxC){ maxC = counts[k]; mode = Number(k); } });
+      res = mode;
+    }
+    return {
+      type: 'آمار', method: 'محاسبه آماری', input: text,
+      steps: [
+        { label:'داده‌ها', content: args.join(', ') + ' (تعداد ' + n + ')' },
+        { label:'میانگین', content: '<span class="math">' + fmtNum(mean) + '</span>' },
+        { label:'میانه', content: '<span class="math">' + fmtNum(median) + '</span>' },
+        { label:'انحراف معیار', content: '<span class="math">' + fmtNum(std) + '</span>' }
+      ],
+      answer: { display: fmtNum(res), label: 'نتیجه' }
     };
-    div.querySelectorAll('[data-tag]').forEach(function(t){
-      t.onclick = function(){ qaInput.value = t.getAttribute('data-tag'); doSearch(); };
+  }
+
+  m = text.match(/^prime\s*\(\s*(\d+)\s*\)$/i);
+  if(m){
+    var nn = parseInt(m[1]);
+    var isP = isPrime(nn);
+    return {
+      type:'نظریه اعداد', method:'آزمون اول‌بودن', input:text,
+      steps:[
+        { label:'عدد', content: String(nn) },
+        { label:'آزمون', content:'بررسی تا √' + nn + ' ≈ ' + Math.sqrt(nn).toFixed(2) }
+      ],
+      answer:{ display: isP ? 'اول است ✓' : 'اول نیست ✗', label:'نتیجه' }
+    };
+  }
+  m = text.match(/^factors?\s*\(\s*(\d+)\s*\)$/i);
+  if(m){
+    var nf = parseInt(m[1]);
+    var fac = factorize(nf);
+    var facStr = Object.keys(fac).map(function(p){ return p + (fac[p] > 1 ? '^' + fac[p] : ''); }).join(' × ');
+    return {
+      type:'نظریه اعداد', method:'تجزیه به عوامل اول', input:text,
+      steps:[{ label:'تجزیه', content:'<span class="math">' + nf + ' = ' + facStr + '</span>' }],
+      answer:{ display: facStr, label:'عوامل' }
+    };
+  }
+  m = text.match(/^gcd\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)$/i);
+  if(m){
+    var g1 = parseInt(m[1]), g2 = parseInt(m[2]);
+    return {
+      type:'نظریه اعداد', method:'اقلیدس', input:text,
+      steps:[{ label:'الگوریتم', content:'gcd(' + g1 + ', ' + g2 + ')' }],
+      answer:{ display: String(gcdInt(g1, g2)), label:'ب.م.م' }
+    };
+  }
+  m = text.match(/^lcm\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)$/i);
+  if(m){
+    var l1 = parseInt(m[1]), l2 = parseInt(m[2]);
+    return {
+      type:'نظریه اعداد', method:'ک.م.م', input:text,
+      steps:[{ label:'محاسبه', content:'(' + l1 + '×' + l2 + ')÷' + gcdInt(l1,l2) }],
+      answer:{ display: String(lcmInt(l1, l2)), label:'ک.م.م' }
+    };
+  }
+  m = text.match(/^C\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)$/i) || text.match(/^comb\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+  if(m){
+    var cn = parseInt(m[1]), ck = parseInt(m[2]);
+    return {
+      type:'ترکیبیات', method:'ترکیب', input:text,
+      steps:[{ label:'فرمول', content:'C(' + cn + ',' + ck + ')' }],
+      answer:{ display: String(combination(cn, ck)), label:'ترکیب' }
+    };
+  }
+  m = text.match(/^P\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)$/i) || text.match(/^perm\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+  if(m){
+    var pn = parseInt(m[1]), pk = parseInt(m[2]);
+    return {
+      type:'ترکیبیات', method:'جایگشت', input:text,
+      steps:[{ label:'فرمول', content:'P(' + pn + ',' + pk + ')' }],
+      answer:{ display: String(permutation(pn, pk)), label:'جایگشت' }
+    };
+  }
+  m = text.match(/^factorial\s*\(\s*(\d+)\s*\)$/i) || text.match(/^(\d+)!$/);
+  if(m){
+    var fn2 = parseInt(m[1]);
+    return {
+      type:'ترکیبیات', method:'فاکتوریل', input:text,
+      steps:[{ label:'محاسبه', content: fn2 + '!' }],
+      answer:{ display: factorial(fn2).toLocaleString('en-US'), label:'فاکتوریل' }
+    };
+  }
+
+  m = text.match(/^det\s*\(\s*(\[.+\])\s*\)$/i);
+  if(m){
+    var mNode = new Parser(tokenize(m[1])).parse();
+    if(mNode.kind !== 'list') throw new Error('ماتریس نامعتبر');
+    var mVals = mNode.items.map(function(row){
+      if(row.kind !== 'list') throw new Error('سطرها در []');
+      return row.items.map(function(c){ return toFloat(simplify(c)); });
     });
-  });
+    return {
+      type:'ماتریس', method:'دترمینان (لاپلاس)', input:text,
+      steps:[{ label:'مرتبه', content: mVals.length + '×' + mVals[0].length }],
+      answer:{ display: fmtNum(matrixDet(mVals)), label:'دترمینان' }
+    };
+  }
+  m = text.match(/^inv\s*\(\s*(\[.+\])\s*\)$/i);
+  if(m){
+    var mNode2 = new Parser(tokenize(m[1])).parse();
+    if(mNode2.kind !== 'list') throw new Error('ماتریس نامعتبر');
+    var mVals2 = mNode2.items.map(function(row){
+      return row.items.map(function(c){ return toFloat(simplify(c)); });
+    });
+    var invRes = matrixInverse(mVals2);
+    var invStr = invRes.map(function(r){ return '[ ' + r.map(fmtNum).join(' , ') + ' ]'; }).join('\n');
+    return {
+      type:'ماتریس', method:'معکوس', input:text,
+      steps:[{ label:'دترمینان', content: fmtNum(matrixDet(mVals2)) }],
+      answer:{ display: invStr, label:'معکوس' }
+    };
+  }
+
+  var derivMatch = text.match(/^(?:d\/d([a-z])|diff|مشتق)\s*\(\s*(.+?)\s*\)$/i) || text.match(/^(?:مشتق)\s+(.+)$/i);
+  if(derivMatch){
+    var vname = derivMatch[1] && derivMatch[1].length === 1 ? derivMatch[1] : 'x';
+    var exprStr = derivMatch[2] || derivMatch[1];
+    var exprNode = new Parser(tokenize(exprStr)).parse();
+    var deriv = simplify(diff(exprNode, vname));
+    return {
+      type:'حساب دیفرانسیل', method:'مشتق نمادین', input: 'd/d' + vname + '(' + exprStr + ')',
+      steps:[
+        { label:'عبارت', content:'<span class="math">' + astToString(exprNode) + '</span>' },
+        { label:'مشتق', content:'<span class="math">' + astToString(deriv) + '</span>' }
+      ],
+      answer:{ display: astToString(deriv), label:'مشتق' }
+    };
+  }
+
+  if(text.indexOf('=') !== -1){
+    var parts = text.split('=');
+    if(parts.length === 2){
+      var lhs = new Parser(tokenize(parts[0].trim())).parse();
+      var rhs = new Parser(tokenize(parts[1].trim())).parse();
+      var moved = { kind:'op', op:'-', left:lhs, right:rhs };
+      var poly = toPolynomial(simplify(moved));
+      var clean = {};
+      Object.keys(poly).forEach(function(k){ if(!fIsZero(poly[k])) clean[k] = poly[k]; });
+      poly = clean;
+      var deg = polyDegree(poly);
+      if(deg === 0) throw new Error('معادله جواب ندارد');
+      if(deg === 1){
+        var lin = solveLinear(poly);
+        return {
+          type:'معادله خطی', method:'انتقال + تقسیم', input:text,
+          steps:[
+            { label:'شناسایی', content:'معادله <strong>خطی</strong>' },
+            { label:'فرم', content:'<span class="math">' + fmtFrac(poly[1] || F(1n)) + 'x + ' + fmtFrac(poly[0] || F(0n)) + ' = 0</span>' }
+          ],
+          answer:{ display:'x = ' + fmtFrac(lin.solutions[0]), label:'پاسخ', frac: lin.solutions[0] }
+        };
+      }
+      if(deg === 2){
+        var q = solveQuadratic(poly);
+        var A = fNum(poly[2]), B = fNum(poly[1] || F(0n)), C = fNum(poly[0] || F(0n));
+        var steps2 = [
+          { label:'شناسایی', content:'<strong>درجه دو</strong>' },
+          { label:'ضرایب', content:'a=' + fmtNum(A) + ' b=' + fmtNum(B) + ' c=' + fmtNum(C) },
+          { label:'دلتا', content:'Δ = <span class="math">' + fmtNum(q.discriminant) + '</span>' }
+        ];
+        if(q.complex){
+          return {
+            type:'معادله درجه دو', method:'فرمول + دلتا', input:text, steps:steps2,
+            answer:{ display:'x = ' + fmtNum(q.real) + ' ± ' + fmtNum(q.imag) + 'i', label:'مختلط' }
+          };
+        }
+        if(q.double){
+          return {
+            type:'معادله درجه دو', method:'فرمول + دلتا', input:text, steps:steps2,
+            answer:{ display:'x = ' + fmtNum(q.solutions[0]), label:'مضاعف' }
+          };
+        }
+        return {
+          type:'معادله درجه دو', method:'فرمول + دلتا', input:text, steps:steps2,
+          answer:{ display:'x₁=' + fmtNum(q.solutions[0]) + ' , x₂=' + fmtNum(q.solutions[1]), label:'دو جواب' }
+        };
+      }
+      throw new Error('درجه ' + deg + ' — از نسخه v2 برای درجه ۳+ استفاده کنید');
+    }
+    if(parts.length > 2){
+      var eqs = text.split(/[,;،؛]/).map(function(s){ return s.trim(); }).filter(Boolean);
+      var equations = [];
+      var allVars = {};
+      for(var e = 0; e < eqs.length; e++){
+        var pr = eqs[e].split('=');
+        if(pr.length !== 2) throw new Error('هر معادله باید = داشته باشد');
+        var l = new Parser(tokenize(pr[0])).parse();
+        var r = new Parser(tokenize(pr[1])).parse();
+        var polyEq = toPolynomial(simplify({ kind:'op', op:'-', left:l, right:r }));
+        var coefficients = {}, constant = 0;
+        Object.keys(polyEq).forEach(function(deg){
+          if(parseInt(deg) === 0) constant = toFloat({ kind:'num', value:polyEq[deg] });
+          else if(parseInt(deg) > 1) throw new Error('فقط معادلات خطی');
+          else coefficients['x'] = (coefficients['x'] || 0) + toFloat({ kind:'num', value:polyEq[deg] });
+        });
+        allVars['x'] = true;
+        equations.push({ coefficients:coefficients, constant:constant });
+      }
+      var varList = Object.keys(allVars);
+      if(equations.length < varList.length) throw new Error('معادلات کافی نیست');
+      var sys = solveSystem(equations, varList);
+      if(sys.inconsistent) throw new Error('سیستم ناسازگار');
+      var ansStr = '';
+      Object.keys(sys.solution).forEach(function(k){ ansStr += k + ' = ' + fmtNum(sys.solution[k]) + ' '; });
+      return {
+        type:'سیستم معادلات', method:'حذف گاوسی', input:text,
+        steps:[{ label:'روش', content:'حذف گاوسی' }],
+        answer:{ display:ansStr.trim(), label:'جواب' }
+      };
+    }
+  }
+
+  var parser = new Parser(tokenize(text));
+  var ast = parser.parse();
+  var simplified = simplify(ast);
+  if(simplified.kind === 'num' && !simplified.pi && !simplified.e && simplified.floatValue === undefined){
+    return {
+      type:'محاسبه', method:'کسر دقیق', input:text,
+      steps:[{ label:'نتیجه', content:'محاسبه دقیق با کسرها' }],
+      answer:{ display: fracToString(simplified.value), label:'نتیجه' }
+    };
+  }
+  return {
+    type:'محاسبه', method:'محاسبه عددی', input:text,
+    steps:[{ label:'ساده‌سازی', content:'<span class="math">' + astToString(simplified) + '</span>' }],
+    answer:{ display: fmtNum(toFloat(simplified)), label:'نتیجه' }
+  };
 }
 
-qaBtn.onclick = doSearch;
-qaInput.onkeydown = function(e){ if(e.key === 'Enter') doSearch(); };
-renderSuggestions();
-
-/* ============ MATH PARSER ============ */
-var MathEngine = (function(){
-  var FUNCS = {
-    sin: Math.sin, cos: Math.cos, tan: Math.tan,
-    sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp,
-    ln: Math.log, log: function(x){ return Math.log10(x); },
-    asin: Math.asin, acos: Math.acos, atan: Math.atan,
-    floor: Math.floor, ceil: Math.ceil, round: Math.round
+/* ============ ADVANCED SOLVERS (v2) ============ */
+function solvePlot(exprStr){
+  var ast = new Parser(tokenize(exprStr)).parse();
+  var W = 600, H = 400;
+  var canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext('2d');
+  var xMin = -10, xMax = 10, samples = [], yMin = Infinity, yMax = -Infinity;
+  for(var i = 0; i <= 400; i++){
+    var x = xMin + (xMax - xMin) * i / 400;
+    var y;
+    try {
+      var xNode = { kind:'num', value:F(BigInt(Math.round(x*1e6)), BigInt(1e6)) };
+      var subst = (function sub(n){
+        if(n.kind === 'var') return xNode;
+        if(n.kind === 'op') return { kind:'op', op:n.op, left:sub(n.left), right:sub(n.right) };
+        if(n.kind === 'neg') return { kind:'neg', arg:sub(n.arg) };
+        if(n.kind === 'func') return { kind:'func', name:n.name, arg:sub(n.arg) };
+        return n;
+      })(ast);
+      y = toFloat(simplify(subst));
+    } catch(e){ y = null; }
+    if(y !== null && isFinite(y) && Math.abs(y) < 1e6){
+      samples.push({ x:x, y:y });
+      if(y < yMin) yMin = y;
+      if(y > yMax) yMax = y;
+    }
+  }
+  if(!samples.length) throw new Error('تابع در بازه قابل رسم نیست');
+  if(yMin === yMax){ yMin -= 1; yMax += 1; }
+  var padY = (yMax - yMin) * 0.1;
+  yMin -= padY; yMax += padY;
+  ctx.fillStyle = '#0a0b12'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(124,92,255,0.12)'; ctx.lineWidth = 1;
+  for(var gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++){
+    var px = (gx - xMin) / (xMax - xMin) * W;
+    ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+  }
+  for(var gy = 0; gy <= 8; gy++){
+    var py = gy / 8 * H;
+    ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(140,150,210,0.45)'; ctx.lineWidth = 1.5;
+  var zeroY = H - (0 - yMin) / (yMax - yMin) * H;
+  if(zeroY >= 0 && zeroY <= H){ ctx.beginPath(); ctx.moveTo(0, zeroY); ctx.lineTo(W, zeroY); ctx.stroke(); }
+  var zeroX = (0 - xMin) / (xMax - xMin) * W;
+  if(zeroX >= 0 && zeroX <= W){ ctx.beginPath(); ctx.moveTo(zeroX, 0); ctx.lineTo(zeroX, H); ctx.stroke(); }
+  ctx.strokeStyle = '#7c5cff'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  var started = false;
+  for(var s = 0; s < samples.length; s++){
+    var pt = samples[s];
+    var px2 = (pt.x - xMin) / (xMax - xMin) * W;
+    var py2 = H - (pt.y - yMin) / (yMax - yMin) * H;
+    if(!started){ ctx.moveTo(px2, py2); started = true; } else ctx.lineTo(px2, py2);
+  }
+  ctx.stroke();
+  ctx.fillStyle = '#7c86a3'; ctx.font = '11px system-ui';
+  ctx.fillText('x: ' + xMin + ' → ' + xMax, 10, H - 10);
+  ctx.fillText('y: ' + fmtNum(yMin) + ' → ' + fmtNum(yMax), W - 150, 20);
+  var dataUrl = canvas.toDataURL('image/png');
+  return {
+    type:'نمودار', method:'نمونه‌گیری + رسم canvas', input:'y = ' + exprStr,
+    steps:[
+      { label:'تابع', content:'<span class="math">y = ' + exprStr + '</span>' },
+      { label:'دامنه', content:'x از ' + xMin + ' تا ' + xMax + ' · ' + samples.length + ' نمونه' },
+      { label:'نمودار', content:'<img src="' + dataUrl + '" style="max-width:100%;border-radius:8px;margin-top:8px;border:1px solid rgba(124,92,255,.3)">' }
+    ],
+    answer:{ display:'✓ نمودار رسم شد', label:'نتیجه' }
   };
-  var CONSTS = { pi: Math.PI, e: Math.E };
+}
 
-  function tokenize(s){
-    s = s.replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
-    s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-    var tokens = [];
-    var i = 0;
-    while(i < s.length){
-      var c = s[i];
-      if(/\s/.test(c)){ i++; continue; }
-      if(/[0-9.]/.test(c)){
-        var num = '';
-        while(i < s.length && /[0-9.]/.test(s[i])){ num += s[i]; i++; }
-        tokens.push({ type: 'num', value: parseFloat(num) });
-        continue;
-      }
-      if(/[a-zA-Z_]/.test(c)){
-        var name = '';
-        while(i < s.length && /[a-zA-Z_0-9]/.test(s[i])){ name += s[i]; i++; }
-        tokens.push({ type: 'id', value: name.toLowerCase() });
-        continue;
-      }
-      if('+-*/^()'.indexOf(c) !== -1){
-        tokens.push({ type: 'op', value: c });
-        i++;
-        continue;
-      }
-      throw new Error('کاراکتر ناشناخته: ' + c);
+function solveExpand(exprStr){
+  var ast = new Parser(tokenize(exprStr)).parse();
+  var v = getVarName(ast) || 'x';
+  var poly;
+  try { poly = toPolynomial(ast, v); } catch(e){ throw new Error('بسط نیاز به چندجمله‌ای'); }
+  var terms = [];
+  Object.keys(poly).map(Number).sort(function(a,b){ return b-a; }).forEach(function(deg){
+    var c = poly[deg];
+    if(fIsZero(c)) return;
+    var cStr;
+    if(c.d === 1n){
+      if(c.n === 1n && deg > 0) cStr = '';
+      else if(c.n === -1n && deg > 0) cStr = '-';
+      else cStr = String(c.n);
+    } else cStr = c.n + '/' + c.d;
+    var vStr = deg === 0 ? '' : deg === 1 ? v : v + '^' + deg;
+    terms.push(cStr + vStr);
+  });
+  var result = terms.join(' + ').replace(/\+ -/g, '- ') || '0';
+  return {
+    type:'بسط جبری', method:'توزیع + جمع چندجمله‌ای', input:'expand(' + exprStr + ')',
+    steps:[
+      { label:'عبارت', content:'<span class="math">' + astToString(ast) + '</span>' },
+      { label:'نتیجه', content:'<span class="math">' + result + '</span>' }
+    ],
+    answer:{ display:result, label:'بسط‌یافته' }
+  };
+}
+
+function solveFactor(exprStr){
+  var ast = new Parser(tokenize(exprStr)).parse();
+  var v = getVarName(ast) || 'x';
+  var poly;
+  try { poly = toPolynomial(ast, v); } catch(e){ throw new Error('تجزیه نیاز به چندجمله‌ای'); }
+  var clean = {};
+  Object.keys(poly).forEach(function(k){ if(!fIsZero(poly[k])) clean[k] = poly[k]; });
+  poly = clean;
+  var deg = polyDegree(poly);
+  if(deg === 2){
+    var q = solveQuadratic(poly);
+    if(q.solutions && q.solutions.length === 2){
+      var a = poly[2];
+      var r1 = q.solutions[0], r2 = q.solutions[1];
+      var prefix = (a.n === 1n && a.d === 1n) ? '' : (a.d === 1n ? a.n + '·' : '(' + a.n + '/' + a.d + ')·');
+      var s1 = r1 >= 0 ? '(' + v + ' - ' + fmtNum(r1) + ')' : '(' + v + ' + ' + fmtNum(-r1) + ')';
+      var s2 = r2 >= 0 ? '(' + v + ' - ' + fmtNum(r2) + ')' : '(' + v + ' + ' + fmtNum(-r2) + ')';
+      var result = prefix + s1 + s2;
+      return {
+        type:'تجزیه', method:'ریشه‌یابی', input:'factor(' + exprStr + ')',
+        steps:[
+          { label:'ریشه‌ها', content: v + '=' + fmtNum(r1) + ' ، ' + v + '=' + fmtNum(r2) },
+          { label:'تجزیه', content:'<span class="math">' + result + '</span>' }
+        ],
+        answer:{ display:result, label:'تجزیه' }
+      };
     }
-    return tokens;
   }
+  throw new Error('تجزیه فقط برای درجه ۲ با ریشه‌های متمایز');
+}
 
-  function toRPN(tokens){
-    var output = [];
-    var stack = [];
-    var prec = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 3 };
-    var rightAssoc = { '^': true };
-    for(var i = 0; i < tokens.length; i++){
-      var t = tokens[i];
-      if(t.type === 'num'){ output.push(t); continue; }
-      if(t.type === 'id'){
-        if(i + 1 < tokens.length && tokens[i+1].type === 'op' && tokens[i+1].value === '('){
-          stack.push({ type: 'func', value: t.value });
-        } else if(CONSTS.hasOwnProperty(t.value)){
-          output.push({ type: 'num', value: CONSTS[t.value] });
-        } else {
-          throw new Error('نام ناشناخته: ' + t.value);
-        }
-        continue;
-      }
-      if(t.value === '('){ stack.push(t); continue; }
-      if(t.value === ')'){
-        var found = false;
-        while(stack.length){
-          var top = stack.pop();
-          if(top.type === 'op' && top.value === '('){ found = true; break; }
-          if(top.type === 'func'){ output.push(top); }
-          else { output.push(top); }
-        }
-        if(!found) throw new Error('پرانتز نامتوازن');
-        continue;
-      }
-      if(t.value in prec){
-        while(stack.length){
-          var topOp = stack[stack.length - 1];
-          if(topOp.type === 'op' && topOp.value in prec){
-            if((!rightAssoc[t.value] && prec[topOp.value] >= prec[t.value]) || (rightAssoc[t.value] && prec[topOp.value] > prec[t.value])){
-              output.push(stack.pop());
-            } else break;
-          } else break;
-        }
-        stack.push(t);
-        continue;
-      }
-    }
-    while(stack.length){
-      var op = stack.pop();
-      if(op.type === 'op' && op.value === '(') throw new Error('پرانتز نامتوازن');
-      output.push(op);
-    }
-    return output;
+function solveIntegral(exprStr){
+  var ast = new Parser(tokenize(exprStr)).parse();
+  var v = getVarName(ast) || 'x';
+  var poly;
+  try { poly = toPolynomial(ast, v); } catch(e){ throw new Error('انتگرال فقط برای چندجمله‌ای'); }
+  var terms = [];
+  Object.keys(poly).map(Number).sort(function(a,b){ return a-b; }).forEach(function(deg){
+    var c = poly[deg];
+    if(fIsZero(c)) return;
+    var newDeg = deg + 1;
+    var newCoef = F(c.n, c.d * BigInt(newDeg));
+    var cStr = newCoef.d === 1n ? (newCoef.n === 1n ? '' : String(newCoef.n)) : newCoef.n + '/' + newCoef.d;
+    var vStr = newDeg === 1 ? v : v + '^' + newDeg;
+    terms.push((cStr === '' ? '1·' : cStr) + vStr);
+  });
+  var result = terms.join(' + ').replace(/\+ -/g, '- ') + ' + C';
+  return {
+    type:'انتگرال', method:'قاعده توان', input:'∫ ' + exprStr + ' d' + v,
+    steps:[
+      { label:'عبارت', content:'<span class="math">' + astToString(ast) + '</span>' },
+      { label:'قاعده', content:'∫ xⁿ dx = xⁿ⁺¹/(n+1)' },
+      { label:'نتیجه', content:'<span class="math">' + result + '</span>' }
+    ],
+    answer:{ display:result, label:'انتگرال نامعین' }
+  };
+}
+
+function solveLimit(exprStr, v, targetStr){
+  var ast = new Parser(tokenize(exprStr)).parse();
+  var target = toFloat(new Parser(tokenize(targetStr)).parse());
+  function evalAt(val){
+    var subst = (function sub(n){
+      if(n.kind === 'var') return { kind:'num', value:F(BigInt(Math.round(val*1e12)), BigInt(1e12)) };
+      if(n.kind === 'op') return { kind:'op', op:n.op, left:sub(n.left), right:sub(n.right) };
+      if(n.kind === 'neg') return { kind:'neg', arg:sub(n.arg) };
+      if(n.kind === 'func') return { kind:'func', name:n.name, arg:sub(n.arg) };
+      return n;
+    })(ast);
+    return toFloat(simplify(subst));
   }
-
-  function evalRPN(rpn){
-    var stack = [];
-    for(var i = 0; i < rpn.length; i++){
-      var t = rpn[i];
-      if(t.type === 'num'){ stack.push(t.value); continue; }
-      if(t.type === 'func'){
-        if(!stack.length) throw new Error('تابع بدون ورودی');
-        var x = stack.pop();
-        if(!FUNCS[t.value]) throw new Error('تابع ناشناخته: ' + t.value);
-        stack.push(FUNCS[t.value](x));
-        continue;
-      }
-      if(t.type === 'op'){
-        if(stack.length < 2) throw new Error('عملگر بدون عملوند');
-        var b = stack.pop(), a = stack.pop();
-        if(t.value === '+') stack.push(a + b);
-        else if(t.value === '-') stack.push(a - b);
-        else if(t.value === '*') stack.push(a * b);
-        else if(t.value === '/') stack.push(a / b);
-        else if(t.value === '^') stack.push(Math.pow(a, b));
-      }
-    }
-    if(stack.length !== 1) throw new Error('عبارت نامعتبر');
-    return stack[0];
+  var direct;
+  try { direct = evalAt(target); } catch(e){ direct = null; }
+  if(direct !== null && isFinite(direct)){
+    return {
+      type:'حد', method:'جایگذاری مستقیم', input:'lim(' + exprStr + ', ' + v + '→' + targetStr + ')',
+      steps:[{ label:'جایگذاری', content: v + '=' + targetStr + ' → <span class="math">' + fmtNum(direct) + '</span>' }],
+      answer:{ display:fmtNum(direct), label:'حد' }
+    };
   }
+  var eps = 0.001, left, right;
+  try { left = evalAt(target - eps); } catch(e){ left = NaN; }
+  try { right = evalAt(target + eps); } catch(e){ right = NaN; }
+  if(isFinite(left) && isFinite(right) && Math.abs(left - right) < 0.01){
+    return {
+      type:'حد', method:'تقریب دو طرفه', input:'lim(' + exprStr + ', ' + v + '→' + targetStr + ')',
+      steps:[
+        { label:'چپ', content: fmtNum(left) },
+        { label:'راست', content: fmtNum(right) }
+      ],
+      answer:{ display:fmtNum((left+right)/2), label:'حد' }
+    };
+  }
+  throw new Error('حد تعریف نشده');
+}
 
-  function evaluate(expr){
-    if(!expr.trim()) throw new Error('عبارت خالی است');
-    var tokens = tokenize(expr);
-    var rpn = toRPN(tokens);
-    var result = evalRPN(rpn);
-    if(typeof result !== 'number' || !isFinite(result)) throw new Error('نتیجه نامعتبر');
+function solveQuadraticAnalysis(exprStr){
+  var ast = new Parser(tokenize(exprStr)).parse();
+  var v = getVarName(ast) || 'x';
+  var poly = toPolynomial(ast, v);
+  if(polyDegree(poly) !== 2) throw new Error('درجه ۲ نیست');
+  var A = toFloat({ kind:'num', value:poly[2] });
+  var B = toFloat({ kind:'num', value:poly[1] || F(0n) });
+  var C = toFloat({ kind:'num', value:poly[0] || F(0n) });
+  var disc = B*B - 4*A*C;
+  var vx = -B / (2*A);
+  var vy = A*vx*vx + B*vx + C;
+  var q = solveQuadratic(poly);
+  var rootsStr = q.complex ? 'مختلط: ' + fmtNum(q.real) + ' ± ' + fmtNum(q.imag) + 'i'
+    : (q.solutions || []).map(fmtNum).join(' , ');
+  return {
+    type:'تحلیل درجه ۲', method:'فرمول‌های استاندارد', input:'quadratic(' + exprStr + ')',
+    steps:[
+      { label:'ضرایب', content:'a=' + fmtNum(A) + ' b=' + fmtNum(B) + ' c=' + fmtNum(C) },
+      { label:'دلتا', content:'Δ = <span class="math">' + fmtNum(disc) + '</span>' },
+      { label:'ریشه‌ها', content: rootsStr },
+      { label:'رأس', content:'(' + fmtNum(vx) + ', ' + fmtNum(vy) + ')' },
+      { label:'محور', content: v + ' = ' + fmtNum(vx) },
+      { label:'جهت', content: A > 0 ? 'کمینه' : 'بیشینه' }
+    ],
+    answer:{ display:'Δ=' + fmtNum(disc) + ' | رأس=(' + fmtNum(vx) + ',' + fmtNum(vy) + ')', label:'تحلیل' }
+  };
+}
+
+function solveNextPrime(n){
+  var k = n + 1;
+  while(!isPrime(k) && k < 1e7) k++;
+  return {
+    type:'نظریه اعداد', method:'جستجوی متوالی', input:'nextprime(' + n + ')',
+    steps:[{ label:'جستجو', content:'از ' + (n+1) + ' به بعد' }],
+    answer:{ display: String(k), label:'عدد اول بعدی' }
+  };
+}
+
+function solvePercent(pStr, nStr){
+  var p = Number(pStr), n = Number(nStr);
+  var result = p * n / 100;
+  return {
+    type:'درصد', method:'ضرب درصدی', input: pStr + '% از ' + nStr,
+    steps:[{ label:'فرمول', content:'(' + p + ' ÷ 100) × ' + n }],
+    answer:{ display: fmtNum(result), label:'نتیجه' }
+  };
+}
+
+function parseVec(s){ return s.replace(/[\[\]\s]/g, '').split(',').map(Number); }
+function solveVector(op, v1s, v2s){
+  var op2 = op.toLowerCase();
+  var v1 = parseVec(v1s);
+  var v2 = v2s ? parseVec(v2s) : null;
+  if(op2 === 'norm' || op2 === 'mag'){
+    var mag = Math.sqrt(v1.reduce(function(a, x){ return a + x*x; }, 0));
+    return {
+      type:'بردار', method:'اندازه', input:'norm(' + v1s + ')',
+      steps:[{ label:'فرمول', content:'‖v‖ = √(Σ xᵢ²)' }],
+      answer:{ display: fmtNum(mag), label:'اندازه' }
+    };
+  }
+  if(!v2) throw new Error('دو بردار لازم');
+  if(v1.length !== v2.length) throw new Error('ابعاد یکسان');
+  if(op2 === 'dot'){
+    var sum = 0, terms = [];
+    for(var i = 0; i < v1.length; i++){ sum += v1[i]*v2[i]; terms.push(v1[i] + '×' + v2[i]); }
+    return {
+      type:'بردار', method:'ضرب داخلی', input:'dot(' + v1s + ', ' + v2s + ')',
+      steps:[{ label:'جمع', content: terms.join(' + ') }],
+      answer:{ display: fmtNum(sum), label:'ضرب داخلی' }
+    };
+  }
+  if(op2 === 'cross'){
+    if(v1.length !== 3 || v2.length !== 3) throw new Error('فقط ۳بعدی');
+    var cx = v1[1]*v2[2] - v1[2]*v2[1];
+    var cy = v1[2]*v2[0] - v1[0]*v2[2];
+    var cz = v1[0]*v2[1] - v1[1]*v2[0];
+    return {
+      type:'بردار', method:'ضرب خارجی', input:'cross(' + v1s + ', ' + v2s + ')',
+      steps:[{ label:'فرمول', content:'v×w' }],
+      answer:{ display:'[' + [cx, cy, cz].map(fmtNum).join(', ') + ']', label:'بردار حاصل' }
+    };
+  }
+}
+
+function solveBase(op, numStr, radix){
+  var n = parseInt(numStr);
+  var op2 = op.toLowerCase();
+  var radixNum, prefix;
+  if(op2 === 'hex'){ radixNum = 16; prefix = '0x'; }
+  else if(op2 === 'bin'){ radixNum = 2; prefix = '0b'; }
+  else if(op2 === 'oct'){ radixNum = 8; prefix = '0o'; }
+  else { radixNum = parseInt(radix) || 10; prefix = 'مبنا' + radixNum + ': '; }
+  var result = n.toString(radixNum).toUpperCase();
+  return {
+    type:'تبدیل مبنا', method:'مبنای ' + radixNum, input: op + '(' + numStr + ')',
+    steps:[{ label:'تبدیل', content: n + ' → <span class="math">' + result + '</span>' }],
+    answer:{ display: prefix + result, label:'نتیجه' }
+  };
+}
+
+function solveGeometry(op, argsStr){
+  var args = argsStr.split(',').map(function(x){ return Number(x.trim()); });
+  var op2 = op.toLowerCase();
+  var pi = Math.PI;
+  var F2 = {
+    circle_area: { n:'مساحت دایره', f:function(r){ return pi*r*r; }, fm:'πr²' },
+    circle_perimeter: { n:'محیط دایره', f:function(r){ return 2*pi*r; }, fm:'2πr' },
+    sphere_volume: { n:'حجم کره', f:function(r){ return 4/3*pi*Math.pow(r,3); }, fm:'4/3·πr³' },
+    sphere_area: { n:'مساحت کره', f:function(r){ return 4*pi*r*r; }, fm:'4πr²' },
+    rect_area: { n:'مساحت مستطیل', f:function(a,b){ return a*b; }, fm:'a·b' },
+    rect_perimeter: { n:'محیط مستطیل', f:function(a,b){ return 2*(a+b); }, fm:'2(a+b)' },
+    cube_volume: { n:'حجم مکعب', f:function(a){ return Math.pow(a,3); }, fm:'a³' },
+    cylinder_volume: { n:'حجم استوانه', f:function(r,h){ return pi*r*r*h; }, fm:'πr²h' },
+    cone_volume: { n:'حجم مخروط', f:function(r,h){ return pi*r*r*h/3; }, fm:'πr²h/3' }
+  };
+  if(op2 === 'triangle_area' && args.length === 3){
+    var a = args[0], b = args[1], c = args[2];
+    var s = (a+b+c)/2;
+    var area = Math.sqrt(s*(s-a)*(s-b)*(s-c));
+    if(isNaN(area)) throw new Error('اضلاع نامعتبر');
+    return {
+      type:'هندسه', method:'فرمول هرون', input:'triangle_area(' + argsStr + ')',
+      steps:[
+        { label:'نیم‌محیط', content:'s = ' + fmtNum(s) },
+        { label:'هرون', content:'√(s(s-a)(s-b)(s-c))' }
+      ],
+      answer:{ display: fmtNum(area), label:'مساحت' }
+    };
+  }
+  var fn = F2[op2];
+  if(!fn) throw new Error('ناشناخته');
+  var result = fn.f.apply(null, args);
+  return {
+    type:'هندسه', method:fn.n, input: op + '(' + argsStr + ')',
+    steps:[
+      { label:'فرمول', content: fn.fm },
+      { label:'مقادیر', content: args.join(', ') }
+    ],
+    answer:{ display: fmtNum(result), label: fn.n }
+  };
+}
+
+function solveSequence(op, a1Str, dStr, nStr){
+  var a1 = Number(a1Str), d = Number(dStr), n = parseInt(nStr);
+  var op2 = op.toLowerCase();
+  var isArith = op2 === 'arith' || op2 === 'arithmetic';
+  var terms = [];
+  for(var i = 0; i < Math.min(n, 10); i++) terms.push(isArith ? (a1 + i*d) : (a1 * Math.pow(d, i)));
+  var nth = isArith ? (a1 + (n-1)*d) : (a1 * Math.pow(d, n-1));
+  var sum = isArith ? (n/2 * (2*a1 + (n-1)*d)) : (d !== 1 ? a1 * (Math.pow(d, n) - 1) / (d - 1) : a1 * n);
+  return {
+    type:'دنباله', method: isArith ? 'حسابی' : 'هندسی', input: op + '(' + a1Str + ', ' + dStr + ', ' + nStr + ')',
+    steps:[
+      { label:'چند جمله', content: terms.join(', ') },
+      { label:'جمله ' + n, content:'<span class="math">' + fmtNum(nth) + '</span>' },
+      { label:'مجموع', content:'<span class="math">' + fmtNum(sum) + '</span>' }
+    ],
+    answer:{ display:'a_' + n + '=' + fmtNum(nth) + ' | S_' + n + '=' + fmtNum(sum), label:'نتیجه' }
+  };
+}
+
+function solveMod(aStr, bStr){
+  var a = parseInt(aStr), b = parseInt(bStr);
+  var r = ((a % b) + b) % b;
+  return {
+    type:'نظریه اعداد', method:'باقیمانده', input:'mod(' + aStr + ', ' + bStr + ')',
+    steps:[{ label:'محاسبه', content: a + ' mod ' + b + ' = <span class="math">' + r + '</span>' }],
+    answer:{ display: String(r), label:'باقیمانده' }
+  };
+}
+
+function solveRoot(numStr, nStr){
+  var x = Number(numStr), n = parseInt(nStr);
+  if(n % 2 === 0 && x < 0) throw new Error('ریشه زوج از منفی');
+  var r = n % 2 === 1 && x < 0 ? -Math.pow(-x, 1/n) : Math.pow(x, 1/n);
+  return {
+    type:'ریشه', method:'ریشه nام', input:'root(' + numStr + ', ' + nStr + ')',
+    steps:[{ label:'محاسبه', content: fmtNum(x) + '^(1/' + n + ') = <span class="math">' + fmtNum(r) + '</span>' }],
+    answer:{ display: fmtNum(r), label:'ریشه' }
+  };
+}
+
+function solveCompound(pStr, rStr, tStr, nStr){
+  var P = Number(pStr), r = Number(rStr), t = Number(tStr), n = nStr ? parseInt(nStr) : 1;
+  var amount = P * Math.pow(1 + r/n, n*t);
+  var interest = amount - P;
+  return {
+    type:'مالی', method:'بهره مرکب', input:'compound(' + pStr + ', ' + rStr + ', ' + tStr + ')',
+    steps:[
+      { label:'فرمول', content:'A = P(1 + r/n)^(nt)' },
+      { label:'سود', content:'<span class="math">' + fmtNum(interest) + '</span>' }
+    ],
+    answer:{ display:'A=' + fmtNum(amount) + ' (سود: ' + fmtNum(interest) + ')', label:'نتیجه' }
+  };
+}
+
+function solveInequality(lhsStr, op, rhsStr){
+  var lhs = new Parser(tokenize(lhsStr)).parse();
+  var rhs = new Parser(tokenize(rhsStr)).parse();
+  var v = getVarName(lhs) || getVarName(rhs) || 'x';
+  var diffAst = { kind:'op', op:'-', left:lhs, right:rhs };
+  var poly;
+  try { poly = toPolynomial(simplify(diffAst), v); } catch(e){ throw new Error('نابرابری فقط چندجمله‌ای'); }
+  var clean = {};
+  Object.keys(poly).forEach(function(k){ if(!fIsZero(poly[k])) clean[k] = poly[k]; });
+  poly = clean;
+  var deg = polyDegree(poly);
+  if(deg === 1){
+    var a = toFloat({ kind:'num', value:poly[1] });
+    var b = toFloat({ kind:'num', value:poly[0] || F(0n) });
+    var bound = -b / a;
+    var finalOp = op;
+    if(a < 0) finalOp = { '>':'<', '>=':'<=', '<':'>', '<=':'>=' }[op];
+    return {
+      type:'نابرابری', method:'حل خطی', input: lhsStr + ' ' + op + ' ' + rhsStr,
+      steps:[{ label:'مرتب‌سازی', content:'<span class="math">' + fmtNum(a) + v + ' + ' + fmtNum(b) + ' ' + op + ' 0</span>' }],
+      answer:{ display: v + ' ' + finalOp + ' ' + fmtNum(bound), label:'جواب' }
+    };
+  }
+  if(deg === 2){
+    var q = solveQuadratic(poly);
+    if(!q.solutions || q.solutions.length < 2) throw new Error('دو ریشه متمایز لازم');
+    var r1 = Math.min(q.solutions[0], q.solutions[1]);
+    var r2 = Math.max(q.solutions[0], q.solutions[1]);
+    var lead = toFloat({ kind:'num', value:poly[2] });
+    var outside = (lead > 0 && (op === '>' || op === '>=')) || (lead < 0 && (op === '<' || op === '<='));
+    var resultStr = outside
+      ? v + ' < ' + fmtNum(r1) + ' یا ' + v + ' > ' + fmtNum(r2)
+      : fmtNum(r1) + ' < ' + v + ' < ' + fmtNum(r2);
+    return {
+      type:'نابرابری', method:'تحلیل ریشه', input: lhsStr + ' ' + op + ' ' + rhsStr,
+      steps:[
+        { label:'ریشه‌ها', content: v + '=' + fmtNum(r1) + ' و ' + v + '=' + fmtNum(r2) },
+        { label:'جهت', content: lead > 0 ? 'رو به بالا' : 'رو به پایین' }
+      ],
+      answer:{ display: resultStr, label:'جواب' }
+    };
+  }
+  throw new Error('درجه ' + deg + ' پشتیبانی نمی‌شود');
+}
+
+function tryExpLogEquation(text){
+  var parts = text.split('=');
+  if(parts.length !== 2) return null;
+  var lhs = new Parser(tokenize(parts[0])).parse();
+  var rhs = new Parser(tokenize(parts[1])).parse();
+  var v = getVarName(lhs) || getVarName(rhs);
+  if(!v) return null;
+
+  if(lhs.kind === 'func' && lhs.name === 'ln' && !hasVar(rhs, v)){
+    var val = toFloat(rhs);
+    var ePow = Math.exp(val);
+    return {
+      type:'معادله لگاریتمی', method:'ln(x)=c → x=eᶜ', input:text,
+      steps:[{ label:'تبدیل', content:'e^' + fmtNum(val) + ' = <span class="math">' + fmtNum(ePow) + '</span>' }],
+      answer:{ display: v + ' = ' + fmtNum(ePow), label:'پاسخ' }
+    };
+  }
+  if(lhs.kind === 'func' && lhs.name === 'log' && !hasVar(rhs, v)){
+    var val2 = toFloat(rhs);
+    var p10 = Math.pow(10, val2);
+    return {
+      type:'معادله لگاریتمی', method:'log₁₀(x)=c → x=10ᶜ', input:text,
+      steps:[{ label:'تبدیل', content:'10^' + fmtNum(val2) + ' = <span class="math">' + fmtNum(p10) + '</span>' }],
+      answer:{ display: v + ' = ' + fmtNum(p10), label:'پاسخ' }
+    };
+  }
+  if(lhs.kind === 'op' && lhs.op === '^' && !hasVar(lhs.left, v) && lhs.right.kind === 'var' && lhs.right.name === v){
+    var base = toFloat(lhs.left);
+    var target = toFloat(rhs);
+    if(base > 0 && base !== 1 && target > 0){
+      var x = Math.log(target) / Math.log(base);
+      return {
+        type:'معادله نمایی', method:'aˣ=b → x=ln(b)/ln(a)', input:text,
+        steps:[
+          { label:'لگاریتم', content:'x·ln(' + fmtNum(base) + ') = ln(' + fmtNum(target) + ')' },
+          { label:'حل', content:'x = <span class="math">' + fmtNum(x) + '</span>' }
+        ],
+        answer:{ display: v + ' = ' + fmtNum(x), label:'پاسخ' }
+      };
+    }
+  }
+  return null;
+}
+
+function tryCubicPlus(text){
+  var parts = text.split('=');
+  if(parts.length !== 2) return null;
+  var lhs = new Parser(tokenize(parts[0])).parse();
+  var rhs = new Parser(tokenize(parts[1])).parse();
+  var v = getVarName(lhs) || getVarName(rhs);
+  if(!v) return null;
+  var diffAst = { kind:'op', op:'-', left:lhs, right:rhs };
+  var poly;
+  try { poly = toPolynomial(simplify(diffAst), v); } catch(e){ return null; }
+  var deg = polyDegree(poly);
+  if(deg < 3) return null;
+  if(deg > 10) throw new Error('درجه > ۱۰ پشتیبانی نمی‌شود');
+
+  var coeffs = {};
+  Object.keys(poly).forEach(function(k){ coeffs[parseInt(k)] = toFloat({ kind:'num', value:poly[k] }); });
+
+  function evalPoly(x){
+    var result = 0;
+    for(var d = 0; d <= deg; d++) if(coeffs[d] !== undefined) result += coeffs[d] * Math.pow(x, d);
+    return result;
+  }
+  function evalDeriv(x){
+    var result = 0;
+    for(var d = 1; d <= deg; d++) if(coeffs[d] !== undefined) result += d * coeffs[d] * Math.pow(x, d - 1);
     return result;
   }
 
-  return { evaluate: evaluate };
-})();
+  var roots = [];
+  var starts = [-20, -10, -5, -3, -1, 0, 1, 3, 5, 10, 20];
+  starts.forEach(function(x0){
+    var x = x0;
+    for(var i = 0; i < 200; i++){
+      var fx = evalPoly(x);
+      if(Math.abs(fx) < 1e-10) break;
+      var dfx = evalDeriv(x);
+      if(Math.abs(dfx) < 1e-14) break;
+      var xNew = x - fx / dfx;
+      if(Math.abs(xNew - x) < 1e-12){ x = xNew; break; }
+      x = xNew;
+    }
+    if(Math.abs(evalPoly(x)) < 1e-6){
+      var isDup = roots.some(function(r){ return Math.abs(r - x) < 1e-6; });
+      if(!isDup) roots.push(x);
+    }
+  });
 
-/* ============ CALCULATOR UI ============ */
-var calcInput = $('#calcInput');
-var calcResult = $('#calcResult');
-var calcButtons = $('#calcButtons');
-
-var CALC_BTNS = [
-  { l: 'C', c: 'clr', v: 'C' }, { l: '(', c: 'op', v: '(' }, { l: ')', c: 'op', v: ')' }, { l: '^', c: 'op', v: '^' }, { l: '⌫', c: 'clr', v: 'DEL' },
-  { l: '7', c: '', v: '7' }, { l: '8', c: '', v: '8' }, { l: '9', c: '', v: '9' }, { l: '/', c: 'op', v: '/' }, { l: 'π', c: 'fn', v: 'pi' },
-  { l: '4', c: '', v: '4' }, { l: '5', c: '', v: '5' }, { l: '6', c: '', v: '6' }, { l: '*', c: 'op', v: '*' }, { l: 'sin', c: 'fn', v: 'sin(' },
-  { l: '1', c: '', v: '1' }, { l: '2', c: '', v: '2' }, { l: '3', c: '', v: '3' }, { l: '-', c: 'op', v: '-' }, { l: 'cos', c: 'fn', v: 'cos(' },
-  { l: '0', c: '', v: '0' }, { l: '.', c: '', v: '.' }, { l: '=', c: 'eq', v: '=' }, { l: '+', c: 'op', v: '+' }, { l: '√', c: 'fn', v: 'sqrt(' }
-];
-
-CALC_BTNS.forEach(function(b){
-  var btn = document.createElement('button');
-  btn.className = 'calc-btn ' + b.c;
-  btn.textContent = b.l;
-  btn.onclick = function(){
-    if(b.v === '='){ calcEval(); }
-    else if(b.v === 'C'){ calcInput.value = ''; calcResult.textContent = 'نتیجه اینجا نمایش داده می‌شود'; calcResult.className = 'calc-result'; }
-    else if(b.v === 'DEL'){ calcInput.value = calcInput.value.slice(0, -1); }
-    else { calcInput.value += b.v; calcInput.focus(); }
-  };
-  calcButtons.appendChild(btn);
-});
-
-function calcEval(){
-  var expr = calcInput.value.trim();
-  if(!expr) return;
-  try{
-    var result = MathEngine.evaluate(expr);
-    var display = Number.isInteger(result) ? result : parseFloat(result.toFixed(10));
-    calcResult.className = 'calc-result';
-    calcResult.innerHTML = '';
-    var span = document.createElement('span');
-    span.textContent = display;
-    calcResult.appendChild(span);
-    var copyBtn = document.createElement('button');
-    copyBtn.className = 'copy';
-    copyBtn.textContent = 'کپی';
-    copyBtn.onclick = function(){
-      navigator.clipboard.writeText(String(display)).then(function(){ toast('کپی شد', 'success'); }).catch(function(){ toast('کپی نشد', 'error'); });
+  if(!roots.length){
+    return {
+      type:'معادله درجه ' + deg, method:'نیوتن-رافسون', input:text,
+      steps:[
+        { label:'درجه', content: String(deg) },
+        { label:'توجه', content:'ریشه حقیقی نیافت — ممکن است مختلط باشند' }
+      ],
+      answer:{ display:'ریشه حقیقی نیافت', label:'نتیجه' }
     };
-    calcResult.appendChild(copyBtn);
-  }catch(e){
-    calcResult.className = 'calc-result error';
-    calcResult.textContent = 'خطا: ' + e.message;
   }
+
+  var rootStr = roots.map(function(r, i){ return v + (i+1) + ' ≈ ' + fmtNum(r); }).join(' | ');
+  return {
+    type:'معادله درجه ' + deg, method:'نیوتن-رافسون', input:text,
+    steps:[
+      { label:'درجه', content: String(deg) },
+      { label:'روش', content:'شروع از ' + starts.length + ' نقطه' },
+      { label:'ریشه‌ها', content: String(roots.length) + ' ریشه حقیقی' }
+    ],
+    answer:{ display: rootStr, label:'ریشه‌های حقیقی (تقریبی)' }
+  };
 }
 
-calcInput.onkeydown = function(e){ if(e.key === 'Enter') calcEval(); };
+/* ============ WRAPPER — solve with all extensions ============ */
+function solve(input){
+  var text = normalize(input).trim();
+  if(!text) throw new Error('عبارت خالی است');
+  var m;
 
-/* ============ UNIT CONVERSION ============ */
-var UNITS = {
-  length: {
-    label: 'طول',
-    units: {
-      m:   { name: 'متر', factor: 1, dim: { L: 1 } },
-      km:  { name: 'کیلومتر', factor: 1000, dim: { L: 1 } },
-      cm:  { name: 'سانتی‌متر', factor: 0.01, dim: { L: 1 } },
-      mm:  { name: 'میلی‌متر', factor: 0.001, dim: { L: 1 } },
-      in:  { name: 'اینچ', factor: 0.0254, dim: { L: 1 } },
-      ft:  { name: 'فوت', factor: 0.3048, dim: { L: 1 } },
-      mi:  { name: 'مایل', factor: 1609.344, dim: { L: 1 } }
-    }
-  },
-  mass: {
-    label: 'جرم',
-    units: {
-      g:  { name: 'گرم', factor: 1, dim: { M: 1 } },
-      kg: { name: 'کیلوگرم', factor: 1000, dim: { M: 1 } },
-      mg: { name: 'میلی‌گرم', factor: 0.001, dim: { M: 1 } },
-      lb: { name: 'پوند', factor: 453.592, dim: { M: 1 } },
-      oz: { name: 'اونس', factor: 28.3495, dim: { M: 1 } }
-    }
-  },
-  time: {
-    label: 'زمان',
-    units: {
-      s:   { name: 'ثانیه', factor: 1, dim: { T: 1 } },
-      ms:  { name: 'میلی‌ثانیه', factor: 0.001, dim: { T: 1 } },
-      min: { name: 'دقیقه', factor: 60, dim: { T: 1 } },
-      h:   { name: 'ساعت', factor: 3600, dim: { T: 1 } },
-      day: { name: 'روز', factor: 86400, dim: { T: 1 } }
-    }
-  },
-  speed: {
-    label: 'سرعت',
-    units: {
-      'm/s':  { name: 'متر بر ثانیه', factor: 1, dim: { L: 1, T: -1 } },
-      'km/h': { name: 'کیلومتر بر ساعت', factor: 0.277778, dim: { L: 1, T: -1 } },
-      'mph':  { name: 'مایل بر ساعت', factor: 0.44704, dim: { L: 1, T: -1 } }
-    }
-  },
-  energy: {
-    label: 'انرژی',
-    units: {
-      J:    { name: 'ژول', factor: 1, dim: { E: 1 } },
-      kJ:   { name: 'کیلوژول', factor: 1000, dim: { E: 1 } },
-      cal:  { name: 'کالری', factor: 4.184, dim: { E: 1 } },
-      kcal: { name: 'کیلوکالری', factor: 4184, dim: { E: 1 } },
-      kWh:  { name: 'کیلووات‌ساعت', factor: 3600000, dim: { E: 1 } }
-    }
-  },
-  data: {
-    label: 'داده',
-    units: {
-      B:   { name: 'بایت', factor: 1, dim: { D: 1 } },
-      KB:  { name: 'کیلوبایت', factor: 1024, dim: { D: 1 } },
-      MB:  { name: 'مگابایت', factor: 1048576, dim: { D: 1 } },
-      GB:  { name: 'گیگابایت', factor: 1073741824, dim: { D: 1 } },
-      TB:  { name: 'ترابایت', factor: 1099511627776, dim: { D: 1 } }
-    }
-  },
-  temp: {
-    label: 'دما',
-    units: {
-      C: { name: 'سلسیوس', special: 'C' },
-      F: { name: 'فارنهایت', special: 'F' },
-      K: { name: 'کلوین', special: 'K' }
-    }
+  m = text.match(/^plot\s*\(\s*(.+?)\s*\)$/i); if(m) return solvePlot(m[1]);
+  m = text.match(/^expand\s*\(\s*(.+?)\s*\)$/i); if(m) return solveExpand(m[1]);
+  m = text.match(/^factor\s*\(\s*(.+?)\s*\)$/i); if(m) return solveFactor(m[1]);
+  m = text.match(/^(?:integral|integrate|انتگرال)\s*\(\s*(.+?)\s*\)$/i); if(m) return solveIntegral(m[1]);
+  m = text.match(/^limit\s*\(\s*(.+?)\s*,\s*([a-z])\s*,\s*([^)]+)\s*\)$/i); if(m) return solveLimit(m[1], m[2], m[3]);
+  m = text.match(/^quadratic\s*\(\s*(.+?)\s*\)$/i); if(m) return solveQuadraticAnalysis(m[1]);
+  m = text.match(/^nextprime\s*\(\s*(\d+)\s*\)$/i); if(m) return solveNextPrime(parseInt(m[1]));
+  m = text.match(/^(\d+(?:\.\d+)?)\s*%\s*(?:of|از)\s*(\d+(?:\.\d+)?)$/i); if(m) return solvePercent(m[1], m[2]);
+  m = text.match(/^(dot|cross|norm|mag)\s*\(\s*(\[[^\]]+\])\s*(?:,\s*(\[[^\]]+\])\s*)?\)$/i); if(m) return solveVector(m[1], m[2], m[3]);
+  m = text.match(/^(hex|bin|oct|base)\s*\(\s*(\d+)\s*(?:,\s*(\d+)\s*)?\)$/i); if(m) return solveBase(m[1], m[2], m[3]);
+  m = text.match(/^(circle_area|circle_perimeter|sphere_volume|sphere_area|triangle_area|rect_area|rect_perimeter|cube_volume|cylinder_volume|cone_volume)\s*\(([^)]+)\)$/i); if(m) return solveGeometry(m[1], m[2]);
+  m = text.match(/^(arith|arithmetic|geom|geometric)\s*\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*(\d+)\s*\)$/i); if(m) return solveSequence(m[1], m[2], m[3], m[4]);
+  m = text.match(/^(?:mod|remainder)\s*\(\s*([-\d]+)\s*,\s*([-\d]+)\s*\)$/i); if(m) return solveMod(m[1], m[2]);
+  m = text.match(/^root\s*\(\s*([-\d.]+)\s*,\s*(\d+)\s*\)$/i); if(m) return solveRoot(m[1], m[2]);
+  m = text.match(/^compound\s*\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*(\d+)\s*)?\)$/i); if(m) return solveCompound(m[1], m[2], m[3], m[4]);
+
+  m = text.match(/^(.+?)\s*(>=|<=|>|<)\s*(.+)$/);
+  if(m && !/=/.test(m[1]) && !/=/.test(m[3]) && (/[a-z]/.test(m[1]) || /[a-z]/.test(m[3]))){
+    return solveInequality(m[1], m[2], m[3]);
   }
-};
 
-var currentCat = 'length';
+  if(/=/.test(text)){
+    var expRes = tryExpLogEquation(text);
+    if(expRes) return expRes;
+    var cubicRes = tryCubicPlus(text);
+    if(cubicRes) return cubicRes;
+  }
 
-function renderConvCats(){
-  var el = $('#convCats');
+  return originalSolve(input);
+}
+
+/* ============ UI ============ */
+var SUGGESTIONS = [
+  { v:'2+3*4', n:false },
+  { v:'x^2-5x+6=0', n:false },
+  { v:'d/dx(x^3+2x)', n:false },
+  { v:'det([[1,2],[3,4]])', n:false },
+  { v:'plot(sin(x))', n:true },
+  { v:'expand((x+1)^3)', n:true },
+  { v:'factor(x^2-5x+6)', n:true },
+  { v:'integral(x^2+3x)', n:true },
+  { v:'x^3-6x^2+11x-6=0', n:true },
+  { v:'x^2-5x+6>0', n:true },
+  { v:'2^x=8', n:true },
+  { v:'ln(x)=2', n:true },
+  { v:'dot([1,2,3],[4,5,6])', n:true },
+  { v:'hex(255)', n:true },
+  { v:'circle_area(5)', n:true },
+  { v:'arith(2,3,10)', n:true },
+  { v:'mod(17,5)', n:true },
+  { v:'20% از 500', n:true }
+];
+
+function renderSuggestions(){
+  var el = $('#suggestions');
   el.innerHTML = '';
-  Object.keys(UNITS).forEach(function(k){
+  SUGGESTIONS.forEach(function(item){
     var b = document.createElement('button');
-    b.className = 'cat-btn' + (k === currentCat ? ' active' : '');
-    b.textContent = UNITS[k].label;
-    b.onclick = function(){ currentCat = k; renderConvCats(); renderConvSelects(); doConvert(); };
+    b.className = 'sug' + (item.n ? ' new' : '');
+    b.textContent = item.v;
+    b.onclick = function(){ $('#mathInput').value = item.v; solveInput(); };
     el.appendChild(b);
   });
 }
 
-function renderConvSelects(){
-  var cat = UNITS[currentCat];
-  var keys = Object.keys(cat.units);
-  var fromSel = $('#convFrom');
-  var toSel = $('#convTo');
-  fromSel.innerHTML = '';
-  toSel.innerHTML = '';
-  keys.forEach(function(k){
-    var opt1 = document.createElement('option');
-    opt1.value = k;
-    opt1.textContent = cat.units[k].name + ' (' + k + ')';
-    fromSel.appendChild(opt1);
-    var opt2 = document.createElement('option');
-    opt2.value = k;
-    opt2.textContent = cat.units[k].name + ' (' + k + ')';
-    toSel.appendChild(opt2);
+function renderSolution(sol){
+  var html = '<div class="solution">';
+  html += '<div class="sol-header"><div>';
+  html += '<div class="sol-type">' + sol.type + '</div>';
+  html += '<div class="sol-method">روش: ' + sol.method + '</div>';
+  html += '</div><div class="sol-input" dir="ltr">' + escapeHtml(sol.input) + '</div></div>';
+
+  if(sol.steps && sol.steps.length){
+    sol.steps.forEach(function(step){
+      html += '<div class="step">';
+      html += '<div class="step-label">' + step.label + '</div>';
+      html += '<div class="step-content">' + step.content + '</div>';
+      html += '</div>';
+    });
+  }
+  html += '<div class="answer-box">';
+  html += '<div class="answer-label">' + (sol.answer.label || 'پاسخ') + '</div>';
+  if(sol.answer.frac){
+    html += '<div class="answer-value" style="display:flex;align-items:center;justify-content:center;gap:10px">';
+    html += '<span>x = </span>';
+    html += '<span class="frac"><span class="num">' + sol.answer.frac.n + '</span><span class="den">' + sol.answer.frac.d + '</span></span>';
+    html += '</div>';
+  } else {
+    html += '<div class="answer-value">' + escapeHtml(sol.answer.display) + '</div>';
+  }
+  html += '</div></div>';
+  $('#result').innerHTML = html;
+}
+
+function renderError(err){
+  $('#result').innerHTML = '<div class="err-box"><strong>خطا</strong>' + escapeHtml(err.message) + '</div>';
+}
+
+function solveInput(){
+  var input = $('#mathInput').value.trim();
+  if(!input) return;
+  var btn = $('#solveBtn');
+  btn.disabled = true;
+  btn.textContent = '... در حال حل';
+  $('#result').innerHTML = '<div class="solution" style="text-align:center;color:#7c86a3">در حال پردازش...</div>';
+  setTimeout(function(){
+    try {
+      var sol = solve(input);
+      renderSolution(sol);
+      saveHistory(input, sol.type);
+      var s = DB.get('stats', { total: 0 });
+      s.total = (s.total || 0) + 1;
+      DB.set('stats', s);
+    } catch(e) {
+      renderError(e);
+    }
+    btn.disabled = false;
+    btn.textContent = '✦ حل کن';
+  }, 50);
+}
+
+function saveHistory(input, type){
+  var h = DB.get('history', []);
+  h.unshift({ input:input, type:type, time:Date.now() });
+  if(h.length > 20) h = h.slice(0, 20);
+  DB.set('history', h);
+  renderHistory();
+}
+
+function renderHistory(){
+  var h = DB.get('history', []);
+  var el = $('#history');
+  if(!h.length){ el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  var list = $('#historyList');
+  list.innerHTML = '';
+  h.forEach(function(item){
+    var div = document.createElement('div');
+    div.className = 'history-item';
+    div.innerHTML = '<span class="history-input">' + escapeHtml(item.input) + '</span><span class="history-type">' + escapeHtml(item.type) + '</span>';
+    div.onclick = function(){ $('#mathInput').value = item.input; solveInput(); window.scrollTo({ top:0, behavior:'smooth' }); };
+    list.appendChild(div);
   });
-  if(keys.length > 1) toSel.selectedIndex = 1;
 }
 
-function doConvert(){
-  var val = parseFloat($('#convValue').value);
-  if(isNaN(val)){ $('#convDisplay').textContent = '—'; return; }
-  var fromKey = $('#convFrom').value;
-  var toKey = $('#convTo').value;
-  var cat = UNITS[currentCat];
-  var from = cat.units[fromKey];
-  var to = cat.units[toKey];
+$('#solveBtn').onclick = solveInput;
+$('#mathInput').onkeydown = function(e){
+  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); solveInput(); }
+};
+$('#clearHistory').onclick = function(){
+  if(!confirm('تاریخچه پاک شود؟')) return;
+  DB.set('history', []);
+  renderHistory();
+};
 
-  if(currentCat === 'temp'){
-    var c;
-    if(fromKey === 'C') c = val;
-    else if(fromKey === 'F') c = (val - 32) * 5/9;
-    else if(fromKey === 'K') c = val - 273.15;
-    var result;
-    if(toKey === 'C') result = c;
-    else if(toKey === 'F') result = c * 9/5 + 32;
-    else if(toKey === 'K') result = c + 273.15;
-    $('#convResult').value = result.toFixed(2);
-    $('#convDisplay').className = 'conv-result';
-    $('#convDisplay').textContent = val + ' ' + fromKey + ' = ' + result.toFixed(2) + ' ' + toKey;
-    return;
-  }
+/* ============ HELP ============ */
+var HELP_DATA = [
+  { title:'پایه', examples:['2+3*4', '1/3+1/6', '2^10'] },
+  { title:'معادلات', examples:['2x+5=13', 'x^2-5x+6=0', 'x^2+x+1=0', 'x^3-6x^2+11x-6=0'] },
+  { title:'سیستم', examples:['2x+3y=7, x-y=1'] },
+  { title:'حساب دیفرانسیل', examples:['d/dx(x^3+2x)', 'd/dx(sin(x))'] },
+  { title:'انتگرال (جدید)', examples:['integral(x^2+3x)', 'integral(2x+1)'] },
+  { title:'حد (جدید)', examples:['limit(sin(x)/x, x, 0)'] },
+  { title:'بسط/تجزیه (جدید)', examples:['expand((x+1)^3)', 'factor(x^2-5x+6)'] },
+  { title:'نابرابری (جدید)', examples:['x^2-5x+6>0', '2x+3<7'] },
+  { title:'نمایی/لگاریتمی (جدید)', examples:['2^x=8', 'ln(x)=2', 'log(x)=3'] },
+  { title:'نمودار (جدید)', examples:['plot(sin(x))', 'plot(x^2-4)', 'plot(exp(x))'] },
+  { title:'تحلیل درجه ۲ (جدید)', examples:['quadratic(x^2-5x+6)'] },
+  { title:'ماتریس', examples:['det([[1,2],[3,4]])', 'inv([[1,2],[3,4]])'] },
+  { title:'آمار', examples:['mean(1,2,3,4,5)', 'std(2,4,4,4,5,5,7,9)'] },
+  { title:'نظریه اعداد', examples:['prime(17)', 'factors(60)', 'gcd(12,18)', 'nextprime(100)', 'mod(17,5)'] },
+  { title:'ترکیبیات', examples:['5!', 'C(5,2)', 'P(5,2)'] },
+  { title:'بردار (جدید)', examples:['dot([1,2,3],[4,5,6])', 'cross([1,0,0],[0,1,0])', 'norm([3,4])'] },
+  { title:'تبدیل مبنا (جدید)', examples:['hex(255)', 'bin(10)', 'base(100,7)'] },
+  { title:'هندسه (جدید)', examples:['circle_area(5)', 'sphere_volume(3)', 'triangle_area(3,4,5)', 'cylinder_volume(2,5)'] },
+  { title:'دنباله (جدید)', examples:['arith(2,3,10)', 'geom(2,3,5)'] },
+  { title:'مالی (جدید)', examples:['compound(1000,0.05,10)'] },
+  { title:'ریشه و درصد (جدید)', examples:['root(27,3)', '20% از 500'] }
+];
 
-  var fDim = JSON.stringify(from.dim);
-  var tDim = JSON.stringify(to.dim);
-  if(fDim !== tDim){
-    $('#convDisplay').className = 'conv-result error';
-    $('#convDisplay').textContent = 'خطا: واحدها از یک بعد نیستند و قابل تبدیل نیستند.';
-    $('#convResult').value = '';
-    return;
-  }
-
-  var inBase = val * from.factor;
-  var result2 = inBase / to.factor;
-  var display = Math.abs(result2) < 0.01 ? result2.toExponential(3) : (result2 % 1 === 0 ? result2 : result2.toFixed(6).replace(/\.?0+$/, ''));
-  $('#convResult').value = display;
-  $('#convDisplay').className = 'conv-result';
-  $('#convDisplay').textContent = val + ' ' + fromKey + ' = ' + display + ' ' + toKey;
+function renderHelp(){
+  var html = '';
+  HELP_DATA.forEach(function(section){
+    html += '<div class="help-section"><h3>' + section.title + '</h3>';
+    section.examples.forEach(function(ex){
+      html += '<div class="help-ex" data-ex="' + escapeHtml(ex) + '">' + escapeHtml(ex) + '</div>';
+    });
+    html += '</div>';
+  });
+  $('#helpContent').innerHTML = html;
+  $$('.help-ex').forEach(function(el){
+    el.onclick = function(){
+      $('#mathInput').value = el.getAttribute('data-ex');
+      $('#helpModal').classList.add('hidden');
+      solveInput();
+    };
+  });
 }
+$('#helpBtn').onclick = function(){ renderHelp(); $('#helpModal').classList.remove('hidden'); };
+$('#helpClose').onclick = function(){ $('#helpModal').classList.add('hidden'); };
+$('#helpModal').onclick = function(e){ if(e.target.id === 'helpModal') $('#helpModal').classList.add('hidden'); };
 
-$('#convValue').oninput = doConvert;
-$('#convFrom').onchange = doConvert;
-$('#convTo').onchange = doConvert;
-renderConvCats();
-renderConvSelects();
-doConvert();
-
-/* ============ ADMIN (15 clicks on logo) ============ */
-var clickCount = 0;
-var clickTimer = null;
-
+/* ============ ADMIN ============ */
+var clickCount = 0, clickTimer = null;
 $('#logo').onclick = function(){
   clickCount++;
   clearTimeout(clickTimer);
@@ -781,99 +1812,65 @@ $('#logo').onclick = function(){
   if(clickCount === 5) toast('۵ کلیک...');
   else if(clickCount === 10) toast('۱۰ کلیک...');
   else if(clickCount === 14) toast('یک کلیک دیگر!');
-  if(clickCount >= 15){
-    clickCount = 0;
-    clearTimeout(clickTimer);
-    showAdminLogin();
-  }
+  if(clickCount >= 15){ clickCount = 0; clearTimeout(clickTimer); showAdminLogin(); }
 };
-
 document.addEventListener('keydown', function(e){
   if(e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')){ e.preventDefault(); showAdminLogin(); }
 });
-
 function showAdminLogin(){
-  var box = $('#adminContent');
-  box.innerHTML =
-    '<button class="admin-close" id="admClose">✕</button>' +
+  $('#adminContent').innerHTML =
+    '<button class="admin-close" onclick="document.getElementById(\'admin\').classList.add(\'hidden\')">✕</button>' +
     '<h2>🔒 NEXORA ADMIN</h2>' +
-    '<div class="admin-field"><label>رمز مدیریت</label><input id="admPw" type="password" placeholder="رمز را وارد کنید"></div>' +
+    '<div class="admin-field"><label>رمز مدیریت</label><input id="admPw" type="password" placeholder="رمز"></div>' +
     '<button class="admin-btn" id="admLogin">ورود</button>' +
     '<p style="font-size:11px;color:var(--m);margin-top:14px;text-align:center">میان‌بر: Ctrl+Shift+A</p>';
   $('#admin').classList.remove('hidden');
   setTimeout(function(){ var el = $('#admPw'); if(el) el.focus(); }, 100);
-  $('#admClose').onclick = function(){ $('#admin').classList.add('hidden'); };
   var login = function(){
     var pw = $('#admPw').value.trim();
-    var expected = DB.get('admin_pass', '1528313211528');
-    if(pw !== expected){ toast('رمز اشتباه', 'error'); return; }
+    if(pw !== DB.get('admin_pass', '1528313211528')){ toast('رمز اشتباه', 'error'); return; }
     showAdminPanel();
   };
   $('#admLogin').onclick = login;
   $('#admPw').onkeydown = function(e){ if(e.key === 'Enter') login(); };
 }
-
 function showAdminPanel(){
-  var stats = DB.get('stats', { qa: 0, calc: 0, conv: 0 });
-  var box = $('#adminContent');
-  box.innerHTML =
-    '<button class="admin-close" id="admClose2">✕</button>' +
-    '<h2>🎛 پنل مدیریت</h2>' +
-    '<div class="admin-stat"><span>جستجوهای علمی</span><span>' + (stats.qa || 0) + '</span></div>' +
-    '<div class="admin-stat"><span>محاسبات ریاضی</span><span>' + (stats.calc || 0) + '</span></div>' +
-    '<div class="admin-stat"><span>تبدیل واحد</span><span>' + (stats.conv || 0) + '</span></div>' +
-    '<div class="admin-stat" style="margin-bottom:20px"><span>دانش‌های موجود</span><span>' + KB.length + '</span></div>' +
-    '<div class="admin-field"><label>رمز جدید مدیر (حداقل ۶ کاراکتر)</label><input id="admNewPw" type="password"></div>' +
-    '<button class="admin-btn" id="admSavePw">ذخیره رمز</button>' +
-    '<button class="admin-btn danger" id="admNuke">🗑 پاک کردن کل داده‌ها</button>';
-  $('#admClose2').onclick = function(){ $('#admin').classList.add('hidden'); };
-  $('#admSavePw').onclick = function(){
-    var p = $('#admNewPw').value.trim();
+  var stats = DB.get('stats', { total: 0 });
+  var hist = DB.get('history', []);
+  $('#adminContent').innerHTML =
+    '<button class="admin-close" onclick="document.getElementById(\'admin\').classList.add(\'hidden\')">✕</button>' +
+    '<h2>🎛 پنل مدیریت v2</h2>' +
+    '<div class="admin-stat"><span>کل مسائل حل‌شده</span><span>' + (stats.total || 0) + '</span></div>' +
+    '<div class="admin-stat"><span>تاریخچه</span><span>' + hist.length + '</span></div>' +
+    '<div class="admin-stat" style="margin-bottom:18px"><span>موتورها</span><span>v1 + v2 (۳۸ موتور)</span></div>' +
+    '<div class="admin-field"><label>رمز جدید (حداقل ۶)</label><input id="newPw" type="password"></div>' +
+    '<button class="admin-btn" id="savePw">ذخیره رمز</button>' +
+    '<button class="admin-btn danger" id="clearAll">🗑 پاک کردن همه</button>';
+  $('#savePw').onclick = function(){
+    var p = $('#newPw').value.trim();
     if(p.length < 6){ toast('حداقل ۶ کاراکتر', 'error'); return; }
     DB.set('admin_pass', p);
     toast('رمز تغییر کرد', 'success');
   };
-  $('#admNuke').onclick = function(){
+  $('#clearAll').onclick = function(){
     if(!confirm('همه داده‌ها پاک شوند؟')) return;
+    if(!confirm('مطمئنید؟')) return;
     var keys = [];
     for(var i = 0; i < localStorage.length; i++){
       var k = localStorage.key(i);
       if(k && k.indexOf('nx_') === 0) keys.push(k);
     }
     keys.forEach(function(k){ localStorage.removeItem(k); });
-    toast('پاک شد', 'success');
-    setTimeout(function(){ location.reload(); }, 800);
+    location.reload();
   };
 }
-
 $('#admin').onclick = function(e){ if(e.target.id === 'admin') $('#admin').classList.add('hidden'); };
 
-/* ============ STATS TRACKING ============ */
-var origDoSearch = doSearch;
-doSearch = function(){
-  var s = DB.get('stats', {});
-  s.qa = (s.qa || 0) + 1;
-  DB.set('stats', s);
-  origDoSearch();
-};
+/* ============ INIT ============ */
+renderSuggestions();
+renderHistory();
 
-var origCalcEval = calcEval;
-calcEval = function(){
-  var s = DB.get('stats', {});
-  s.calc = (s.calc || 0) + 1;
-  DB.set('stats', s);
-  origCalcEval();
-};
-
-var origDoConvert = doConvert;
-doConvert = function(){
-  var s = DB.get('stats', {});
-  s.conv = (s.conv || 0) + 1;
-  DB.set('stats', s);
-  origDoConvert();
-};
-
-console.log('%c NEXORA ', 'background:linear-gradient(90deg,#7c5cff,#22d3ee);color:#fff;padding:4px 10px;border-radius:4px;font-weight:bold', 'Scientific Intelligence | ' + KB.length + ' دانش علمی | ادمین: ۱۵ کلیک روی NEXORA یا Ctrl+Shift+A | رمز: 1528313211528');
+console.log('%c NEXORA v2 ', 'background:linear-gradient(90deg,#7c5cff,#22d3ee);color:#fff;padding:4px 10px;border-radius:4px;font-weight:bold', '۳۸ موتور | ادمین: ۱۵ کلیک روی NEXORA یا Ctrl+Shift+A | رمز: 1528313211528');
 
 })();
 </script>
