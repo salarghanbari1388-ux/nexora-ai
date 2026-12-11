@@ -200,7 +200,7 @@ tr:hover td{background:rgba(124,58,237,.06)}
     <div class="brand-lg" id="authLogo">
       <div class="mark">
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <path d="M4 20V4l8 8 8-8v16" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 20V4l16 16V4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="12" cy="12" r="1.8" fill="#fbbf24"/>
         </svg>
       </div>
@@ -237,7 +237,7 @@ tr:hover td{background:rgba(124,58,237,.06)}
     <div style="display:flex;align-items:center;gap:14px">
       <button class="menu-toggle" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <div class="brand-mini" id="mainLogo" onclick="handleLogoClick()">
-        <div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20V4l8 8 8-8v16" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.8" fill="#fbbf24"/></svg></div>
+        <div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20V4l16 16V4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.8" fill="#fbbf24"/></svg></div>
         <div class="name">NEXORA<small>APP STUDIO</small></div>
       </div>
     </div>
@@ -278,7 +278,7 @@ tr:hover td{background:rgba(124,58,237,.06)}
     <div style="display:flex;align-items:center;gap:14px">
       <button class="menu-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <div class="brand-mini">
-        <div class="mark" style="background:linear-gradient(135deg,#f59e0b,#7c3aed)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div class="mark" style="background:linear-gradient(135deg,#f59e0b,#7c3aed)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20V4l16 16V4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.8" fill="#fff"/></svg></div>
         <div class="name">NEXORA<small>ADMIN CONTROL</small></div>
       </div>
     </div>
@@ -319,10 +319,6 @@ tr:hover td{background:rgba(124,58,237,.06)}
 
 <script>
 "use strict";
-
-/* ============================================================
-   STATE
-   ============================================================ */
 const NEXORA = { version:'1.0.0', state:null, session:null };
 
 const DEFAULT_STATE = {
@@ -401,9 +397,6 @@ function addError(scope, msg){
   saveState();
 }
 
-/* ============================================================
-   UI HELPERS
-   ============================================================ */
 function toast(msg, type){
   type = type || 'info';
   const wrap = document.getElementById('toastWrap');
@@ -449,9 +442,6 @@ function statusBadge(s){
 
 function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
 
-/* ============================================================
-   AUTH
-   ============================================================ */
 function switchAuthTab(t){
   document.getElementById('tabLogin').classList.toggle('active', t==='login');
   document.getElementById('tabRegister').classList.toggle('active', t==='register');
@@ -531,9 +521,6 @@ function doChangePassword(){
   toast('رمز تغییر کرد','success');
 }
 
-/* ============================================================
-   MAIN APP SHELL
-   ============================================================ */
 function showMainApp(){
   document.getElementById('mainApp').classList.remove('hidden');
   document.getElementById('authScreen').classList.add('hidden');
@@ -549,9 +536,6 @@ function refreshUserChip(){
   document.getElementById('userPlanLbl').textContent = 'پلن: ' + (plan?plan.name:'—');
 }
 
-/* ============================================================
-   LOGO 15-CLICK ADMIN
-   ============================================================ */
 let logoClickCount = 0, logoClickTimer = null;
 function handleLogoClick(){
   logoClickCount++;
@@ -605,9 +589,6 @@ function exitAdmin(){
   go('dashboard');
 }
 
-/* ============================================================
-   ROUTING
-   ============================================================ */
 function go(view){
   const c = document.getElementById('mainContent');
   document.querySelectorAll('#sidebar .nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view));
@@ -636,9 +617,6 @@ function goAdmin(view){
   else c.innerHTML = '<div class="card">بخش یافت نشد</div>';
 }
 
-/* ============================================================
-   HELPERS FOR VIEWS
-   ============================================================ */
 function userPlan(){
   const u = NEXORA.session;
   return NEXORA.state.plans.find(p => p.id === (u.subscription?.planId || u.planId)) || { name:'—', id:'—' };
@@ -650,9 +628,6 @@ function notifyUser(userId, title, body){
   saveState();
 }
 
-/* ============================================================
-   VIEWS: DASHBOARD
-   ============================================================ */
 const VIEWS = {};
 
 VIEWS.dashboard = function(){
@@ -715,9 +690,6 @@ VIEWS.dashboard = function(){
   return wrap;
 };
 
-/* ============================================================
-   VIEWS: NEW PROJECT (with LIVE PREVIEW)
-   ============================================================ */
 VIEWS.newProject = function(){
   const wrap = document.createElement('div');
   wrap.appendChild(pageHead('ساخت اپلیکیشن جدید', 'NEXORA / پروژه‌ها', `<button class="btn btn-ghost" onclick="go('dashboard')">بازگشت</button>`));
@@ -838,9 +810,6 @@ function saveDraftProject(){
   } else doSave(null);
 }
 
-/* ============================================================
-   VIEWS: PROJECTS
-   ============================================================ */
 VIEWS.projects = function(){
   const wrap = document.createElement('div');
   wrap.appendChild(pageHead('پروژه‌های من', 'NEXORA / پروژه‌ها',
@@ -924,9 +893,6 @@ function doUploadProject(){
   r.readAsText(f);
 }
 
-/* ============================================================
-   VIEWS: PROJECTS MANAGER (TABLE)
-   ============================================================ */
 VIEWS.projectsManager = function(){
   const wrap = document.createElement('div');
   wrap.appendChild(pageHead('مدیریت پروژه‌ها', 'NEXORA / مدیریت',
@@ -988,9 +954,6 @@ function duplicateProject(id){
   go('projectsManager');
 }
 
-/* ============================================================
-   VIEWS: EDITOR
-   ============================================================ */
 function renderEditor(projectId){
   const wrap = document.createElement('div');
   const p = NEXORA.state.projects.find(x => x.id === projectId && x.userId === NEXORA.session.id);
@@ -1065,9 +1028,6 @@ function saveEditor(id){
   toast('ذخیره شد','success');
 }
 
-/* ============================================================
-   BUILD ENGINE — REAL SERVICES WITH AUTH
-   ============================================================ */
 function buildAuthHeaders(engine){
   const h = { 'Content-Type': 'application/json' };
   const c = engine.credentials || {};
@@ -1222,9 +1182,6 @@ function pollBuild(build){
   setTimeout(tick, 2000);
 }
 
-/* ============================================================
-   VIEWS: BUILD HISTORY / REQUEST STATUS
-   ============================================================ */
 VIEWS.buildHistory = function(){
   const wrap = document.createElement('div');
   wrap.appendChild(pageHead('تاریخچه ساخت APK', 'NEXORA / ساخت',
@@ -1270,9 +1227,6 @@ VIEWS.requestStatus = function(){
   return wrap;
 };
 
-/* ============================================================
-   VIEWS: PROFILE
-   ============================================================ */
 VIEWS.profile = function(){
   const wrap = document.createElement('div');
   wrap.appendChild(pageHead('پروفایل و اشتراک', 'NEXORA / حساب', ''));
@@ -1359,9 +1313,6 @@ function doSubmitPayment(){
   else doSave(null);
 }
 
-/* ============================================================
-   VIEWS: GUIDE
-   ============================================================ */
 VIEWS.guide = function(){
   const wrap = document.createElement('div');
   wrap.appendChild(pageHead('راهنما', 'NEXORA / راهنما', ''));
@@ -1398,9 +1349,6 @@ Response: { status: "building"|"success"|"failed", downloadUrl?, error? }</pre>
   return wrap;
 };
 
-/* ============================================================
-   ADMIN VIEWS
-   ============================================================ */
 const ADMIN_VIEWS = {};
 
 ADMIN_VIEWS.admStats = function(){
@@ -1964,9 +1912,6 @@ function saveSiteSettings(){
   toast('ذخیره شد','success');
 }
 
-/* ============================================================
-   BOOT
-   ============================================================ */
 function boot(){
   NEXORA.state = loadState();
   saveState();
@@ -1986,9 +1931,6 @@ function boot(){
   document.getElementById('authScreen').classList.remove('hidden');
 }
 
-/* ============================================================
-   EXPOSE TO WINDOW
-   ============================================================ */
 window.switchAuthTab = switchAuthTab;
 window.handleLogin = handleLogin;
 window.handleRegister = handleRegister;
