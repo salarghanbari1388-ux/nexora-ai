@@ -2,1981 +2,1965 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA APP STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07070f">
+<title>NEXORA STUDIO — Create. Build. Publish.</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg-deep:#07040f;--bg-1:#0d0620;--bg-2:#150a33;
-  --purple:#7c3aed;--purple-lt:#a78bfa;--purple-dk:#4c1d95;
-  --ice:#67e8f9;--gold:#fbbf24;--gold-lt:#fde68a;
-  --danger:#ef4444;--success:#22c55e;--warn:#f59e0b;
-  --glass:rgba(20,12,45,.55);--border:rgba(167,139,250,.22);--border-hi:rgba(251,191,36,.35);
-  --text:#e9e2ff;--text-dim:#9d92c4;--silver:#cbd5e1;--silver-dk:#64748b;
-  --shadow-glow:0 20px 60px -20px rgba(124,58,237,.55);
-  --radius:16px;
+  --bg:#07070f; --bg-2:#0e0e1c;
+  --surface:rgba(20,20,42,.72);
+  --surface-2:rgba(30,30,58,.62);
+  --border:rgba(140,140,220,.16);
+  --border-2:rgba(140,140,220,.30);
+  --primary:#8b5cf6; --primary-2:#6366f1; --accent:#38bdf8;
+  --silver:#c7d2fe; --text:#e6e8f2; --dim:#8b90b8; --dim-2:#6b6f95;
+  --danger:#f43f5e; --success:#10b981; --warning:#f59e0b; --info:#38bdf8;
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 12px 40px rgba(0,0,0,.55);
+  --font:'Segoe UI',Tahoma,'Noto Sans Arabic',sans-serif;
+  --mono:'JetBrains Mono','Courier New',monospace;
 }
-html,body{height:100%}
-body{font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;background:var(--bg-deep);color:var(--text);line-height:1.7;overflow-x:hidden;min-height:100vh}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow-x:hidden}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--text);
+  min-height:100vh;min-height:100dvh;position:relative;overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;line-height:1.6;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse at 15% 8%, rgba(139,92,246,.22), transparent 55%),
+    radial-gradient(ellipse at 85% 15%, rgba(56,189,248,.15), transparent 55%),
+    radial-gradient(ellipse at 50% 95%, rgba(99,102,241,.18), transparent 55%),
+    #07070f;
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background-image:
+    linear-gradient(rgba(139,92,246,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,.055) 1px, transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 82%);
+  mask-image:radial-gradient(ellipse at center, black 30%, transparent 82%);
+  animation:gridMove 32s linear infinite;
+}
+@keyframes gridMove{to{transform:translate(44px,44px)}}
+
+/* ===== Layout / Common ===== */
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,select,textarea{font-family:inherit;color:inherit}
-.hidden{display:none!important}
+input,textarea,select{font-family:inherit;font-size:14px}
+a{color:var(--accent);text-decoration:none}
 
-.bg-wrap{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 20% 10%,rgba(124,58,237,.25),transparent 55%),radial-gradient(circle at 85% 90%,rgba(8,145,178,.18),transparent 55%),linear-gradient(160deg,#07040f 0%,#0d0620 50%,#0a0420 100%)}
-.bg-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen}
-.orb-1{width:520px;height:520px;background:radial-gradient(circle,#7c3aed,transparent 70%);top:-120px;right:-80px;animation:float1 18s ease-in-out infinite}
-.orb-2{width:420px;height:420px;background:radial-gradient(circle,#0891b2,transparent 70%);bottom:-100px;left:-80px;animation:float2 22s ease-in-out infinite}
-.orb-3{width:300px;height:300px;background:radial-gradient(circle,#fbbf24,transparent 70%);top:40%;left:45%;opacity:.28;animation:float3 26s ease-in-out infinite}
-@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-80px,60px) scale(1.15)}}
-@keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-70px) scale(1.1)}}
-@keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-30px)}}
-.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(167,139,250,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.06) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at 50% 40%,black,transparent 75%)}
-
-h1,h2,h3,h4{line-height:1.3;font-weight:800;letter-spacing:-.3px}
-h1{font-size:clamp(1.8rem,4vw,2.6rem)}
-h2{font-size:clamp(1.35rem,2.5vw,1.9rem)}
-h3{font-size:1.15rem}
-.dim{color:var(--text-dim)}
-.tiny{font-size:.78rem}
-.gold-text{color:var(--gold-lt);text-shadow:0 0 12px rgba(251,191,36,.4)}
-
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:.92rem;transition:all .25s cubic-bezier(.4,0,.2,1);background:linear-gradient(135deg,var(--purple),var(--purple-dk));color:#fff;border:1px solid rgba(167,139,250,.4);box-shadow:0 8px 24px -8px rgba(124,58,237,.6),inset 0 1px 0 rgba(255,255,255,.15);overflow:hidden}
-.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.2),transparent);transform:translateX(-100%);transition:transform .6s}
-.btn:hover::before{transform:translateX(100%)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(124,58,237,.8),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn-ghost{background:rgba(124,58,237,.1);color:var(--purple-lt);border:1px solid var(--border)}
-.btn-ghost:hover{background:rgba(124,58,237,.2);color:#fff}
-.btn-gold{background:linear-gradient(135deg,#f59e0b,#b45309);border-color:rgba(253,230,138,.5);color:#1a1005;text-shadow:0 1px 0 rgba(255,255,255,.3)}
-.btn-gold:hover{box-shadow:0 12px 32px -8px rgba(251,191,36,.7)}
-.btn-danger{background:linear-gradient(135deg,#dc2626,#7f1d1d);border-color:rgba(248,113,113,.5)}
-.btn-success{background:linear-gradient(135deg,#16a34a,#14532d);border-color:rgba(74,222,128,.5)}
-.btn-sm{padding:7px 14px;font-size:.82rem;border-radius:8px}
-.btn-block{width:100%}
-.btn-icon{padding:10px;width:40px;height:40px;border-radius:10px}
-
-.card{position:relative;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s,border-color .35s;box-shadow:0 8px 32px -12px rgba(0,0,0,.6)}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(167,139,250,.4),transparent 50%,rgba(251,191,36,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.6}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-glow);border-color:var(--border-hi)}
-.card-static:hover{transform:none;box-shadow:0 8px 32px -12px rgba(0,0,0,.6)}
-
-.field{margin-bottom:14px}
-.field label{display:block;font-size:.84rem;font-weight:600;color:var(--silver);margin-bottom:6px}
-.input,.textarea,.select{width:100%;padding:11px 14px;border-radius:10px;background:rgba(10,5,25,.7);border:1px solid var(--border);color:var(--text);font-size:.92rem;transition:all .2s}
-.input:focus,.textarea:focus,.select:focus{outline:none;border-color:var(--purple-lt);box-shadow:0 0 0 3px rgba(124,58,237,.2);background:rgba(10,5,25,.9)}
-.textarea{resize:vertical;min-height:90px;font-family:monospace;font-size:.85rem;direction:ltr;text-align:left}
-.row{display:flex;gap:14px;flex-wrap:wrap}
-.col{flex:1;min-width:200px}
-.checkbox{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.88rem;color:var(--silver);user-select:none}
-.checkbox input{width:18px;height:18px;accent-color:var(--purple)}
-.help{font-size:.75rem;color:var(--text-dim);margin-top:4px}
-
-.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
-.auth-box{width:100%;max-width:420px;animation:rise .6s cubic-bezier(.4,0,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.brand-lg{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:26px;cursor:pointer;user-select:none}
-.brand-lg .mark{width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,var(--purple),var(--purple-dk) 60%,#0a0420);display:grid;place-items:center;box-shadow:0 20px 50px -15px rgba(124,58,237,.8),inset 0 1px 0 rgba(255,255,255,.2);border:1px solid rgba(167,139,250,.5);position:relative;overflow:hidden}
-.brand-lg .mark::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(251,191,36,.6),transparent 30%);animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.brand-lg .mark svg{position:relative;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
-.brand-lg h1{font-size:1.8rem;letter-spacing:2px;background:linear-gradient(135deg,#fff,var(--purple-lt) 50%,var(--gold-lt));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.brand-lg .sub{color:var(--gold-lt);font-size:.8rem;letter-spacing:4px;font-weight:600}
-.tabs{display:flex;gap:6px;background:rgba(10,5,25,.7);padding:5px;border-radius:12px;border:1px solid var(--border);margin-bottom:18px}
-.tabs button{flex:1;padding:9px;border-radius:8px;font-size:.88rem;font-weight:600;color:var(--text-dim);transition:all .2s}
-.tabs button.active{background:linear-gradient(135deg,var(--purple),var(--purple-dk));color:#fff;box-shadow:0 4px 14px -4px rgba(124,58,237,.8)}
-
-.app-shell{display:grid;grid-template-columns:260px 1fr;grid-template-rows:auto 1fr;min-height:100vh;grid-template-areas:"header header" "sidebar main"}
-.topbar{grid-area:header;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:rgba(10,5,25,.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
-.brand-mini{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
-.brand-mini .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--purple-dk));display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(124,58,237,.8);border:1px solid rgba(167,139,250,.5);position:relative;overflow:hidden}
-.brand-mini .mark::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(251,191,36,.5),transparent 30%);animation:spin 8s linear infinite}
-.brand-mini .mark svg{position:relative;z-index:1}
-.brand-mini .name{font-weight:800;font-size:1.1rem;letter-spacing:1.5px;background:linear-gradient(135deg,#fff,var(--purple-lt));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.brand-mini .name small{display:block;font-size:.6rem;letter-spacing:3px;color:var(--gold-lt);-webkit-text-fill-color:var(--gold-lt)}
-.user-chip{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:12px;background:rgba(124,58,237,.12);border:1px solid var(--border);cursor:pointer}
-.user-chip .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#b45309);display:grid;place-items:center;font-weight:800;color:#1a1005;font-size:.85rem}
-.user-chip .meta{display:flex;flex-direction:column;line-height:1.2}
-.user-chip .meta b{font-size:.82rem}
-.user-chip .meta span{font-size:.68rem;color:var(--gold-lt)}
-.topbar-actions{display:flex;gap:8px;align-items:center}
-
-.sidebar{grid-area:sidebar;background:rgba(10,5,25,.55);backdrop-filter:blur(16px);border-left:1px solid var(--border);padding:16px 12px;overflow-y:auto;max-height:calc(100vh - 70px)}
-.sidebar::-webkit-scrollbar{width:6px}
-.sidebar::-webkit-scrollbar-thumb{background:var(--purple-dk);border-radius:3px}
-.nav-group{margin-bottom:6px}
-.nav-group-label{font-size:.7rem;letter-spacing:1.5px;color:var(--text-dim);padding:10px 12px 6px;font-weight:700;text-transform:uppercase}
-.nav-item{display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:10px;color:var(--text-dim);font-size:.9rem;font-weight:600;transition:all .2s;cursor:pointer;margin-bottom:2px;position:relative}
-.nav-item:hover{background:rgba(124,58,237,.15);color:#fff}
-.nav-item.active{background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(124,58,237,.15));color:#fff;border:1px solid rgba(167,139,250,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.nav-item.active::before{content:"";position:absolute;right:0;top:25%;bottom:25%;width:3px;background:var(--gold);border-radius:2px}
-.nav-item svg{width:18px;height:18px;flex-shrink:0}
-
-.main{grid-area:main;padding:26px;max-width:1400px;width:100%;margin:0 auto;animation:fadeIn .35s}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-.page-head h2{margin-bottom:4px}
-.page-head .crumb{font-size:.8rem;color:var(--text-dim)}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
-.stat{padding:18px;border-radius:14px;background:var(--glass);border:1px solid var(--border);position:relative;overflow:hidden}
-.stat::after{content:"";position:absolute;top:-30%;right:-30%;width:120px;height:120px;background:radial-gradient(circle,rgba(124,58,237,.3),transparent 70%);pointer-events:none}
-.stat .lbl{font-size:.78rem;color:var(--text-dim);margin-bottom:6px}
-.stat .val{font-size:1.9rem;font-weight:800;background:linear-gradient(135deg,#fff,var(--purple-lt));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.stat.gold .val{background:linear-gradient(135deg,#fff,var(--gold-lt));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-
-.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);background:rgba(10,5,25,.5)}
-table{width:100%;border-collapse:collapse;font-size:.86rem}
-th,td{padding:11px 14px;text-align:right;border-bottom:1px solid rgba(167,139,250,.1)}
-th{background:rgba(124,58,237,.14);font-weight:700;color:var(--purple-lt);font-size:.78rem;letter-spacing:.5px;text-transform:uppercase}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:rgba(124,58,237,.06)}
-.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.3px}
-.badge.purple{background:rgba(124,58,237,.2);color:var(--purple-lt);border:1px solid rgba(167,139,250,.3)}
-.badge.gold{background:rgba(251,191,36,.15);color:var(--gold-lt);border:1px solid rgba(251,191,36,.35)}
-.badge.green{background:rgba(34,197,94,.15);color:#86efac;border:1px solid rgba(34,197,94,.35)}
-.badge.red{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
-.badge.gray{background:rgba(148,163,184,.15);color:var(--silver);border:1px solid rgba(148,163,184,.3)}
-
-.modal-back{position:fixed;inset:0;background:rgba(3,1,10,.75);backdrop-filter:blur(8px);z-index:200;display:grid;place-items:center;padding:20px;animation:fadeIn .2s}
-.modal{width:100%;max-width:520px;background:linear-gradient(160deg,rgba(20,12,45,.98),rgba(10,5,25,.98));border:1px solid var(--border-hi);border-radius:18px;padding:24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.9);max-height:90vh;overflow-y:auto;animation:rise .3s}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.modal-head h3{color:var(--gold-lt)}
-.toast-wrap{position:fixed;bottom:22px;left:22px;z-index:300;display:flex;flex-direction:column;gap:8px}
-.toast{padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,rgba(20,12,45,.98),rgba(30,18,60,.98));border:1px solid var(--border-hi);box-shadow:0 20px 50px -12px rgba(0,0,0,.8);font-size:.88rem;display:flex;align-items:center;gap:10px;min-width:240px;animation:slideUp .3s;font-weight:600}
-.toast.success{border-color:rgba(34,197,94,.5);color:#86efac}
-.toast.error{border-color:rgba(239,68,68,.5);color:#fca5a5}
-.toast.info{border-color:var(--border-hi);color:var(--gold-lt)}
-@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-
-.editor{width:100%;min-height:180px;padding:14px;border-radius:12px;background:#05030d;border:1px solid var(--border);color:#c4b5fd;font-family:"JetBrains Mono","Consolas",monospace;font-size:.82rem;line-height:1.55;resize:vertical;direction:ltr;text-align:left;tab-size:2}
-.editor:focus{outline:none;border-color:var(--purple-lt);box-shadow:0 0 0 3px rgba(124,58,237,.2)}
-.preview-frame{width:100%;height:520px;border-radius:12px;background:#fff;border:1px solid var(--border)}
-
-.proj-card{padding:16px;border-radius:14px;background:var(--glass);border:1px solid var(--border);transition:all .25s;cursor:pointer}
-.proj-card:hover{border-color:var(--border-hi);transform:translateY(-3px);box-shadow:var(--shadow-glow)}
-.proj-icon{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:10px;border:1px solid rgba(255,255,255,.15);overflow:hidden}
-.proj-meta{font-size:.75rem;color:var(--text-dim);margin-top:4px}
-
-.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:18px 0}
-.notice{padding:12px 16px;border-radius:12px;border:1px solid;font-size:.85rem;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
-.notice.warn{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.35);color:#fde68a}
-.notice.err{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.35);color:#fca5a5}
-.notice.ok{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.35);color:#86efac}
-.notice.info{background:rgba(103,232,249,.08);border-color:rgba(103,232,249,.35);color:#a5f3fc}
-.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px}
-.status-dot.ok{background:var(--success);box-shadow:0 0 10px var(--success)}
-.status-dot.bad{background:var(--danger);box-shadow:0 0 10px var(--danger)}
-.status-dot.idle{background:var(--silver-dk)}
-
-.menu-toggle{display:none;padding:8px;border-radius:8px;background:rgba(124,58,237,.15);border:1px solid var(--border);color:#fff}
-@media (max-width:900px){
-  .app-shell{grid-template-columns:1fr;grid-template-areas:"header" "main"}
-  .sidebar{position:fixed;top:0;right:0;bottom:0;width:280px;z-index:100;transform:translateX(100%);transition:transform .3s;padding-top:70px;max-height:100vh}
-  .sidebar.open{transform:translateX(0)}
-  .menu-toggle{display:grid;place-items:center}
-  .main{padding:16px}
-  .user-chip .meta{display:none}
-  .preview-frame{height:400px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;
+  border:1px solid var(--border-2);background:var(--surface-2);color:var(--text);
+  transition:all .18s ease;white-space:nowrap;
 }
-@media (max-width:520px){
-  .brand-mini .name small{display:none}
-  .topbar{padding:10px 12px}
-  .card{padding:16px}
-  th,td{padding:9px 8px;font-size:.78rem}
+.btn:hover{background:rgba(90,90,160,.35);border-color:rgba(140,140,220,.5);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  border-color:transparent;color:#fff;
+  box-shadow:0 6px 20px rgba(139,92,246,.35);
+}
+.btn.primary:hover{box-shadow:0 8px 28px rgba(139,92,246,.55)}
+.btn.danger{background:rgba(244,63,94,.15);border-color:rgba(244,63,94,.4);color:#fda4af}
+.btn.danger:hover{background:rgba(244,63,94,.28)}
+.btn.success{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.btn.success:hover{background:rgba(16,185,129,.28)}
+.btn.small{padding:6px 11px;font-size:12px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.input,.textarea,.select{
+  width:100%;padding:10px 12px;border-radius:var(--radius-sm);
+  background:rgba(8,8,20,.7);border:1px solid var(--border);
+  color:var(--text);font-size:14px;transition:all .18s ease;
+}
+.input:focus,.textarea:focus,.select:focus{
+  outline:none;border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(139,92,246,.18);
+  background:rgba(8,8,20,.9);
+}
+.textarea{resize:vertical;min-height:80px;font-family:inherit}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;color:var(--dim);font-weight:600}
+.field .hint{font-size:11px;color:var(--dim-2)}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);
+}
+.card.pad-sm{padding:12px}
+
+.tag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;
+  background:rgba(139,92,246,.18);color:#c4b5fd;border:1px solid rgba(139,92,246,.35);
+}
+.tag.green{background:rgba(16,185,129,.18);color:#6ee7b7;border-color:rgba(16,185,129,.35)}
+.tag.red{background:rgba(244,63,94,.18);color:#fda4af;border-color:rgba(244,63,94,.35)}
+.tag.yellow{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(245,158,11,.35)}
+.tag.blue{background:rgba(56,189,248,.18);color:#7dd3fc;border-color:rgba(56,189,248,.35)}
+
+/* ===== Logo ===== */
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;position:relative;
+  background:linear-gradient(135deg,#8b5cf6,#38bdf8);
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 6px 22px rgba(139,92,246,.5), inset 0 0 0 1px rgba(255,255,255,.18);
+  font-weight:900;font-size:18px;color:#fff;
+  letter-spacing:-1px;
+}
+.logo-mark::after{
+  content:'';position:absolute;inset:1px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.22);
+  pointer-events:none;
+}
+.logo-text{font-size:15px;letter-spacing:.5px}
+.logo-text small{display:block;font-size:9px;color:var(--dim);font-weight:500;letter-spacing:2px}
+
+/* ===== Boot / Setup / Auth screens ===== */
+.screen-center{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:24px;min-height:100vh;min-height:100dvh;
+}
+.auth-box{
+  width:100%;max-width:420px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:28px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);
+  animation:fadeUp .45s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.auth-box h1{font-size:20px;margin-bottom:4px}
+.auth-box .sub{color:var(--dim);font-size:13px;margin-bottom:20px}
+.auth-tabs{display:flex;gap:6px;margin-bottom:18px;background:rgba(8,8,20,.6);border-radius:10px;padding:4px}
+.auth-tab{
+  flex:1;padding:8px;border-radius:8px;font-size:13px;font-weight:600;
+  color:var(--dim);transition:all .15s;
+}
+.auth-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff}
+.error-msg{
+  background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.35);
+  color:#fda4af;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:12px;
+}
+.info-msg{
+  background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);
+  color:#7dd3fc;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:12px;
+}
+.brand-hero{
+  text-align:center;margin-bottom:28px;
+}
+.brand-hero .logo{justify-content:center;margin-bottom:10px}
+.brand-hero h2{font-size:22px;background:linear-gradient(135deg,#c7d2fe,#8b5cf6,#38bdf8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.brand-hero p{color:var(--dim);font-size:12px;letter-spacing:1px;margin-top:4px}
+
+/* ===== App Shell ===== */
+.app-shell{display:flex;min-height:100vh;min-height:100dvh;width:100%}
+.sidebar{
+  width:250px;flex-shrink:0;
+  background:linear-gradient(180deg,rgba(18,18,38,.92),rgba(12,12,26,.92));
+  border-left:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  display:flex;flex-direction:column;
+  padding:16px 12px;gap:6px;
+  position:sticky;top:0;height:100vh;height:100dvh;
+  overflow-y:auto;
+  transition:transform .28s ease;
+  z-index:50;
+}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 16px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;
+  color:var(--dim);transition:all .15s;cursor:pointer;
+  border:1px solid transparent;text-align:right;width:100%;
+}
+.nav-item:hover{background:rgba(139,92,246,.10);color:var(--text)}
+.nav-item.active{
+  background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(56,189,248,.15));
+  color:#fff;border-color:rgba(139,92,246,.4);
+  box-shadow:0 4px 16px rgba(139,92,246,.25);
+}
+.nav-item .ico{width:18px;text-align:center;font-size:16px}
+.nav-section-title{font-size:10px;color:var(--dim-2);letter-spacing:1.4px;padding:12px 12px 4px;font-weight:700}
+.sidebar-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
+.user-chip{
+  display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;
+  background:rgba(8,8,20,.5);border:1px solid var(--border);
+  margin-bottom:8px;
+}
+.avatar{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;
+  background:linear-gradient(135deg,#8b5cf6,#38bdf8);
+}
+.user-chip-info{min-width:0;flex:1}
+.user-chip-name{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-chip-role{font-size:10px;color:var(--dim);letter-spacing:.5px}
+
+.main-content{flex:1;min-width:0;padding:20px 22px;max-width:100%}
+.top-bar{display:none;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.hamburger{
+  width:40px;height:40px;border-radius:10px;background:var(--surface-2);
+  border:1px solid var(--border);display:grid;place-items:center;font-size:18px;
+}
+.mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:49;backdrop-filter:blur(3px)}
+.mobile-overlay.show{display:block}
+
+.page-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin-bottom:18px;
+}
+.page-head h1{font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}
+.page-head p{font-size:12px;color:var(--dim);margin-top:2px}
+.page-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== Grid / Cards ===== */
+.grid{display:grid;gap:14px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;
+  display:flex;flex-direction:column;gap:6px;
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(14px);
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;right:0;width:70px;height:70px;
+  background:radial-gradient(circle at top right,rgba(139,92,246,.28),transparent 70%);
+  pointer-events:none;
+}
+.stat-card .label{font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.4px}
+.stat-card .value{font-size:24px;font-weight:800;
+  background:linear-gradient(135deg,#c7d2fe,#8b5cf6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-card .ico{font-size:20px;position:absolute;left:14px;top:14px;opacity:.6}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+thead{background:rgba(139,92,246,.10)}
+th{padding:11px 14px;text-align:right;font-size:11px;color:var(--dim);font-weight:700;letter-spacing:.4px;border-bottom:1px solid var(--border)}
+td{padding:11px 14px;border-bottom:1px solid rgba(140,140,220,.08);vertical-align:middle}
+tbody tr:hover{background:rgba(139,92,246,.06)}
+tbody tr:last-child td{border-bottom:none}
+.cell-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ===== Studio ===== */
+.studio-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.studio-panel{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+  backdrop-filter:blur(14px);min-width:0;
+}
+.tabs{display:flex;gap:4px;background:rgba(8,8,20,.6);border-radius:10px;padding:4px}
+.tab{
+  padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;
+  color:var(--dim);transition:all .15s;flex:1;
+}
+.tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff}
+.code-area{
+  width:100%;min-height:340px;
+  padding:12px;border-radius:10px;
+  background:rgba(4,4,12,.85);border:1px solid var(--border);
+  color:#c7d2fe;font-family:var(--mono);font-size:13px;line-height:1.6;
+  resize:vertical;direction:ltr;text-align:left;
+}
+.code-area:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+.preview-frame{
+  width:100%;height:340px;border-radius:10px;
+  border:1px solid var(--border);background:#fff;
+}
+.studio-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.color-swatch{width:32px;height:32px;border-radius:8px;border:2px solid var(--border);cursor:pointer;transition:transform .15s}
+.color-swatch:hover{transform:scale(1.1)}
+
+/* ===== Project cards ===== */
+.project-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+  transition:all .18s;backdrop-filter:blur(14px);
+}
+.project-card:hover{border-color:rgba(139,92,246,.5);transform:translateY(-2px);box-shadow:0 14px 34px rgba(139,92,246,.2)}
+.project-head{display:flex;align-items:center;gap:10px}
+.project-icon{
+  width:44px;height:44px;border-radius:11px;display:grid;place-items:center;
+  font-size:22px;background:rgba(139,92,246,.18);border:1px solid var(--border-2);flex-shrink:0;
+}
+.project-name{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-meta{font-size:11px;color:var(--dim)}
+.project-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ===== Notifications ===== */
+.notif-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;
+  display:flex;gap:12px;align-items:flex-start;
+  backdrop-filter:blur(14px);transition:all .18s;
+}
+.notif-item.unread{border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.07)}
+.notif-icon{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  font-size:18px;flex-shrink:0;background:rgba(139,92,246,.2);
+}
+.notif-body{flex:1;min-width:0}
+.notif-title{font-size:14px;font-weight:700;margin-bottom:3px}
+.notif-text{font-size:13px;color:var(--silver);overflow-wrap:anywhere}
+.notif-meta{font-size:11px;color:var(--dim-2);margin-top:5px}
+
+/* ===== Modal ===== */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;
+  display:grid;place-items:center;padding:16px;
+  backdrop-filter:blur(4px);animation:fadeIn .2s ease both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  width:100%;max-width:500px;max-height:90vh;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(24,24,48,.98),rgba(14,14,30,.98));
+  border:1px solid var(--border-2);border-radius:16px;padding:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.7);
+  animation:fadeUp .25s ease both;
+}
+.modal h3{font-size:16px;margin-bottom:14px;font-weight:800}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  color:#fff;padding:11px 20px;border-radius:12px;font-size:13px;font-weight:600;
+  box-shadow:0 10px 30px rgba(139,92,246,.5);
+  opacity:0;transition:all .3s ease;z-index:999;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.danger{background:linear-gradient(135deg,#f43f5e,#e11d48)}
+.toast.success{background:linear-gradient(135deg,#10b981,#059669)}
+
+/* ===== Misc ===== */
+.empty-state{
+  text-align:center;padding:40px 20px;color:var(--dim);
+  background:var(--surface);border:1px dashed var(--border-2);border-radius:var(--radius);
+}
+.empty-state .ico{font-size:36px;margin-bottom:10px;opacity:.6}
+.empty-state h3{font-size:15px;color:var(--text);margin-bottom:4px}
+.empty-state p{font-size:12px}
+
+.divider{height:1px;background:var(--border);margin:14px 0}
+.flex-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.flex-between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.badge-local{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;padding:3px 8px;border-radius:999px;
+  background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.35);
+}
+.badge-server{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;padding:3px 8px;border-radius:999px;
+  background:rgba(56,189,248,.15);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);
+}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(140,140,220,.12);font-size:13px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--dim)}
+.kv .v{font-weight:600;overflow-wrap:anywhere;text-align:left}
+
+/* ===== Responsive ===== */
+@media (max-width:900px){
+  .studio-layout{grid-template-columns:minmax(0,1fr)}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  .sidebar{
+    position:fixed;top:0;right:0;bottom:0;width:80vw;max-width:290px;
+    transform:translateX(100%);box-shadow:-20px 0 60px rgba(0,0,0,.5);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .top-bar{display:flex}
+  .main-content{padding:14px}
+  .grid-2{grid-template-columns:minmax(0,1fr)}
+  .grid-3{grid-template-columns:minmax(0,1fr)}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-card .value{font-size:20px}
+  .code-area,.preview-frame{min-height:240px;height:240px}
+  .auth-box{padding:22px;border-radius:16px}
+  .page-head h1{font-size:16px}
+  table{font-size:12px}
+  th,td{padding:9px 10px}
+  .modal{padding:16px;border-radius:14px}
+}
+@media (max-width:420px){
+  .grid-4{grid-template-columns:minmax(0,1fr)}
+  .btn{padding:8px 12px;font-size:12px}
+  .main-content{padding:12px}
 }
 </style>
 </head>
 <body>
-
-<div class="bg-wrap"><div class="bg-orb orb-1"></div><div class="bg-orb orb-2"></div><div class="bg-orb orb-3"></div></div>
-<div class="bg-grid"></div>
-
-<!-- AUTH SCREEN -->
-<div id="authScreen" class="auth-wrap">
-  <div class="auth-box">
-    <div class="brand-lg" id="authLogo">
-      <div class="mark">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <path d="M4 20V4l16 16V4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="12" cy="12" r="1.8" fill="#fbbf24"/>
-        </svg>
-      </div>
-      <h1>NEXORA</h1>
-      <div class="sub">APP STUDIO</div>
-    </div>
-
-    <div class="card">
-      <div class="tabs">
-        <button id="tabLogin" class="active" onclick="switchAuthTab('login')">ورود</button>
-        <button id="tabRegister" onclick="switchAuthTab('register')">ثبت‌نام</button>
-      </div>
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="field"><label>نام کاربری</label><input class="input" id="loginUser" required autocomplete="username" placeholder="username"></div>
-        <div class="field"><label>رمز عبور</label><input class="input" id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••"></div>
-        <button class="btn btn-block" type="submit">ورود به NEXORA</button>
-      </form>
-      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
-        <div class="field"><label>نام نمایشی</label><input class="input" id="regName" required></div>
-        <div class="field"><label>نام کاربری (۳ تا ۲۰ کاراکتر انگلیسی)</label><input class="input" id="regUser" required pattern="[a-zA-Z0-9_]{3,20}"></div>
-        <div class="field"><label>رمز عبور (حداقل ۶ کاراکتر)</label><input class="input" id="regPass" type="password" required minlength="6"></div>
-        <div class="field"><label>تکرار رمز</label><input class="input" id="regPass2" type="password" required minlength="6"></div>
-        <button class="btn btn-block btn-gold" type="submit">ایجاد حساب</button>
-      </form>
-      <div class="divider"></div>
-      <p class="tiny dim" style="text-align:center">نسخه کلاینت‌ساید — برای محیط تولید واقعی به بک‌اند نیاز است.</p>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN APP -->
-<div id="mainApp" class="app-shell hidden">
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:14px">
-      <button class="menu-toggle" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <div class="brand-mini" id="mainLogo" onclick="handleLogoClick()">
-        <div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20V4l16 16V4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.8" fill="#fbbf24"/></svg></div>
-        <div class="name">NEXORA<small>APP STUDIO</small></div>
-      </div>
-    </div>
-    <div class="topbar-actions">
-      <div class="user-chip" onclick="go('profile')">
-        <div class="avatar" id="userAvatar">?</div>
-        <div class="meta"><b id="userNameLbl">کاربر</b><span id="userPlanLbl">پلن: —</span></div>
-      </div>
-      <button class="btn btn-ghost btn-sm" onclick="handleLogout()">خروج</button>
-    </div>
-  </header>
-
-  <aside class="sidebar" id="sidebar">
-    <div class="nav-group">
-      <div class="nav-group-label">اصلی</div>
-      <div class="nav-item active" data-view="dashboard" onclick="go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>داشبورد</div>
-      <div class="nav-item" data-view="newProject" onclick="go('newProject')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>ساخت اپلیکیشن جدید</div>
-      <div class="nav-item" data-view="projects" onclick="go('projects')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>پروژه‌های من</div>
-      <div class="nav-item" data-view="projectsManager" onclick="go('projectsManager')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="20" cy="18" r="2"/></svg>مدیریت پروژه‌ها</div>
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-label">ساخت APK</div>
-      <div class="nav-item" data-view="buildHistory" onclick="go('buildHistory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg>تاریخچه ساخت</div>
-      <div class="nav-item" data-view="requestStatus" onclick="go('requestStatus')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>وضعیت درخواست‌ها</div>
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-label">حساب</div>
-      <div class="nav-item" data-view="profile" onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>پروفایل و اشتراک</div>
-      <div class="nav-item" data-view="guide" onclick="go('guide')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4V4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>راهنما</div>
-    </div>
-  </aside>
-  <main class="main" id="mainContent"></main>
-</div>
-
-<!-- ADMIN PANEL -->
-<div id="adminPanel" class="app-shell hidden">
-  <header class="topbar" style="border-bottom-color:var(--border-hi)">
-    <div style="display:flex;align-items:center;gap:14px">
-      <button class="menu-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <div class="brand-mini">
-        <div class="mark" style="background:linear-gradient(135deg,#f59e0b,#7c3aed)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20V4l16 16V4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.8" fill="#fff"/></svg></div>
-        <div class="name">NEXORA<small>ADMIN CONTROL</small></div>
-      </div>
-    </div>
-    <div class="topbar-actions">
-      <span class="badge gold" id="adminRoleBadge">—</span>
-      <button class="btn btn-ghost btn-sm" onclick="exitAdmin()">بازگشت</button>
-    </div>
-  </header>
-  <aside class="sidebar" id="adminSidebar">
-    <div class="nav-group">
-      <div class="nav-group-label">مدیریت</div>
-      <div class="nav-item active" data-aview="admStats" onclick="goAdmin('admStats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>داشبورد آماری</div>
-      <div class="nav-item" data-aview="admUsers" onclick="goAdmin('admUsers')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>مدیریت کاربران</div>
-      <div class="nav-item" data-aview="admPlans" onclick="goAdmin('admPlans')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>پلن‌های اشتراک</div>
-      <div class="nav-item" data-aview="admPayments" onclick="goAdmin('admPayments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>درخواست‌های پرداخت</div>
-      <div class="nav-item" data-aview="admStaff" onclick="goAdmin('admStaff')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>کارمندان</div>
-      <div class="nav-item" data-aview="admBuilds" onclick="goAdmin('admBuilds')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/></svg>درخواست‌های APK</div>
-      <div class="nav-item" data-aview="admEngine" onclick="goAdmin('admEngine')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7l-4 4 4 4M10 7l-4 4 4 4"/><rect x="2" y="3" width="20" height="18" rx="2"/></svg>موتور Build APK</div>
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-label">نظارت</div>
-      <div class="nav-item" data-aview="admErrors" onclick="goAdmin('admErrors')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>گزارش خطاها</div>
-      <div class="nav-item" data-aview="admFeedback" onclick="goAdmin('admFeedback')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>بازخوردها</div>
-      <div class="nav-item" data-aview="admNotifications" onclick="goAdmin('admNotifications')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>ارسال اعلان</div>
-      <div class="nav-item" data-aview="admFeatures" onclick="goAdmin('admFeatures')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12h3M2 12h3M12 2v3M12 19v3"/></svg>قابلیت‌ها</div>
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-label">سیستم</div>
-      <div class="nav-item" data-aview="admBackup" onclick="goAdmin('admBackup')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>پشتیبان‌گیری</div>
-      <div class="nav-item" data-aview="admSettings" onclick="goAdmin('admSettings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>تنظیمات عمومی</div>
-    </div>
-  </aside>
-  <main class="main" id="adminContent"></main>
-</div>
-
-<div class="toast-wrap" id="toastWrap"></div>
-<div id="modalHost"></div>
+<div id="app"></div>
 
 <script>
-"use strict";
-const NEXORA = { version:'1.0.0', state:null, session:null };
+(function(){
+'use strict';
 
-const DEFAULT_STATE = {
-  users: [], projects: [], builds: [], payments: [], plans: [], staff: [],
-  errors: [], feedback: [], notifications: [],
-  settings: {
-    siteName: 'NEXORA APP STUDIO',
-    siteStatus: 'active',
-    paymentCard: '0000-0000-0000-0000',
-    paymentHolder: 'NEXORA',
-    engine: {
-      endpoint: '',
-      authType: 'bearer',
-      credentials: { token:'', username:'', password:'' },
-      enabled: false,
-      buildPath: '/build',
-      statusPath: '/build/{jobId}',
-      lastTest: null,
-      lastTestOk: null
+/* =========================================================
+   NEXORA STUDIO — Single-file edition
+   All data persists in localStorage (local demo mode).
+   Server-dependent features are clearly labeled.
+   ========================================================= */
+
+const STORAGE_KEY = 'nexora_studio_db_v1';
+const SESSION_KEY = 'nexora_studio_session_v1';
+
+/* ---------- Utilities ---------- */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const now = () => new Date().toISOString();
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = (iso) => {
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString('fa-IR') + ' — ' + d.toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'});
+  } catch(e){ return iso || ''; }
+};
+
+async function hashPassword(str){
+  try{
+    if (crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+  } catch(e){}
+  // Fallback hash (demo-only; not secure)
+  let h = 0;
+  for (let i = 0; i < str.length; i++){ h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; }
+  return 'fb_' + Math.abs(h).toString(16);
+}
+
+/* ---------- DB Layer ---------- */
+function defaultDB(){
+  return {
+    version: 1,
+    users: [],       // {id,username,email,passwordHash,role,status,vip,createdAt,lastLogin,activity[]}
+    projects: [],    // {id,userId,name,icon,theme,html,css,js,createdAt,updatedAt,status}
+    broadcasts: [],  // {id,title,body,type,target,createdAt,createdBy,readBy[]}
+    payments: [],    // {id,userId,amount,receipt,status,note,createdAt,reviewedAt,reviewedBy}
+    employees: [],   // redundant view of users with role='employee' -- kept in sync
+    settings: {
+      features: { studio:true, games:true, webapps:true, stores:true },
+      notifications: { enabled:true },
+      errors: [],
+      feedback: []
+    },
+    activity: []     // global activity log
+  };
+}
+
+let db = null;
+let session = null;
+
+function loadDB(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    db = raw ? JSON.parse(raw) : defaultDB();
+  } catch(e){ db = defaultDB(); }
+  if (!db.settings) db.settings = defaultDB().settings;
+  if (!db.activity) db.activity = [];
+  if (!db.settings.features) db.settings.features = defaultDB().settings.features;
+  if (!db.settings.notifications) db.settings.notifications = defaultDB().settings.notifications;
+  if (!db.settings.errors) db.settings.errors = [];
+  if (!db.settings.feedback) db.settings.feedback = [];
+  if (!db.employees) db.employees = [];
+}
+function saveDB(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+  catch(e){ console.error('DB save failed', e); }
+}
+function loadSession(){
+  try{
+    const raw = localStorage.getItem(SESSION_KEY);
+    session = raw ? JSON.parse(raw) : null;
+  } catch(e){ session = null; }
+}
+function saveSession(){
+  try{
+    if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else localStorage.removeItem(SESSION_KEY);
+  } catch(e){}
+}
+
+function logActivity(userId, action, meta){
+  db.activity.unshift({ id: uid(), userId, action, meta: meta||null, at: now() });
+  if (db.activity.length > 800) db.activity = db.activity.slice(0,800);
+  saveDB();
+}
+
+/* ---------- State ---------- */
+const state = {
+  screen: 'boot',           // boot | setup | auth | app
+  view: 'studio',           // studio | projects | notifications | profile | admin
+  adminSection: 'dashboard',// dashboard | users | vip | payments | employees | projects | settings
+  authMode: 'login',        // login | register
+  authError: '',
+  setupError: '',
+  currentUser: null,
+  studioTab: 'html',
+  editingProjectId: null,
+  draft: { name:'', icon:'⚡', theme:'#8b5cf6', html:'', css:'', js:'' },
+  sidebarOpen: false
+};
+
+/* ---------- Roles ---------- */
+const ROLE_LABELS = {
+  super_admin: 'SUPER ADMIN',
+  admin: 'مدیر',
+  employee: 'کارمند',
+  user: 'کاربر'
+};
+const ROLE_LEVEL = { super_admin:100, admin:80, employee:50, user:10 };
+
+const isSuperAdmin = (u) => u && u.role === 'super_admin';
+const isAdmin = (u) => u && (u.role === 'super_admin' || u.role === 'admin');
+const canAccessAdmin = (u) => u && (u.role === 'super_admin' || u.role === 'admin' || u.role === 'employee');
+
+/* ---------- Toasts / Modals ---------- */
+function toast(msg, type){
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || '');
+  el.textContent = msg;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 320); }, 2800);
+}
+
+function modal(title, bodyHtml, actionsHtml){
+  closeModal();
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-backdrop';
+  wrap.id = 'modal-backdrop';
+  wrap.innerHTML = `
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3>${esc(title)}</h3>
+      <div class="modal-body">${bodyHtml}</div>
+      <div class="modal-actions">${actionsHtml || '<button class="btn" data-action="close-modal">بستن</button>'}</div>
+    </div>
+  `;
+  wrap.addEventListener('click', (e) => {
+    if (e.target === wrap) closeModal();
+  });
+  document.body.appendChild(wrap);
+}
+function closeModal(){
+  const el = document.getElementById('modal-backdrop');
+  if (el) el.remove();
+}
+
+/* ---------- Auth helpers ---------- */
+async function createUser({ username, email, password, role='user' }){
+  const exists = db.users.some(u => u.username.toLowerCase() === username.toLowerCase());
+  if (exists) throw new Error('این نام کاربری قبلاً ثبت شده است');
+  const passwordHash = await hashPassword(password);
+  const user = {
+    id: uid(),
+    username,
+    email: email || '',
+    passwordHash,
+    role,
+    status: 'active',
+    vip: false,
+    blocked: false,
+    createdAt: now(),
+    lastLogin: null,
+    activity: []
+  };
+  db.users.push(user);
+  saveDB();
+  return user;
+}
+
+async function authenticate(username, password){
+  const user = db.users.find(u => u.username.toLowerCase() === username.toLowerCase());
+  if (!user) return { ok:false, error:'نام کاربری یا رمز اشتباه است' };
+  if (user.blocked) return { ok:false, error:'حساب شما مسدود شده است' };
+  if (user.status !== 'active') return { ok:false, error:'حساب شما غیرفعال است' };
+  const h = await hashPassword(password);
+  if (h !== user.passwordHash) return { ok:false, error:'نام کاربری یا رمز اشتباه است' };
+  user.lastLogin = now();
+  user.activity = user.activity || [];
+  user.activity.unshift({ at: now(), action: 'ورود به حساب' });
+  if (user.activity.length > 100) user.activity = user.activity.slice(0,100);
+  saveDB();
+  logActivity(user.id, 'login');
+  return { ok:true, user };
+}
+
+/* =========================================================
+   RENDER — Router
+   ========================================================= */
+const app = document.getElementById('app');
+
+function render(){
+  closeModal();
+  if (state.screen === 'boot') return renderBoot();
+  if (state.screen === 'setup') return renderSetup();
+  if (state.screen === 'auth') return renderAuth();
+  if (state.screen === 'app') return renderApp();
+}
+
+function renderBoot(){
+  app.innerHTML = `<div class="screen-center"><div class="auth-box" style="text-align:center">
+    <div class="brand-hero">
+      <div class="logo"><div class="logo-mark">N</div><div class="logo-text">NEXORA<small>STUDIO</small></div></div>
+      <h2>Create. Build. Publish.</h2>
+    </div>
+    <p style="color:var(--dim);font-size:13px">در حال بارگذاری...</p>
+  </div></div>`;
+}
+
+function renderSetup(){
+  app.innerHTML = `<div class="screen-center">
+    <div class="auth-box">
+      <div class="brand-hero">
+        <div class="logo"><div class="logo-mark">N</div><div class="logo-text">NEXORA<small>STUDIO</small></div></div>
+        <h2>راه‌اندازی اولیه</h2>
+        <p>حساب SUPER ADMIN را بسازید</p>
+      </div>
+      ${state.setupError ? `<div class="error-msg">${esc(state.setupError)}</div>` : ''}
+      <div class="info-msg">این حساب بالاترین سطح دسترسی را دارد و مدیر عادی نمی‌تواند آن را تغییر دهد. اطلاعات شما فقط در همین مرورگر (localStorage) ذخیره می‌شود.</div>
+      <form id="setup-form">
+        <div class="field"><label>نام کاربری</label><input class="input" id="su-username" autocomplete="username" required></div>
+        <div class="field"><label>ایمیل (اختیاری)</label><input class="input" id="su-email" type="email"></div>
+        <div class="field"><label>رمز عبور</label><input class="input" id="su-password" type="password" autocomplete="new-password" required minlength="4"></div>
+        <div class="field"><label>تکرار رمز عبور</label><input class="input" id="su-password2" type="password" autocomplete="new-password" required></div>
+        <button class="btn primary block" type="submit">ایجاد حساب SUPER ADMIN</button>
+      </form>
+    </div>
+  </div>`;
+
+  document.getElementById('setup-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('su-username').value.trim();
+    const email = document.getElementById('su-email').value.trim();
+    const p1 = document.getElementById('su-password').value;
+    const p2 = document.getElementById('su-password2').value;
+    if (username.length < 3) { state.setupError = 'نام کاربری حداقل ۳ کاراکتر باشد'; return render(); }
+    if (p1 !== p2) { state.setupError = 'رمزها یکسان نیستند'; return render(); }
+    if (p1.length < 4) { state.setupError = 'رمز حداقل ۴ کاراکتر باشد'; return render(); }
+    try {
+      const user = await createUser({ username, email, password: p1, role: 'super_admin' });
+      state.setupError = '';
+      session = { userId: user.id };
+      saveSession();
+      state.currentUser = user;
+      state.screen = 'app';
+      state.view = 'studio';
+      render();
+      toast('حساب SUPER ADMIN ساخته شد', 'success');
+    } catch(err){
+      state.setupError = err.message;
+      render();
+    }
+  });
+}
+
+function renderAuth(){
+  app.innerHTML = `<div class="screen-center">
+    <div class="auth-box">
+      <div class="brand-hero">
+        <div class="logo"><div class="logo-mark">N</div><div class="logo-text">NEXORA<small>STUDIO</small></div></div>
+        <h2>Create. Build. Publish.</h2>
+        <p>استودیوی ساخت محصولات دیجیتال</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab ${state.authMode==='login'?'active':''}" data-action="auth-mode" data-mode="login">ورود</button>
+        <button class="auth-tab ${state.authMode==='register'?'active':''}" data-action="auth-mode" data-mode="register">ثبت‌نام</button>
+      </div>
+      ${state.authError ? `<div class="error-msg">${esc(state.authError)}</div>` : ''}
+      <form id="auth-form">
+        <div class="field"><label>نام کاربری</label><input class="input" id="au-username" autocomplete="username" required></div>
+        ${state.authMode==='register' ? `<div class="field"><label>ایمیل (اختیاری)</label><input class="input" id="au-email" type="email"></div>` : ''}
+        <div class="field"><label>رمز عبور</label><input class="input" id="au-password" type="password" autocomplete="${state.authMode==='login'?'current-password':'new-password'}" required></div>
+        ${state.authMode==='register' ? `<div class="field"><label>تکرار رمز</label><input class="input" id="au-password2" type="password" autocomplete="new-password" required></div>` : ''}
+        <button class="btn primary block" type="submit">${state.authMode==='login'?'ورود':'ایجاد حساب'}</button>
+      </form>
+      <p style="text-align:center;font-size:11px;color:var(--dim-2);margin-top:14px">حالت آزمایشی محلی — داده‌ها در همین مرورگر ذخیره می‌شوند</p>
+    </div>
+  </div>`;
+
+  document.getElementById('auth-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('au-username').value.trim();
+    const password = document.getElementById('au-password').value;
+    if (!username || !password){ state.authError = 'همه فیلدها را پر کنید'; return render(); }
+    if (state.authMode === 'register'){
+      const password2 = document.getElementById('au-password2').value;
+      const email = document.getElementById('au-email').value.trim();
+      if (password !== password2){ state.authError = 'رمزها یکسان نیستند'; return render(); }
+      if (password.length < 4){ state.authError = 'رمز حداقل ۴ کاراکتر باشد'; return render(); }
+      try {
+        await createUser({ username, email, password, role:'user' });
+        state.authError = '';
+        state.authMode = 'login';
+        render();
+        toast('حساب ساخته شد — حالا وارد شوید', 'success');
+      } catch(err){
+        state.authError = err.message;
+        render();
+      }
+    } else {
+      const r = await authenticate(username, password);
+      if (!r.ok){ state.authError = r.error; return render(); }
+      state.authError = '';
+      session = { userId: r.user.id };
+      saveSession();
+      state.currentUser = r.user;
+      state.screen = 'app';
+      state.view = 'studio';
+      render();
+    }
+  });
+}
+
+/* =========================================================
+   APP SHELL
+   ========================================================= */
+function renderApp(){
+  const u = state.currentUser;
+  if (!u){ state.screen = 'auth'; return render(); }
+
+  const navItems = [
+    { id:'studio', ico:'⚡', label:'استودیو' },
+    { id:'projects', ico:'📦', label:'پروژه‌های من' },
+    { id:'notifications', ico:'🔔', label:'اعلان‌ها', badge: unreadCount(u.id) },
+    { id:'profile', ico:'👤', label:'حساب من' }
+  ];
+  const adminSections = [
+    { id:'dashboard', ico:'📊', label:'داشبورد' },
+    { id:'users', ico:'👥', label:'کاربران' },
+    { id:'vip', ico:'⭐', label:'VIP' },
+    { id:'payments', ico:'💳', label:'پرداخت‌ها' },
+    { id:'employees', ico:'🧑‍💼', label:'کارمندان' },
+    { id:'projects', ico:'🗂️', label:'پروژه‌ها' },
+    { id:'settings', ico:'⚙️', label:'تنظیمات' }
+  ];
+
+  app.innerHTML = `
+    <div class="app-shell">
+      <div class="mobile-overlay ${state.sidebarOpen?'show':''}" data-action="close-sidebar"></div>
+      <aside class="sidebar ${state.sidebarOpen?'open':''}">
+        <div class="sidebar-head">
+          <div class="logo"><div class="logo-mark">N</div><div class="logo-text">NEXORA<small>STUDIO</small></div></div>
+        </div>
+        <div class="nav-section-title">فضای کاری</div>
+        ${navItems.map(it => `
+          <button class="nav-item ${state.view===it.id?'active':''}" data-action="nav" data-view="${it.id}">
+            <span class="ico">${it.ico}</span>
+            <span style="flex:1">${it.label}</span>
+            ${it.badge ? `<span class="tag red" style="padding:1px 6px;font-size:10px">${it.badge}</span>` : ''}
+          </button>
+        `).join('')}
+        ${canAccessAdmin(u) ? `
+          <div class="nav-section-title">پنل مدیریت</div>
+          ${adminSections.map(it => `
+            <button class="nav-item ${state.view==='admin' && state.adminSection===it.id?'active':''}" data-action="nav-admin" data-section="${it.id}">
+              <span class="ico">${it.ico}</span>
+              <span style="flex:1">${it.label}</span>
+            </button>
+          `).join('')}
+        ` : ''}
+        <div class="sidebar-foot">
+          <div class="user-chip">
+            <div class="avatar">${esc(u.username[0].toUpperCase())}</div>
+            <div class="user-chip-info">
+              <div class="user-chip-name">${esc(u.username)}</div>
+              <div class="user-chip-role">${esc(ROLE_LABELS[u.role] || u.role)}</div>
+            </div>
+          </div>
+          <button class="btn block small" data-action="logout">🚪 خروج</button>
+        </div>
+      </aside>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+        <div class="top-bar">
+          <button class="hamburger" data-action="open-sidebar">☰</button>
+          <div class="logo"><div class="logo-mark" style="width:28px;height:28px;font-size:14px">N</div></div>
+          <div style="width:40px"></div>
+        </div>
+        <main class="main-content" id="main-content"></main>
+      </div>
+    </div>
+  `;
+
+  renderCurrentView();
+}
+
+function renderCurrentView(){
+  const mc = document.getElementById('main-content');
+  if (!mc) return;
+  if (state.view === 'studio') mc.innerHTML = viewStudio();
+  else if (state.view === 'projects') mc.innerHTML = viewProjects();
+  else if (state.view === 'notifications') mc.innerHTML = viewNotifications();
+  else if (state.view === 'profile') mc.innerHTML = viewProfile();
+  else if (state.view === 'admin') mc.innerHTML = viewAdmin();
+  else mc.innerHTML = viewStudio();
+
+  // After-render hooks
+  if (state.view === 'studio') setupStudioPreview();
+}
+
+/* =========================================================
+   VIEW — Studio
+   ========================================================= */
+function viewStudio(){
+  const d = state.draft;
+  const tabs = ['html','css','js'];
+  const labels = { html:'HTML', css:'CSS', js:'JavaScript' };
+  const icons = ['⚡','🎮','🛒','📱','💡','🎨','🧩','🌐','📊','🎯','🚀','🔥','✨','💎','🎵','📝'];
+  return `
+    <div class="page-head">
+      <div>
+        <h1>⚡ استودیو ساخت</h1>
+        <p>کد خود را بنویسید، پیش‌نمایش بگیرید و به HTML قابل انتشار تبدیل کنید</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn" data-action="studio-new">➕ پروژه جدید</button>
+        <button class="btn" data-action="studio-upload">📤 بارگذاری HTML</button>
+        <button class="btn" data-action="studio-copy">📋 کپی</button>
+        <button class="btn" data-action="studio-clear">🗑 پاک کردن</button>
+        <button class="btn" data-action="studio-export">⬇ خروجی HTML</button>
+        <button class="btn primary" data-action="studio-save">💾 ذخیره پروژه</button>
+      </div>
+    </div>
+    <input type="file" id="studio-upload-input" accept=".html,.htm,text/html" style="display:none">
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="grid grid-3" style="gap:12px">
+        <div class="field" style="margin:0">
+          <label>نام پروژه</label>
+          <input class="input" id="studio-name" value="${esc(d.name)}" placeholder="مثلاً: بازی حدس عدد">
+        </div>
+        <div class="field" style="margin:0">
+          <label>آیکون</label>
+          <select class="select" id="studio-icon">
+            ${icons.map(i => `<option value="${i}" ${d.icon===i?'selected':''}>${i}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field" style="margin:0">
+          <label>رنگ اصلی</label>
+          <div class="flex-row">
+            <input class="input" id="studio-theme" value="${esc(d.theme)}" style="flex:1;min-width:0">
+            <div class="color-swatch" style="background:#8b5cf6" data-action="studio-color" data-color="#8b5cf6"></div>
+            <div class="color-swatch" style="background:#38bdf8" data-action="studio-color" data-color="#38bdf8"></div>
+            <div class="color-swatch" style="background:#10b981" data-action="studio-color" data-color="#10b981"></div>
+            <div class="color-swatch" style="background:#f43f5e" data-action="studio-color" data-color="#f43f5e"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-layout">
+      <div class="studio-panel">
+        <div class="tabs">
+          ${tabs.map(t => `<button class="tab ${state.studioTab===t?'active':''}" data-action="studio-tab" data-tab="${t}">${labels[t]}</button>`).join('')}
+        </div>
+        ${tabs.map(t => `
+          <textarea class="code-area" id="code-${t}" data-code="${t}" style="display:${state.studioTab===t?'block':'none'}" placeholder="${labels[t]} code...">${esc(d[t])}</textarea>
+        `).join('')}
+        <div class="hint" style="font-size:11px;color:var(--dim-2)">💡 تغییرات به‌صورت خودکار در پیش‌نمایش اعمال می‌شوند</div>
+      </div>
+      <div class="studio-panel">
+        <div class="flex-between">
+          <div style="font-size:13px;font-weight:700">👁 پیش‌نمایش زنده</div>
+          <button class="btn small" data-action="studio-preview-refresh">🔄 تازه‌سازی</button>
+        </div>
+        <iframe class="preview-frame" id="studio-preview" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+        <div class="hint" style="font-size:11px;color:var(--dim-2)">پیش‌نمایش در محیط ایزوله اجرا می‌شود</div>
+      </div>
+    </div>
+  `;
+}
+
+function setupStudioPreview(){
+  // wire inputs
+  const nameEl = document.getElementById('studio-name');
+  const iconEl = document.getElementById('studio-icon');
+  const themeEl = document.getElementById('studio-theme');
+
+  if (nameEl) nameEl.addEventListener('input', (e) => { state.draft.name = e.target.value; });
+  if (iconEl) iconEl.addEventListener('change', (e) => { state.draft.icon = e.target.value; });
+  if (themeEl) themeEl.addEventListener('input', (e) => { state.draft.theme = e.target.value; });
+
+  ['html','css','js'].forEach(t => {
+    const ta = document.getElementById('code-'+t);
+    if (ta) ta.addEventListener('input', (e) => {
+      state.draft[t] = e.target.value;
+      schedulePreview();
+    });
+  });
+
+  updatePreview();
+}
+
+let previewTimer = null;
+function schedulePreview(){
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(updatePreview, 400);
+}
+function updatePreview(){
+  const frame = document.getElementById('studio-preview');
+  if (!frame) return;
+  const d = state.draft;
+  const doc = `<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>${d.css}</style></head>
+<body>${d.html}
+<script>${d.js}<\/script>
+</body></html>`;
+  frame.srcdoc = doc;
+}
+
+function buildExportHTML(d){
+  return `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(d.name || 'NEXORA Project')}</title>
+<style>
+${d.css}
+</style>
+</head>
+<body>
+${d.html}
+<script>
+${d.js}
+<\/script>
+</body>
+</html>`;
+}
+
+/* =========================================================
+   VIEW — Projects
+   ========================================================= */
+function viewProjects(){
+  const u = state.currentUser;
+  const list = db.projects.filter(p => p.userId === u.id).sort((a,b) => (b.updatedAt||'').localeCompare(a.updatedAt||''));
+  return `
+    <div class="page-head">
+      <div><h1>📦 پروژه‌های من</h1><p>${list.length} پروژه ذخیره‌شده</p></div>
+      <div class="page-actions">
+        <button class="btn primary" data-action="studio-new">➕ پروژه جدید</button>
+      </div>
+    </div>
+    ${list.length === 0 ? `
+      <div class="empty-state">
+        <div class="ico">📦</div>
+        <h3>هنوز پروژه‌ای ندارید</h3>
+        <p>از استودیو یک پروژه جدید بسازید</p>
+      </div>
+    ` : `
+      <div class="grid grid-3">
+        ${list.map(p => `
+          <div class="project-card">
+            <div class="project-head">
+              <div class="project-icon">${esc(p.icon || '⚡')}</div>
+              <div style="flex:1;min-width:0">
+                <div class="project-name">${esc(p.name)}</div>
+                <div class="project-meta">${fmtDate(p.updatedAt)}</div>
+              </div>
+            </div>
+            <div class="project-actions">
+              <button class="btn small primary" data-action="project-edit" data-id="${p.id}">✏ ویرایش</button>
+              <button class="btn small" data-action="project-export" data-id="${p.id}">⬇ خروجی</button>
+              <button class="btn small" data-action="project-dup" data-id="${p.id}">📑 کپی</button>
+              <button class="btn small danger" data-action="project-del" data-id="${p.id}">🗑</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `}
+  `;
+}
+
+/* =========================================================
+   VIEW — Notifications
+   ========================================================= */
+function unreadCount(userId){
+  return db.broadcasts.filter(b => 
+    (b.target === 'all' || b.target === userId) && !(b.readBy || []).includes(userId)
+  ).length;
+}
+
+function viewNotifications(){
+  const u = state.currentUser;
+  const list = db.broadcasts
+    .filter(b => b.target === 'all' || b.target === u.id)
+    .sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
+
+  return `
+    <div class="page-head">
+      <div><h1>🔔 اعلان‌ها</h1><p>${list.length} پیام</p></div>
+      <div class="page-actions">
+        <button class="btn" data-action="notif-mark-all">✔ خواندن همه</button>
+      </div>
+    </div>
+    ${list.length === 0 ? `
+      <div class="empty-state">
+        <div class="ico">🔔</div>
+        <h3>اعلانی ندارید</h3>
+        <p>پیام‌های مدیر در این بخش نمایش داده می‌شوند</p>
+      </div>
+    ` : list.map(b => {
+      const isUnread = !(b.readBy || []).includes(u.id);
+      const tIcon = { info:'ℹ️', success:'✅', warning:'⚠️', danger:'🚨' }[b.type] || '📢';
+      return `
+        <div class="notif-item ${isUnread?'unread':''}" style="margin-bottom:10px">
+          <div class="notif-icon">${tIcon}</div>
+          <div class="notif-body">
+            <div class="notif-title">${esc(b.title)} ${isUnread?'<span class="tag red" style="font-size:9px;padding:1px 6px">جدید</span>':''}</div>
+            <div class="notif-text">${esc(b.body)}</div>
+            <div class="notif-meta">${fmtDate(b.createdAt)}</div>
+          </div>
+          ${isUnread ? `<button class="btn small" data-action="notif-read" data-id="${b.id}">خواندم</button>` : ''}
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+/* =========================================================
+   VIEW — Profile
+   ========================================================= */
+function viewProfile(){
+  const u = state.currentUser;
+  return `
+    <div class="page-head"><div><h1>👤 حساب من</h1><p>مدیریت اطلاعات حساب</p></div></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:12px">اطلاعات حساب</h3>
+        <div class="kv"><span class="k">نام کاربری</span><span class="v">${esc(u.username)}</span></div>
+        <div class="kv"><span class="k">ایمیل</span><span class="v">${esc(u.email || '—')}</span></div>
+        <div class="kv"><span class="k">نقش</span><span class="v"><span class="tag">${esc(ROLE_LABELS[u.role]||u.role)}</span></span></div>
+        <div class="kv"><span class="k">وضعیت</span><span class="v"><span class="tag green">فعال</span></span></div>
+        <div class="kv"><span class="k">VIP</span><span class="v">${u.vip?'<span class="tag yellow">فعال</span>':'<span class="tag" style="background:rgba(140,140,220,.15);color:var(--dim)">غیرفعال</span>'}</span></div>
+        <div class="kv"><span class="k">تاریخ عضویت</span><span class="v">${fmtDate(u.createdAt)}</span></div>
+        <div class="kv"><span class="k">آخرین ورود</span><span class="v">${u.lastLogin?fmtDate(u.lastLogin):'—'}</span></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:12px">تغییر رمز عبور</h3>
+        <form id="change-pass-form">
+          <div class="field"><label>رمز فعلی</label><input class="input" id="cp-old" type="password" required></div>
+          <div class="field"><label>رمز جدید</label><input class="input" id="cp-new" type="password" required minlength="4"></div>
+          <div class="field"><label>تکرار رمز جدید</label><input class="input" id="cp-new2" type="password" required></div>
+          <button class="btn primary" type="submit">تغییر رمز</button>
+        </form>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:15px;margin-bottom:12px">📜 فعالیت‌های اخیر</h3>
+      ${(u.activity || []).length === 0 ? '<p style="color:var(--dim);font-size:13px">فعالیتی ثبت نشده</p>' :
+        u.activity.slice(0,20).map(a => `<div class="kv"><span class="k">${esc(a.action)}</span><span class="v">${fmtDate(a.at)}</span></div>`).join('')}
+    </div>
+  `;
+}
+
+/* =========================================================
+   VIEW — Admin (router)
+   ========================================================= */
+function viewAdmin(){
+  const u = state.currentUser;
+  if (!canAccessAdmin(u)) return `<div class="empty-state"><div class="ico">🔒</div><h3>دسترسی ندارید</h3></div>`;
+  const sec = state.adminSection;
+  if (sec === 'dashboard') return viewAdminDashboard();
+  if (sec === 'users') return viewAdminUsers();
+  if (sec === 'vip') return viewAdminVIP();
+  if (sec === 'payments') return viewAdminPayments();
+  if (sec === 'employees') return viewAdminEmployees();
+  if (sec === 'projects') return viewAdminProjects();
+  if (sec === 'settings') return viewAdminSettings();
+  return viewAdminDashboard();
+}
+
+/* ---------- Dashboard ---------- */
+function viewAdminDashboard(){
+  const totalUsers = db.users.length;
+  const activeUsers = db.users.filter(u => u.status === 'active' && !u.blocked).length;
+  const inactiveUsers = totalUsers - activeUsers;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const newToday = db.users.filter(u => new Date(u.createdAt) >= today).length;
+  const totalProjects = db.projects.length;
+  const totalOutputs = db.projects.filter(p => p.html || p.css || p.js).length;
+
+  return `
+    <div class="page-head"><div><h1>📊 داشبورد</h1><p>آمار کلی سیستم</p></div></div>
+    <div class="grid grid-4" style="margin-bottom:14px">
+      <div class="stat-card"><div class="ico">👥</div><div class="label">کل کاربران</div><div class="value">${totalUsers}</div></div>
+      <div class="stat-card"><div class="ico">✅</div><div class="label">کاربران فعال</div><div class="value">${activeUsers}</div></div>
+      <div class="stat-card"><div class="ico">🚫</div><div class="label">غیرفعال/مسدود</div><div class="value">${inactiveUsers}</div></div>
+      <div class="stat-card"><div class="ico">🆕</div><div class="label">ثبت‌نام امروز</div><div class="value">${newToday}</div></div>
+      <div class="stat-card"><div class="ico">📦</div><div class="label">پروژه‌ها</div><div class="value">${totalProjects}</div></div>
+      <div class="stat-card"><div class="ico">📤</div><div class="label">خروجی‌ها</div><div class="value">${totalOutputs}</div></div>
+      <div class="stat-card"><div class="ico">💬</div><div class="label">پیام‌های ارسالی</div><div class="value">${db.broadcasts.length}</div></div>
+      <div class="stat-card"><div class="ico">💳</div><div class="label">درخواست پرداخت</div><div class="value">${db.payments.length}</div></div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:12px">📜 فعالیت‌های اخیر سیستم</h3>
+        ${db.activity.length === 0 ? '<p style="color:var(--dim);font-size:13px">فعالیتی ثبت نشده</p>' :
+          db.activity.slice(0,15).map(a => {
+            const u = db.users.find(x => x.id === a.userId);
+            return `<div class="kv"><span class="k">${esc(u ? u.username : 'ناشناس')} — ${esc(a.action)}</span><span class="v">${fmtDate(a.at)}</span></div>`;
+          }).join('')}
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:12px">🆕 آخرین کاربران</h3>
+        ${db.users.slice(-8).reverse().map(u => `
+          <div class="kv">
+            <span class="k">${esc(u.username)} <span class="tag" style="font-size:10px">${esc(ROLE_LABELS[u.role]||u.role)}</span></span>
+            <span class="v">${fmtDate(u.createdAt)}</span>
+          </div>
+        `).join('') || '<p style="color:var(--dim);font-size:13px">کاربری ثبت نشده</p>'}
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- Users ---------- */
+function viewAdminUsers(){
+  const me = state.currentUser;
+  const q = (state._userSearch || '').toLowerCase();
+  const list = db.users.filter(u => !q || u.username.toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q));
+
+  return `
+    <div class="page-head">
+      <div><h1>👥 مدیریت کاربران</h1><p>${list.length} کاربر</p></div>
+      <div class="page-actions">
+        <input class="input" style="width:220px" placeholder="🔍 جست‌وجو..." value="${esc(state._userSearch||'')}" data-action="user-search">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>کاربر</th><th>نقش</th><th>وضعیت</th><th>VIP</th><th>عضویت</th><th>عملیات</th>
+        </tr></thead>
+        <tbody>
+          ${list.map(u => {
+            const isMe = u.id === me.id;
+            const isTargetSuper = u.role === 'super_admin';
+            const canModify = !isMe && (me.role === 'super_admin' || !isTargetSuper);
+            return `
+              <tr>
+                <td><div style="font-weight:700">${esc(u.username)}</div><div style="font-size:11px;color:var(--dim)">${esc(u.email||'—')}</div></td>
+                <td><span class="tag ${u.role==='super_admin'?'red':u.role==='admin'?'yellow':''}">${esc(ROLE_LABELS[u.role]||u.role)}</span></td>
+                <td>${u.blocked?'<span class="tag red">مسدود</span>':u.status==='active'?'<span class="tag green">فعال</span>':'<span class="tag">غیرفعال</span>'}</td>
+                <td>${u.vip?'<span class="tag yellow">VIP</span>':'—'}</td>
+                <td style="font-size:11px">${fmtDate(u.createdAt)}</td>
+                <td>
+                  <div class="cell-actions">
+                    <button class="btn small" data-action="user-view" data-id="${u.id}">👁</button>
+                    ${canModify ? `
+                      <button class="btn small ${u.status==='active'?'':'success'}" data-action="user-toggle" data-id="${u.id}">${u.status==='active'?'غیرفعال':'فعال'}</button>
+                      <button class="btn small ${u.blocked?'success':''}" data-action="user-block" data-id="${u.id}">${u.blocked?'رفع مسدودی':'مسدود'}</button>
+                      <button class="btn small danger" data-action="user-del" data-id="${u.id}">حذف</button>
+                    ` : '<span class="tag" style="font-size:10px">محافظت‌شده</span>'}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--dim);padding:20px">کاربری یافت نشد</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ---------- VIP (placeholder only) ---------- */
+function viewAdminVIP(){
+  return `
+    <div class="page-head"><div><h1>⭐ بخش VIP</h1><p>بخش مستقل مدیریت کاربران VIP</p></div></div>
+    <div class="card" style="text-align:center;padding:40px 20px">
+      <div style="font-size:44px;margin-bottom:12px">⭐</div>
+      <h3 style="font-size:17px;margin-bottom:6px">بخش VIP</h3>
+      <p style="color:var(--dim);font-size:13px;max-width:520px;margin:0 auto 16px">
+        این بخش برای مدیریت کاربران VIP در نظر گرفته شده است. طبق دستور کار، در این نسخه
+        <strong style="color:var(--text)">هیچ قابلیت خودکار، خرید اشتراک یا ارتقای خودکار</strong>
+        پیاده‌سازی نشده است. این بخش آمادهٔ توسعهٔ آینده است.
+      </p>
+      <div class="flex-row" style="justify-content:center">
+        <span class="badge-local">حالت آزمایشی محلی</span>
+        <span class="badge-server">قابلیت توسعه‌پذیر</span>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:15px;margin-bottom:12px">کاربران فعلاً VIP</h3>
+      ${db.users.filter(u => u.vip).length === 0
+        ? '<p style="color:var(--dim);font-size:13px">کاربر VIP فعالی وجود ندارد. وضعیت VIP از طریق مدیریت کاربران قابل تغییر دستی است.</p>'
+        : db.users.filter(u => u.vip).map(u => `<div class="kv"><span class="k">${esc(u.username)}</span><span class="v">${esc(ROLE_LABELS[u.role]||u.role)}</span></div>`).join('')}
+    </div>
+  `;
+}
+
+/* ---------- Payments ---------- */
+function viewAdminPayments(){
+  const list = [...db.payments].sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
+  return `
+    <div class="page-head"><div><h1>💳 مدیریت پرداخت‌ها</h1><p>${list.length} درخواست</p></div></div>
+    <div class="info-msg" style="margin-bottom:14px">
+      <span class="badge-server">قابلیت سرورمحور</span> — در این نسخهٔ محلی، درخواست‌ها به‌صورت دستی توسط کاربر ثبت می‌شوند. تأیید پرداخت فقط وضعیت داخلی را تغییر می‌دهد و به درگاه واقعی متصل نیست.
+    </div>
+    ${list.length === 0 ? `
+      <div class="empty-state"><div class="ico">💳</div><h3>درخواست پرداختی وجود ندارد</h3><p>کاربران می‌توانند از پنل خود درخواست ثبت کنند</p></div>
+    ` : `
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>کاربر</th><th>مبلغ</th><th>رسید</th><th>وضعیت</th><th>تاریخ</th><th>عملیات</th>
+          </tr></thead>
+          <tbody>
+            ${list.map(p => {
+              const u = db.users.find(x => x.id === p.userId);
+              return `
+                <tr>
+                  <td>${esc(u?u.username:'—')}</td>
+                  <td>${esc(p.amount)}</td>
+                  <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.receipt || '—')}</td>
+                  <td>${p.status==='approved'?'<span class="tag green">تأیید</span>':p.status==='rejected'?'<span class="tag red">رد</span>':'<span class="tag yellow">در انتظار</span>'}</td>
+                  <td style="font-size:11px">${fmtDate(p.createdAt)}</td>
+                  <td>
+                    <div class="cell-actions">
+                      ${p.status === 'pending' ? `
+                        <button class="btn small success" data-action="pay-approve" data-id="${p.id}">✔ تأیید</button>
+                        <button class="btn small danger" data-action="pay-reject" data-id="${p.id}">✖ رد</button>
+                      ` : ''}
+                      <button class="btn small" data-action="pay-view" data-id="${p.id}">👁</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `}
+  `;
+}
+
+/* ---------- Employees ---------- */
+function viewAdminEmployees(){
+  const me = state.currentUser;
+  const employees = db.users.filter(u => u.role === 'employee');
+  return `
+    <div class="page-head">
+      <div><h1>🧑‍💼 مدیریت کارمندان</h1><p>${employees.length} کارمند</p></div>
+      <div class="page-actions">
+        ${isAdmin(me) ? `<button class="btn primary" data-action="emp-create">➕ ایجاد کارمند</button>` : ''}
+      </div>
+    </div>
+    ${!isAdmin(me) ? '<div class="info-msg">فقط مدیر یا SUPER ADMIN می‌تواند کارمند ایجاد کند.</div>' : ''}
+    ${employees.length === 0 ? `
+      <div class="empty-state"><div class="ico">🧑‍💼</div><h3>کارمندی ثبت نشده</h3><p>از دکمهٔ «ایجاد کارمند» استفاده کنید</p></div>
+    ` : `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>کارمند</th><th>وضعیت</th><th>عضویت</th><th>عملیات</th></tr></thead>
+          <tbody>
+            ${employees.map(e => `
+              <tr>
+                <td><div style="font-weight:700">${esc(e.username)}</div><div style="font-size:11px;color:var(--dim)">${esc(e.email||'—')}</div></td>
+                <td>${e.blocked?'<span class="tag red">مسدود</span>':e.status==='active'?'<span class="tag green">فعال</span>':'<span class="tag">غیرفعال</span>'}</td>
+                <td style="font-size:11px">${fmtDate(e.createdAt)}</td>
+                <td>
+                  <div class="cell-actions">
+                    <button class="btn small" data-action="user-view" data-id="${e.id}">👁 فعالیت</button>
+                    ${isAdmin(me) ? `
+                      <button class="btn small ${e.status==='active'?'':'success'}" data-action="user-toggle" data-id="${e.id}">${e.status==='active'?'غیرفعال':'فعال'}</button>
+                      <button class="btn small danger" data-action="user-del" data-id="${e.id}">حذف</button>
+                    ` : ''}
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `}
+  `;
+}
+
+/* ---------- Admin Projects ---------- */
+function viewAdminProjects(){
+  const list = [...db.projects].sort((a,b) => (b.updatedAt||'').localeCompare(a.updatedAt||''));
+  return `
+    <div class="page-head"><div><h1>🗂️ مدیریت پروژه‌ها</h1><p>${list.length} پروژه</p></div></div>
+    ${list.length === 0 ? `
+      <div class="empty-state"><div class="ico">🗂️</div><h3>پروژه‌ای ثبت نشده</h3></div>
+    ` : `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>پروژه</th><th>کاربر</th><th>وضعیت</th><th>به‌روزرسانی</th><th>عملیات</th></tr></thead>
+          <tbody>
+            ${list.map(p => {
+              const u = db.users.find(x => x.id === p.userId);
+              const hasCode = !!(p.html || p.css || p.js);
+              return `
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">${esc(p.icon||'⚡')}</span><span style="font-weight:700">${esc(p.name)}</span></div></td>
+                  <td>${esc(u?u.username:'—')}</td>
+                  <td>${hasCode ? '<span class="tag green">آماده خروجی</span>' : '<span class="tag">خالی</span>'}</td>
+                  <td style="font-size:11px">${fmtDate(p.updatedAt)}</td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn small" data-action="aproject-view" data-id="${p.id}">👁 بررسی</button>
+                      <button class="btn small" data-action="project-export" data-id="${p.id}">⬇ خروجی</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `}
+  `;
+}
+
+/* ---------- Settings ---------- */
+function viewAdminSettings(){
+  const s = db.settings;
+  const me = state.currentUser;
+  const canEdit = isAdmin(me);
+  return `
+    <div class="page-head"><div><h1>⚙️ تنظیمات</h1><p>مدیریت قابلیت‌ها، اعلان‌ها و پشتیبان‌گیری</p></div></div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:12px">🧩 قابلیت‌های برنامه</h3>
+        ${Object.entries(s.features).map(([k,v]) => `
+          <label class="flex-between" style="padding:8px 0;border-bottom:1px dashed rgba(140,140,220,.12);cursor:pointer">
+            <span style="font-size:13px">${k==='studio'?'استودیو':k==='games'?'بازی‌ها':k==='webapps'?'وب‌اپلیکیشن':'فروشگاه‌ها'}</span>
+            <input type="checkbox" ${v?'checked':''} ${canEdit?'':'disabled'} data-action="feature-toggle" data-feature="${k}">
+          </label>
+        `).join('')}
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:12px">📢 پیام همگانی جدید</h3>
+        <span class="badge-local">حالت آزمایشی محلی</span>
+        <p style="font-size:11px;color:var(--dim);margin:8px 0 12px">
+          ارسال واقعی به همهٔ کاربران نیازمند سرور مشترک است. در این نسخه، پیام در همین مرورگر ذخیره می‌شود و کاربران همین نسخه آن را می‌بینند.
+        </p>
+        <form id="broadcast-form">
+          <div class="field"><label>عنوان</label><input class="input" id="bc-title" required></div>
+          <div class="field"><label>متن پیام</label><textarea class="textarea" id="bc-body" required></textarea></div>
+          <div class="field"><label>نوع پیام</label>
+            <select class="select" id="bc-type">
+              <option value="info">اطلاع‌رسانی</option>
+              <option value="success">موفقیت</option>
+              <option value="warning">هشدار</option>
+              <option value="danger">فوری</option>
+            </select>
+          </div>
+          <div class="field"><label>گیرنده</label>
+            <select class="select" id="bc-target">
+              <option value="all">همه کاربران</option>
+              ${db.users.map(u => `<option value="${u.id}">${esc(u.username)}</option>`).join('')}
+            </select>
+          </div>
+          <button class="btn primary" type="submit" ${canEdit?'':'disabled'}>📤 ارسال پیام</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:15px;margin-bottom:12px">📜 تاریخچه پیام‌های ارسالی</h3>
+      ${db.broadcasts.length === 0 ? '<p style="color:var(--dim);font-size:13px">پیامی ارسال نشده</p>' :
+        db.broadcasts.slice(0,20).map(b => {
+          const targetLabel = b.target === 'all' ? 'همه کاربران' : (db.users.find(u=>u.id===b.target)?.username || 'کاربر');
+          const recipients = b.target === 'all' ? db.users.filter(u=>u.status==='active'&&!u.blocked).length : 1;
+          const readCount = (b.readBy||[]).length;
+          return `
+            <div class="kv">
+              <span class="k"><strong>${esc(b.title)}</strong> — به: ${esc(targetLabel)} — ${readCount}/${recipients} خوانده</span>
+              <span class="v">
+                <button class="btn small danger" data-action="broadcast-del" data-id="${b.id}" ${canEdit?'':'disabled'}>حذف</button>
+              </span>
+            </div>
+          `;
+        }).join('')}
+    </div>
+
+    <div class="grid grid-2" style="margin-top:14px">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:12px">💾 پشتیبان‌گیری و بازیابی</h3>
+        <p style="font-size:12px;color:var(--dim);margin-bottom:12px">کل داده‌های محلی (کاربران، پروژه‌ها، پیام‌ها) را به‌صورت JSON دانلود یا بازیابی کنید.</p>
+        <div class="flex-row">
+          <button class="btn" data-action="backup-export">⬇ دانلود پشتیبان</button>
+          <button class="btn" data-action="backup-import">📤 بازیابی از فایل</button>
+          <button class="btn danger" data-action="backup-reset">⚠ بازنشانی کامل</button>
+        </div>
+        <input type="file" id="backup-import-input" accept=".json,application/json" style="display:none">
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:12px">📋 گزارش خطا و بازخورد</h3>
+        ${db.settings.errors.length === 0 && db.settings.feedback.length === 0
+          ? '<p style="color:var(--dim);font-size:13px">خطا یا بازخوردی ثبت نشده</p>'
+          : `
+            ${db.settings.errors.slice(0,10).map(e => `<div class="kv"><span class="k" style="color:#fda4af">⚠ ${esc(e.msg||e)}</span><span class="v">${e.at?fmtDate(e.at):''}</span></div>`).join('')}
+            ${db.settings.feedback.slice(0,10).map(f => `<div class="kv"><span class="k">💬 ${esc(f.text||f)}</span><span class="v">${f.at?fmtDate(f.at):''}</span></div>`).join('')}
+          `}
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+const ACTIONS = {
+  /* Sidebar */
+  'open-sidebar': () => { state.sidebarOpen = true; renderApp(); },
+  'close-sidebar': () => { state.sidebarOpen = false; renderApp(); },
+  'nav': (el) => {
+    state.view = el.dataset.view;
+    state.sidebarOpen = false;
+    renderApp();
+  },
+  'nav-admin': (el) => {
+    state.view = 'admin';
+    state.adminSection = el.dataset.section;
+    state.sidebarOpen = false;
+    renderApp();
+  },
+  'logout': () => {
+    session = null; saveSession();
+    state.currentUser = null;
+    state.screen = 'auth';
+    state.authMode = 'login';
+    state.authError = '';
+    render();
+  },
+
+  /* Auth */
+  'auth-mode': (el) => {
+    state.authMode = el.dataset.mode;
+    state.authError = '';
+    render();
+  },
+
+  /* Studio */
+  'studio-tab': (el) => {
+    state.studioTab = el.dataset.tab;
+    renderCurrentView();
+  },
+  'studio-color': (el) => {
+    state.draft.theme = el.dataset.color;
+    const t = document.getElementById('studio-theme');
+    if (t) t.value = el.dataset.color;
+    updatePreview();
+  },
+  'studio-preview-refresh': () => { updatePreview(); toast('پیش‌نمایش تازه شد'); },
+  'studio-new': () => {
+    if (state.draft.html || state.draft.css || state.draft.js){
+      if (!confirm('کد فعلی پاک می‌شود. ادامه؟')) return;
+    }
+    state.editingProjectId = null;
+    state.draft = { name:'', icon:'⚡', theme:'#8b5cf6', html:'', css:'', js:'' };
+    state.studioTab = 'html';
+    if (state.view === 'app') { state.screen = 'app'; state.view = 'studio'; }
+    else { state.view = 'studio'; }
+    renderApp();
+    toast('پروژه جدید آماده است');
+  },
+  'studio-upload': () => {
+    const inp = document.getElementById('studio-upload-input');
+    if (inp) inp.click();
+  },
+  'studio-copy': async () => {
+    const d = state.draft;
+    const t = d[state.studioTab] || '';
+    try {
+      await navigator.clipboard.writeText(t);
+      toast('کد کپی شد', 'success');
+    } catch(e){
+      // fallback
+      const ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('کد کپی شد','success'); }
+      catch(_){ toast('کپی ناموفق','danger'); }
+      ta.remove();
     }
   },
-  features: { register:true, buildRequests:true, payments:true, feedback:true }
-};
-
-const DB_KEY = 'nexora_studio_v1';
-const SESSION_KEY = 'nexora_session_v1';
-
-function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
-function uid(p){ return (p||'id')+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
-function escapeHtml(s){ if(s==null) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function fmtDate(ts){ if(!ts) return '—'; const d = new Date(ts); return d.toLocaleDateString('fa-IR')+' '+d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}); }
-function fmtNum(n){ return Number(n||0).toLocaleString('fa-IR'); }
-
-function loadState(){
-  try{
-    const raw = localStorage.getItem(DB_KEY);
-    if(raw){
-      const parsed = JSON.parse(raw);
-      return Object.assign(deepClone(DEFAULT_STATE), parsed,
-        { settings: Object.assign(deepClone(DEFAULT_STATE.settings), parsed.settings||{}, {
-            engine: Object.assign(deepClone(DEFAULT_STATE.settings.engine), (parsed.settings||{}).engine||{})
-          }),
-          features: Object.assign(deepClone(DEFAULT_STATE.features), parsed.features||{}) });
-    }
-  }catch(e){ console.error('loadState:', e); }
-  return seedState();
-}
-function saveState(){ try{ localStorage.setItem(DB_KEY, JSON.stringify(NEXORA.state)); }catch(e){ addError('storage', e.message); } }
-
-function seedState(){
-  const s = deepClone(DEFAULT_STATE);
-  s.plans = [
-    { id:'plan_free', name:'رایگان', price:0, durationDays:30, maxProjects:1, maxFileMB:2, features:[], active:true },
-    { id:'plan_pro', name:'حرفه‌ای', price:490000, durationDays:30, maxProjects:10, maxFileMB:20, features:[], active:true },
-    { id:'plan_vip', name:'VIP', price:1490000, durationDays:90, maxProjects:100, maxFileMB:100, features:[], active:true }
-  ];
-  s.users.push({
-    id: 'u_superadmin', username: 'superadmin', displayName: 'مدیر ارشد',
-    passwordHash: hashPassword('ChangeMe!2024'), role: 'superadmin', status: 'active',
-    planId: 'plan_vip', createdAt: Date.now(), blocked: false, mustChangePass: true,
-    subscription: { planId: 'plan_vip', expiresAt: Date.now() + 365*86400000*10 }
-  });
-  return s;
-}
-
-function hashPassword(pw){
-  let h = 0x811c9dc5; const s = 'nexora_v1_salt' + pw;
-  for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
-  return 'h' + h.toString(16).padStart(8,'0');
-}
-
-function addError(scope, msg){
-  if(!NEXORA.state) return;
-  NEXORA.state.errors.unshift({ id: uid('err'), at: Date.now(), scope, msg });
-  if(NEXORA.state.errors.length > 300) NEXORA.state.errors.pop();
-  saveState();
-}
-
-function toast(msg, type){
-  type = type || 'info';
-  const wrap = document.getElementById('toastWrap');
-  const el = document.createElement('div');
-  el.className = 'toast ' + type;
-  el.textContent = msg;
-  wrap.appendChild(el);
-  setTimeout(() => { el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(), 300); }, 3200);
-}
-
-function openModal(html){
-  const host = document.getElementById('modalHost');
-  host.innerHTML = `<div class="modal-back" onclick="if(event.target===this) closeModal()"><div class="modal" onclick="event.stopPropagation()">${html}</div></div>`;
-}
-function closeModal(){ document.getElementById('modalHost').innerHTML = ''; }
-function confirmModal(message, onYes){
-  window.__confirmYes = onYes;
-  openModal(`
-    <div class="modal-head"><h3>تأیید</h3><button class="btn-icon btn-ghost" onclick="closeModal()">✕</button></div>
-    <p style="margin-bottom:18px">${escapeHtml(message)}</p>
-    <div style="display:flex;gap:10px;justify-content:flex-end">
-      <button class="btn btn-ghost" onclick="closeModal()">انصراف</button>
-      <button class="btn btn-danger" onclick="closeModal(); if(window.__confirmYes){window.__confirmYes();window.__confirmYes=null;}">تأیید</button>
-    </div>`);
-}
-
-function pageHead(title, crumb, actionsHtml){
-  const d = document.createElement('div');
-  d.className = 'page-head';
-  d.innerHTML = `<div><div class="crumb">${crumb||''}</div><h2>${title}</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap">${actionsHtml||''}</div>`;
-  return d;
-}
-
-function statusBadge(s){
-  const map = {
-    pending:['در انتظار','gold'], building:['در حال ساخت','purple'], success:['موفق','green'],
-    failed:['ناموفق','red'], rejected:['رد شده','red'], approved:['تأیید شده','green'],
-    waiting_engine:['موتور تنظیم نشده','gray']
-  };
-  const m = map[s] || [s,'gray'];
-  return `<span class="badge ${m[1]}">${m[0]}</span>`;
-}
-
-function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
-
-function switchAuthTab(t){
-  document.getElementById('tabLogin').classList.toggle('active', t==='login');
-  document.getElementById('tabRegister').classList.toggle('active', t==='register');
-  document.getElementById('loginForm').classList.toggle('hidden', t!=='login');
-  document.getElementById('registerForm').classList.toggle('hidden', t!=='register');
-}
-
-function handleLogin(e){
-  e.preventDefault();
-  const u = document.getElementById('loginUser').value.trim();
-  const p = document.getElementById('loginPass').value;
-  const user = NEXORA.state.users.find(x => x.username.toLowerCase() === u.toLowerCase());
-  if(!user || user.passwordHash !== hashPassword(p)){ toast('نام کاربری یا رمز اشتباه است','error'); return; }
-  if(user.blocked || user.status === 'blocked'){ toast('حساب مسدود است','error'); return; }
-  NEXORA.session = user;
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: user.id }));
-  document.getElementById('authScreen').classList.add('hidden');
-  showMainApp();
-  if(user.mustChangePass) setTimeout(() => promptChangePassword(true), 400);
-}
-
-function handleRegister(e){
-  e.preventDefault();
-  if(!NEXORA.state.features.register){ toast('ثبت‌نام غیرفعال است','error'); return; }
-  const name = document.getElementById('regName').value.trim();
-  const user = document.getElementById('regUser').value.trim();
-  const p1 = document.getElementById('regPass').value;
-  const p2 = document.getElementById('regPass2').value;
-  if(p1 !== p2){ toast('رمزها یکسان نیستند','error'); return; }
-  if(NEXORA.state.users.some(x => x.username.toLowerCase() === user.toLowerCase())){ toast('نام کاربری تکراری','error'); return; }
-  NEXORA.state.users.push({
-    id: uid('u'), username: user, displayName: name, passwordHash: hashPassword(p1),
-    role: 'user', status: 'active', planId: 'plan_free', createdAt: Date.now(),
-    blocked: false, mustChangePass: false,
-    subscription: { planId:'plan_free', expiresAt: Date.now() + 30*86400000 }
-  });
-  saveState();
-  toast('حساب ساخته شد. وارد شوید.','success');
-  switchAuthTab('login');
-  document.getElementById('loginUser').value = user;
-  document.getElementById('regName').value = '';
-  document.getElementById('regUser').value = '';
-  document.getElementById('regPass').value = '';
-  document.getElementById('regPass2').value = '';
-}
-
-function handleLogout(){
-  confirmModal('از حساب خارج می‌شوید؟', () => {
-    NEXORA.session = null;
-    localStorage.removeItem(SESSION_KEY);
-    location.reload();
-  });
-}
-
-function promptChangePassword(forced){
-  openModal(`
-    <div class="modal-head"><h3>تغییر رمز عبور</h3>${forced?'':'<button class="btn-icon btn-ghost" onclick="closeModal()">✕</button>'}</div>
-    ${forced?'<div class="notice warn">رمز پیش‌فرض است. آن را تغییر دهید.</div>':''}
-    <div class="field"><label>رمز فعلی</label><input class="input" id="cpOld" type="password"></div>
-    <div class="field"><label>رمز جدید</label><input class="input" id="cpNew" type="password" minlength="6"></div>
-    <div class="field"><label>تکرار رمز جدید</label><input class="input" id="cpNew2" type="password" minlength="6"></div>
-    <button class="btn btn-block btn-gold" onclick="doChangePassword()">ذخیره</button>
-  `);
-}
-function doChangePassword(){
-  const o = document.getElementById('cpOld').value;
-  const n = document.getElementById('cpNew').value;
-  const n2 = document.getElementById('cpNew2').value;
-  if(!NEXORA.session){ toast('ابتدا وارد شوید','error'); return; }
-  if(NEXORA.session.passwordHash !== hashPassword(o)){ toast('رمز فعلی اشتباه است','error'); return; }
-  if(n.length < 6){ toast('حداقل ۶ کاراکتر','error'); return; }
-  if(n !== n2){ toast('رمزها یکسان نیستند','error'); return; }
-  NEXORA.session.passwordHash = hashPassword(n);
-  NEXORA.session.mustChangePass = false;
-  saveState();
-  closeModal();
-  toast('رمز تغییر کرد','success');
-}
-
-function showMainApp(){
-  document.getElementById('mainApp').classList.remove('hidden');
-  document.getElementById('authScreen').classList.add('hidden');
-  refreshUserChip();
-  go('dashboard');
-}
-
-function refreshUserChip(){
-  const u = NEXORA.session; if(!u) return;
-  document.getElementById('userAvatar').textContent = (u.displayName||u.username).slice(0,1).toUpperCase();
-  document.getElementById('userNameLbl').textContent = u.displayName || u.username;
-  const plan = NEXORA.state.plans.find(p => p.id === (u.subscription?.planId || u.planId));
-  document.getElementById('userPlanLbl').textContent = 'پلن: ' + (plan?plan.name:'—');
-}
-
-let logoClickCount = 0, logoClickTimer = null;
-function handleLogoClick(){
-  logoClickCount++;
-  if(logoClickTimer) clearTimeout(logoClickTimer);
-  logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 2500);
-  if(logoClickCount >= 15){
-    logoClickCount = 0;
-    openAdminEntry();
-  }
-}
-
-function openAdminEntry(){
-  const u = NEXORA.session;
-  if(!u){ toast('ابتدا وارد شوید','error'); return; }
-  if(u.role === 'superadmin' || u.role === 'admin' || u.role === 'staff'){ enterAdminPanel(); return; }
-  openModal(`
-    <div class="modal-head"><h3>ورود مدیریت</h3><button class="btn-icon btn-ghost" onclick="closeModal()">✕</button></div>
-    <p class="tiny dim" style="margin-bottom:14px">اطلاعات ورود مدیر را وارد کنید.</p>
-    <div class="field"><label>نام کاربری مدیر</label><input class="input" id="admU"></div>
-    <div class="field"><label>رمز عبور</label><input class="input" id="admP" type="password"></div>
-    <button class="btn btn-gold btn-block" onclick="attemptAdminLogin()">ورود</button>
-  `);
-}
-
-function attemptAdminLogin(){
-  const u = document.getElementById('admU').value.trim();
-  const p = document.getElementById('admP').value;
-  const user = NEXORA.state.users.find(x => x.username.toLowerCase() === u.toLowerCase());
-  if(!user || user.passwordHash !== hashPassword(p)){ toast('اطلاعات نادرست','error'); return; }
-  if(user.blocked || user.status === 'blocked'){ toast('حساب مسدود','error'); return; }
-  if(user.role !== 'superadmin' && user.role !== 'admin' && user.role !== 'staff'){ toast('دسترسی مدیریت ندارید','error'); return; }
-  NEXORA.session = user;
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: user.id }));
-  closeModal();
-  refreshUserChip();
-  enterAdminPanel();
-}
-
-function enterAdminPanel(){
-  document.getElementById('mainApp').classList.add('hidden');
-  document.getElementById('adminPanel').classList.remove('hidden');
-  const roleNames = { superadmin:'SUPER ADMIN', admin:'مدیر', staff:'کارمند' };
-  document.getElementById('adminRoleBadge').textContent = roleNames[NEXORA.session.role] || 'ADMIN';
-  goAdmin('admStats');
-}
-
-function exitAdmin(){
-  document.getElementById('adminPanel').classList.add('hidden');
-  document.getElementById('mainApp').classList.remove('hidden');
-  refreshUserChip();
-  go('dashboard');
-}
-
-function go(view){
-  const c = document.getElementById('mainContent');
-  document.querySelectorAll('#sidebar .nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view));
-  document.getElementById('sidebar').classList.remove('open');
-  c.innerHTML = '';
-  if(view && view.startsWith('editor:')){
-    const id = view.split(':')[1];
-    c.appendChild(renderEditor(id));
-    return;
-  }
-  const fn = VIEWS[view];
-  if(fn) c.appendChild(fn());
-  else c.innerHTML = '<div class="card">نمایش یافت نشد</div>';
-}
-
-function goAdmin(view){
-  const c = document.getElementById('adminContent');
-  if(!NEXORA.session || (NEXORA.session.role !== 'superadmin' && NEXORA.session.role !== 'admin' && NEXORA.session.role !== 'staff')){
-    toast('دسترسی ندارید','error'); exitAdmin(); return;
-  }
-  document.querySelectorAll('#adminSidebar .nav-item').forEach(n => n.classList.toggle('active', n.dataset.aview === view));
-  document.getElementById('adminSidebar').classList.remove('open');
-  c.innerHTML = '';
-  const fn = ADMIN_VIEWS[view];
-  if(fn) c.appendChild(fn());
-  else c.innerHTML = '<div class="card">بخش یافت نشد</div>';
-}
-
-function userPlan(){
-  const u = NEXORA.session;
-  return NEXORA.state.plans.find(p => p.id === (u.subscription?.planId || u.planId)) || { name:'—', id:'—' };
-}
-function userProjects(){ return NEXORA.state.projects.filter(p => p.userId === NEXORA.session.id); }
-function userBuilds(){ return NEXORA.state.builds.filter(b => b.userId === NEXORA.session.id); }
-function notifyUser(userId, title, body){
-  NEXORA.state.notifications.unshift({ id: uid('n'), userId, title, body, at: Date.now(), read:false });
-  saveState();
-}
-
-const VIEWS = {};
-
-VIEWS.dashboard = function(){
-  const wrap = document.createElement('div');
-  const projects = userProjects();
-  const builds = userBuilds();
-  const plan = userPlan();
-  const myNotifs = NEXORA.state.notifications.filter(n => n.userId === NEXORA.session.id && !n.read);
-
-  wrap.appendChild(pageHead('داشبورد', 'NEXORA / اصلی', `<button class="btn" onclick="go('newProject')">+ ساخت اپلیکیشن جدید</button>`));
-
-  if(myNotifs.length){
-    const n = document.createElement('div');
-    n.className = 'notice info';
-    n.innerHTML = `<b>${myNotifs.length} اعلان جدید</b> — ${escapeHtml(myNotifs[0].title)}`;
-    wrap.appendChild(n);
-    myNotifs.forEach(x => x.read = true);
-    saveState();
-  }
-
-  const stats = document.createElement('div');
-  stats.className = 'stat-grid';
-  stats.innerHTML = `
-    <div class="stat"><div class="lbl">پروژه‌های من</div><div class="val">${fmtNum(projects.length)}</div></div>
-    <div class="stat gold"><div class="lbl">درخواست‌های APK</div><div class="val">${fmtNum(builds.length)}</div></div>
-    <div class="stat"><div class="lbl">پلن فعلی</div><div class="val" style="font-size:1.2rem">${escapeHtml(plan.name)}</div></div>
-    <div class="stat"><div class="lbl">موتور Build</div><div class="val" style="font-size:1.1rem">${NEXORA.state.settings.engine.enabled && NEXORA.state.settings.engine.endpoint ? '<span class="status-dot ok"></span>متصل' : '<span class="status-dot bad"></span>متصل نیست'}</div></div>
-  `;
-  wrap.appendChild(stats);
-
-  const grid = document.createElement('div');
-  grid.className = 'grid-2';
-
-  const recent = document.createElement('div');
-  recent.className = 'card';
-  recent.innerHTML = `<h3 style="margin-bottom:12px">پروژه‌های اخیر</h3>`;
-  if(projects.length === 0){
-    recent.innerHTML += `<p class="dim tiny">هنوز پروژه‌ای نساخته‌اید.</p><button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="go('newProject')">ساخت اولین پروژه</button>`;
-  } else {
-    projects.slice(-4).reverse().forEach(p => {
-      const d = document.createElement('div');
-      d.style.cssText = 'padding:10px;border-radius:10px;background:rgba(124,58,237,.08);margin-bottom:8px;cursor:pointer';
-      d.innerHTML = `<b>${escapeHtml(p.name)}</b><div class="tiny dim">${fmtDate(p.updatedAt)}</div>`;
-      d.onclick = () => go('editor:' + p.id);
-      recent.appendChild(d);
-    });
-  }
-  grid.appendChild(recent);
-
-  const rb = document.createElement('div');
-  rb.className = 'card';
-  rb.innerHTML = `<h3 style="margin-bottom:12px">آخرین درخواست‌های APK</h3>`;
-  if(builds.length === 0) rb.innerHTML += `<p class="dim tiny">درخواستی وجود ندارد.</p>`;
-  else builds.slice(-4).reverse().forEach(b => {
-    rb.innerHTML += `<div style="padding:8px 0;border-bottom:1px solid rgba(167,139,250,.1);display:flex;justify-content:space-between;align-items:center"><span>${escapeHtml(b.projectName)}</span>${statusBadge(b.status)}</div>`;
-  });
-  grid.appendChild(rb);
-
-  wrap.appendChild(grid);
-  return wrap;
-};
-
-VIEWS.newProject = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('ساخت اپلیکیشن جدید', 'NEXORA / پروژه‌ها', `<button class="btn btn-ghost" onclick="go('dashboard')">بازگشت</button>`));
-
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = `
-    <div class="row">
-      <div class="col field"><label>نام اپلیکیشن *</label><input class="input" id="npName" placeholder="مثلاً ماشین‌حساب من" oninput="scheduleLivePreview()"></div>
-      <div class="col field"><label>نسخه</label><input class="input" id="npVersion" value="1.0.0"></div>
-    </div>
-    <div class="row">
-      <div class="col field"><label>Package (android)</label><input class="input" id="npPackage" placeholder="com.example.myapp" dir="ltr"></div>
-      <div class="col field"><label>Public URL (اختیاری — برای x2y)</label><input class="input" id="npPublicUrl" placeholder="https://myapp.example.com" dir="ltr"></div>
-    </div>
-    <div class="row">
-      <div class="col field"><label>آیکون</label><input class="input" type="file" id="npIcon" accept="image/png,image/jpeg,image/svg+xml"></div>
-      <div class="col field"><label>رنگ اصلی</label><input class="input" type="color" id="npPrimary" value="#7c3aed" style="height:44px"></div>
-      <div class="col field"><label>رنگ ثانویه</label><input class="input" type="color" id="npAccent" value="#fbbf24" style="height:44px"></div>
-    </div>
-
-    <div class="divider"></div>
-    <h3 style="margin-bottom:10px">کدها</h3>
-    <div class="field"><label>HTML</label>
-      <textarea class="editor" id="npHtml" oninput="scheduleLivePreview()">&lt;!DOCTYPE html&gt;
-&lt;html lang="fa" dir="rtl"&gt;
-&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;My App&lt;/title&gt;&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;سلام دنیا&lt;/h1&gt;
-&lt;/body&gt;
-&lt;/html&gt;</textarea>
-    </div>
-    <div class="field"><label>CSS</label><textarea class="editor" id="npCss" oninput="scheduleLivePreview()"></textarea></div>
-    <div class="field"><label>JavaScript</label><textarea class="editor" id="npJs" oninput="scheduleLivePreview()"></textarea></div>
-
-    <div class="notice info tiny" style="margin-top:12px">پیش‌نمایش زیر با هر تغییر به‌روز می‌شود.</div>
-
-    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap">
-      <button class="btn btn-ghost" onclick="previewDraft()">به‌روزرسانی دستی</button>
-      <button class="btn btn-gold" onclick="saveDraftProject()">ذخیره پروژه</button>
-    </div>
-  `;
-  wrap.appendChild(card);
-
-  const previewCard = document.createElement('div');
-  previewCard.className = 'card card-static';
-  previewCard.style.marginTop = '16px';
-  previewCard.innerHTML = `<h3 style="margin-bottom:10px">پیش‌نمایش زنده</h3><div id="npPreviewHost"><p class="dim tiny">در حال آماده‌سازی...</p></div>`;
-  wrap.appendChild(previewCard);
-
-  setTimeout(livePreviewNow, 60);
-  return wrap;
-};
-
-let livePreviewTimer = null;
-function scheduleLivePreview(){ clearTimeout(livePreviewTimer); livePreviewTimer = setTimeout(livePreviewNow, 400); }
-
-function composeHtml(html, css, js){
-  let out = html || '';
-  if(/<\/head>/i.test(out)){
-    if(css) out = out.replace(/<\/head>/i, `<style>${css}</style></head>`);
-    if(js) out = out.replace(/<\/body>/i, `<script>${js}<\/script></body>`);
-  } else {
-    out = `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${html||''}<style>${css||''}</style><script>${js||''}<\/script></body></html>`;
-  }
-  return out;
-}
-
-function livePreviewNow(){
-  const host = document.getElementById('npPreviewHost');
-  if(!host) return;
-  const out = composeHtml(
-    document.getElementById('npHtml')?.value || '',
-    document.getElementById('npCss')?.value || '',
-    document.getElementById('npJs')?.value || ''
-  );
-  host.innerHTML = `<iframe class="preview-frame" sandbox="allow-scripts allow-modals" srcdoc="${escapeHtml(out)}"></iframe>`;
-}
-
-function previewDraft(){ livePreviewNow(); toast('پیش‌نمایش به‌روز شد','success'); }
-
-function saveDraftProject(){
-  const name = document.getElementById('npName').value.trim();
-  if(!name){ toast('نام اپلیکیشن الزامی است','error'); return; }
-  const plan = userPlan();
-  const myProjs = userProjects();
-  if(plan.maxProjects && myProjs.length >= plan.maxProjects){ toast(`محدودیت پلن (${plan.maxProjects} پروژه)`,'error'); return; }
-  const html = document.getElementById('npHtml').value;
-  const css = document.getElementById('npCss').value;
-  const js = document.getElementById('npJs').value;
-  const sizeBytes = new Blob([html, css, js]).size;
-  if(plan.maxFileMB && sizeBytes > plan.maxFileMB*1024*1024){ toast(`حجم بیش از حد مجاز پلن (${plan.maxFileMB}MB)`,'error'); return; }
-
-  const iconFile = document.getElementById('npIcon').files[0];
-  const doSave = (iconData) => {
-    const proj = {
-      id: uid('p'), userId: NEXORA.session.id, name,
-      version: document.getElementById('npVersion').value || '1.0.0',
-      packageName: document.getElementById('npPackage').value || '',
-      publicUrl: document.getElementById('npPublicUrl').value.trim(),
-      primaryColor: document.getElementById('npPrimary').value,
-      accentColor: document.getElementById('npAccent').value,
-      icon: iconData || null, html, css, js,
-      finalHtml: composeHtml(html, css, js),
-      sizeBytes,
-      createdAt: Date.now(), updatedAt: Date.now()
-    };
-    NEXORA.state.projects.push(proj);
-    saveState();
-    toast('پروژه ذخیره شد','success');
-    go('projects');
-  };
-  if(iconFile){
-    if(iconFile.size > 512*1024){ toast('آیکون بزرگتر از ۵۱۲KB','error'); return; }
-    const r = new FileReader();
-    r.onload = () => doSave(r.result);
-    r.readAsDataURL(iconFile);
-  } else doSave(null);
-}
-
-VIEWS.projects = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('پروژه‌های من', 'NEXORA / پروژه‌ها',
-    `<button class="btn btn-ghost" onclick="uploadProjectFile()">بارگذاری فایل HTML</button>
-     <button class="btn" onclick="go('newProject')">+ پروژه جدید</button>`));
-
-  const projects = userProjects();
-  if(projects.length === 0){
-    wrap.innerHTML += `<div class="card"><p class="dim">هنوز پروژه‌ای ندارید.</p></div>`;
-    return wrap;
-  }
-  const grid = document.createElement('div');
-  grid.className = 'grid-3';
-  projects.slice().reverse().forEach(p => {
-    const c = document.createElement('div');
-    c.className = 'proj-card';
-    const iconHtml = p.icon ? `<img src="${p.icon}" style="width:100%;height:100%;object-fit:cover">` : (p.name[0]||'?').toUpperCase();
-    c.innerHTML = `
-      <div class="proj-icon" style="background:linear-gradient(135deg,${p.primaryColor||'#7c3aed'},${p.accentColor||'#fbbf24'})">${iconHtml}</div>
-      <h3>${escapeHtml(p.name)}</h3>
-      <div class="proj-meta">v${escapeHtml(p.version)} — ${((p.sizeBytes||0)/1024).toFixed(1)} KB</div>
-      <div class="proj-meta">${fmtDate(p.updatedAt)}</div>
-      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
-        <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();go('editor:${p.id}')">ویرایش</button>
-        <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();previewProject('${p.id}')">پیش‌نمایش</button>
-        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteProject('${p.id}')">حذف</button>
-      </div>`;
-    c.onclick = () => go('editor:' + p.id);
-    grid.appendChild(c);
-  });
-  wrap.appendChild(grid);
-  return wrap;
-};
-
-function deleteProject(id){
-  confirmModal('این پروژه حذف شود؟', () => {
-    NEXORA.state.projects = NEXORA.state.projects.filter(p => p.id !== id);
-    saveState();
-    toast('حذف شد','success');
-    go('projects');
-  });
-}
-
-function previewProject(id){
-  const p = NEXORA.state.projects.find(x => x.id === id);
-  if(!p) return;
-  openModal(`
-    <div class="modal-head"><h3>پیش‌نمایش: ${escapeHtml(p.name)}</h3><button class="btn-icon btn-ghost" onclick="closeModal()">✕</button></div>
-    <iframe class="preview-frame" sandbox="allow-scripts allow-modals" style="height:440px" srcdoc="${escapeHtml(p.finalHtml||'')}"></iframe>
-  `);
-}
-
-function uploadProjectFile(){
-  openModal(`
-    <div class="modal-head"><h3>بارگذاری از فایل HTML</h3><button class="btn-icon btn-ghost" onclick="closeModal()">✕</button></div>
-    <div class="field"><label>نام اپلیکیشن</label><input class="input" id="upName" placeholder="My App"></div>
-    <div class="field"><label>فایل HTML</label><input class="input" type="file" id="upFile" accept=".html,.htm"></div>
-    <button class="btn btn-gold btn-block" onclick="doUploadProject()">بارگذاری و ذخیره</button>
-  `);
-}
-function doUploadProject(){
-  const name = document.getElementById('upName').value.trim();
-  const f = document.getElementById('upFile').files[0];
-  if(!name || !f){ toast('نام و فایل الزامی','error'); return; }
-  const plan = userPlan();
-  if(plan.maxFileMB && f.size > plan.maxFileMB*1024*1024){ toast('حجم زیاد است','error'); return; }
-  const r = new FileReader();
-  r.onload = () => {
-    const html = r.result;
-    NEXORA.state.projects.push({
-      id: uid('p'), userId: NEXORA.session.id, name, version:'1.0.0',
-      packageName:'', publicUrl:'', primaryColor:'#7c3aed', accentColor:'#fbbf24',
-      icon:null, html, css:'', js:'', finalHtml:html, sizeBytes:f.size,
-      createdAt: Date.now(), updatedAt: Date.now()
-    });
-    saveState();
-    closeModal();
-    toast('بارگذاری شد','success');
-    go('projects');
-  };
-  r.readAsText(f);
-}
-
-VIEWS.projectsManager = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('مدیریت پروژه‌ها', 'NEXORA / مدیریت',
-    `<button class="btn" onclick="go('newProject')">+ پروژه جدید</button>`));
-
-  const projects = userProjects().slice().reverse();
-  const plan = userPlan();
-  const info = document.createElement('div');
-  info.className = 'notice info tiny';
-  info.innerHTML = `پلن: <b>${escapeHtml(plan.name)}</b> — مجاز: ${plan.maxProjects || '∞'} — استفاده‌شده: ${fmtNum(projects.length)}`;
-  wrap.appendChild(info);
-
-  if(projects.length === 0){
-    const empty = document.createElement('div');
-    empty.className = 'card';
-    empty.innerHTML = `<p class="dim">هنوز پروژه‌ای ندارید.</p><button class="btn btn-gold btn-sm" style="margin-top:10px" onclick="go('newProject')">ساخت اولین پروژه</button>`;
-    wrap.appendChild(empty);
-    return wrap;
-  }
-
-  const tbl = document.createElement('div');
-  tbl.className = 'table-wrap';
-  tbl.innerHTML = `<table><thead><tr><th>نام</th><th>نسخه</th><th>Package</th><th>حجم</th><th>آخرین ویرایش</th><th>عملیات</th></tr></thead><tbody></tbody></table>`;
-  const tb = tbl.querySelector('tbody');
-  projects.forEach(p => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><b>${escapeHtml(p.name)}</b></td>
-      <td>${escapeHtml(p.version||'—')}</td>
-      <td class="tiny dim" dir="ltr">${escapeHtml(p.packageName||'—')}</td>
-      <td class="tiny dim">${((p.sizeBytes||0)/1024).toFixed(1)} KB</td>
-      <td class="tiny dim">${fmtDate(p.updatedAt)}</td>
-      <td style="white-space:nowrap">
-        <button class="btn btn-sm btn-ghost" onclick="go('editor:${p.id}')">ویرایش</button>
-        <button class="btn btn-sm btn-ghost" onclick="previewProject('${p.id}')">پیش‌نمایش</button>
-        <button class="btn btn-sm btn-ghost" onclick="duplicateProject('${p.id}')">کپی</button>
-        <button class="btn btn-sm btn-gold" onclick="requestBuild('${p.id}')">APK</button>
-        <button class="btn btn-sm btn-danger" onclick="deleteProject('${p.id}')">حذف</button>
-      </td>`;
-    tb.appendChild(tr);
-  });
-  wrap.appendChild(tbl);
-  return wrap;
-};
-
-function duplicateProject(id){
-  const src = NEXORA.state.projects.find(x => x.id === id && x.userId === NEXORA.session.id);
-  if(!src){ toast('یافت نشد','error'); return; }
-  const plan = userPlan();
-  if(plan.maxProjects && userProjects().length >= plan.maxProjects){ toast('محدودیت پلن پر است','error'); return; }
-  const copy = deepClone(src);
-  copy.id = uid('p');
-  copy.name = src.name + ' (کپی)';
-  copy.createdAt = Date.now();
-  copy.updatedAt = Date.now();
-  NEXORA.state.projects.push(copy);
-  saveState();
-  toast('کپی شد','success');
-  go('projectsManager');
-}
-
-function renderEditor(projectId){
-  const wrap = document.createElement('div');
-  const p = NEXORA.state.projects.find(x => x.id === projectId && x.userId === NEXORA.session.id);
-  if(!p){ wrap.innerHTML = '<div class="card">پروژه یافت نشد</div>'; return wrap; }
-
-  wrap.appendChild(pageHead('ویرایش: ' + escapeHtml(p.name), 'NEXORA / ویرایش',
-    `<button class="btn btn-ghost" onclick="go('projects')">بازگشت</button>
-     <button class="btn" onclick="saveEditor('${p.id}')">ذخیره</button>
-     <button class="btn btn-gold" onclick="requestBuild('${p.id}')">درخواست APK</button>`));
-
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = `
-    <div class="row">
-      <div class="col field"><label>نام</label><input class="input" id="edName" value="${escapeHtml(p.name)}"></div>
-      <div class="col field"><label>نسخه</label><input class="input" id="edVersion" value="${escapeHtml(p.version)}"></div>
-      <div class="col field"><label>Package</label><input class="input" id="edPackage" value="${escapeHtml(p.packageName||'')}" dir="ltr"></div>
-    </div>
-    <div class="row">
-      <div class="col field"><label>Public URL</label><input class="input" id="edPublicUrl" value="${escapeHtml(p.publicUrl||'')}" dir="ltr"></div>
-      <div class="col field"><label>رنگ اصلی</label><input class="input" type="color" id="edPrimary" value="${p.primaryColor}" style="height:44px"></div>
-      <div class="col field"><label>رنگ ثانویه</label><input class="input" type="color" id="edAccent" value="${p.accentColor}" style="height:44px"></div>
-    </div>
-    <div class="field"><label>HTML</label><textarea class="editor" id="edHtml" oninput="scheduleEditorPreview('${p.id}')">${escapeHtml(p.html||'')}</textarea></div>
-    <div class="field"><label>CSS</label><textarea class="editor" id="edCss" oninput="scheduleEditorPreview('${p.id}')">${escapeHtml(p.css||'')}</textarea></div>
-    <div class="field"><label>JavaScript</label><textarea class="editor" id="edJs" oninput="scheduleEditorPreview('${p.id}')">${escapeHtml(p.js||'')}</textarea></div>
-  `;
-  wrap.appendChild(card);
-
-  const prev = document.createElement('div');
-  prev.className = 'card card-static';
-  prev.innerHTML = `<h3 style="margin-bottom:10px">پیش‌نمایش زنده</h3><div id="edPreviewHost"></div>`;
-  wrap.appendChild(prev);
-
-  setTimeout(() => {
-    const host = document.getElementById('edPreviewHost');
-    if(host) host.innerHTML = `<iframe class="preview-frame" sandbox="allow-scripts allow-modals" srcdoc="${escapeHtml(p.finalHtml||'')}"></iframe>`;
-  }, 0);
-  return wrap;
-}
-
-function scheduleEditorPreview(){
-  clearTimeout(livePreviewTimer);
-  livePreviewTimer = setTimeout(() => {
-    const host = document.getElementById('edPreviewHost');
-    if(!host) return;
-    const out = composeHtml(
-      document.getElementById('edHtml')?.value || '',
-      document.getElementById('edCss')?.value || '',
-      document.getElementById('edJs')?.value || ''
-    );
-    host.innerHTML = `<iframe class="preview-frame" sandbox="allow-scripts allow-modals" srcdoc="${escapeHtml(out)}"></iframe>`;
-  }, 400);
-}
-
-function saveEditor(id){
-  const p = NEXORA.state.projects.find(x => x.id === id);
-  if(!p) return;
-  p.name = document.getElementById('edName').value.trim() || p.name;
-  p.version = document.getElementById('edVersion').value || '1.0.0';
-  p.packageName = document.getElementById('edPackage').value;
-  p.publicUrl = document.getElementById('edPublicUrl').value.trim();
-  p.primaryColor = document.getElementById('edPrimary').value;
-  p.accentColor = document.getElementById('edAccent').value;
-  p.html = document.getElementById('edHtml').value;
-  p.css = document.getElementById('edCss').value;
-  p.js = document.getElementById('edJs').value;
-  p.finalHtml = composeHtml(p.html, p.css, p.js);
-  p.sizeBytes = new Blob([p.html, p.css, p.js]).size;
-  p.updatedAt = Date.now();
-  saveState();
-  toast('ذخیره شد','success');
-}
-
-function buildAuthHeaders(engine){
-  const h = { 'Content-Type': 'application/json' };
-  const c = engine.credentials || {};
-  switch(engine.authType){
-    case 'bearer':
-      if(c.token) h['Authorization'] = 'Bearer ' + c.token;
-      break;
-    case 'x-auth-token':
-      if(c.token) h['x-auth-token'] = c.token;
-      break;
-    case 'basic':
-      if(c.username || c.password) h['Authorization'] = 'Basic ' + btoa((c.username||'') + ':' + (c.password||''));
-      break;
-    case 'x2y':
-      if(c.token) h['Authorization'] = 'Bearer ' + c.token;
-      break;
-  }
-  return h;
-}
-
-function requestBuild(projectId){
-  const p = NEXORA.state.projects.find(x => x.id === projectId && x.userId === NEXORA.session.id);
-  if(!p){ toast('پروژه یافت نشد','error'); return; }
-  const engine = NEXORA.state.settings.engine;
-
-  if(!NEXORA.state.features.buildRequests){ toast('ساخت APK غیرفعال است','error'); return; }
-
-  if(!engine.enabled || !engine.endpoint){
-    NEXORA.state.builds.push({
-      id: uid('b'), userId: NEXORA.session.id, projectId, projectName: p.name,
-      status: 'waiting_engine', createdAt: Date.now(),
-      message: 'موتور Build پیکربندی نشده است.'
-    });
-    saveState();
-    openModal(`
-      <div class="modal-head"><h3>درخواست ثبت شد</h3><button class="btn-icon btn-ghost" onclick="closeModal()">✕</button></div>
-      <div class="notice warn">⚠️ موتور ساخت APK پیکربندی نشده است. درخواست ثبت شد اما APK جعلی تولید نمی‌شود.</div>
-      <p class="tiny dim">مدیر باید در «پنل مدیریت ← موتور Build APK» سرویس واقعی را تنظیم کند.</p>
-      <button class="btn btn-block btn-ghost" onclick="closeModal();go('buildHistory')">مشاهده تاریخچه</button>
-    `);
-    return;
-  }
-  sendBuildRequest(p);
-}
-
-async function sendBuildRequest(p){
-  const engine = NEXORA.state.settings.engine;
-  const build = {
-    id: uid('b'), userId: NEXORA.session.id, projectId: p.id, projectName: p.name,
-    status: 'building', createdAt: Date.now(),
-    engineType: engine.authType, engineEndpoint: engine.endpoint
-  };
-  NEXORA.state.builds.push(build);
-  saveState();
-  toast('ارسال به موتور Build...','info');
-  go('buildHistory');
-
-  try{
-    let url, body;
-    if(engine.authType === 'x2y'){
-      if(!p.publicUrl){
-        throw new Error('سرویس x2y نیاز به Public URL دارد. آن را در پروژه پر کنید یا از حالت Generic استفاده کنید.');
+  'studio-clear': () => {
+    if (!confirm('همهٔ کدها پاک شود؟')) return;
+    state.draft.html = ''; state.draft.css = ''; state.draft.js = '';
+    renderCurrentView();
+    toast('کدها پاک شد');
+  },
+  'studio-save': async () => {
+    const u = state.currentUser;
+    const d = state.draft;
+    if (!d.name.trim()){ toast('نام پروژه را وارد کنید','danger'); return; }
+    if (state.editingProjectId){
+      const p = db.projects.find(x => x.id === state.editingProjectId);
+      if (p){
+        p.name = d.name; p.icon = d.icon; p.theme = d.theme;
+        p.html = d.html; p.css = d.css; p.js = d.js;
+        p.updatedAt = now();
+        saveDB();
+        logActivity(u.id, 'بروزرسانی پروژه', p.name);
+        toast('پروژه بروزرسانی شد', 'success');
       }
-      url = engine.endpoint.replace(/\/$/, '') + '/api/v1/generate-apk';
-      body = {
-        url: p.publicUrl,
-        packageName: p.packageName || ('com.nexora.' + p.id),
-        appName: p.name,
-        icon: p.icon || undefined,
-        options: { offlineMode: true, customSplash: false }
-      };
     } else {
-      url = engine.endpoint.replace(/\/$/, '') + (engine.buildPath || '/build');
-      body = {
-        appName: p.name,
-        packageName: p.packageName || ('com.nexora.' + p.id),
-        version: p.version,
-        primaryColor: p.primaryColor,
-        accentColor: p.accentColor,
-        icon: p.icon,
-        html: p.finalHtml
+      const p = {
+        id: uid(), userId: u.id,
+        name: d.name, icon: d.icon, theme: d.theme,
+        html: d.html, css: d.css, js: d.js,
+        createdAt: now(), updatedAt: now()
       };
+      db.projects.push(p);
+      state.editingProjectId = p.id;
+      saveDB();
+      logActivity(u.id, 'ایجاد پروژه', p.name);
+      toast('پروژه ذخیره شد', 'success');
     }
+  },
+  'studio-export': () => {
+    const d = state.draft;
+    const html = buildExportHTML(d);
+    downloadFile((d.name || 'nexora-project') + '.html', html, 'text/html');
+    toast('فایل HTML دانلود شد', 'success');
+  },
 
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: buildAuthHeaders(engine),
-      body: JSON.stringify(body)
-    });
-    if(!res.ok){
-      const t = await res.text().catch(()=> '');
-      throw new Error('HTTP ' + res.status + (t ? ' — ' + t.slice(0,160) : ''));
-    }
-    const data = await res.json();
-    build.remoteJobId = data.jobId || data.id || data.buildId || null;
-    build.remoteMessage = data.message || 'در حال ساخت...';
-    saveState();
-    pollBuild(build);
-  }catch(e){
-    build.status = 'failed';
-    build.remoteMessage = 'خطا: ' + e.message;
-    saveState();
-    addError('build', 'sendBuildRequest: ' + e.message);
-    toast('خطا در ارتباط با موتور','error');
-    go('buildHistory');
-  }
-}
-
-function pollBuild(build){
-  const engine = NEXORA.state.settings.engine;
-  let path = engine.statusPath || '/build/{jobId}';
-  path = path.replace('{jobId}', encodeURIComponent(build.remoteJobId || build.id));
-  const url = engine.endpoint.replace(/\/$/, '') + path;
-  let attempts = 0;
-  const maxAttempts = 100;
-
-  const tick = async () => {
-    if(build.status !== 'building') return;
-    attempts++;
-    if(attempts > maxAttempts){ build.status = 'failed'; build.remoteMessage = 'زمان انتظار تمام شد.'; saveState(); return; }
-    try{
-      const res = await fetch(url, { headers: buildAuthHeaders(engine) });
-      if(!res.ok) throw new Error('HTTP ' + res.status);
-      const d = await res.json();
-      if(d.status === 'success' || d.status === 'completed'){
-        build.status = 'success';
-        build.downloadUrl = d.downloadUrl || d.apkUrl || d.artifactUrl || '';
-        build.finishedAt = Date.now();
-        saveState();
-        notifyUser(build.userId, 'APK ساخته شد', 'پروژه «' + build.projectName + '» آماده است.');
-        toast('APK ساخته شد','success');
-        try{ go('buildHistory'); }catch(_){}
-        return;
-      }
-      if(d.status === 'failed' || d.status === 'error'){
-        build.status = 'failed';
-        build.remoteMessage = d.error || d.message || 'ساخت ناموفق';
-        saveState();
-        addError('build', build.remoteMessage);
-        return;
-      }
-      build.remoteMessage = d.message || ('در حال ساخت... (' + attempts + ')');
-      saveState();
-      setTimeout(tick, 3000);
-    }catch(e){
-      build.remoteMessage = 'خطای polling: ' + e.message;
-      saveState();
-      addError('build', 'pollBuild: ' + e.message);
-      setTimeout(tick, 5000);
-    }
-  };
-  setTimeout(tick, 2000);
-}
-
-VIEWS.buildHistory = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('تاریخچه ساخت APK', 'NEXORA / ساخت',
-    `<button class="btn btn-ghost" onclick="go('requestStatus')">وضعیت درخواست‌ها</button>`));
-  const builds = userBuilds().slice().reverse();
-  if(builds.length === 0){ wrap.innerHTML += `<div class="card"><p class="dim">درخواستی ثبت نکرده‌اید.</p></div>`; return wrap; }
-  const tbl = document.createElement('div');
-  tbl.className = 'table-wrap';
-  tbl.innerHTML = `<table><thead><tr><th>پروژه</th><th>تاریخ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody></tbody></table>`;
-  const tb = tbl.querySelector('tbody');
-  builds.forEach(b => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${escapeHtml(b.projectName)}</td>
-      <td class="tiny dim">${fmtDate(b.createdAt)}</td>
-      <td>${statusBadge(b.status)} ${b.remoteMessage?`<div class="tiny dim">${escapeHtml(b.remoteMessage)}</div>`:''}</td>
-      <td>${b.status==='success' && b.downloadUrl ? `<a class="btn btn-sm btn-gold" href="${escapeHtml(b.downloadUrl)}" target="_blank" rel="noopener">دانلود APK</a>` : '<span class="tiny dim">—</span>'}</td>`;
-    tb.appendChild(tr);
-  });
-  wrap.appendChild(tbl);
-  return wrap;
-};
-
-VIEWS.requestStatus = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('وضعیت درخواست‌ها', 'NEXORA / وضعیت', ''));
-  const e = NEXORA.state.settings.engine;
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  card.innerHTML = `
-    <h3 style="margin-bottom:10px">وضعیت موتور Build</h3>
-    <p>${e.enabled && e.endpoint ? '<span class="status-dot ok"></span> متصل' : '<span class="status-dot bad"></span> متصل نیست'}</p>
-    <p class="tiny dim" dir="ltr">Endpoint: ${escapeHtml(e.endpoint||'—')}</p>
-    <p class="tiny dim">آخرین تست: ${e.lastTest ? fmtDate(e.lastTest) + (e.lastTestOk?' ✅':' ❌') : '—'}</p>
-    <div class="divider"></div>
-    <h3 style="margin-bottom:10px">درخواست‌های اخیر</h3>`;
-  const builds = userBuilds().slice().reverse();
-  if(builds.length === 0) card.innerHTML += '<p class="dim tiny">خالی</p>';
-  else builds.forEach(b => {
-    card.innerHTML += `<div style="padding:8px 0;border-bottom:1px solid rgba(167,139,250,.1)"><b>${escapeHtml(b.projectName)}</b> ${statusBadge(b.status)}<div class="tiny dim">${fmtDate(b.createdAt)} — ${escapeHtml(b.remoteMessage||b.message||'')}</div></div>`;
-  });
-  wrap.appendChild(card);
-  return wrap;
-};
-
-VIEWS.profile = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('پروفایل و اشتراک', 'NEXORA / حساب', ''));
-  const u = NEXORA.session;
-  const plan = userPlan();
-  const sub = u.subscription || {};
-  const exp = sub.expiresAt ? new Date(sub.expiresAt) : null;
-  const daysLeft = exp ? Math.max(0, Math.ceil((exp.getTime() - Date.now())/86400000)) : 0;
-
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  card.innerHTML = `
-    <div class="row">
-      <div class="col">
-        <h3>اطلاعات حساب</h3>
-        <p class="dim tiny" style="margin-top:6px">نام کاربری: <b>${escapeHtml(u.username)}</b></p>
-        <p class="dim tiny">نام نمایشی: ${escapeHtml(u.displayName||'')}</p>
-        <p class="dim tiny">نقش: ${escapeHtml(u.role)}</p>
-        <p class="dim tiny">عضویت: ${fmtDate(u.createdAt)}</p>
-        <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="promptChangePassword(false)">تغییر رمز</button>
-      </div>
-      <div class="col">
-        <h3>اشتراک</h3>
-        <p class="dim tiny" style="margin-top:6px">پلن: <b>${escapeHtml(plan.name)}</b></p>
-        <p class="dim tiny">${exp ? `انقضا: ${fmtDate(sub.expiresAt)} (${daysLeft} روز)` : 'بدون انقضا'}</p>
-        <p class="dim tiny">حداکثر پروژه: ${plan.maxProjects||'—'}</p>
-        <p class="dim tiny">حداکثر حجم: ${plan.maxFileMB||'—'} MB</p>
-        <div class="divider"></div>
-        <p class="tiny dim" style="margin-bottom:6px">شماره کارت: <b dir="ltr" style="color:var(--gold-lt)">${escapeHtml(NEXORA.state.settings.paymentCard)}</b></p>
-        <button class="btn btn-gold btn-sm" onclick="submitPaymentModal()">ثبت درخواست پرداخت</button>
-      </div>
-    </div>`;
-  wrap.appendChild(card);
-
-  const myPay = NEXORA.state.payments.filter(p => p.userId === u.id).slice().reverse();
-  if(myPay.length){
-    const t = document.createElement('div');
-    t.className = 'table-wrap';
-    t.style.marginTop = '16px';
-    t.innerHTML = `<table><thead><tr><th>پلن</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th></tr></thead><tbody></tbody></table>`;
-    const tb = t.querySelector('tbody');
-    myPay.forEach(pp => {
-      tb.innerHTML += `<tr><td>${escapeHtml(pp.planName||'')}</td><td>${fmtNum(pp.amount)}</td><td class="tiny dim">${fmtDate(pp.createdAt)}</td><td>${statusBadge(pp.status)}</td></tr>`;
-    });
-    wrap.appendChild(t);
-  }
-  return wrap;
-};
-
-function submitPaymentModal(){
-  const plans = NEXORA.state.plans.filter(p => p.active && p.id !== 'plan_free');
-  openModal(`
-    <div class="modal-head"><h3>ثبت درخواست پرداخت</h3><button class="btn-icon btn-ghost" onclick="closeModal()">✕</button></div>
-    <div class="notice info tiny">پس از تأیید مدیر، اشتراک فعال می‌شود.</div>
-    <div class="field"><label>پلن</label>
-      <select class="select" id="payPlan">
-        ${plans.map(p => `<option value="${p.id}">${escapeHtml(p.name)} — ${fmtNum(p.price)} تومان / ${p.durationDays} روز</option>`).join('')}
-      </select>
-    </div>
-    <div class="field"><label>شماره پیگیری</label><input class="input" id="payRef"></div>
-    <div class="field"><label>تصویر رسید (اختیاری)</label><input class="input" type="file" id="payReceipt" accept="image/*"></div>
-    <button class="btn btn-gold btn-block" onclick="doSubmitPayment()">ارسال</button>
-  `);
-}
-
-function doSubmitPayment(){
-  const planId = document.getElementById('payPlan').value;
-  const ref = document.getElementById('payRef').value.trim();
-  const plan = NEXORA.state.plans.find(p => p.id === planId);
-  if(!plan){ toast('پلن نامعتبر','error'); return; }
-  const f = document.getElementById('payReceipt').files[0];
-  const doSave = (data) => {
-    NEXORA.state.payments.push({
-      id: uid('pay'), userId: NEXORA.session.id, planId, planName: plan.name,
-      amount: plan.price, reference: ref, receipt: data||null,
-      status: 'pending', createdAt: Date.now()
-    });
-    saveState();
+  /* Project actions */
+  'project-edit': (el) => {
+    const p = db.projects.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    state.editingProjectId = p.id;
+    state.draft = { name:p.name, icon:p.icon||'⚡', theme:p.theme||'#8b5cf6', html:p.html||'', css:p.css||'', js:p.js||'' };
+    state.studioTab = 'html';
+    state.view = 'studio';
+    renderApp();
+    toast('پروژه بارگذاری شد');
+  },
+  'project-export': (el) => {
+    const p = db.projects.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    const html = buildExportHTML(p);
+    downloadFile((p.name || 'nexora-project') + '.html', html, 'text/html');
+    toast('فایل HTML دانلود شد', 'success');
+  },
+  'project-dup': (el) => {
+    const p = db.projects.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    const copy = { ...p, id: uid(), name: p.name + ' (کپی)', createdAt: now(), updatedAt: now() };
+    db.projects.push(copy);
+    saveDB();
+    renderCurrentView();
+    toast('پروژه کپی شد', 'success');
+  },
+  'project-del': (el) => {
+    if (!confirm('این پروژه حذف شود؟')) return;
+    const id = el.dataset.id;
+    db.projects = db.projects.filter(p => p.id !== id);
+    saveDB();
+    renderCurrentView();
+    toast('پروژه حذف شد');
+  },
+  'aproject-view': (el) => {
+    const p = db.projects.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    const u = db.users.find(x => x.id === p.userId);
+    modal('بررسی پروژه', `
+      <div class="kv"><span class="k">نام</span><span class="v">${esc(p.name)}</span></div>
+      <div class="kv"><span class="k">کاربر</span><span class="v">${esc(u?u.username:'—')}</span></div>
+      <div class="kv"><span class="k">آیکون</span><span class="v">${esc(p.icon||'—')}</span></div>
+      <div class="kv"><span class="k">رنگ</span><span class="v">${esc(p.theme||'—')}</span></div>
+      <div class="kv"><span class="k">حجم HTML</span><span class="v">${(p.html||'').length} کاراکتر</span></div>
+      <div class="kv"><span class="k">حجم CSS</span><span class="v">${(p.css||'').length} کاراکتر</span></div>
+      <div class="kv"><span class="k">حجم JS</span><span class="v">${(p.js||'').length} کاراکتر</span></div>
+      <div class="kv"><span class="k">ایجاد</span><span class="v">${fmtDate(p.createdAt)}</span></div>
+      <div class="kv"><span class="k">بروزرسانی</span><span class="v">${fmtDate(p.updatedAt)}</span></div>
+    `, `<button class="btn" data-action="close-modal">بستن</button>
+       <button class="btn primary" data-action="aproject-export-modal" data-id="${p.id}">⬇ خروجی HTML</button>`);
+  },
+  'aproject-export-modal': (el) => {
+    const p = db.projects.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    downloadFile((p.name || 'project') + '.html', buildExportHTML(p), 'text/html');
     closeModal();
-    toast('ثبت شد و در انتظار بررسی مدیر است','success');
-    go('profile');
-  };
-  if(f){ const r = new FileReader(); r.onload = () => doSave(r.result); r.readAsDataURL(f); }
-  else doSave(null);
-}
+    toast('فایل HTML دانلود شد', 'success');
+  },
 
-VIEWS.guide = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('راهنما', 'NEXORA / راهنما', ''));
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  card.innerHTML = `
-    <h3>چگونه از NEXORA استفاده کنم؟</h3>
-    <ol style="margin:12px 20px;line-height:2">
-      <li>حساب بسازید و وارد شوید.</li>
-      <li>از «ساخت اپلیکیشن جدید» پروژه بسازید؛ HTML/CSS/JS وارد یا فایل HTML بارگذاری کنید.</li>
-      <li>پیش‌نمایش زنده به‌صورت خودکار به‌روز می‌شود.</li>
-      <li>پروژه را ذخیره کنید؛ در «مدیریت پروژه‌ها» قابل ویرایش/کپی/حذف است.</li>
-      <li>از صفحه ویرایش، «درخواست APK» را بزنید.</li>
-      <li>اگر موتور Build متصل باشد، APK واقعی ساخته و لینک دانلود ارائه می‌شود.</li>
-    </ol>
-    <div class="divider"></div>
-    <h3>قرارداد API موتور Build</h3>
-    <pre style="background:#05030d;padding:12px;border-radius:10px;direction:ltr;text-align:left;font-size:.78rem;overflow-x:auto">POST {endpoint}{buildPath}
-Headers: Content-Type, Authorization (طبق نوع احراز هویت)
-Body: { appName, packageName, version, primaryColor, accentColor, icon, html }
-Response: 200 { jobId }
-
-GET {endpoint}{statusPath with {jobId}}
-Response: { status: "building"|"success"|"failed", downloadUrl?, error? }</pre>
-    <div class="notice warn" style="margin-top:14px">
-      <b>افشای امنیتی:</b> این نسخه کلاینت‌ساید است. رمزها با هش ساده در localStorage ذخیره می‌شوند. برای محیط تولید واقعی به بک‌اند، دیتابیس و احراز هویت سمت سرور نیاز است.
-    </div>
-    <div class="divider"></div>
-    <h3>ورود به پنل مدیریت</h3>
-    <p class="tiny dim">۱۵ بار متوالی روی لوگوی NEXORA در بالای صفحه کلیک کنید.</p>
-    <p class="tiny dim">حساب پیش‌فرض: <b dir="ltr">superadmin</b> / <b dir="ltr">ChangeMe!2024</b> — <span style="color:var(--danger)">بلافاصله تغییر دهید!</span></p>
-  `;
-  wrap.appendChild(card);
-  return wrap;
-};
-
-const ADMIN_VIEWS = {};
-
-ADMIN_VIEWS.admStats = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('داشبورد آماری', 'ADMIN / خلاصه', ''));
-  const s = NEXORA.state;
-  const stats = document.createElement('div');
-  stats.className = 'stat-grid';
-  stats.innerHTML = `
-    <div class="stat"><div class="lbl">کاربران</div><div class="val">${fmtNum(s.users.length)}</div></div>
-    <div class="stat"><div class="lbl">پروژه‌ها</div><div class="val">${fmtNum(s.projects.length)}</div></div>
-    <div class="stat gold"><div class="lbl">درخواست APK</div><div class="val">${fmtNum(s.builds.length)}</div></div>
-    <div class="stat"><div class="lbl">پرداخت‌های در انتظار</div><div class="val">${fmtNum(s.payments.filter(p=>p.status==='pending').length)}</div></div>`;
-  wrap.appendChild(stats);
-
-  const grid = document.createElement('div');
-  grid.className = 'grid-2';
-  const lb = document.createElement('div');
-  lb.className = 'card card-static';
-  lb.innerHTML = `<h3 style="margin-bottom:10px">آخرین درخواست‌های ساخت</h3>`;
-  s.builds.slice(-6).reverse().forEach(b => {
-    lb.innerHTML += `<div style="padding:6px 0;border-bottom:1px solid rgba(167,139,250,.1);display:flex;justify-content:space-between"><span>${escapeHtml(b.projectName)}</span>${statusBadge(b.status)}</div>`;
-  });
-  if(!s.builds.length) lb.innerHTML += '<p class="dim tiny">خالی</p>';
-  grid.appendChild(lb);
-
-  const es = document.createElement('div');
-  es.className = 'card card-static';
-  es.innerHTML = `
-    <h3 style="margin-bottom:10px">موتور Build</h3>
-    <p>${s.settings.engine.enabled && s.settings.engine.endpoint ? '<span class="status-dot ok"></span> متصل' : '<span class="status-dot bad"></span> متصل نیست'}</p>
-    <p class="tiny dim" dir="ltr" style="text-align:left">${escapeHtml(s.settings.engine.endpoint||'—')}</p>
-    <p class="tiny dim">آخرین تست: ${s.settings.engine.lastTest ? fmtDate(s.settings.engine.lastTest) : '—'}</p>
-    <button class="btn btn-sm btn-ghost" style="margin-top:8px" onclick="goAdmin('admEngine')">تنظیمات</button>`;
-  grid.appendChild(es);
-  wrap.appendChild(grid);
-  return wrap;
-};
-
-ADMIN_VIEWS.admUsers = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('مدیریت کاربران', 'ADMIN / کاربران', ''));
-  const tbl = document.createElement('div');
-  tbl.className = 'table-wrap';
-  tbl.innerHTML = `<table><thead><tr><th>نام</th><th>یوزرنیم</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody></tbody></table>`;
-  const tb = tbl.querySelector('tbody');
-  NEXORA.state.users.forEach(u => {
-    const isSuper = u.role === 'superadmin';
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${escapeHtml(u.displayName||'')}</td>
-      <td dir="ltr">${escapeHtml(u.username)}</td>
-      <td>${u.role}</td>
-      <td>${u.blocked?'<span class="badge red">مسدود</span>':'<span class="badge green">فعال</span>'}</td>
-      <td>
-        ${!isSuper ? `<button class="btn btn-sm btn-ghost" onclick="toggleUserBlock('${u.id}')">${u.blocked?'فعال':'مسدود'}</button>` : '—'}
-        ${NEXORA.session.role === 'superadmin' && !isSuper && u.role !== 'staff' ? `<button class="btn btn-sm btn-gold" onclick="promoteUser('${u.id}')">کارمند</button>` : ''}
-      </td>`;
-    tb.appendChild(tr);
-  });
-  wrap.appendChild(tbl);
-  return wrap;
-};
-
-function toggleUserBlock(id){
-  const u = NEXORA.state.users.find(x => x.id === id);
-  if(!u) return;
-  if(u.role === 'superadmin'){ toast('SUPER ADMIN قابل مسدودسازی نیست','error'); return; }
-  u.blocked = !u.blocked;
-  u.status = u.blocked ? 'blocked' : 'active';
-  saveState();
-  toast('تغییر کرد','success');
-  goAdmin('admUsers');
-}
-function promoteUser(id){
-  if(NEXORA.session.role !== 'superadmin'){ toast('فقط SUPER ADMIN','error'); return; }
-  const u = NEXORA.state.users.find(x => x.id === id);
-  if(!u || u.role === 'superadmin'){ toast('امکان ندارد','error'); return; }
-  u.role = 'staff';
-  NEXORA.state.staff.push({ id: uid('s'), userId: id, grantedAt: Date.now(), grantedBy: NEXORA.session.id });
-  saveState();
-  toast('کارمند شد','success');
-  goAdmin('admUsers');
-}
-
-ADMIN_VIEWS.admPlans = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('پلن‌های اشتراک', 'ADMIN / اشتراک', `<button class="btn" onclick="planEditorModal()">+ پلن جدید</button>`));
-  const grid = document.createElement('div');
-  grid.className = 'grid-3';
-  NEXORA.state.plans.forEach(p => {
-    const c = document.createElement('div');
-    c.className = 'card card-static';
-    c.innerHTML = `
-      <h3>${escapeHtml(p.name)} ${p.active?'<span class="badge green">فعال</span>':'<span class="badge gray">غیرفعال</span>'}</h3>
-      <p class="dim tiny">قیمت: ${fmtNum(p.price)} تومان</p>
-      <p class="dim tiny">مدت: ${p.durationDays} روز</p>
-      <p class="dim tiny">حداکثر پروژه: ${p.maxProjects}</p>
-      <p class="dim tiny">حداکثر حجم: ${p.maxFileMB} MB</p>
-      <div style="display:flex;gap:6px;margin-top:10px">
-        <button class="btn btn-sm btn-ghost" onclick="planEditorModal('${p.id}')">ویرایش</button>
-        <button class="btn btn-sm ${p.active?'btn-danger':'btn-success'}" onclick="togglePlan('${p.id}')">${p.active?'غیرفعال':'فعال'}</button>
-      </div>`;
-    grid.appendChild(c);
-  });
-  wrap.appendChild(grid);
-  return wrap;
-};
-
-function planEditorModal(id){
-  const p = id ? NEXORA.state.plans.find(x => x.id === id) : { name:'', price:0, durationDays:30, maxProjects:5, maxFileMB:10 };
-  openModal(`
-    <div class="modal-head"><h3>${id?'ویرایش':'پلن جدید'}</h3><button class="btn-icon btn-ghost" onclick="closeModal()">✕</button></div>
-    <div class="field"><label>نام</label><input class="input" id="plName" value="${escapeHtml(p.name)}"></div>
-    <div class="row">
-      <div class="col field"><label>قیمت</label><input class="input" id="plPrice" type="number" value="${p.price}"></div>
-      <div class="col field"><label>مدت (روز)</label><input class="input" id="plDays" type="number" value="${p.durationDays}"></div>
-    </div>
-    <div class="row">
-      <div class="col field"><label>حداکثر پروژه</label><input class="input" id="plMax" type="number" value="${p.maxProjects}"></div>
-      <div class="col field"><label>حداکثر حجم (MB)</label><input class="input" id="plMB" type="number" value="${p.maxFileMB}"></div>
-    </div>
-    <button class="btn btn-block btn-gold" onclick="savePlan('${id||''}')">ذخیره</button>
-  `);
-}
-function savePlan(id){
-  const data = {
-    name: document.getElementById('plName').value.trim(),
-    price: Number(document.getElementById('plPrice').value)||0,
-    durationDays: Number(document.getElementById('plDays').value)||30,
-    maxProjects: Number(document.getElementById('plMax').value)||1,
-    maxFileMB: Number(document.getElementById('plMB').value)||1
-  };
-  if(!data.name){ toast('نام الزامی','error'); return; }
-  if(id){ Object.assign(NEXORA.state.plans.find(x => x.id === id), data); }
-  else{ NEXORA.state.plans.push(Object.assign({ id: uid('plan'), active:true, features:[] }, data)); }
-  saveState();
-  closeModal();
-  toast('ذخیره شد','success');
-  goAdmin('admPlans');
-}
-function togglePlan(id){
-  const p = NEXORA.state.plans.find(x => x.id === id);
-  if(!p) return;
-  p.active = !p.active;
-  saveState();
-  goAdmin('admPlans');
-}
-
-ADMIN_VIEWS.admPayments = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('درخواست‌های پرداخت', 'ADMIN / پرداخت', ''));
-
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  card.innerHTML = `
-    <h3 style="margin-bottom:10px">تنظیمات روش پرداخت</h3>
-    <div class="row">
-      <div class="col field"><label>شماره کارت</label><input class="input" id="setCard" value="${escapeHtml(NEXORA.state.settings.paymentCard)}"></div>
-      <div class="col field"><label>صاحب حساب</label><input class="input" id="setHolder" value="${escapeHtml(NEXORA.state.settings.paymentHolder)}"></div>
-    </div>
-    <button class="btn btn-sm btn-ghost" onclick="savePaymentSettings()">ذخیره</button>`;
-  wrap.appendChild(card);
-
-  const tbl = document.createElement('div');
-  tbl.className = 'table-wrap';
-  tbl.style.marginTop = '16px';
-  tbl.innerHTML = `<table><thead><tr><th>کاربر</th><th>پلن</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody></tbody></table>`;
-  const tb = tbl.querySelector('tbody');
-  NEXORA.state.payments.slice().reverse().forEach(pp => {
-    const user = NEXORA.state.users.find(x => x.id === pp.userId);
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${escapeHtml(user?user.username:'?')}</td>
-      <td>${escapeHtml(pp.planName||'')}</td>
-      <td>${fmtNum(pp.amount)}</td>
-      <td class="tiny dim">${fmtDate(pp.createdAt)}</td>
-      <td>${statusBadge(pp.status)}</td>
-      <td>
-        ${pp.status === 'pending' ? `
-          <button class="btn btn-sm btn-success" onclick="approvePayment('${pp.id}')">تأیید</button>
-          <button class="btn btn-sm btn-danger" onclick="rejectPayment('${pp.id}')">رد</button>
-        ` : '—'}
-      </td>`;
-    tb.appendChild(tr);
-  });
-  if(!NEXORA.state.payments.length) tb.innerHTML = '<tr><td colspan="6" class="dim tiny">خالی</td></tr>';
-  wrap.appendChild(tbl);
-  return wrap;
-};
-
-function savePaymentSettings(){
-  NEXORA.state.settings.paymentCard = document.getElementById('setCard').value;
-  NEXORA.state.settings.paymentHolder = document.getElementById('setHolder').value;
-  saveState();
-  toast('ذخیره شد','success');
-}
-function approvePayment(id){
-  const pp = NEXORA.state.payments.find(x => x.id === id);
-  if(!pp) return;
-  const plan = NEXORA.state.plans.find(p => p.id === pp.planId);
-  const user = NEXORA.state.users.find(x => x.id === pp.userId);
-  if(!plan || !user){ toast('داده ناقص','error'); return; }
-  pp.status = 'approved';
-  pp.reviewedAt = Date.now();
-  pp.reviewedBy = NEXORA.session.id;
-  user.subscription = { planId: plan.id, expiresAt: Date.now() + plan.durationDays*86400000 };
-  user.planId = plan.id;
-  saveState();
-  notifyUser(user.id, 'پرداخت تأیید شد', 'پلن شما به ' + plan.name + ' ارتقا یافت.');
-  toast('تأیید شد','success');
-  goAdmin('admPayments');
-}
-function rejectPayment(id){
-  const pp = NEXORA.state.payments.find(x => x.id === id);
-  if(!pp) return;
-  pp.status = 'rejected';
-  pp.reviewedAt = Date.now();
-  pp.reviewedBy = NEXORA.session.id;
-  saveState();
-  notifyUser(pp.userId, 'پرداخت رد شد', 'درخواست شما رد شد.');
-  toast('رد شد','success');
-  goAdmin('admPayments');
-}
-
-ADMIN_VIEWS.admStaff = function(){
-  const wrap = document.createElement('div');
-  if(NEXORA.session.role !== 'superadmin' && NEXORA.session.role !== 'admin'){
-    wrap.innerHTML = '<div class="card"><p class="dim">دسترسی ندارید.</p></div>';
-    return wrap;
-  }
-  wrap.appendChild(pageHead('کارمندان', 'ADMIN / کارکنان', ''));
-  const staffUsers = NEXORA.state.users.filter(u => u.role === 'staff' || u.role === 'admin');
-  const tbl = document.createElement('div');
-  tbl.className = 'table-wrap';
-  tbl.innerHTML = `<table><thead><tr><th>نام</th><th>یوزرنیم</th><th>نقش</th><th>عملیات</th></tr></thead><tbody></tbody></table>`;
-  const tb = tbl.querySelector('tbody');
-  staffUsers.forEach(u => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${escapeHtml(u.displayName||'')}</td>
-      <td dir="ltr">${escapeHtml(u.username)}</td>
-      <td>${u.role}</td>
-      <td>${NEXORA.session.role === 'superadmin' ? `<button class="btn btn-sm btn-danger" onclick="demoteStaff('${u.id}')">حذف</button>` : '—'}</td>`;
-    tb.appendChild(tr);
-  });
-  if(!staffUsers.length) tb.innerHTML = '<tr><td colspan="4" class="dim tiny">خالی</td></tr>';
-  wrap.appendChild(tbl);
-  return wrap;
-};
-
-function demoteStaff(id){
-  if(NEXORA.session.role !== 'superadmin'){ toast('فقط SUPER ADMIN','error'); return; }
-  const u = NEXORA.state.users.find(x => x.id === id);
-  if(!u || u.role === 'superadmin'){ toast('امکان ندارد','error'); return; }
-  u.role = 'user';
-  NEXORA.state.staff = NEXORA.state.staff.filter(s => s.userId !== id);
-  saveState();
-  toast('حذف شد','success');
-  goAdmin('admStaff');
-}
-
-ADMIN_VIEWS.admBuilds = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('درخواست‌های ساخت APK', 'ADMIN / ساخت', ''));
-  const tbl = document.createElement('div');
-  tbl.className = 'table-wrap';
-  tbl.innerHTML = `<table><thead><tr><th>کاربر</th><th>پروژه</th><th>تاریخ</th><th>وضعیت</th><th>پیام</th></tr></thead><tbody></tbody></table>`;
-  const tb = tbl.querySelector('tbody');
-  NEXORA.state.builds.slice().reverse().forEach(b => {
-    const user = NEXORA.state.users.find(x => x.id === b.userId);
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${escapeHtml(user?user.username:'?')}</td>
-      <td>${escapeHtml(b.projectName)}</td>
-      <td class="tiny dim">${fmtDate(b.createdAt)}</td>
-      <td>${statusBadge(b.status)}</td>
-      <td class="tiny dim">${escapeHtml(b.remoteMessage||b.message||'')}</td>`;
-    tb.appendChild(tr);
-  });
-  if(!NEXORA.state.builds.length) tb.innerHTML = '<tr><td colspan="5" class="dim tiny">خالی</td></tr>';
-  wrap.appendChild(tbl);
-  return wrap;
-};
-
-ADMIN_VIEWS.admEngine = function(){
-  const wrap = document.createElement('div');
-  if(NEXORA.session.role !== 'superadmin' && NEXORA.session.role !== 'admin'){
-    wrap.innerHTML = '<div class="card"><p class="dim">دسترسی ندارید.</p></div>';
-    return wrap;
-  }
-  wrap.appendChild(pageHead('موتور Build APK', 'ADMIN / موتور', ''));
-  const e = NEXORA.state.settings.engine;
-
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  card.innerHTML = `
-    <div class="notice warn"><b>اتصال واقعی است.</b> اگر سرویس در دسترس نباشد یا احراز هویت نامعتبر باشد، خطا نمایش داده می‌شود و هیچ APK جعلی تولید نمی‌گردد.</div>
-    <h3 style="margin:14px 0 8px">۱) نوع سرویس / احراز هویت</h3>
-    <div class="field"><label>نوع</label>
-      <select class="select" id="engAuthType" onchange="renderAuthFields()">
-        <option value="bearer" ${e.authType==='bearer'?'selected':''}>Generic REST — Bearer Token</option>
-        <option value="x-auth-token" ${e.authType==='x-auth-token'?'selected':''}>Generic REST — x-auth-token (Codemagic)</option>
-        <option value="basic" ${e.authType==='basic'?'selected':''}>Generic REST — Basic Auth</option>
-        <option value="x2y" ${e.authType==='x2y'?'selected':''}>x2y Web2Droid (خودمیزبان)</option>
-      </select>
-    </div>
-    <h3 style="margin:14px 0 8px">۲) اتصال</h3>
-    <div class="field"><label>Endpoint</label>
-      <input class="input" id="engEndpoint" value="${escapeHtml(e.endpoint)}" placeholder="https://your-builder.example.com" dir="ltr">
-    </div>
-    <div id="authFields"></div>
-    <div id="genericPaths">
-      <div class="row">
-        <div class="col field"><label>مسیر ساخت</label><input class="input" id="engBuildPath" value="${escapeHtml(e.buildPath||'/build')}" dir="ltr"></div>
-        <div class="col field"><label>مسیر وضعیت</label><input class="input" id="engStatusPath" value="${escapeHtml(e.statusPath||'/build/{jobId}')}" dir="ltr"></div>
-      </div>
-    </div>
-    <div class="checkbox" style="margin:10px 0">
-      <input type="checkbox" id="engEnabled" ${e.enabled?'checked':''}>
-      <label for="engEnabled">فعال</label>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-gold" onclick="saveEngineWithAuth()">ذخیره</button>
-      <button class="btn btn-ghost" onclick="testEngineWithAuth()">تست اتصال</button>
-    </div>
-    <div class="divider"></div>
-    <p class="tiny dim">وضعیت: ${e.enabled && e.endpoint ? '<span class="status-dot ok"></span>فعال' : '<span class="status-dot bad"></span>غیرفعال'}</p>
-    <p class="tiny dim">آخرین تست: ${e.lastTest ? fmtDate(e.lastTest) + (e.lastTestOk ? ' ✅' : ' ❌') : '—'}</p>
-  `;
-  wrap.appendChild(card);
-  setTimeout(renderAuthFields, 0);
-  return wrap;
-};
-
-function renderAuthFields(){
-  const type = document.getElementById('engAuthType')?.value;
-  if(!type) return;
-  const e = NEXORA.state.settings.engine;
-  const c = e.credentials || {};
-  const host = document.getElementById('authFields');
-  const gp = document.getElementById('genericPaths');
-  if(!host) return;
-
-  if(type === 'basic'){
-    host.innerHTML = `
-      <div class="row">
-        <div class="col field"><label>Username</label><input class="input" id="engUser" value="${escapeHtml(c.username||'')}" dir="ltr"></div>
-        <div class="col field"><label>Password</label><input class="input" type="password" id="engPass" value="${escapeHtml(c.password||'')}"></div>
-      </div>`;
-    if(gp) gp.style.display = '';
-  } else if(type === 'x2y'){
-    host.innerHTML = `<div class="field"><label>API Token (اختیاری)</label><input class="input" id="engToken" value="${escapeHtml(c.token||'')}" dir="ltr"></div>`;
-    if(gp) gp.style.display = 'none';
-  } else {
-    host.innerHTML = `<div class="field"><label>Token</label><input class="input" id="engToken" value="${escapeHtml(c.token||'')}" dir="ltr"></div>`;
-    if(gp) gp.style.display = '';
-  }
-}
-
-function saveEngineWithAuth(){
-  const e = NEXORA.state.settings.engine;
-  const type = document.getElementById('engAuthType').value;
-  e.authType = type;
-  e.endpoint = document.getElementById('engEndpoint').value.trim();
-  e.enabled = document.getElementById('engEnabled').checked;
-  if(type === 'basic'){
-    e.credentials = {
-      username: document.getElementById('engUser')?.value.trim() || '',
-      password: document.getElementById('engPass')?.value || ''
-    };
-    e.buildPath = document.getElementById('engBuildPath')?.value || '/build';
-    e.statusPath = document.getElementById('engStatusPath')?.value || '/build/{jobId}';
-  } else if(type === 'x2y'){
-    e.credentials = { token: document.getElementById('engToken')?.value.trim() || '' };
-    e.buildPath = '/api/v1/generate-apk';
-    e.statusPath = '/api/v1/job/{jobId}';
-  } else {
-    e.credentials = { token: document.getElementById('engToken')?.value.trim() || '' };
-    e.buildPath = document.getElementById('engBuildPath')?.value || '/build';
-    e.statusPath = document.getElementById('engStatusPath')?.value || '/build/{jobId}';
-  }
-  saveState();
-  toast('ذخیره شد','success');
-  goAdmin('admEngine');
-}
-
-async function testEngineWithAuth(){
-  const e = NEXORA.state.settings.engine;
-  if(!e.endpoint){ toast('ابتدا Endpoint را وارد کنید','error'); return; }
-  toast('در حال تست...','info');
-  try{
-    const res = await fetch(e.endpoint.replace(/\/$/, '') + '/health', {
-      method: 'GET', headers: buildAuthHeaders(e)
+  /* Notifications */
+  'notif-read': (el) => {
+    const b = db.broadcasts.find(x => x.id === el.dataset.id);
+    if (!b) return;
+    const uid = state.currentUser.id;
+    b.readBy = b.readBy || [];
+    if (!b.readBy.includes(uid)){ b.readBy.push(uid); saveDB(); }
+    renderCurrentView();
+    renderApp();
+  },
+  'notif-mark-all': () => {
+    const uid = state.currentUser.id;
+    db.broadcasts.forEach(b => {
+      if ((b.target === 'all' || b.target === uid) && !(b.readBy||[]).includes(uid)){
+        b.readBy = b.readBy || [];
+        b.readBy.push(uid);
+      }
     });
-    e.lastTest = Date.now();
-    e.lastTestOk = res.ok;
-    saveState();
-    toast(res.ok ? 'اتصال برقرار ✅' : 'پاسخ ناموفق: ' + res.status, res.ok ? 'success' : 'error');
-  }catch(err){
-    e.lastTest = Date.now();
-    e.lastTestOk = false;
-    saveState();
-    toast('اتصال برقرار نشد: ' + err.message,'error');
-  }
-  goAdmin('admEngine');
-}
+    saveDB();
+    renderApp();
+    toast('همه خوانده شد', 'success');
+  },
 
-ADMIN_VIEWS.admErrors = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('گزارش خطاها', 'ADMIN / خطاها',
-    `<button class="btn btn-sm btn-ghost" onclick="clearErrors()">پاک کردن</button>`));
-  const errs = NEXORA.state.errors;
-  if(!errs.length){ wrap.innerHTML += '<div class="card"><p class="dim">خطایی ثبت نشده</p></div>'; return wrap; }
-  const tbl = document.createElement('div');
-  tbl.className = 'table-wrap';
-  tbl.innerHTML = `<table><thead><tr><th>زمان</th><th>بخش</th><th>پیام</th></tr></thead><tbody></tbody></table>`;
-  const tb = tbl.querySelector('tbody');
-  errs.slice(0, 100).forEach(e => {
-    tb.innerHTML += `<tr><td class="tiny dim">${fmtDate(e.at)}</td><td>${escapeHtml(e.scope)}</td><td class="tiny">${escapeHtml(e.msg)}</td></tr>`;
-  });
-  wrap.appendChild(tbl);
-  return wrap;
-};
-function clearErrors(){ NEXORA.state.errors = []; saveState(); goAdmin('admErrors'); }
+  /* Users */
+  'user-view': (el) => {
+    const u = db.users.find(x => x.id === el.dataset.id);
+    if (!u) return;
+    modal(`اطلاعات ${u.username}`, `
+      <div class="kv"><span class="k">نام کاربری</span><span class="v">${esc(u.username)}</span></div>
+      <div class="kv"><span class="k">ایمیل</span><span class="v">${esc(u.email||'—')}</span></div>
+      <div class="kv"><span class="k">نقش</span><span class="v">${esc(ROLE_LABELS[u.role]||u.role)}</span></div>
+      <div class="kv"><span class="k">وضعیت</span><span class="v">${u.blocked?'مسدود':u.status==='active'?'فعال':'غیرفعال'}</span></div>
+      <div class="kv"><span class="k">عضویت</span><span class="v">${fmtDate(u.createdAt)}</span></div>
+      <div class="kv"><span class="k">آخرین ورود</span><span class="v">${u.lastLogin?fmtDate(u.lastLogin):'—'}</span></div>
+      <div class="divider"></div>
+      <strong style="font-size:13px">📜 تاریخچه فعالیت</strong>
+      <div style="max-height:200px;overflow-y:auto;margin-top:8px">
+        ${(u.activity||[]).slice(0,30).map(a => `<div class="kv"><span class="k">${esc(a.action)}</span><span class="v">${fmtDate(a.at)}</span></div>`).join('') || '<p style="color:var(--dim);font-size:12px">فعالیتی نیست</p>'}
+      </div>
+    `);
+  },
+  'user-toggle': (el) => {
+    const u = db.users.find(x => x.id === el.dataset.id);
+    if (!u) return;
+    u.status = u.status === 'active' ? 'inactive' : 'active';
+    saveDB();
+    renderCurrentView();
+    toast(u.status === 'active' ? 'کاربر فعال شد' : 'کاربر غیرفعال شد', 'success');
+  },
+  'user-block': (el) => {
+    const u = db.users.find(x => x.id === el.dataset.id);
+    if (!u) return;
+    u.blocked = !u.blocked;
+    saveDB();
+    renderCurrentView();
+    toast(u.blocked ? 'کاربر مسدود شد' : 'مسدودی برداشته شد', 'success');
+  },
+  'user-del': (el) => {
+    const u = db.users.find(x => x.id === el.dataset.id);
+    if (!u) return;
+    if (!confirm(`حساب ${u.username} حذف شود؟ تمام پروژه‌های او هم حذف می‌شوند.`)) return;
+    db.users = db.users.filter(x => x.id !== u.id);
+    db.projects = db.projects.filter(p => p.userId !== u.id);
+    saveDB();
+    renderCurrentView();
+    toast('کاربر حذف شد');
+  },
 
-ADMIN_VIEWS.admFeedback = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('بازخوردها', 'ADMIN / بازخورد', ''));
-  const fbs = NEXORA.state.feedback;
-  if(!fbs.length){ wrap.innerHTML += '<div class="card"><p class="dim">بازخوردی ثبت نشده</p></div>'; return wrap; }
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  fbs.slice().reverse().forEach(f => {
-    card.innerHTML += `<div style="padding:8px 0;border-bottom:1px solid rgba(167,139,250,.1)"><b>${escapeHtml(f.title||'')}</b><div class="tiny dim">${fmtDate(f.at)}</div><p class="tiny" style="margin-top:6px">${escapeHtml(f.body||'')}</p></div>`;
-  });
-  wrap.appendChild(card);
-  return wrap;
-};
+  /* Payments */
+  'pay-approve': (el) => {
+    const p = db.payments.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    p.status = 'approved';
+    p.reviewedAt = now();
+    p.reviewedBy = state.currentUser.id;
+    saveDB();
+    renderCurrentView();
+    toast('پرداخت تأیید شد', 'success');
+  },
+  'pay-reject': (el) => {
+    const p = db.payments.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    const note = prompt('دلیل رد پرداخت:', '');
+    if (note === null) return;
+    p.status = 'rejected';
+    p.note = note;
+    p.reviewedAt = now();
+    p.reviewedBy = state.currentUser.id;
+    saveDB();
+    renderCurrentView();
+    toast('پرداخت رد شد');
+  },
+  'pay-view': (el) => {
+    const p = db.payments.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    const u = db.users.find(x => x.id === p.userId);
+    modal('جزئیات پرداخت', `
+      <div class="kv"><span class="k">کاربر</span><span class="v">${esc(u?u.username:'—')}</span></div>
+      <div class="kv"><span class="k">مبلغ</span><span class="v">${esc(p.amount)}</span></div>
+      <div class="kv"><span class="k">رسید</span><span class="v">${esc(p.receipt||'—')}</span></div>
+      <div class="kv"><span class="k">وضعیت</span><span class="v">${p.status==='approved'?'تأیید':p.status==='rejected'?'رد':'در انتظار'}</span></div>
+      <div class="kv"><span class="k">تاریخ ثبت</span><span class="v">${fmtDate(p.createdAt)}</span></div>
+      ${p.note ? `<div class="kv"><span class="k">توضیح</span><span class="v">${esc(p.note)}</span></div>` : ''}
+    `);
+  },
 
-ADMIN_VIEWS.admNotifications = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('ارسال اعلان', 'ADMIN / اعلان', ''));
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  card.innerHTML = `
-    <div class="field"><label>گیرنده</label>
-      <select class="select" id="ntfTarget">
-        <option value="all">همه کاربران</option>
-        ${NEXORA.state.users.map(u => `<option value="${u.id}">${escapeHtml(u.username)}</option>`).join('')}
-      </select>
-    </div>
-    <div class="field"><label>عنوان</label><input class="input" id="ntfTitle"></div>
-    <div class="field"><label>متن</label><textarea class="textarea" id="ntfBody"></textarea></div>
-    <button class="btn btn-gold btn-block" onclick="sendAdminNotification()">ارسال</button>`;
-  wrap.appendChild(card);
-  return wrap;
-};
-function sendAdminNotification(){
-  const target = document.getElementById('ntfTarget').value;
-  const title = document.getElementById('ntfTitle').value.trim();
-  const body = document.getElementById('ntfBody').value.trim();
-  if(!title){ toast('عنوان الزامی','error'); return; }
-  const recipients = target === 'all' ? NEXORA.state.users.map(u => u.id) : [target];
-  recipients.forEach(uid_ => {
-    NEXORA.state.notifications.unshift({ id: uid('n'), userId: uid_, title, body, at: Date.now(), read:false });
-  });
-  saveState();
-  toast(`به ${recipients.length} کاربر ارسال شد`,'success');
-  goAdmin('admNotifications');
-}
+  /* Employees */
+  'emp-create': () => {
+    modal('ایجاد کارمند جدید', `
+      <form id="emp-form">
+        <div class="field"><label>نام کاربری</label><input class="input" id="emp-username" required minlength="3"></div>
+        <div class="field"><label>ایمیل (اختیاری)</label><input class="input" id="emp-email" type="email"></div>
+        <div class="field"><label>کد ورود (رمز عبور)</label><input class="input" id="emp-code" required minlength="4"></div>
+        <div class="field"><label>سطح دسترسی</label>
+          <select class="select" id="emp-role">
+            <option value="employee">کارمند</option>
+            ${isSuperAdmin(state.currentUser) ? '<option value="admin">مدیر</option>' : ''}
+          </select>
+        </div>
+        <button class="btn primary block" type="submit">ایجاد</button>
+      </form>
+    `, `<button class="btn" data-action="close-modal">لغو</button>`);
 
-ADMIN_VIEWS.admFeatures = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('قابلیت‌ها', 'ADMIN / قابلیت‌ها', ''));
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  const f = NEXORA.state.features;
-  card.innerHTML = `
-    <div class="checkbox" style="margin:10px 0"><input type="checkbox" id="fRegister" ${f.register?'checked':''}><label for="fRegister">ثبت‌نام</label></div>
-    <div class="checkbox" style="margin:10px 0"><input type="checkbox" id="fBuild" ${f.buildRequests?'checked':''}><label for="fBuild">ساخت APK</label></div>
-    <div class="checkbox" style="margin:10px 0"><input type="checkbox" id="fPayments" ${f.payments?'checked':''}><label for="fPayments">پرداخت‌ها</label></div>
-    <div class="checkbox" style="margin:10px 0"><input type="checkbox" id="fFeedback" ${f.feedback?'checked':''}><label for="fFeedback">بازخوردها</label></div>
-    <button class="btn btn-gold" onclick="saveFeatures()">ذخیره</button>`;
-  wrap.appendChild(card);
-  return wrap;
-};
-function saveFeatures(){
-  NEXORA.state.features = {
-    register: document.getElementById('fRegister').checked,
-    buildRequests: document.getElementById('fBuild').checked,
-    payments: document.getElementById('fPayments').checked,
-    feedback: document.getElementById('fFeedback').checked
-  };
-  saveState();
-  toast('ذخیره شد','success');
-}
-
-ADMIN_VIEWS.admBackup = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('پشتیبان‌گیری', 'ADMIN / سیستم', ''));
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  card.innerHTML = `
-    <p class="dim tiny" style="margin-bottom:12px">داده‌ها در localStorage ذخیره می‌شوند.</p>
-    <button class="btn btn-gold" onclick="downloadBackup()">دانلود پشتیبان</button>
-    <div class="divider"></div>
-    <div class="field"><label>بازیابی از فایل</label><input class="input" type="file" id="restoreFile" accept=".json"></div>
-    <button class="btn btn-danger" onclick="restoreBackup()">بازیابی</button>`;
-  wrap.appendChild(card);
-  return wrap;
-};
-function downloadBackup(){
-  const blob = new Blob([JSON.stringify(NEXORA.state, null, 2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'nexora_backup_' + Date.now() + '.json';
-  a.click();
-  toast('دانلود شد','success');
-}
-function restoreBackup(){
-  const f = document.getElementById('restoreFile').files[0];
-  if(!f){ toast('فایلی انتخاب نشده','error'); return; }
-  const r = new FileReader();
-  r.onload = () => {
-    try{
-      const d = JSON.parse(r.result);
-      if(!d.users || !d.plans){ toast('فایل نامعتبر','error'); return; }
-      confirmModal('همه داده‌ها بازنویسی می‌شوند. ادامه؟', () => {
-        NEXORA.state = d; saveState();
-        toast('بازیابی شد','success');
-        location.reload();
-      });
-    }catch(e){ toast('خطا در خواندن فایل','error'); }
-  };
-  r.readAsText(f);
-}
-
-ADMIN_VIEWS.admSettings = function(){
-  const wrap = document.createElement('div');
-  wrap.appendChild(pageHead('تنظیمات عمومی', 'ADMIN / تنظیمات', ''));
-  const card = document.createElement('div');
-  card.className = 'card card-static';
-  const s = NEXORA.state.settings;
-  card.innerHTML = `
-    <div class="field"><label>نام سایت</label><input class="input" id="setSiteName" value="${escapeHtml(s.siteName)}"></div>
-    <div class="field"><label>وضعیت</label>
-      <select class="select" id="setSiteStatus">
-        <option value="active" ${s.siteStatus==='active'?'selected':''}>فعال</option>
-        <option value="maintenance" ${s.siteStatus==='maintenance'?'selected':''}>نگهداری</option>
-      </select>
-    </div>
-    <button class="btn btn-gold" onclick="saveSiteSettings()">ذخیره</button>`;
-  wrap.appendChild(card);
-  return wrap;
-};
-function saveSiteSettings(){
-  NEXORA.state.settings.siteName = document.getElementById('setSiteName').value;
-  NEXORA.state.settings.siteStatus = document.getElementById('setSiteStatus').value;
-  saveState();
-  toast('ذخیره شد','success');
-}
-
-function boot(){
-  NEXORA.state = loadState();
-  saveState();
-  const sess = localStorage.getItem(SESSION_KEY);
-  if(sess){
-    try{
-      const s = JSON.parse(sess);
-      const u = NEXORA.state.users.find(x => x.id === s.userId);
-      if(u && !u.blocked && u.status === 'active'){
-        NEXORA.session = u;
-        showMainApp();
+    document.getElementById('emp-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('emp-username').value.trim();
+      const email = document.getElementById('emp-email').value.trim();
+      const code = document.getElementById('emp-code').value;
+      const role = document.getElementById('emp-role').value;
+      if (role === 'admin' && !isSuperAdmin(state.currentUser)){
+        toast('فقط SUPER ADMIN می‌تواند مدیر بسازد','danger');
         return;
       }
-    }catch(e){}
-    localStorage.removeItem(SESSION_KEY);
+      try {
+        await createUser({ username, email, password: code, role });
+        closeModal();
+        renderCurrentView();
+        toast('کارمند ایجاد شد', 'success');
+      } catch(err){
+        toast(err.message, 'danger');
+      }
+    });
+  },
+
+  /* Broadcast */
+  'broadcast-del': (el) => {
+    if (!confirm('این پیام حذف شود؟')) return;
+    db.broadcasts = db.broadcasts.filter(b => b.id !== el.dataset.id);
+    saveDB();
+    renderCurrentView();
+    toast('پیام حذف شد');
+  },
+
+  /* Settings toggles */
+  'feature-toggle': (el) => {
+    const f = el.dataset.feature;
+    db.settings.features[f] = el.checked;
+    saveDB();
+    toast('تنظیمات ذخیره شد');
+  },
+
+  /* Backup */
+  'backup-export': () => {
+    downloadFile('nexora-backup-' + Date.now() + '.json', JSON.stringify(db, null, 2), 'application/json');
+    toast('پشتیبان دانلود شد', 'success');
+  },
+  'backup-import': () => {
+    document.getElementById('backup-import-input').click();
+  },
+  'backup-reset': () => {
+    if (!confirm('کل داده‌ها پاک و به حالت اولیه برگردد؟ این کار قابل بازگشت نیست.')) return;
+    db = defaultDB();
+    saveDB();
+    session = null; saveSession();
+    state.currentUser = null;
+    state.screen = 'setup';
+    render();
+  },
+
+  /* Modal */
+  'close-modal': () => closeModal()
+};
+
+/* ---------- Global event handler ---------- */
+app.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  const fn = ACTIONS[action];
+  if (fn){
+    e.preventDefault();
+    try { fn(el, e); } catch(err){ console.error(err); toast('خطا در اجرای عملیات', 'danger'); }
   }
-  document.getElementById('authScreen').classList.remove('hidden');
+});
+
+/* ---------- Search input (users) ---------- */
+document.addEventListener('input', (e) => {
+  const el = e.target.closest('[data-action="user-search"]');
+  if (el){
+    state._userSearch = el.value;
+    // re-render only the table via full view refresh
+    renderCurrentView();
+    // Keep focus + cursor
+    const newEl = document.querySelector('[data-action="user-search"]');
+    if (newEl){ newEl.focus(); newEl.setSelectionRange(el.value.length, el.value.length); }
+  }
+});
+
+/* ---------- File upload handler ---------- */
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'studio-upload-input'){
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state.draft.html = ev.target.result;
+      state.studioTab = 'html';
+      if (!state.draft.name) state.draft.name = file.name.replace(/\.html?$/i, '');
+      renderCurrentView();
+      toast('فایل HTML بارگذاری شد', 'success');
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  if (e.target.id === 'backup-import-input'){
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed.users || !parsed.projects) throw new Error('فایل معتبر نیست');
+        db = parsed;
+        saveDB();
+        session = null; saveSession();
+        state.currentUser = null;
+        state.screen = 'setup';
+        render();
+        toast('بازیابی موفق', 'success');
+      } catch(err){
+        toast('فایل پشتیبان معتبر نیست', 'danger');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+});
+
+/* ---------- Form handler (change password + broadcast) ---------- */
+document.addEventListener('submit', async (e) => {
+  if (e.target.id === 'change-pass-form'){
+    e.preventDefault();
+    const u = state.currentUser;
+    const oldP = document.getElementById('cp-old').value;
+    const newP = document.getElementById('cp-new').value;
+    const newP2 = document.getElementById('cp-new2').value;
+    const oldHash = await hashPassword(oldP);
+    if (oldHash !== u.passwordHash){ toast('رمز فعلی اشتباه است','danger'); return; }
+    if (newP !== newP2){ toast('رمزهای جدید یکسان نیستند','danger'); return; }
+    if (newP.length < 4){ toast('رمز حداقل ۴ کاراکتر','danger'); return; }
+    u.passwordHash = await hashPassword(newP);
+    saveDB();
+    toast('رمز تغییر کرد', 'success');
+    document.getElementById('cp-old').value = '';
+    document.getElementById('cp-new').value = '';
+    document.getElementById('cp-new2').value = '';
+  }
+
+  if (e.target.id === 'broadcast-form'){
+    e.preventDefault();
+    if (!isAdmin(state.currentUser)){ toast('دسترسی ندارید','danger'); return; }
+    const title = document.getElementById('bc-title').value.trim();
+    const body = document.getElementById('bc-body').value.trim();
+    const type = document.getElementById('bc-type').value;
+    const target = document.getElementById('bc-target').value;
+    if (!title || !body){ toast('عنوان و متن الزامی است','danger'); return; }
+    db.broadcasts.push({
+      id: uid(), title, body, type, target,
+      createdAt: now(),
+      createdBy: state.currentUser.id,
+      readBy: []
+    });
+    saveDB();
+    logActivity(state.currentUser.id, 'ارسال پیام همگانی', title);
+    renderCurrentView();
+    toast('پیام ارسال شد', 'success');
+  }
+});
+
+/* ---------- Escape modal ---------- */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+/* ---------- Download helper ---------- */
+function downloadFile(filename, content, mime){
+  const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
-window.switchAuthTab = switchAuthTab;
-window.handleLogin = handleLogin;
-window.handleRegister = handleRegister;
-window.handleLogout = handleLogout;
-window.promptChangePassword = promptChangePassword;
-window.doChangePassword = doChangePassword;
-window.handleLogoClick = handleLogoClick;
-window.attemptAdminLogin = attemptAdminLogin;
-window.exitAdmin = exitAdmin;
-window.toggleSidebar = toggleSidebar;
-window.go = go;
-window.goAdmin = goAdmin;
-window.closeModal = closeModal;
-window.previewDraft = previewDraft;
-window.saveDraftProject = saveDraftProject;
-window.scheduleLivePreview = scheduleLivePreview;
-window.previewProject = previewProject;
-window.deleteProject = deleteProject;
-window.uploadProjectFile = uploadProjectFile;
-window.doUploadProject = doUploadProject;
-window.duplicateProject = duplicateProject;
-window.saveEditor = saveEditor;
-window.scheduleEditorPreview = scheduleEditorPreview;
-window.requestBuild = requestBuild;
-window.submitPaymentModal = submitPaymentModal;
-window.doSubmitPayment = doSubmitPayment;
-window.toggleUserBlock = toggleUserBlock;
-window.promoteUser = promoteUser;
-window.planEditorModal = planEditorModal;
-window.savePlan = savePlan;
-window.togglePlan = togglePlan;
-window.savePaymentSettings = savePaymentSettings;
-window.approvePayment = approvePayment;
-window.rejectPayment = rejectPayment;
-window.demoteStaff = demoteStaff;
-window.renderAuthFields = renderAuthFields;
-window.saveEngineWithAuth = saveEngineWithAuth;
-window.testEngineWithAuth = testEngineWithAuth;
-window.clearErrors = clearErrors;
-window.sendAdminNotification = sendAdminNotification;
-window.saveFeatures = saveFeatures;
-window.downloadBackup = downloadBackup;
-window.restoreBackup = restoreBackup;
-window.saveSiteSettings = saveSiteSettings;
+/* =========================================================
+   INIT
+   ========================================================= */
+async function init(){
+  loadDB();
+  loadSession();
 
-document.addEventListener('DOMContentLoaded', boot);
+  if (db.users.length === 0){
+    state.screen = 'setup';
+  } else if (session && session.userId){
+    const u = db.users.find(x => x.id === session.userId);
+    if (u && u.status === 'active' && !u.blocked){
+      state.currentUser = u;
+      state.screen = 'app';
+      state.view = 'studio';
+    } else {
+      session = null; saveSession();
+      state.screen = 'auth';
+    }
+  } else {
+    state.screen = 'auth';
+  }
+
+  render();
+}
+
+init();
+
+/* ---------- Global error capture (local demo) ---------- */
+window.addEventListener('error', (e) => {
+  try {
+    if (db && db.settings){
+      db.settings.errors.unshift({ msg: String(e.message||e.error||'unknown'), at: now() });
+      if (db.settings.errors.length > 50) db.settings.errors = db.settings.errors.slice(0,50);
+      saveDB();
+    }
+  } catch(_){}
+});
+window.addEventListener('unhandledrejection', (e) => {
+  try {
+    if (db && db.settings){
+      db.settings.errors.unshift({ msg: String(e.reason||'promise rejection'), at: now() });
+      if (db.settings.errors.length > 50) db.settings.errors = db.settings.errors.slice(0,50);
+      saveDB();
+    }
+  } catch(_){}
+});
+
+})();
 </script>
 </body>
-  </html>
+</html>
