@@ -42,16 +42,13 @@ body::after{
 @keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes fi{from{opacity:0}to{opacity:1}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes glow{0%,100%{box-shadow:0 0 15px rgba(212,175,55,.5)}50%{box-shadow:0 0 30px rgba(212,175,55,.85)}}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
 input,textarea,select{font-family:inherit;font-size:14px}
 a{color:var(--gold);text-decoration:none}
 
-/* App shell */
 #app{max-width:540px;margin:0 auto;padding:16px;min-height:100vh;min-height:100dvh;animation:fu .4s ease both}
 
-/* Logo */
 .logo{display:flex;align-items:center;gap:10px;font-weight:800}
 .lm{width:38px;height:38px;border-radius:11px;flex-shrink:0;position:relative;
   background:linear-gradient(135deg,#d4af37 0%,#8b5cf6 60%,#f6e27a 100%);
@@ -60,7 +57,6 @@ a{color:var(--gold);text-decoration:none}
 .lt{font-size:16px;letter-spacing:.6px;color:var(--gold2)}
 .lt small{display:block;font-size:9px;color:var(--dim);font-weight:500;letter-spacing:2px;margin-top:-2px}
 
-/* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
   padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;
   border:1px solid var(--bd2);background:var(--surf2);color:var(--txt);
@@ -76,7 +72,6 @@ a{color:var(--gold);text-decoration:none}
 .btn.block{width:100%}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
-/* Inputs */
 .input,.ta,.sel{width:100%;padding:11px 13px;border-radius:10px;
   background:rgba(8,8,14,.72);border:1px solid var(--bd);color:var(--txt);
   transition:all .18s;font-size:14px}
@@ -86,14 +81,12 @@ a{color:var(--gold);text-decoration:none}
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .fld label{font-size:11.5px;color:var(--dim);font-weight:700}
 
-/* Cards */
 .card{background:var(--surf);border:1px solid var(--bd);border-radius:14px;
   padding:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:var(--sh);position:relative;overflow:hidden}
 .card.glow::before{content:'';position:absolute;top:-40%;left:-20%;width:140%;height:80%;
   background:radial-gradient(ellipse,rgba(212,175,55,.12),transparent 65%);pointer-events:none}
 
-/* Tags */
 .tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
   font-size:11px;font-weight:700;background:rgba(212,175,55,.16);color:var(--gold2);
   border:1px solid rgba(212,175,55,.35)}
@@ -103,11 +96,9 @@ a{color:var(--gold);text-decoration:none}
 .tag.b{background:rgba(56,189,248,.18);color:#7dd3fc;border-color:rgba(56,189,248,.4)}
 .tag.s{background:rgba(201,201,212,.12);color:var(--silv);border-color:rgba(201,201,212,.3)}
 
-/* Auth screens */
-.screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
 .abox{width:100%;max-width:420px;background:var(--surf);border:1px solid var(--bd2);
   border-radius:20px;padding:28px;backdrop-filter:blur(20px);box-shadow:var(--sh);
-  animation:fu .5s ease both}
+  animation:fu .5s ease both;margin:0 auto}
 .hero{text-align:center;margin-bottom:22px}
 .hero .logo{justify-content:center;margin-bottom:12px}
 .hero h2{font-size:20px;background:linear-gradient(135deg,#d4af37,#f6e27a,#8b5cf6);
@@ -121,13 +112,11 @@ a{color:var(--gold);text-decoration:none}
 .info{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;
   padding:10px 13px;border-radius:10px;font-size:12.5px;margin-bottom:14px;line-height:1.7}
 
-/* Header */
 .page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
   flex-wrap:wrap;margin-bottom:16px}
 .page-head h1{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px}
 .page-head p{font-size:12px;color:var(--dim);margin-top:2px}
 
-/* User bar */
 .ubar{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;
   background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(139,92,246,.08)),var(--surf);
   border:1px solid var(--bd);margin-bottom:16px;backdrop-filter:blur(14px)}
@@ -142,7 +131,6 @@ a{color:var(--gold);text-decoration:none}
   border-radius:3px;transition:width .5s ease;box-shadow:0 0 10px rgba(212,175,55,.5)}
 .xp-text{font-size:10px;color:var(--dim2);margin-top:3px}
 
-/* Game grid */
 .games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
 .gcard{background:var(--surf);border:1px solid var(--bd);border-radius:16px;
   padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;
@@ -155,8 +143,7 @@ a{color:var(--gold);text-decoration:none}
 .gcard .gi{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;
   font-size:30px;
   background:radial-gradient(circle at 30% 30%,var(--c),transparent 70%),rgba(0,0,0,.4);
-  border:1px solid var(--c);
-  box-shadow:0 0 22px -4px var(--c);
+  border:1px solid var(--c);box-shadow:0 0 22px -4px var(--c);
   margin-bottom:4px;position:relative}
 .gcard.locked .gi::after{content:'🔒';position:absolute;inset:0;
   background:rgba(0,0,0,.65);border-radius:14px;display:grid;place-items:center;font-size:22px}
@@ -169,12 +156,10 @@ a{color:var(--gold);text-decoration:none}
   background:linear-gradient(135deg,#d4af37,#f6e27a);color:#0a0a14;
   font-size:9px;font-weight:900;padding:2px 7px;border-radius:999px}
 
-/* Section title */
 .section-title{font-size:12px;color:var(--dim);font-weight:700;letter-spacing:1px;
   text-transform:uppercase;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
 .section-title::after{content:'';flex:1;height:1px;background:var(--bd)}
 
-/* Modal */
 .mbd{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:300;display:grid;
   place-items:center;padding:16px;backdrop-filter:blur(4px);animation:fi .2s}
 .mdl{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;
@@ -184,7 +169,6 @@ a{color:var(--gold);text-decoration:none}
 .mdl h3{font-size:16px;margin-bottom:12px;font-weight:900;color:var(--gold2)}
 .mdl-a{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 
-/* Toast */
 .tst{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
   background:linear-gradient(135deg,#d4af37,#f6e27a);color:#0a0a14;
   padding:11px 20px;border-radius:12px;font-size:13px;font-weight:800;
@@ -194,7 +178,6 @@ a{color:var(--gold);text-decoration:none}
 .tst.danger{background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff}
 .tst.success{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
 
-/* Misc */
 .kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;
   border-bottom:1px dashed rgba(180,150,90,.13);font-size:13px}
 .kv:last-child{border-bottom:none}
@@ -214,7 +197,6 @@ a{color:var(--gold);text-decoration:none}
   transition:all .15s;white-space:nowrap;flex-shrink:0}
 .tab.on{background:linear-gradient(135deg,#d4af37,#f6e27a);color:#0a0a14}
 
-/* Game header */
 .ghead{display:flex;align-items:center;justify-content:space-between;
   padding:10px 12px;background:var(--surf);border:1px solid var(--bd);
   border-radius:14px;backdrop-filter:blur(14px);margin-bottom:12px}
@@ -226,7 +208,6 @@ a{color:var(--gold);text-decoration:none}
   background:rgba(212,175,55,.14);padding:4px 10px;border-radius:999px;
   border:1px solid rgba(212,175,55,.3)}
 
-/* Tic-Tac-Toe */
 .ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
   max-width:320px;margin:0 auto 12px;aspect-ratio:1}
 .ttt-cell{background:var(--surf);border:2px solid var(--bd);border-radius:12px;
@@ -236,24 +217,20 @@ a{color:var(--gold);text-decoration:none}
 .ttt-cell.taken{cursor:default}
 .ttt-cell.x{color:#06b6d4;border-color:rgba(6,182,212,.5)}
 .ttt-cell.o{color:#d4af37;border-color:rgba(212,175,55,.5)}
-.ttt-cell.win{background:rgba(16,185,129,.2);border-color:#10b981;
-  animation:glow 1s infinite}
+.ttt-cell.win{background:rgba(16,185,129,.2);border-color:#10b981;animation:glow 1s infinite}
 
-/* 2048 */
 .g2048-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
   background:var(--surf);border:1px solid var(--bd);border-radius:14px;
   padding:8px;aspect-ratio:1;touch-action:none;max-width:380px;margin:0 auto 12px}
 .g2048-cell{display:grid;place-items:center;font-size:clamp(16px,5vw,26px);
   font-weight:900;border-radius:8px;transition:all .18s;user-select:none}
 .g2048-cell.empty{background:rgba(0,0,0,.35)}
-.g2048-cell.new{animation:pop .3s ease}
-.g2048-cell.merged{animation:pop .3s ease}
+.g2048-cell.new,.g2048-cell.merged{animation:pop .3s ease}
 
-/* Memory */
 .mem-grid{display:grid;gap:8px;max-width:420px;margin:0 auto 12px}
 .mem-card{aspect-ratio:1;background:var(--surf);border:2px solid var(--bd);
   border-radius:12px;display:grid;place-items:center;font-size:clamp(24px,7vw,40px);
-  cursor:pointer;transition:all .3s;transform-style:preserve-3d;min-height:60px}
+  cursor:pointer;transition:all .3s;min-height:60px}
 .mem-card:hover:not(.matched){border-color:var(--gold);transform:translateY(-2px)}
 .mem-card.flipped{background:linear-gradient(135deg,rgba(212,175,55,.25),rgba(139,92,246,.15));
   border-color:var(--gold);animation:pop .3s ease}
@@ -261,7 +238,6 @@ a{color:var(--gold);text-decoration:none}
   opacity:.7;cursor:default;animation:pop .4s ease}
 .mem-card.back{color:transparent;background:linear-gradient(135deg,#1a1625,#2a1f3d)}
 
-/* Reaction */
 .react-area{width:100%;min-height:280px;border-radius:16px;
   display:grid;place-items:center;padding:24px;
   transition:background .1s;cursor:pointer;user-select:none;
@@ -272,10 +248,7 @@ a{color:var(--gold);text-decoration:none}
 .react-area.early{background:linear-gradient(135deg,#f43f5e,#e11d48);border-color:#f43f5e}
 .react-msg{font-size:24px;font-weight:900;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .react-sub{font-size:14px;color:rgba(255,255,255,.85);text-align:center;margin-top:8px}
-.react-time{font-size:44px;font-weight:900;color:var(--gold2);text-align:center;
-  text-shadow:0 2px 20px rgba(212,175,55,.5)}
 
-/* Number guess */
 .guess-range{text-align:center;font-size:14px;color:var(--dim);margin-bottom:12px}
 .guess-range b{color:var(--gold2);font-size:16px}
 .guess-input-row{display:flex;gap:8px;margin-bottom:12px}
@@ -286,14 +259,11 @@ a{color:var(--gold);text-decoration:none}
 .guess-item.higher{border-color:rgba(16,185,129,.4);color:#6ee7b7}
 .guess-item.lower{border-color:rgba(244,63,94,.4);color:#fda4af}
 
-/* Word game */
 .word-cells{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 .wcell{width:44px;height:52px;display:grid;place-items:center;
   font-size:22px;font-weight:900;border-radius:8px;
-  background:var(--surf);border:2px solid var(--bd);
-  transition:all .3s}
-.wcell.revealed{background:rgba(16,185,129,.2);border-color:#10b981;color:#6ee7b7;
-  animation:pop .3s ease}
+  background:var(--surf);border:2px solid var(--bd);transition:all .3s}
+.wcell.revealed{background:rgba(16,185,129,.2);border-color:#10b981;color:#6ee7b7;animation:pop .3s ease}
 .word-hint{text-align:center;padding:12px;background:rgba(139,92,246,.15);
   border:1px solid rgba(139,92,246,.4);border-radius:10px;
   font-size:13px;color:#c4b5fd;margin-bottom:12px}
@@ -309,7 +279,6 @@ a{color:var(--gold);text-decoration:none}
 .kb.correct{background:#10b981;color:#fff;border-color:#10b981}
 .kb.wrong{background:#3c3a32;color:#555;border-color:#3c3a32}
 
-/* Game result overlay */
 .result-box{padding:20px;text-align:center;border-radius:14px;
   background:var(--surf);border:2px solid var(--bd)}
 .result-box.win{border-color:#10b981;background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(16,185,129,.05))}
@@ -320,7 +289,6 @@ a{color:var(--gold);text-decoration:none}
 .result-box .rscore{font-size:36px;font-weight:900;color:var(--gold2);margin:10px 0}
 .result-box .rxp{font-size:13px;color:var(--dim);margin-bottom:4px}
 
-/* Admin */
 .admin-row{display:flex;align-items:center;justify-content:space-between;
   padding:10px 12px;background:var(--surf);border:1px solid var(--bd);
   border-radius:10px;margin-bottom:8px;gap:10px}
@@ -356,30 +324,12 @@ const DB_KEY = 'nqclub_db_v1';
 const SESSION_KEY = 'nqclub_sess_v1';
 
 const GAMES = {
-  tictactoe: {
-    name: 'دوز هوشمند', icon: '⭕', desc: 'بازی کلاسیک با هوش مصنوعی',
-    category: 'فکری', color: '#8b5cf6'
-  },
-  game2048: {
-    name: '۲۰۴۸', icon: '🔢', desc: 'اعداد را ترکیب کن',
-    category: 'فکری', color: '#f59e0b'
-  },
-  memory: {
-    name: 'حافظه', icon: '🧩', desc: 'جفت‌های مشابه را پیدا کن',
-    category: 'فکری', color: '#10b981'
-  },
-  reaction: {
-    name: 'واکنش سریع', icon: '⚡', desc: 'سرعت واکنش خود را بسنج',
-    category: 'سرعتی', color: '#06b6d4'
-  },
-  guess: {
-    name: 'حدس عدد', icon: '🎲', desc: 'عدد را در کمترین تلاش حدس بزن',
-    category: 'فکری', color: '#ec4899'
-  },
-  word: {
-    name: 'بازی کلمات', icon: '📝', desc: 'کلمه را با راهنمایی حدس بزن',
-    category: 'فکری', color: '#d4af37'
-  }
+  tictactoe: {name:'دوز هوشمند', icon:'⭕', desc:'بازی کلاسیک با هوش مصنوعی', category:'فکری', color:'#8b5cf6'},
+  game2048: {name:'۲۰۴۸', icon:'🔢', desc:'اعداد را ترکیب کن', category:'فکری', color:'#f59e0b'},
+  memory: {name:'حافظه', icon:'🧩', desc:'جفت‌های مشابه را پیدا کن', category:'فکری', color:'#10b981'},
+  reaction: {name:'واکنش سریع', icon:'⚡', desc:'سرعت واکنش خود را بسنج', category:'سرعتی', color:'#06b6d4'},
+  guess: {name:'حدس عدد', icon:'🎲', desc:'عدد را در کمترین تلاش حدس بزن', category:'فکری', color:'#ec4899'},
+  word: {name:'بازی کلمات', icon:'📝', desc:'کلمه را با راهنمایی حدس بزن', category:'فکری', color:'#d4af37'}
 };
 
 const BADGES = [
@@ -457,10 +407,10 @@ const TILE_COLORS = {
 };
 
 const ACCENT_COLORS = {
-  gold: {primary:'#d4af37', primary2:'#f6e27a'},
-  purple: {primary:'#8b5cf6', primary2:'#a78bfa'},
-  silver: {primary:'#c9c9d4', primary2:'#e5e7eb'},
-  cyan: {primary:'#06b6d4', primary2:'#22d3ee'}
+  gold: {primary:'#d4af37', primary2:'#f6e27a', label:'طلایی'},
+  purple: {primary:'#8b5cf6', primary2:'#a78bfa', label:'بنفش'},
+  silver: {primary:'#c9c9d4', primary2:'#e5e7eb', label:'نقره‌ای'},
+  cyan: {primary:'#06b6d4', primary2:'#22d3ee', label:'فیروزه‌ای'}
 };
 
 /* ═══════════════════════════════════════
@@ -547,9 +497,9 @@ function shuffle(arr) {
 }
 
 /* ═══════════════════════════════════════
-   SOUND
+   SOUND (renamed to Snd — fixes critical bug)
    ═══════════════════════════════════════ */
-const Sound = {
+const Snd = {
   ctx: null,
   enabled() { return DB.settings.soundEnabled !== false; },
   ensure() {
@@ -653,7 +603,6 @@ function recordGame(gameId, score, xp, badges) {
   if (!DB.admin.globalRecords[gameId] || score > DB.admin.globalRecords[gameId].score) {
     DB.admin.globalRecords[gameId] = {score, username: u.username, at: now()};
   }
-  // Badges based on total games
   const totalGames = DB.users.reduce((sum, x) => sum + ((x.history || []).length), 0);
   if (totalGames >= 10) awardBadge('games_10');
   if (totalGames >= 50) awardBadge('games_50');
@@ -702,11 +651,10 @@ const state = {
   authMode: 'login',
   authError: '',
   currentGame: null,
-  gameArea: null,
   adminTab: 'games'
 };
 
-let screenToken = 0;
+let activeGame = false;
 let gameTimers = [];
 let gameIntervals = [];
 let gameKeyHandler = null;
@@ -732,8 +680,6 @@ function setGameInterval(fn, ms) {
   return id;
 }
 
-let activeGame = false;
-
 function applyTheme() {
   const c = ACCENT_COLORS[DB.settings.accentColor] || ACCENT_COLORS.gold;
   document.documentElement.style.setProperty('--gold', c.primary);
@@ -742,7 +688,7 @@ function applyTheme() {
 }
 
 /* ═══════════════════════════════════════
-   RENDER / ROUTER
+   RENDER
    ═══════════════════════════════════════ */
 const app = document.getElementById('app');
 
@@ -750,14 +696,17 @@ function render() {
   clearGameHandles();
   activeGame = false;
   closeModal();
-  const token = ++screenToken;
   applyTheme();
-  if (state.screen === 'boot') return;
   if (state.screen === 'auth') return renderAuth();
   if (state.screen === 'app') return renderApp();
 }
 
+// FIX #2: clear handles on every view transition
 function renderApp() {
+  clearGameHandles();
+  activeGame = false;
+  applyTheme();
+  closeModal();
   const u = me();
   if (!u) { state.screen = 'auth'; return render(); }
   if (state.view === 'home') return renderHome();
@@ -846,7 +795,6 @@ function renderHome() {
   const level = u.level || 1;
   const xp = u.xp || 0;
   const xpInLevel = xp % 100;
-  const xpProgress = xpInLevel;
 
   const freeGames = [];
   const premiumGames = [];
@@ -868,7 +816,7 @@ function renderHome() {
       '<div class="ubar-info">' +
         '<div class="ubar-name">' + esc(u.displayName) + '</div>' +
         '<div class="ubar-meta"><span class="tag">سطح ' + fmtN(level) + '</span><span>' + fmtN(xp) + ' XP</span></div>' +
-        '<div class="xp-bar"><div class="xp-fill" style="width:' + xpProgress + '%"></div></div>' +
+        '<div class="xp-bar"><div class="xp-fill" style="width:' + xpInLevel + '%"></div></div>' +
         '<div class="xp-text">' + fmtN(xpInLevel) + '/۱۰۰ تا سطح بعد</div>' +
       '</div>' +
     '</div>' +
@@ -940,7 +888,6 @@ function renderGame() {
     '</div>' +
     '<div id="game-area"></div>';
   const area = document.getElementById('game-area');
-  state.gameArea = area;
 
   const ctx = {
     user: me(),
@@ -1061,8 +1008,8 @@ function mountTicTacToe(ctx) {
     render2();
     if (player === 'X' && !state.gameOver) {
       state.playerTurn = false;
-      setTimeout(() => {
-        if (!activeGame || state.gameOver) return;
+      setGameTimeout(() => {
+        if (state.gameOver) return;
         aiMove();
         state.playerTurn = true;
         render2();
@@ -1085,6 +1032,7 @@ function mountTicTacToe(ctx) {
   }
 
   function render2() {
+    ctx.setStat((me().records && me().records.tictactoe) || 0);
     const r = checkWinner(state.board);
     const winLine = r && r.line ? r.line : [];
     ctx.area.innerHTML =
@@ -1145,8 +1093,7 @@ function mount2048(ctx) {
     gameOver: false,
     won: false,
     reached1024: false,
-    reached2048: false,
-    movedAt: 0
+    reached2048: false
   };
 
   function newGrid() {
@@ -1175,6 +1122,9 @@ function mount2048(ctx) {
           state.reached2048 = true;
           state.won = true;
           awardBadge('tile_2048');
+          // FIX #3: save record on win (2048 reached)
+          ctx.recordGame(state.score, 80, ['tile_2048']);
+          Snd.win();
         }
         arr.splice(i + 1, 1);
       }
@@ -1204,7 +1154,7 @@ function mount2048(ctx) {
       addRandom();
       Snd.click();
     }
-    if (!canMove()) {
+    if (!canMove() && !state.won) {
       state.gameOver = true;
       ctx.recordGame(state.score, Math.floor(state.score / 50) + 10, state.reached2048 ? ['tile_2048'] : state.reached1024 ? ['tile_1024'] : []);
       Snd.lose();
@@ -1241,11 +1191,11 @@ function mount2048(ctx) {
         '<button class="btn small" data-dir="down" style="margin:2px">↓</button>' +
         '<button class="btn small" data-dir="right" style="margin:2px">→</button>' +
       '</div>' +
-      (state.gameOver ?
-        '<div class="result-box lose"><div class="rtitle">بازی تمام!</div><div class="rscore">' + fmtN(state.score) + '</div>' +
-        '<button class="btn primary block" data-restart style="margin-top:10px">بازی جدید</button></div>' :
-        state.won ?
+      (state.won ?
         '<div class="result-box win"><div class="rtitle">🎉 به ۲۰۴۸ رسیدی!</div><div class="rscore">' + fmtN(state.score) + '</div>' +
+        '<button class="btn primary block" data-restart style="margin-top:10px">بازی جدید</button></div>' :
+        state.gameOver ?
+        '<div class="result-box lose"><div class="rtitle">بازی تمام!</div><div class="rscore">' + fmtN(state.score) + '</div>' +
         '<button class="btn primary block" data-restart style="margin-top:10px">بازی جدید</button></div>' : '') +
       '<button class="btn small block" data-restart>🔄 شروع مجدد</button>';
 
@@ -1257,7 +1207,6 @@ function mount2048(ctx) {
       ctx.restart();
     }));
 
-    // Swipe
     const grid = document.getElementById('g2048-grid');
     if (grid) {
       let ts = null;
@@ -1338,8 +1287,7 @@ function mountMemory(ctx) {
       state.locked = true;
       const [a, b] = state.flipped;
       if (state.cards[a] === state.cards[b]) {
-        setTimeout(() => {
-          if (!activeGame) return;
+        setGameTimeout(() => {
           state.matched.push(a, b);
           state.flipped = [];
           state.locked = false;
@@ -1351,8 +1299,7 @@ function mountMemory(ctx) {
           }
         }, 400);
       } else {
-        setTimeout(() => {
-          if (!activeGame) return;
+        setGameTimeout(() => {
           state.flipped = [];
           state.locked = false;
           Snd.wrong();
@@ -1434,6 +1381,7 @@ function mountReaction(ctx) {
 
   function startRound() {
     state.phase = 'waiting';
+    state.timer = null;
     render2();
     const delay = 1000 + Math.random() * 2000;
     state.timer = setGameTimeout(() => {
@@ -1446,13 +1394,11 @@ function mountReaction(ctx) {
 
   function handleClick() {
     if (state.phase === 'waiting') {
-      // Clicked too soon
       if (state.timer) { clearTimeout(state.timer); state.timer = null; }
       state.phase = 'early';
       Snd.wrong();
       render2();
-      setTimeout(() => {
-        if (!activeGame) return;
+      setGameTimeout(() => {
         startRound();
       }, 1500);
     } else if (state.phase === 'ready') {
@@ -1465,8 +1411,7 @@ function mountReaction(ctx) {
         finish();
       } else {
         render2();
-        setTimeout(() => {
-          if (!activeGame) return;
+        setGameTimeout(() => {
           startRound();
         }, 1000);
       }
@@ -1505,7 +1450,7 @@ function mountReaction(ctx) {
       const msg = state.phase === 'waiting' ? 'منتظر بمان...' :
                   state.phase === 'ready' ? 'حالا بزن!' :
                   state.phase === 'early' ? 'زود زدی!' : '...';
-      const sub = state.phase === 'ready' ? 'سریع‌تر!' : 
+      const sub = state.phase === 'ready' ? 'سریع‌تر!' :
                   state.phase === 'waiting' ? 'سبز شد، کلیک کن' :
                   state.phase === 'early' ? 'صبر کن تا سبز بشه' : '';
       body =
@@ -1521,7 +1466,7 @@ function mountReaction(ctx) {
         '</div>';
     }
 
-    ctx.area.innerHTML = body + 
+    ctx.area.innerHTML = body +
       (done ? '' : '<button class="btn small block" data-restart>🔄 شروع مجدد</button>');
 
     const area = document.getElementById('react-area');
@@ -1546,10 +1491,10 @@ function mountGuess(ctx) {
     target: 0,
     min: 1,
     max: 100,
-    attempts: [],
+    attempts: 0,
     history: [],
     totalScore: 0,
-    done: false
+    oneShotWin: false
   };
 
   function startRound() {
@@ -1570,6 +1515,7 @@ function mountGuess(ctx) {
     }
     state.attempts++;
     if (guess === state.target) {
+      if (state.attempts === 1) state.oneShotWin = true;
       const roundScore = Math.max(10, 100 - (state.attempts - 1) * 15);
       state.totalScore += roundScore;
       state.history.push({guess, result: 'correct'});
@@ -1579,8 +1525,7 @@ function mountGuess(ctx) {
         finish();
       } else {
         render2();
-        setTimeout(() => {
-          if (!activeGame) return;
+        setGameTimeout(() => {
           startRound();
         }, 1200);
       }
@@ -1603,7 +1548,8 @@ function mountGuess(ctx) {
     else if (state.totalScore >= 150) xp = 40;
     else if (state.totalScore >= 80) xp = 20;
     else xp = 10;
-    if (state.attempts === 1) badge = 'guess_master';
+    // FIX #5: use oneShotWin tracked across all rounds
+    if (state.oneShotWin) badge = 'guess_master';
     ctx.recordGame(state.totalScore, xp, badge ? [badge] : []);
     render2(true);
   }
@@ -1638,7 +1584,7 @@ function mountGuess(ctx) {
       '</div>' +
       '<div class="guess-range">عدد بین <b>' + fmtN(state.min) + '</b> تا <b>' + fmtN(state.max) + '</b></div>' +
       '<div class="guess-input-row">' +
-        '<input class="input" id="guess-input" type="number" min="' + state.min + '" max="' + state.max + '" placeholder="عددت رو بزن..." autofocus>' +
+        '<input class="input" id="guess-input" type="number" min="' + state.min + '" max="' + state.max + '" placeholder="عددت رو بزن...">' +
         '<button class="btn primary" id="guess-submit">حدس</button>' +
       '</div>' +
       (state.history.length ? '<div class="guess-history">' + historyHtml + '</div>' : '') +
@@ -1723,6 +1669,8 @@ function mountWord(ctx) {
     const score = state.wordsWon * 20;
     let xp = state.wordsWon >= 4 ? 80 : state.wordsWon >= 2 ? 50 : 20;
     ctx.recordGame(score, xp, state.wordsWon >= 5 ? ['word_master'] : []);
+    // FIX #7: add win sound
+    Snd.win();
     render2();
   }
 
@@ -1928,7 +1876,8 @@ function renderPremium() {
       '<b>توجه:</b> این نسخه هنوز سیستم پرداخت فعال ندارد. ' +
       'ساختار آماده است و در نسخه‌های بعدی، امکان فعالسازی از طریق درگاه پرداخت اضافه می‌شود.' +
     '</div>' +
-    '<button class="btn primary block" disabled style="opacity:.5">💳 فعال‌سازی (به‌زودی)</button>' +
+    // FIX #8: clickable button with honest message (was disabled)
+    '<button class="btn primary block" data-act="premium-soon">💳 فعال‌سازی (به‌زودی)</button>' +
     '<button class="btn block" data-act="nav" data-v="home" style="margin-top:8px">← بازگشت به بازی‌ها</button>';
 }
 
@@ -1960,7 +1909,6 @@ function renderAdmin() {
     '</div>' +
     body;
 
-  // Wire game toggles
   app.querySelectorAll('[data-toggle-game]').forEach(t => t.addEventListener('click', () => {
     Snd.click();
     const id = t.dataset.toggleGame;
@@ -1969,11 +1917,11 @@ function renderAdmin() {
     saveDB();
     renderAdmin();
   }));
-  // Wire theme buttons
   app.querySelectorAll('[data-accent]').forEach(b => b.addEventListener('click', () => {
     Snd.click();
     DB.settings.accentColor = b.dataset.accent;
     saveDB();
+    applyTheme();
     renderAdmin();
   }));
   app.querySelectorAll('[data-toggle-sound-admin]').forEach(t => t.addEventListener('click', () => {
@@ -1982,7 +1930,6 @@ function renderAdmin() {
     saveDB();
     renderAdmin();
   }));
-  // Delete user
   app.querySelectorAll('[data-del-user]').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.delUser;
     const target = DB.users.find(x => x.id === id);
@@ -2085,7 +2032,7 @@ function adminSettingsTab() {
         '<button class="btn small" data-accent="' + k + '" style="background:linear-gradient(135deg,' +
         v.primary + ',' + v.primary2 + ');color:#0a0a14;border-color:transparent;' +
         (DB.settings.accentColor === k ? 'outline:2px solid var(--gold)' : '') +
-        '">' + k + '</button>'
+        '">' + v.label + '</button>'
       ).join('') +
     '</div>' +
   '</div>' +
@@ -2146,9 +2093,15 @@ document.addEventListener('click', e => {
   }
   else if (act === 'go-premium') {
     e.preventDefault();
+    Snd.click();
     closeModal();
     state.view = 'premium';
     renderApp();
+  }
+  else if (act === 'premium-soon') {
+    e.preventDefault();
+    Snd.click();
+    toast('سیستم پرداخت هنوز فعال نیست — در نسخه‌های بعدی اضافه می‌شود');
   }
   else if (act === 'admin-tab') {
     e.preventDefault();
@@ -2158,7 +2111,6 @@ document.addEventListener('click', e => {
   }
 });
 
-// Reset all data button
 document.addEventListener('click', e => {
   if (e.target.id === 'reset-all') {
     if (!confirm('مطمئنی؟ همه داده‌ها پاک می‌شوند.')) return;
@@ -2169,6 +2121,7 @@ document.addEventListener('click', e => {
     saveSession();
     state.screen = 'auth';
     state.view = 'home';
+    state.authMode = 'register';
     render();
     toast('همه داده‌ها پاک شد', 'success');
   }
@@ -2194,7 +2147,6 @@ function init() {
 
 init();
 
-// Global error handler
 window.addEventListener('error', e => console.error('[NQ]', e.error || e.message));
 window.addEventListener('unhandledrejection', e => console.error('[NQ] Promise:', e.reason));
 
