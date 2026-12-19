@@ -2,1963 +2,2266 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#07070f">
-<title>NEXORA STUDIO — Create. Build. Publish.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<title>NEXORA QUEST — YOUR LIFE. YOUR QUEST.</title>
 <style>
 :root{
-  --bg:#07070f; --bg-2:#0e0e1c;
-  --surface:rgba(20,20,42,.72);
-  --surface-2:rgba(30,30,58,.62);
-  --border:rgba(140,140,220,.16);
-  --border-2:rgba(140,140,220,.30);
-  --primary:#8b5cf6; --primary-2:#6366f1; --accent:#38bdf8;
-  --silver:#c7d2fe; --text:#e6e8f2; --dim:#8b90b8; --dim-2:#6b6f95;
-  --danger:#f43f5e; --success:#10b981; --warning:#f59e0b; --info:#38bdf8;
-  --radius:14px; --radius-sm:10px;
-  --shadow:0 12px 40px rgba(0,0,0,.55);
-  --font:'Segoe UI',Tahoma,'Noto Sans Arabic',sans-serif;
-  --mono:'JetBrains Mono','Courier New',monospace;
+  --bg:#050507;--bg2:#0a0a14;--surf:rgba(18,16,26,.85);--surf2:rgba(32,26,44,.65);
+  --bd:rgba(180,150,90,.16);--bd2:rgba(212,175,55,.35);
+  --gold:#d4af37;--gold2:#f6e27a;--purp:#8b5cf6;--purp2:#a78bfa;
+  --silv:#c9c9d4;--txt:#ececf1;--dim:#8a8798;--dim2:#5f5d70;
+  --dng:#f43f5e;--ok:#10b981;--warn:#f59e0b;--info:#38bdf8;
+  --r:14px;--rs:10px;--sh:0 12px 38px rgba(0,0,0,.6);
+  --font:'Segoe UI',Tahoma,'Noto Sans Arabic',system-ui,sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow-x:hidden}
-body{
-  font-family:var(--font);background:var(--bg);color:var(--text);
-  min-height:100vh;min-height:100dvh;position:relative;overflow-x:hidden;
-  -webkit-tap-highlight-color:transparent;line-height:1.6;
-}
-body::before{
-  content:'';position:fixed;inset:0;z-index:-2;
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);
+  min-height:100vh;min-height:100dvh;line-height:1.65;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:-2;
   background:
-    radial-gradient(ellipse at 15% 8%, rgba(139,92,246,.22), transparent 55%),
-    radial-gradient(ellipse at 85% 15%, rgba(56,189,248,.15), transparent 55%),
-    radial-gradient(ellipse at 50% 95%, rgba(99,102,241,.18), transparent 55%),
-    #07070f;
-}
-body::after{
-  content:'';position:fixed;inset:0;z-index:-1;
+    radial-gradient(ellipse at 15% 5%,rgba(212,175,55,.18),transparent 45%),
+    radial-gradient(ellipse at 85% 12%,rgba(139,92,246,.22),transparent 50%),
+    radial-gradient(ellipse at 50% 100%,rgba(212,175,55,.12),transparent 55%),#050507}
+body::after{content:'';position:fixed;inset:0;z-index:-1;
   background-image:
-    linear-gradient(rgba(139,92,246,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139,92,246,.055) 1px, transparent 1px);
-  background-size:44px 44px;
-  -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 82%);
-  mask-image:radial-gradient(ellipse at center, black 30%, transparent 82%);
-  animation:gridMove 32s linear infinite;
-}
-@keyframes gridMove{to{transform:translate(44px,44px)}}
-
-/* ===== Layout / Common ===== */
-#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+    linear-gradient(rgba(212,175,55,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,175,55,.05) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse at center,black 25%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at center,black 25%,transparent 78%);
+  animation:g 40s linear infinite}
+@keyframes g{to{transform:translate(52px,52px)}}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
 input,textarea,select{font-family:inherit;font-size:14px}
-a{color:var(--accent);text-decoration:none}
+a{color:var(--gold);text-decoration:none}
 
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  padding:9px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;
-  border:1px solid var(--border-2);background:var(--surface-2);color:var(--text);
-  transition:all .18s ease;white-space:nowrap;
-}
-.btn:hover{background:rgba(90,90,160,.35);border-color:rgba(140,140,220,.5);transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-.btn.primary{
-  background:linear-gradient(135deg,var(--primary),var(--primary-2));
-  border-color:transparent;color:#fff;
-  box-shadow:0 6px 20px rgba(139,92,246,.35);
-}
-.btn.primary:hover{box-shadow:0 8px 28px rgba(139,92,246,.55)}
-.btn.danger{background:rgba(244,63,94,.15);border-color:rgba(244,63,94,.4);color:#fda4af}
-.btn.danger:hover{background:rgba(244,63,94,.28)}
-.btn.success{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#6ee7b7}
-.btn.success:hover{background:rgba(16,185,129,.28)}
-.btn.small{padding:6px 11px;font-size:12px}
-.btn.block{width:100%}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-
-.input,.textarea,.select{
-  width:100%;padding:10px 12px;border-radius:var(--radius-sm);
-  background:rgba(8,8,20,.7);border:1px solid var(--border);
-  color:var(--text);font-size:14px;transition:all .18s ease;
-}
-.input:focus,.textarea:focus,.select:focus{
-  outline:none;border-color:var(--primary);
-  box-shadow:0 0 0 3px rgba(139,92,246,.18);
-  background:rgba(8,8,20,.9);
-}
-.textarea{resize:vertical;min-height:80px;font-family:inherit}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.field label{font-size:12px;color:var(--dim);font-weight:600}
-.field .hint{font-size:11px;color:var(--dim-2)}
-
-.card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:18px;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:var(--shadow);
-}
-.card.pad-sm{padding:12px}
-
-.tag{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;
-  background:rgba(139,92,246,.18);color:#c4b5fd;border:1px solid rgba(139,92,246,.35);
-}
-.tag.green{background:rgba(16,185,129,.18);color:#6ee7b7;border-color:rgba(16,185,129,.35)}
-.tag.red{background:rgba(244,63,94,.18);color:#fda4af;border-color:rgba(244,63,94,.35)}
-.tag.yellow{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(245,158,11,.35)}
-.tag.blue{background:rgba(56,189,248,.18);color:#7dd3fc;border-color:rgba(56,189,248,.35)}
-
-/* ===== Logo ===== */
 .logo{display:flex;align-items:center;gap:10px;font-weight:800}
-.logo-mark{
-  width:36px;height:36px;border-radius:10px;position:relative;
-  background:linear-gradient(135deg,#8b5cf6,#38bdf8);
-  display:grid;place-items:center;flex-shrink:0;
-  box-shadow:0 6px 22px rgba(139,92,246,.5), inset 0 0 0 1px rgba(255,255,255,.18);
-  font-weight:900;font-size:18px;color:#fff;
-  letter-spacing:-1px;
-}
-.logo-mark::after{
-  content:'';position:absolute;inset:1px;border-radius:9px;
-  border:1px solid rgba(255,255,255,.22);
-  pointer-events:none;
-}
-.logo-text{font-size:15px;letter-spacing:.5px}
-.logo-text small{display:block;font-size:9px;color:var(--dim);font-weight:500;letter-spacing:2px}
+.lm{width:38px;height:38px;border-radius:11px;flex-shrink:0;position:relative;
+  background:linear-gradient(135deg,#d4af37 0%,#8b5cf6 60%,#f6e27a 100%);
+  display:grid;place-items:center;color:#0a0a14;font-weight:900;font-size:18px;
+  box-shadow:0 6px 20px rgba(212,175,55,.45),inset 0 0 0 1px rgba(255,255,255,.28);
+  letter-spacing:-1px}
+.lm::after{content:'';position:absolute;inset:1px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.25);pointer-events:none}
+.lt{font-size:16px;letter-spacing:.6px;color:var(--gold2)}
+.lt small{display:block;font-size:9px;color:var(--dim);font-weight:500;letter-spacing:2px;margin-top:-2px}
 
-/* ===== Boot / Setup / Auth screens ===== */
-.screen-center{
-  flex:1;display:flex;align-items:center;justify-content:center;
-  padding:24px;min-height:100vh;min-height:100dvh;
-}
-.auth-box{
-  width:100%;max-width:420px;
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:20px;padding:28px;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  box-shadow:var(--shadow);
-  animation:fadeUp .45s ease both;
-}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.auth-box h1{font-size:20px;margin-bottom:4px}
-.auth-box .sub{color:var(--dim);font-size:13px;margin-bottom:20px}
-.auth-tabs{display:flex;gap:6px;margin-bottom:18px;background:rgba(8,8,20,.6);border-radius:10px;padding:4px}
-.auth-tab{
-  flex:1;padding:8px;border-radius:8px;font-size:13px;font-weight:600;
-  color:var(--dim);transition:all .15s;
-}
-.auth-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff}
-.error-msg{
-  background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.35);
-  color:#fda4af;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:12px;
-}
-.info-msg{
-  background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);
-  color:#7dd3fc;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:12px;
-}
-.brand-hero{
-  text-align:center;margin-bottom:28px;
-}
-.brand-hero .logo{justify-content:center;margin-bottom:10px}
-.brand-hero h2{font-size:22px;background:linear-gradient(135deg,#c7d2fe,#8b5cf6,#38bdf8);
-  -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
-.brand-hero p{color:var(--dim);font-size:12px;letter-spacing:1px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 16px;border-radius:var(--rs);font-size:13px;font-weight:700;
+  border:1px solid var(--bd2);background:var(--surf2);color:var(--txt);
+  transition:all .18s;white-space:nowrap;min-height:40px}
+.btn:hover{background:rgba(212,175,55,.14);border-color:var(--gold);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.g{background:linear-gradient(135deg,#d4af37,#f6e27a 50%,#d4af37);
+  color:#0a0a14;border-color:transparent;box-shadow:0 6px 22px rgba(212,175,55,.4);font-weight:800}
+.btn.g:hover{box-shadow:0 8px 30px rgba(212,175,55,.6)}
+.btn.p{background:linear-gradient(135deg,#8b5cf6,#a78bfa);color:#fff;border-color:transparent}
+.btn.d{background:rgba(244,63,94,.15);border-color:rgba(244,63,94,.4);color:#fda4af}
+.btn.d:hover{background:rgba(244,63,94,.3)}
+.btn.s{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.btn.sm{padding:7px 11px;font-size:11.5px;min-height:34px}
+.btn.blk{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 
-/* ===== App Shell ===== */
-.app-shell{display:flex;min-height:100vh;min-height:100dvh;width:100%}
-.sidebar{
-  width:250px;flex-shrink:0;
-  background:linear-gradient(180deg,rgba(18,18,38,.92),rgba(12,12,26,.92));
-  border-left:1px solid var(--border);
-  backdrop-filter:blur(18px);
-  display:flex;flex-direction:column;
-  padding:16px 12px;gap:6px;
-  position:sticky;top:0;height:100vh;height:100dvh;
-  overflow-y:auto;
-  transition:transform .28s ease;
-  z-index:50;
-}
-.sidebar-head{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 16px;border-bottom:1px solid var(--border);margin-bottom:8px}
-.nav-item{
-  display:flex;align-items:center;gap:10px;
-  padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;
-  color:var(--dim);transition:all .15s;cursor:pointer;
-  border:1px solid transparent;text-align:right;width:100%;
-}
-.nav-item:hover{background:rgba(139,92,246,.10);color:var(--text)}
-.nav-item.active{
-  background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(56,189,248,.15));
-  color:#fff;border-color:rgba(139,92,246,.4);
-  box-shadow:0 4px 16px rgba(139,92,246,.25);
-}
-.nav-item .ico{width:18px;text-align:center;font-size:16px}
-.nav-section-title{font-size:10px;color:var(--dim-2);letter-spacing:1.4px;padding:12px 12px 4px;font-weight:700}
-.sidebar-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
-.user-chip{
-  display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;
-  background:rgba(8,8,20,.5);border:1px solid var(--border);
-  margin-bottom:8px;
-}
-.avatar{
-  width:34px;height:34px;border-radius:9px;flex-shrink:0;
-  display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;
-  background:linear-gradient(135deg,#8b5cf6,#38bdf8);
-}
-.user-chip-info{min-width:0;flex:1}
-.user-chip-name{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.user-chip-role{font-size:10px;color:var(--dim);letter-spacing:.5px}
+.input,.ta,.sel{width:100%;padding:11px 13px;border-radius:var(--rs);
+  background:rgba(8,8,14,.72);border:1px solid var(--bd);color:var(--txt);
+  transition:all .18s;font-size:14px}
+.input:focus,.ta:focus,.sel:focus{outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(212,175,55,.15);background:rgba(8,8,14,.92)}
+.ta{resize:vertical;min-height:80px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld label{font-size:11.5px;color:var(--dim);font-weight:700}
 
-.main-content{flex:1;min-width:0;padding:20px 22px;max-width:100%}
-.top-bar{display:none;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
-.hamburger{
-  width:40px;height:40px;border-radius:10px;background:var(--surface-2);
-  border:1px solid var(--border);display:grid;place-items:center;font-size:18px;
-}
-.mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:49;backdrop-filter:blur(3px)}
-.mobile-overlay.show{display:block}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);
+  padding:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--sh);position:relative;overflow:hidden}
+.card.glow::before{content:'';position:absolute;top:-40%;left:-20%;width:140%;height:80%;
+  background:radial-gradient(ellipse,rgba(212,175,55,.12),transparent 65%);pointer-events:none}
 
-.page-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  flex-wrap:wrap;margin-bottom:18px;
-}
-.page-head h1{font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}
-.page-head p{font-size:12px;color:var(--dim);margin-top:2px}
-.page-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:700;background:rgba(212,175,55,.16);color:var(--gold2);
+  border:1px solid rgba(212,175,55,.35)}
+.tag.p{background:rgba(139,92,246,.18);color:#c4b5fd;border-color:rgba(139,92,246,.4)}
+.tag.g{background:rgba(16,185,129,.18);color:#6ee7b7;border-color:rgba(16,185,129,.4)}
+.tag.r{background:rgba(244,63,94,.18);color:#fda4af;border-color:rgba(244,63,94,.4)}
+.tag.b{background:rgba(56,189,248,.18);color:#7dd3fc;border-color:rgba(56,189,248,.4)}
+.tag.s{background:rgba(201,201,212,.12);color:var(--silv);border-color:rgba(201,201,212,.3)}
+.tag.y{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(245,158,11,.4)}
 
-/* ===== Grid / Cards ===== */
-.grid{display:grid;gap:14px}
-.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.stat-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:16px;
-  display:flex;flex-direction:column;gap:6px;
-  position:relative;overflow:hidden;
-  backdrop-filter:blur(14px);
-}
-.stat-card::before{
-  content:'';position:absolute;top:0;right:0;width:70px;height:70px;
-  background:radial-gradient(circle at top right,rgba(139,92,246,.28),transparent 70%);
-  pointer-events:none;
-}
-.stat-card .label{font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.4px}
-.stat-card .value{font-size:24px;font-weight:800;
-  background:linear-gradient(135deg,#c7d2fe,#8b5cf6);
+.screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
+.abox{width:100%;max-width:420px;background:var(--surf);border:1px solid var(--bd2);
+  border-radius:20px;padding:28px;backdrop-filter:blur(20px);box-shadow:var(--sh);
+  animation:fu .5s ease both}
+.hero{text-align:center;margin-bottom:24px}
+.hero .logo{justify-content:center;margin-bottom:12px}
+.hero h2{font-size:20px;background:linear-gradient(135deg,#d4af37,#f6e27a,#8b5cf6);
+  -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+.hero p{color:var(--dim);font-size:11px;letter-spacing:2px;margin-top:6px;font-weight:600}
+.atabs{display:flex;gap:6px;margin-bottom:18px;background:rgba(8,8,14,.6);border-radius:10px;padding:4px}
+.atab{flex:1;padding:9px;border-radius:8px;font-size:13px;font-weight:700;color:var(--dim);transition:all .15s}
+.atab.on{background:linear-gradient(135deg,#d4af37,#f6e27a);color:#0a0a14}
+.err{background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.35);color:#fda4af;
+  padding:10px 13px;border-radius:10px;font-size:13px;margin-bottom:14px}
+.info{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;
+  padding:10px 13px;border-radius:10px;font-size:12.5px;margin-bottom:14px;line-height:1.7}
+.warn{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);color:#fcd34d;
+  padding:10px 13px;border-radius:10px;font-size:12.5px;margin-bottom:14px;line-height:1.7}
+
+.app{display:flex;min-height:100vh;min-height:100dvh;width:100%}
+.side{width:250px;flex-shrink:0;background:linear-gradient(180deg,rgba(14,12,22,.94),rgba(8,8,14,.94));
+  border-left:1px solid var(--bd);backdrop-filter:blur(18px);
+  display:flex;flex-direction:column;padding:14px 10px;gap:4px;
+  position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;
+  transition:transform .28s;z-index:50}
+.side-hd{padding:4px 8px 12px;border-bottom:1px solid var(--bd);margin-bottom:6px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;
+  font-size:13px;font-weight:600;color:var(--dim);transition:all .15s;cursor:pointer;
+  border:1px solid transparent;text-align:right;width:100%;min-height:42px}
+.nav:hover{background:rgba(212,175,55,.1);color:var(--txt)}
+.nav.on{background:linear-gradient(135deg,rgba(212,175,55,.22),rgba(139,92,246,.18));
+  color:#f6e27a;border-color:rgba(212,175,55,.4);box-shadow:0 4px 14px rgba(212,175,55,.22)}
+.nav .ico{width:18px;text-align:center;font-size:15px}
+.nav-sec{font-size:9.5px;color:var(--dim2);letter-spacing:1.4px;padding:10px 12px 4px;font-weight:700}
+.side-ft{margin-top:auto;padding-top:10px;border-top:1px solid var(--bd)}
+.uch{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;
+  background:rgba(8,8,14,.5);border:1px solid var(--bd);margin-bottom:8px}
+.av{width:34px;height:34px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;
+  font-weight:800;font-size:14px;color:#0a0a14;background:linear-gradient(135deg,#d4af37,#f6e27a)}
+.uchi{min-width:0;flex:1}
+.uchn{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uchr{font-size:10px;color:var(--dim);letter-spacing:.5px}
+.cc{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;
+  color:var(--gold2);background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.32);
+  padding:3px 10px;border-radius:999px}
+.main{flex:1;min-width:0;padding:18px 20px;max-width:100%}
+.tb{display:none;align-items:center;justify-content:space-between;padding:10px 14px;
+  background:var(--surf);border-bottom:1px solid var(--bd);backdrop-filter:blur(14px);
+  position:sticky;top:0;z-index:40}
+.ham{width:40px;height:40px;border-radius:10px;background:var(--surf2);
+  border:1px solid var(--bd);display:grid;place-items:center;font-size:18px}
+.ovl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:49;backdrop-filter:blur(3px)}
+.ovl.on{display:block}
+
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin-bottom:16px}
+.ph h1{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px}
+.ph p{font-size:12px;color:var(--dim);margin-top:2px}
+.ph-a{display:flex;gap:8px;flex-wrap:wrap}
+
+.g{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.st{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);
+  padding:14px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;
+  backdrop-filter:blur(14px)}
+.st::before{content:'';position:absolute;top:0;right:0;width:70px;height:70px;
+  background:radial-gradient(circle at top right,rgba(212,175,55,.2),transparent 70%);pointer-events:none}
+.st .lb{font-size:10.5px;color:var(--dim);font-weight:700}
+.st .vl{font-size:22px;font-weight:900;background:linear-gradient(135deg,#f6e27a,#d4af37);
   -webkit-background-clip:text;background-clip:text;color:transparent}
-.stat-card .ico{font-size:20px;position:absolute;left:14px;top:14px;opacity:.6}
+.st .ic{font-size:18px;position:absolute;left:12px;top:12px;opacity:.6}
 
-/* ===== Tables ===== */
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
-thead{background:rgba(139,92,246,.10)}
-th{padding:11px 14px;text-align:right;font-size:11px;color:var(--dim);font-weight:700;letter-spacing:.4px;border-bottom:1px solid var(--border)}
-td{padding:11px 14px;border-bottom:1px solid rgba(140,140,220,.08);vertical-align:middle}
-tbody tr:hover{background:rgba(139,92,246,.06)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r);
+  border:1px solid var(--bd);background:var(--surf)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:580px}
+thead{background:rgba(212,175,55,.09)}
+th{padding:10px 12px;text-align:right;font-size:11px;color:var(--dim);font-weight:700;
+  border-bottom:1px solid var(--bd)}
+td{padding:10px 12px;border-bottom:1px solid rgba(180,150,90,.08);vertical-align:middle}
+tbody tr:hover{background:rgba(212,175,55,.05)}
 tbody tr:last-child td{border-bottom:none}
-.cell-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ca{display:flex;gap:5px;flex-wrap:wrap}
 
-/* ===== Studio ===== */
-.studio-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.studio-panel{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px;
-  display:flex;flex-direction:column;gap:10px;
-  backdrop-filter:blur(14px);min-width:0;
-}
-.tabs{display:flex;gap:4px;background:rgba(8,8,20,.6);border-radius:10px;padding:4px}
-.tab{
-  padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;
-  color:var(--dim);transition:all .15s;flex:1;
-}
-.tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff}
-.code-area{
-  width:100%;min-height:340px;
-  padding:12px;border-radius:10px;
-  background:rgba(4,4,12,.85);border:1px solid var(--border);
-  color:#c7d2fe;font-family:var(--mono);font-size:13px;line-height:1.6;
-  resize:vertical;direction:ltr;text-align:left;
-}
-.code-area:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
-.preview-frame{
-  width:100%;height:340px;border-radius:10px;
-  border:1px solid var(--border);background:#fff;
-}
-.studio-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.color-swatch{width:32px;height:32px;border-radius:8px;border:2px solid var(--border);cursor:pointer;transition:transform .15s}
-.color-swatch:hover{transform:scale(1.1)}
+.mcard{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);
+  padding:14px;display:flex;flex-direction:column;gap:10px;transition:all .2s;
+  backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.mcard:hover{border-color:rgba(212,175,55,.5);transform:translateY(-2px);
+  box-shadow:0 14px 34px rgba(212,175,55,.18)}
+.mcard.dy{border-color:rgba(212,175,55,.65);
+  background:linear-gradient(135deg,rgba(212,175,55,.1),rgba(139,92,246,.05)),var(--surf)}
+.mcard.dy::before{content:'⭐ ویژه روز';position:absolute;top:8px;left:8px;
+  background:linear-gradient(135deg,#d4af37,#f6e27a);color:#0a0a14;font-size:10px;
+  font-weight:900;padding:3px 9px;border-radius:999px;z-index:1}
+.mch{display:flex;align-items:flex-start;gap:10px}
+.mci{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;
+  font-size:20px;background:rgba(212,175,55,.14);border:1px solid var(--bd2);
+  flex-shrink:0;overflow:hidden}
+.mci img{width:100%;height:100%;object-fit:cover}
+.mcn{font-size:14px;font-weight:800;line-height:1.35}
+.mcm{font-size:11px;color:var(--dim);margin-top:3px}
+.mct{display:flex;gap:5px;flex-wrap:wrap}
+.rw{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;
+  color:var(--gold2);background:rgba(212,175,55,.12);padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(212,175,55,.3)}
 
-/* ===== Project cards ===== */
-.project-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px;
-  display:flex;flex-direction:column;gap:10px;
-  transition:all .18s;backdrop-filter:blur(14px);
-}
-.project-card:hover{border-color:rgba(139,92,246,.5);transform:translateY(-2px);box-shadow:0 14px 34px rgba(139,92,246,.2)}
-.project-head{display:flex;align-items:center;gap:10px}
-.project-icon{
-  width:44px;height:44px;border-radius:11px;display:grid;place-items:center;
-  font-size:22px;background:rgba(139,92,246,.18);border:1px solid var(--border-2);flex-shrink:0;
-}
-.project-name{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.project-meta{font-size:11px;color:var(--dim)}
-.project-actions{display:flex;gap:6px;flex-wrap:wrap}
+.emp{text-align:center;padding:40px 20px;color:var(--dim);background:var(--surf);
+  border:1px dashed var(--bd2);border-radius:var(--r)}
+.emp .ic{font-size:40px;margin-bottom:10px;opacity:.55}
+.emp h3{font-size:15px;color:var(--txt);margin-bottom:5px}
+.emp p{font-size:12.5px}
 
-/* ===== Notifications ===== */
-.notif-item{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px;
-  display:flex;gap:12px;align-items:flex-start;
-  backdrop-filter:blur(14px);transition:all .18s;
-}
-.notif-item.unread{border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.07)}
-.notif-icon{
-  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
-  font-size:18px;flex-shrink:0;background:rgba(139,92,246,.2);
-}
-.notif-body{flex:1;min-width:0}
-.notif-title{font-size:14px;font-weight:700;margin-bottom:3px}
-.notif-text{font-size:13px;color:var(--silver);overflow-wrap:anywhere}
-.notif-meta{font-size:11px;color:var(--dim-2);margin-top:5px}
+.mbd{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:300;display:grid;
+  place-items:center;padding:16px;backdrop-filter:blur(4px);animation:fi .2s}
+.mdl{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(24,20,32,.98),rgba(12,10,18,.98));
+  border:1px solid var(--bd2);border-radius:16px;padding:20px;
+  box-shadow:0 22px 70px rgba(0,0,0,.75);animation:fu .3s ease}
+.mdl h3{font-size:16px;margin-bottom:12px;font-weight:900;color:var(--gold2)}
+.mdl-a{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 
-/* ===== Modal ===== */
-.modal-backdrop{
-  position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;
-  display:grid;place-items:center;padding:16px;
-  backdrop-filter:blur(4px);animation:fadeIn .2s ease both;
-}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal{
-  width:100%;max-width:500px;max-height:90vh;overflow-y:auto;
-  background:linear-gradient(180deg,rgba(24,24,48,.98),rgba(14,14,30,.98));
-  border:1px solid var(--border-2);border-radius:16px;padding:20px;
-  box-shadow:0 20px 60px rgba(0,0,0,.7);
-  animation:fadeUp .25s ease both;
-}
-.modal h3{font-size:16px;margin-bottom:14px;font-weight:800}
-.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.tst{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:linear-gradient(135deg,#d4af37,#f6e27a);color:#0a0a14;
+  padding:11px 20px;border-radius:12px;font-size:13px;font-weight:800;
+  box-shadow:0 10px 32px rgba(212,175,55,.5);opacity:0;transition:all .3s;z-index:999;
+  max-width:90vw;text-align:center}
+.tst.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tst.d{background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff}
+.tst.s{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
 
-/* ===== Toast ===== */
-.toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
-  background:linear-gradient(135deg,var(--primary),var(--primary-2));
-  color:#fff;padding:11px 20px;border-radius:12px;font-size:13px;font-weight:600;
-  box-shadow:0 10px 30px rgba(139,92,246,.5);
-  opacity:0;transition:all .3s ease;z-index:999;max-width:90vw;text-align:center;
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.danger{background:linear-gradient(135deg,#f43f5e,#e11d48)}
-.toast.success{background:linear-gradient(135deg,#10b981,#059669)}
-
-/* ===== Misc ===== */
-.empty-state{
-  text-align:center;padding:40px 20px;color:var(--dim);
-  background:var(--surface);border:1px dashed var(--border-2);border-radius:var(--radius);
-}
-.empty-state .ico{font-size:36px;margin-bottom:10px;opacity:.6}
-.empty-state h3{font-size:15px;color:var(--text);margin-bottom:4px}
-.empty-state p{font-size:12px}
-
-.divider{height:1px;background:var(--border);margin:14px 0}
-.flex-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.flex-between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.badge-local{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:10px;padding:3px 8px;border-radius:999px;
-  background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.35);
-}
-.badge-server{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:10px;padding:3px 8px;border-radius:999px;
-  background:rgba(56,189,248,.15);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);
-}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(140,140,220,.12);font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;
+  border-bottom:1px dashed rgba(180,150,90,.13);font-size:13px}
 .kv:last-child{border-bottom:none}
 .kv .k{color:var(--dim)}
-.kv .v{font-weight:600;overflow-wrap:anywhere;text-align:left}
+.kv .v{font-weight:700;overflow-wrap:anywhere;text-align:left}
+.dv{height:1px;background:var(--bd);margin:12px 0}
+.fr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;background:rgba(8,8,14,.6);border-radius:10px;padding:4px;
+  margin-bottom:12px;overflow-x:auto}
+.tab{padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700;color:var(--dim);
+  transition:all .15s;white-space:nowrap;flex-shrink:0}
+.tab.on{background:linear-gradient(135deg,#d4af37,#f6e27a);color:#0a0a14}
 
-/* ===== Responsive ===== */
-@media (max-width:900px){
-  .studio-layout{grid-template-columns:minmax(0,1fr)}
-  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ntf{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);
+  padding:12px;display:flex;gap:10px;align-items:flex-start;backdrop-filter:blur(14px);
+  transition:all .18s;margin-bottom:10px}
+.ntf.un{border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.06)}
+.ntf-i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  font-size:16px;flex-shrink:0;background:rgba(212,175,55,.18)}
+.ntf-b{flex:1;min-width:0}
+.ntf-t{font-size:13.5px;font-weight:800;margin-bottom:2px}
+.ntf-x{font-size:12.5px;color:var(--silv);overflow-wrap:anywhere}
+.ntf-m{font-size:10.5px;color:var(--dim2);margin-top:4px}
+
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-bottom:16px}
+.pi{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);
+  padding:14px 10px;text-align:center;backdrop-filter:blur(14px);
+  position:relative;overflow:hidden;transition:all .22s}
+.pi.first{background:linear-gradient(180deg,rgba(212,175,55,.24),rgba(212,175,55,.06));
+  border-color:var(--gold);box-shadow:0 12px 34px rgba(212,175,55,.28);transform:translateY(-8px)}
+.pi.second{background:linear-gradient(180deg,rgba(201,201,212,.14),transparent);
+  border-color:rgba(201,201,212,.4)}
+.pi.third{background:linear-gradient(180deg,rgba(205,127,50,.14),transparent);
+  border-color:rgba(205,127,50,.4)}
+.pi .rn{font-size:22px;font-weight:900;color:var(--gold2);margin-bottom:4px}
+.pi .av{width:44px;height:44px;font-size:16px;margin:6px auto;border-radius:11px}
+.pi .nm{font-size:12.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi .sc{font-size:11px;color:var(--gold2);font-weight:700;margin-top:4px}
+
+.balh{background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(139,92,246,.14)),var(--surf);
+  border:1px solid var(--bd2);border-radius:16px;padding:22px;text-align:center;
+  margin-bottom:14px;position:relative;overflow:hidden}
+.balh::before{content:'';position:absolute;top:-50%;left:-25%;width:150%;height:100%;
+  background:radial-gradient(ellipse,rgba(212,175,55,.14),transparent 60%);pointer-events:none}
+.balh .lb{font-size:11.5px;color:var(--dim);letter-spacing:1px;margin-bottom:6px}
+.balh .am{font-size:34px;font-weight:900;letter-spacing:1px;
+  background:linear-gradient(135deg,#f6e27a,#d4af37,#8b5cf6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+.sec-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;
+  padding:2px 8px;border-radius:999px;background:rgba(245,158,11,.15);
+  color:#fcd34d;border:1px solid rgba(245,158,11,.35);font-weight:700}
+
+@media(max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:768px){
-  .sidebar{
-    position:fixed;top:0;right:0;bottom:0;width:80vw;max-width:290px;
-    transform:translateX(100%);box-shadow:-20px 0 60px rgba(0,0,0,.5);
-  }
-  .sidebar.open{transform:translateX(0)}
-  .top-bar{display:flex}
-  .main-content{padding:14px}
-  .grid-2{grid-template-columns:minmax(0,1fr)}
-  .grid-3{grid-template-columns:minmax(0,1fr)}
-  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat-card .value{font-size:20px}
-  .code-area,.preview-frame{min-height:240px;height:240px}
-  .auth-box{padding:22px;border-radius:16px}
-  .page-head h1{font-size:16px}
+@media(max-width:768px){
+  .side{position:fixed;top:0;right:0;bottom:0;width:78vw;max-width:280px;
+    transform:translateX(100%);box-shadow:-20px 0 60px rgba(0,0,0,.55)}
+  .side.on{transform:translateX(0)}
+  .tb{display:flex}
+  .main{padding:14px}
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st .vl{font-size:19px}
+  .abox{padding:20px;border-radius:16px}
+  .ph h1{font-size:15px}
   table{font-size:12px}
-  th,td{padding:9px 10px}
-  .modal{padding:16px;border-radius:14px}
+  th,td{padding:8px 9px}
+  .mdl{padding:16px;border-radius:14px}
+  .pod{grid-template-columns:1fr;gap:6px}
+  .pi.first{transform:none}
+  .balh .am{font-size:28px}
 }
-@media (max-width:420px){
-  .grid-4{grid-template-columns:minmax(0,1fr)}
+@media(max-width:420px){
+  .g4{grid-template-columns:minmax(0,1fr)}
   .btn{padding:8px 12px;font-size:12px}
-  .main-content{padding:12px}
+  .main{padding:12px}
 }
 </style>
 </head>
 <body>
 <div id="app"></div>
-
 <script>
 (function(){
 'use strict';
 
-/* =========================================================
-   NEXORA STUDIO — Single-file edition
-   All data persists in localStorage (local demo mode).
-   Server-dependent features are clearly labeled.
-   ========================================================= */
-
-const STORAGE_KEY = 'nexora_studio_db_v1';
-const SESSION_KEY = 'nexora_studio_session_v1';
-
-/* ---------- Utilities ---------- */
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
-const now = () => new Date().toISOString();
-const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtDate = (iso) => {
-  try {
-    const d = new Date(iso);
-    return d.toLocaleDateString('fa-IR') + ' — ' + d.toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'});
-  } catch(e){ return iso || ''; }
+/* ═══════════ CONSTANTS ═══════════ */
+const DB_KEY='nq_db_v1', SESS_KEY='nq_sess_v1';
+const CAT={
+  scientific:'علمی',educational:'آموزشی',entertainment:'سرگرمی',
+  creative:'خلاقیت',sports:'ورزشی',skill:'مهارت‌آموزی',social:'اجتماعی'
 };
+const CAT_ICO={
+  scientific:'🔬',educational:'📚',entertainment:'🎮',creative:'🎨',
+  sports:'⚽',skill:'🛠️',social:'🤝'
+};
+const DIFF={easy:'آسان',medium:'متوسط',hard:'سخت',epic:'حماسی'};
+const DIFF_TAG={easy:'g',medium:'b',hard:'y',epic:'r'};
+const ROLES={super_admin:'سوپر ادمین',admin:'ادمین',employee:'کارمند',user:'کاربر'};
+const MST={pending:'در انتظار',approved:'تأییدشده',rejected:'ردشده'};
+const PST={started:'شروع‌شده',submitted:'ارسال‌شده',approved:'تأییدشده',rejected:'ردشده'};
+const OST={pending:'در انتظار',approved:'تأییدشده',rejected:'ردشده'};
+const PERMS=[
+  {k:'missions.review',l:'بررسی مأموریت‌ها'},
+  {k:'participations.review',l:'بررسی مدارک'},
+  {k:'users.view',l:'مشاهده کاربران'},
+  {k:'coins.view',l:'مشاهده سکه‌ها'},
+  {k:'orders.review',l:'بررسی سفارش‌ها'}
+];
 
-async function hashPassword(str){
-  try{
-    if (crypto && crypto.subtle) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-    }
-  } catch(e){}
-  // Fallback hash (demo-only; not secure)
-  let h = 0;
-  for (let i = 0; i < str.length; i++){ h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; }
-  return 'fb_' + Math.abs(h).toString(16);
-}
-
-/* ---------- DB Layer ---------- */
-function defaultDB(){
+/* ═══════════ DB LAYER ═══════════ */
+function emptyDB(){
   return {
-    version: 1,
-    users: [],       // {id,username,email,passwordHash,role,status,vip,createdAt,lastLogin,activity[]}
-    projects: [],    // {id,userId,name,icon,theme,html,css,js,createdAt,updatedAt,status}
-    broadcasts: [],  // {id,title,body,type,target,createdAt,createdBy,readBy[]}
-    payments: [],    // {id,userId,amount,receipt,status,note,createdAt,reviewedAt,reviewedBy}
-    employees: [],   // redundant view of users with role='employee' -- kept in sync
-    settings: {
-      features: { studio:true, games:true, webapps:true, stores:true },
-      notifications: { enabled:true },
-      errors: [],
-      feedback: []
-    },
-    activity: []     // global activity log
+    users:[], missions:[], participations:[], transactions:[], orders:[],
+    broadcasts:[], activity:[],
+    packages:[
+      {id:'p1',name:'بسته برنزی',coins:100,price:20000,discountPercent:0,isActive:true},
+      {id:'p2',name:'بسته نقره‌ای',coins:500,price:90000,discountPercent:10,isActive:true},
+      {id:'p3',name:'بسته طلایی',coins:1500,price:250000,discountPercent:15,isActive:true}
+    ],
+    vipPlans:[
+      {id:'v1',name:'VIP برنزی',price:50000,durationDays:30,
+        features:['پاداش دو برابر مأموریت‌ها','نشان VIP'],isActive:true},
+      {id:'v2',name:'VIP طلایی',price:120000,durationDays:90,
+        features:['پاداش سه برابر','پشتیبانی اولویت‌دار','نشان ویژه'],isActive:true}
+    ],
+    settings:{displayCounter:1250,communityName:'NEXORA'}
   };
 }
-
-let db = null;
-let session = null;
-
+let DB=null, session=null;
 function loadDB(){
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    db = raw ? JSON.parse(raw) : defaultDB();
-  } catch(e){ db = defaultDB(); }
-  if (!db.settings) db.settings = defaultDB().settings;
-  if (!db.activity) db.activity = [];
-  if (!db.settings.features) db.settings.features = defaultDB().settings.features;
-  if (!db.settings.notifications) db.settings.notifications = defaultDB().settings.notifications;
-  if (!db.settings.errors) db.settings.errors = [];
-  if (!db.settings.feedback) db.settings.feedback = [];
-  if (!db.employees) db.employees = [];
+  try{const r=localStorage.getItem(DB_KEY); DB=r?JSON.parse(r):emptyDB();}
+  catch(e){DB=emptyDB();}
+  if(!DB.settings) DB.settings=emptyDB().settings;
+  ['users','missions','participations','transactions','orders','broadcasts','activity',
+   'packages','vipPlans'].forEach(k=>{if(!Array.isArray(DB[k])) DB[k]=[];});
 }
 function saveDB(){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-  catch(e){ console.error('DB save failed', e); }
+  try{localStorage.setItem(DB_KEY,JSON.stringify(DB));}
+  catch(e){toast('حافظه پر شد — تصاویر کمتری اضافه کنید','d');}
 }
-function loadSession(){
-  try{
-    const raw = localStorage.getItem(SESSION_KEY);
-    session = raw ? JSON.parse(raw) : null;
-  } catch(e){ session = null; }
+function loadSess(){
+  try{const r=localStorage.getItem(SESS_KEY); session=r?JSON.parse(r):null;}
+  catch(e){session=null;}
 }
-function saveSession(){
-  try{
-    if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    else localStorage.removeItem(SESSION_KEY);
-  } catch(e){}
+function saveSess(){
+  if(session) localStorage.setItem(SESS_KEY,JSON.stringify(session));
+  else localStorage.removeItem(SESS_KEY);
 }
 
-function logActivity(userId, action, meta){
-  db.activity.unshift({ id: uid(), userId, action, meta: meta||null, at: now() });
-  if (db.activity.length > 800) db.activity = db.activity.slice(0,800);
-  saveDB();
-}
-
-/* ---------- State ---------- */
-const state = {
-  screen: 'boot',           // boot | setup | auth | app
-  view: 'studio',           // studio | projects | notifications | profile | admin
-  adminSection: 'dashboard',// dashboard | users | vip | payments | employees | projects | settings
-  authMode: 'login',        // login | register
-  authError: '',
-  setupError: '',
-  currentUser: null,
-  studioTab: 'html',
-  editingProjectId: null,
-  draft: { name:'', icon:'⚡', theme:'#8b5cf6', html:'', css:'', js:'' },
-  sidebarOpen: false
+/* ═══════════ UTILS ═══════════ */
+const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const now=()=>new Date().toISOString();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=n=>Number(n||0).toLocaleString('fa-IR');
+const fmtD=iso=>{
+  if(!iso) return '';
+  try{const d=new Date(iso);
+    return d.toLocaleDateString('fa-IR')+' '+d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});}
+  catch(e){return iso;}
 };
-
-/* ---------- Roles ---------- */
-const ROLE_LABELS = {
-  super_admin: 'SUPER ADMIN',
-  admin: 'مدیر',
-  employee: 'کارمند',
-  user: 'کاربر'
-};
-const ROLE_LEVEL = { super_admin:100, admin:80, employee:50, user:10 };
-
-const isSuperAdmin = (u) => u && u.role === 'super_admin';
-const isAdmin = (u) => u && (u.role === 'super_admin' || u.role === 'admin');
-const canAccessAdmin = (u) => u && (u.role === 'super_admin' || u.role === 'admin' || u.role === 'employee');
-
-/* ---------- Toasts / Modals ---------- */
-function toast(msg, type){
-  const el = document.createElement('div');
-  el.className = 'toast ' + (type || '');
-  el.textContent = msg;
-  document.body.appendChild(el);
-  requestAnimationFrame(() => el.classList.add('show'));
-  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 320); }, 2800);
+function hashP(s){
+  let h=0;
+  for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}
+  return 'h_'+Math.abs(h).toString(36)+'_'+(s.length*7);
 }
-
-function modal(title, bodyHtml, actionsHtml){
-  closeModal();
-  const wrap = document.createElement('div');
-  wrap.className = 'modal-backdrop';
-  wrap.id = 'modal-backdrop';
-  wrap.innerHTML = `
-    <div class="modal" role="dialog" aria-modal="true">
-      <h3>${esc(title)}</h3>
-      <div class="modal-body">${bodyHtml}</div>
-      <div class="modal-actions">${actionsHtml || '<button class="btn" data-action="close-modal">بستن</button>'}</div>
-    </div>
-  `;
-  wrap.addEventListener('click', (e) => {
-    if (e.target === wrap) closeModal();
+function compressImg(file,max=480){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>max){h=h*max/w;w=max;}
+        if(h>max){w=w*max/h;h=max;}
+        const c=document.createElement('canvas');
+        c.width=Math.round(w);c.height=Math.round(h);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        res(c.toDataURL('image/jpeg',.72));
+      };
+      img.onerror=rej; img.src=e.target.result;
+    };
+    r.onerror=rej; r.readAsDataURL(file);
   });
-  document.body.appendChild(wrap);
-}
-function closeModal(){
-  const el = document.getElementById('modal-backdrop');
-  if (el) el.remove();
 }
 
-/* ---------- Auth helpers ---------- */
-async function createUser({ username, email, password, role='user' }){
-  const exists = db.users.some(u => u.username.toLowerCase() === username.toLowerCase());
-  if (exists) throw new Error('این نام کاربری قبلاً ثبت شده است');
-  const passwordHash = await hashPassword(password);
-  const user = {
-    id: uid(),
-    username,
-    email: email || '',
-    passwordHash,
-    role,
-    status: 'active',
-    vip: false,
-    blocked: false,
-    createdAt: now(),
-    lastLogin: null,
-    activity: []
-  };
-  db.users.push(user);
-  saveDB();
-  return user;
+/* ═══════════ STATE ═══════════ */
+const state={
+  screen:'boot', view:'home', adminSec:'dashboard',
+  authMode:'login', authError:'',
+  sidebar:false, missionId:null, rankingTab:'all',
+  missionFilters:{cat:'',diff:'',sort:'new',q:''},
+  adminFilters:{userQ:'',missionTab:'pending',partTab:'submitted',orderTab:'pending'}
+};
+
+/* ═══════════ AUTH HELPERS ═══════════ */
+function me(){return session?DB.users.find(u=>u.id===session.userId):null;}
+function isSuper(){const u=me();return u&&u.role==='super_admin';}
+function isAdmin(){const u=me();return u&&(u.role==='super_admin'||u.role==='admin');}
+function isStaff(){const u=me();return u&&['super_admin','admin','employee'].includes(u.role);}
+function hasPerm(p){
+  const u=me(); if(!u) return false;
+  if(u.role==='super_admin'||u.role==='admin') return true;
+  return u.role==='employee'&&(u.permissions||[]).includes(p);
+}
+function logAct(action,meta){
+  const u=me();
+  DB.activity.unshift({id:uid(),userId:u?u.id:null,action,meta:meta||null,at:now()});
+  if(DB.activity.length>500) DB.activity=DB.activity.slice(0,500);
 }
 
-async function authenticate(username, password){
-  const user = db.users.find(u => u.username.toLowerCase() === username.toLowerCase());
-  if (!user) return { ok:false, error:'نام کاربری یا رمز اشتباه است' };
-  if (user.blocked) return { ok:false, error:'حساب شما مسدود شده است' };
-  if (user.status !== 'active') return { ok:false, error:'حساب شما غیرفعال است' };
-  const h = await hashPassword(password);
-  if (h !== user.passwordHash) return { ok:false, error:'نام کاربری یا رمز اشتباه است' };
-  user.lastLogin = now();
-  user.activity = user.activity || [];
-  user.activity.unshift({ at: now(), action: 'ورود به حساب' });
-  if (user.activity.length > 100) user.activity = user.activity.slice(0,100);
-  saveDB();
-  logActivity(user.id, 'login');
-  return { ok:true, user };
+/* ═══════════ TOAST / MODAL ═══════════ */
+function toast(msg,type){
+  const el=document.createElement('div');
+  el.className='tst '+(type||'');
+  el.textContent=msg;
+  document.body.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('on'));
+  setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.remove(),320);},2800);
+}
+function modal(title,body,actions){
+  closeModal();
+  const w=document.createElement('div');
+  w.className='mbd'; w.id='mbd';
+  w.innerHTML=`<div class="mdl"><h3>${esc(title)}</h3><div>${body}</div>
+    <div class="mdl-a">${actions||'<button class="btn" data-act="close-modal">بستن</button>'}</div></div>`;
+  w.addEventListener('click',e=>{if(e.target===w) closeModal();});
+  document.body.appendChild(w);
+}
+function closeModal(){const m=document.getElementById('mbd'); if(m) m.remove();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal();});
+
+/* ═══════════ TRANSACTIONS ═══════════ */
+function addTx(userId,amount,type,desc){
+  const u=DB.users.find(x=>x.id===userId);
+  if(!u) return null;
+  u.coins=Math.max(0,(u.coins||0)+amount);
+  const tx={id:uid(),userId,amount,type,description:desc||'',balanceAfter:u.coins,createdAt:now()};
+  DB.transactions.unshift(tx);
+  if(DB.transactions.length>1000) DB.transactions=DB.transactions.slice(0,1000);
+  return tx;
 }
 
-/* =========================================================
-   RENDER — Router
-   ========================================================= */
-const app = document.getElementById('app');
-
+/* ═══════════ RENDER ═══════════ */
+const app=document.getElementById('app');
 function render(){
   closeModal();
-  if (state.screen === 'boot') return renderBoot();
-  if (state.screen === 'setup') return renderSetup();
-  if (state.screen === 'auth') return renderAuth();
-  if (state.screen === 'app') return renderApp();
+  if(state.screen==='boot') return renderBoot();
+  if(state.screen==='setup') return renderSetup();
+  if(state.screen==='auth') return renderAuth();
+  if(state.screen==='app') return renderApp();
 }
-
 function renderBoot(){
-  app.innerHTML = `<div class="screen-center"><div class="auth-box" style="text-align:center">
-    <div class="brand-hero">
-      <div class="logo"><div class="logo-mark">N</div><div class="logo-text">NEXORA<small>STUDIO</small></div></div>
-      <h2>Create. Build. Publish.</h2>
-    </div>
-    <p style="color:var(--dim);font-size:13px">در حال بارگذاری...</p>
-  </div></div>`;
+  app.innerHTML=`<div class="screen"><div class="abox" style="text-align:center">
+    <div class="hero"><div class="logo"><div class="lm">N</div>
+      <div class="lt">NEXORA<small>QUEST</small></div></div>
+      <h2>YOUR LIFE. YOUR QUEST.</h2></div>
+    <p style="color:var(--dim);font-size:13px">در حال بارگذاری...</p></div></div>`;
 }
 
+/* ═══════════ SETUP SCREEN ═══════════ */
 function renderSetup(){
-  app.innerHTML = `<div class="screen-center">
-    <div class="auth-box">
-      <div class="brand-hero">
-        <div class="logo"><div class="logo-mark">N</div><div class="logo-text">NEXORA<small>STUDIO</small></div></div>
-        <h2>راه‌اندازی اولیه</h2>
-        <p>حساب SUPER ADMIN را بسازید</p>
-      </div>
-      ${state.setupError ? `<div class="error-msg">${esc(state.setupError)}</div>` : ''}
-      <div class="info-msg">این حساب بالاترین سطح دسترسی را دارد و مدیر عادی نمی‌تواند آن را تغییر دهد. اطلاعات شما فقط در همین مرورگر (localStorage) ذخیره می‌شود.</div>
-      <form id="setup-form">
-        <div class="field"><label>نام کاربری</label><input class="input" id="su-username" autocomplete="username" required></div>
-        <div class="field"><label>ایمیل (اختیاری)</label><input class="input" id="su-email" type="email"></div>
-        <div class="field"><label>رمز عبور</label><input class="input" id="su-password" type="password" autocomplete="new-password" required minlength="4"></div>
-        <div class="field"><label>تکرار رمز عبور</label><input class="input" id="su-password2" type="password" autocomplete="new-password" required></div>
-        <button class="btn primary block" type="submit">ایجاد حساب SUPER ADMIN</button>
-      </form>
+  app.innerHTML=`<div class="screen"><div class="abox">
+    <div class="hero">
+      <div class="logo"><div class="lm">N</div><div class="lt">NEXORA<small>QUEST</small></div></div>
+      <h2>راه‌اندازی اولیه</h2>
+      <p>ساخت حساب SUPER ADMIN</p>
     </div>
-  </div>`;
-
-  document.getElementById('setup-form').addEventListener('submit', async (e) => {
+    ${state.authError?`<div class="err">${esc(state.authError)}</div>`:''}
+    <div class="info">
+      اولین حساب ساخته‌شده در این نسخه به‌طور خودکار <b>SUPER ADMIN</b> می‌شود.
+      همه اطلاعات فقط در همین مرورگر ذخیره می‌شود (نسخه محلی).
+    </div>
+    <form id="setup-form">
+      <div class="fld"><label>نام کاربری (فقط حروف انگلیسی، عدد و _)</label>
+        <input class="input" id="su-u" required minlength="3" maxlength="24"
+          pattern="[a-zA-Z0-9_]+" title="فقط حروف انگلیسی، عدد و _"></div>
+      <div class="fld"><label>نام نمایشی</label>
+        <input class="input" id="su-d" required maxlength="40"></div>
+      <div class="fld"><label>رمز عبور (حداقل ۶ کاراکتر)</label>
+        <input class="input" id="su-p" type="password" required minlength="6"></div>
+      <div class="fld"><label>تکرار رمز عبور</label>
+        <input class="input" id="su-p2" type="password" required></div>
+      <button class="btn g blk" type="submit">ایجاد SUPER ADMIN</button>
+    </form>
+  </div></div>`;
+  document.getElementById('setup-form').addEventListener('submit',e=>{
     e.preventDefault();
-    const username = document.getElementById('su-username').value.trim();
-    const email = document.getElementById('su-email').value.trim();
-    const p1 = document.getElementById('su-password').value;
-    const p2 = document.getElementById('su-password2').value;
-    if (username.length < 3) { state.setupError = 'نام کاربری حداقل ۳ کاراکتر باشد'; return render(); }
-    if (p1 !== p2) { state.setupError = 'رمزها یکسان نیستند'; return render(); }
-    if (p1.length < 4) { state.setupError = 'رمز حداقل ۴ کاراکتر باشد'; return render(); }
-    try {
-      const user = await createUser({ username, email, password: p1, role: 'super_admin' });
-      state.setupError = '';
-      session = { userId: user.id };
-      saveSession();
-      state.currentUser = user;
-      state.screen = 'app';
-      state.view = 'studio';
-      render();
-      toast('حساب SUPER ADMIN ساخته شد', 'success');
-    } catch(err){
-      state.setupError = err.message;
-      render();
-    }
+    state.authError='';
+    const username=document.getElementById('su-u').value.trim();
+    const display=document.getElementById('su-d').value.trim();
+    const p1=document.getElementById('su-p').value;
+    const p2=document.getElementById('su-p2').value;
+    if(p1!==p2){state.authError='رمزها یکسان نیستند';return render();}
+    const u={
+      id:uid(),username,passwordHash:hashP(p1),displayName:display,email:'',
+      bio:'',avatar:'',role:'super_admin',permissions:[],coins:0,xp:0,level:1,
+      isVip:false,vipUntil:null,status:'active',createdAt:now(),lastLogin:now(),
+      activity:[{at:now(),action:'ایجاد حساب SUPER ADMIN'}]
+    };
+    DB.users.push(u);
+    session={userId:u.id};
+    saveSess(); saveDB();
+    state.screen='app'; state.view='home';
+    toast('SUPER ADMIN ساخته شد','s');
+    render();
   });
 }
 
+/* ═══════════ AUTH SCREEN ═══════════ */
 function renderAuth(){
-  app.innerHTML = `<div class="screen-center">
-    <div class="auth-box">
-      <div class="brand-hero">
-        <div class="logo"><div class="logo-mark">N</div><div class="logo-text">NEXORA<small>STUDIO</small></div></div>
-        <h2>Create. Build. Publish.</h2>
-        <p>استودیوی ساخت محصولات دیجیتال</p>
-      </div>
-      <div class="auth-tabs">
-        <button class="auth-tab ${state.authMode==='login'?'active':''}" data-action="auth-mode" data-mode="login">ورود</button>
-        <button class="auth-tab ${state.authMode==='register'?'active':''}" data-action="auth-mode" data-mode="register">ثبت‌نام</button>
-      </div>
-      ${state.authError ? `<div class="error-msg">${esc(state.authError)}</div>` : ''}
-      <form id="auth-form">
-        <div class="field"><label>نام کاربری</label><input class="input" id="au-username" autocomplete="username" required></div>
-        ${state.authMode==='register' ? `<div class="field"><label>ایمیل (اختیاری)</label><input class="input" id="au-email" type="email"></div>` : ''}
-        <div class="field"><label>رمز عبور</label><input class="input" id="au-password" type="password" autocomplete="${state.authMode==='login'?'current-password':'new-password'}" required></div>
-        ${state.authMode==='register' ? `<div class="field"><label>تکرار رمز</label><input class="input" id="au-password2" type="password" autocomplete="new-password" required></div>` : ''}
-        <button class="btn primary block" type="submit">${state.authMode==='login'?'ورود':'ایجاد حساب'}</button>
-      </form>
-      <p style="text-align:center;font-size:11px;color:var(--dim-2);margin-top:14px">حالت آزمایشی محلی — داده‌ها در همین مرورگر ذخیره می‌شوند</p>
+  const isReg=state.authMode==='register';
+  app.innerHTML=`<div class="screen"><div class="abox">
+    <div class="hero">
+      <div class="logo"><div class="lm">N</div><div class="lt">NEXORA<small>QUEST</small></div></div>
+      <h2>YOUR LIFE. YOUR QUEST.</h2>
     </div>
-  </div>`;
-
-  document.getElementById('auth-form').addEventListener('submit', async (e) => {
+    <div class="atabs">
+      <button class="atab ${!isReg?'on':''}" data-act="auth-mode" data-m="login">ورود</button>
+      <button class="atab ${isReg?'on':''}" data-act="auth-mode" data-m="register">ثبت‌نام</button>
+    </div>
+    ${state.authError?`<div class="err">${esc(state.authError)}</div>`:''}
+    <form id="auth-form">
+      <div class="fld"><label>نام کاربری</label>
+        <input class="input" id="au-u" required autocomplete="username"></div>
+      ${isReg?`<div class="fld"><label>نام نمایشی</label>
+        <input class="input" id="au-d" required maxlength="40"></div>`:''}
+      <div class="fld"><label>رمز عبور</label>
+        <input class="input" id="au-p" type="password" required
+          autocomplete="${isReg?'new-password':'current-password'}"></div>
+      ${isReg?`<div class="fld"><label>تکرار رمز</label>
+        <input class="input" id="au-p2" type="password" required></div>`:''}
+      <button class="btn g blk" type="submit">${isReg?'ایجاد حساب':'ورود'}</button>
+    </form>
+    <p style="text-align:center;font-size:11px;color:var(--dim2);margin-top:14px">
+      این یک نسخه محلی است — حساب‌ها فقط در همین مرورگر ذخیره می‌شوند
+    </p>
+  </div></div>`;
+  document.getElementById('auth-form').addEventListener('submit',e=>{
     e.preventDefault();
-    const username = document.getElementById('au-username').value.trim();
-    const password = document.getElementById('au-password').value;
-    if (!username || !password){ state.authError = 'همه فیلدها را پر کنید'; return render(); }
-    if (state.authMode === 'register'){
-      const password2 = document.getElementById('au-password2').value;
-      const email = document.getElementById('au-email').value.trim();
-      if (password !== password2){ state.authError = 'رمزها یکسان نیستند'; return render(); }
-      if (password.length < 4){ state.authError = 'رمز حداقل ۴ کاراکتر باشد'; return render(); }
-      try {
-        await createUser({ username, email, password, role:'user' });
-        state.authError = '';
-        state.authMode = 'login';
-        render();
-        toast('حساب ساخته شد — حالا وارد شوید', 'success');
-      } catch(err){
-        state.authError = err.message;
-        render();
-      }
+    state.authError='';
+    const username=document.getElementById('au-u').value.trim();
+    const password=document.getElementById('au-p').value;
+    if(isReg){
+      const display=document.getElementById('au-d').value.trim();
+      const p2=document.getElementById('au-p2').value;
+      if(password!==p2){state.authError='رمزها یکسان نیستند';return render();}
+      if(password.length<6){state.authError='رمز حداقل ۶ کاراکتر';return render();}
+      const exists=DB.users.some(u=>u.username.toLowerCase()===username.toLowerCase());
+      if(exists){state.authError='این نام کاربری قبلاً ثبت شده';return render();}
+      const u={
+        id:uid(),username,passwordHash:hashP(password),displayName:display,email:'',
+        bio:'',avatar:'',role:'user',permissions:[],coins:0,xp:0,level:1,
+        isVip:false,vipUntil:null,status:'active',createdAt:now(),lastLogin:now(),
+        activity:[{at:now(),action:'ثبت‌نام'}]
+      };
+      DB.users.push(u); saveDB();
+      state.authMode='login';
+      toast('حساب ساخته شد — حالا وارد شوید','s');
+      render();
     } else {
-      const r = await authenticate(username, password);
-      if (!r.ok){ state.authError = r.error; return render(); }
-      state.authError = '';
-      session = { userId: r.user.id };
-      saveSession();
-      state.currentUser = r.user;
-      state.screen = 'app';
-      state.view = 'studio';
+      const u=DB.users.find(x=>x.username.toLowerCase()===username.toLowerCase());
+      if(!u||u.passwordHash!==hashP(password)){
+        state.authError='نام کاربری یا رمز اشتباه است';return render();
+      }
+      if(u.status==='banned'){state.authError='حساب شما مسدود شده است';return render();}
+      if(u.status==='inactive'){state.authError='حساب شما غیرفعال شده است';return render();}
+      u.lastLogin=now();
+      u.activity=u.activity||[];
+      u.activity.unshift({at:now(),action:'ورود به حساب'});
+      if(u.activity.length>80) u.activity=u.activity.slice(0,80);
+      session={userId:u.id};
+      saveSess(); saveDB();
+      state.screen='app'; state.view='home';
+      logAct('ورود کاربر');
+      saveDB();
       render();
     }
   });
 }
 
-/* =========================================================
-   APP SHELL
-   ========================================================= */
+/* ═══════════ APP SHELL ═══════════ */
 function renderApp(){
-  const u = state.currentUser;
-  if (!u){ state.screen = 'auth'; return render(); }
-
-  const navItems = [
-    { id:'studio', ico:'⚡', label:'استودیو' },
-    { id:'projects', ico:'📦', label:'پروژه‌های من' },
-    { id:'notifications', ico:'🔔', label:'اعلان‌ها', badge: unreadCount(u.id) },
-    { id:'profile', ico:'👤', label:'حساب من' }
+  const u=me();
+  if(!u){state.screen='auth';return render();}
+  const navItems=[
+    {v:'home',ic:'🏠',l:'خانه'},
+    {v:'missions',ic:'⚔️',l:'مأموریت‌ها'},
+    {v:'create-mission',ic:'✨',l:'ساخت مأموریت'},
+    {v:'wallet',ic:'💰',l:'کیف پول'},
+    {v:'shop',ic:'🛒',l:'فروشگاه'},
+    {v:'vip',ic:'👑',l:'VIP'},
+    {v:'ranking',ic:'🏆',l:'رتبه‌بندی'},
+    {v:'notifications',ic:'🔔',l:'اعلان‌ها'},
+    {v:'profile',ic:'👤',l:'پروفایل'}
   ];
-  const adminSections = [
-    { id:'dashboard', ico:'📊', label:'داشبورد' },
-    { id:'users', ico:'👥', label:'کاربران' },
-    { id:'vip', ico:'⭐', label:'VIP' },
-    { id:'payments', ico:'💳', label:'پرداخت‌ها' },
-    { id:'employees', ico:'🧑‍💼', label:'کارمندان' },
-    { id:'projects', ico:'🗂️', label:'پروژه‌ها' },
-    { id:'settings', ico:'⚙️', label:'تنظیمات' }
+  const adminItems=[
+    {s:'dashboard',ic:'📊',l:'داشبورد'},
+    {s:'users',ic:'👥',l:'کاربران',p:'users.view'},
+    {s:'missions',ic:'⚔️',l:'مأموریت‌ها',p:'missions.review'},
+    {s:'coins',ic:'🪙',l:'سکه‌ها',p:'coins.view'},
+    {s:'shop',ic:'🛍',l:'فروشگاه'},
+    {s:'vip',ic:'👑',l:'اشتراک‌ها'},
+    {s:'orders',ic:'💳',l:'سفارش‌ها',p:'orders.review'},
+    {s:'admins',ic:'🛡',l:'ادمین‌ها'},
+    {s:'employees',ic:'🧑‍💼',l:'کارمندان'},
+    {s:'broadcasts',ic:'📢',l:'پیام همگانی'},
+    {s:'counter',ic:'🔢',l:'شمارنده جامعه'},
+    {s:'settings',ic:'⚙️',l:'تنظیمات'}
   ];
-
-  app.innerHTML = `
-    <div class="app-shell">
-      <div class="mobile-overlay ${state.sidebarOpen?'show':''}" data-action="close-sidebar"></div>
-      <aside class="sidebar ${state.sidebarOpen?'open':''}">
-        <div class="sidebar-head">
-          <div class="logo"><div class="logo-mark">N</div><div class="logo-text">NEXORA<small>STUDIO</small></div></div>
-        </div>
-        <div class="nav-section-title">فضای کاری</div>
-        ${navItems.map(it => `
-          <button class="nav-item ${state.view===it.id?'active':''}" data-action="nav" data-view="${it.id}">
-            <span class="ico">${it.ico}</span>
-            <span style="flex:1">${it.label}</span>
-            ${it.badge ? `<span class="tag red" style="padding:1px 6px;font-size:10px">${it.badge}</span>` : ''}
-          </button>
-        `).join('')}
-        ${canAccessAdmin(u) ? `
-          <div class="nav-section-title">پنل مدیریت</div>
-          ${adminSections.map(it => `
-            <button class="nav-item ${state.view==='admin' && state.adminSection===it.id?'active':''}" data-action="nav-admin" data-section="${it.id}">
-              <span class="ico">${it.ico}</span>
-              <span style="flex:1">${it.label}</span>
-            </button>
-          `).join('')}
-        ` : ''}
-        <div class="sidebar-foot">
-          <div class="user-chip">
-            <div class="avatar">${esc(u.username[0].toUpperCase())}</div>
-            <div class="user-chip-info">
-              <div class="user-chip-name">${esc(u.username)}</div>
-              <div class="user-chip-role">${esc(ROLE_LABELS[u.role] || u.role)}</div>
-            </div>
-          </div>
-          <button class="btn block small" data-action="logout">🚪 خروج</button>
-        </div>
-      </aside>
-      <div style="flex:1;min-width:0;display:flex;flex-direction:column">
-        <div class="top-bar">
-          <button class="hamburger" data-action="open-sidebar">☰</button>
-          <div class="logo"><div class="logo-mark" style="width:28px;height:28px;font-size:14px">N</div></div>
-          <div style="width:40px"></div>
-        </div>
-        <main class="main-content" id="main-content"></main>
-      </div>
-    </div>
-  `;
-
-  renderCurrentView();
-}
-
-function renderCurrentView(){
-  const mc = document.getElementById('main-content');
-  if (!mc) return;
-  if (state.view === 'studio') mc.innerHTML = viewStudio();
-  else if (state.view === 'projects') mc.innerHTML = viewProjects();
-  else if (state.view === 'notifications') mc.innerHTML = viewNotifications();
-  else if (state.view === 'profile') mc.innerHTML = viewProfile();
-  else if (state.view === 'admin') mc.innerHTML = viewAdmin();
-  else mc.innerHTML = viewStudio();
-
-  // After-render hooks
-  if (state.view === 'studio') setupStudioPreview();
-}
-
-/* =========================================================
-   VIEW — Studio
-   ========================================================= */
-function viewStudio(){
-  const d = state.draft;
-  const tabs = ['html','css','js'];
-  const labels = { html:'HTML', css:'CSS', js:'JavaScript' };
-  const icons = ['⚡','🎮','🛒','📱','💡','🎨','🧩','🌐','📊','🎯','🚀','🔥','✨','💎','🎵','📝'];
-  return `
-    <div class="page-head">
-      <div>
-        <h1>⚡ استودیو ساخت</h1>
-        <p>کد خود را بنویسید، پیش‌نمایش بگیرید و به HTML قابل انتشار تبدیل کنید</p>
-      </div>
-      <div class="page-actions">
-        <button class="btn" data-action="studio-new">➕ پروژه جدید</button>
-        <button class="btn" data-action="studio-upload">📤 بارگذاری HTML</button>
-        <button class="btn" data-action="studio-copy">📋 کپی</button>
-        <button class="btn" data-action="studio-clear">🗑 پاک کردن</button>
-        <button class="btn" data-action="studio-export">⬇ خروجی HTML</button>
-        <button class="btn primary" data-action="studio-save">💾 ذخیره پروژه</button>
-      </div>
-    </div>
-    <input type="file" id="studio-upload-input" accept=".html,.htm,text/html" style="display:none">
-
-    <div class="card" style="margin-bottom:14px">
-      <div class="grid grid-3" style="gap:12px">
-        <div class="field" style="margin:0">
-          <label>نام پروژه</label>
-          <input class="input" id="studio-name" value="${esc(d.name)}" placeholder="مثلاً: بازی حدس عدد">
-        </div>
-        <div class="field" style="margin:0">
-          <label>آیکون</label>
-          <select class="select" id="studio-icon">
-            ${icons.map(i => `<option value="${i}" ${d.icon===i?'selected':''}>${i}</option>`).join('')}
-          </select>
-        </div>
-        <div class="field" style="margin:0">
-          <label>رنگ اصلی</label>
-          <div class="flex-row">
-            <input class="input" id="studio-theme" value="${esc(d.theme)}" style="flex:1;min-width:0">
-            <div class="color-swatch" style="background:#8b5cf6" data-action="studio-color" data-color="#8b5cf6"></div>
-            <div class="color-swatch" style="background:#38bdf8" data-action="studio-color" data-color="#38bdf8"></div>
-            <div class="color-swatch" style="background:#10b981" data-action="studio-color" data-color="#10b981"></div>
-            <div class="color-swatch" style="background:#f43f5e" data-action="studio-color" data-color="#f43f5e"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="studio-layout">
-      <div class="studio-panel">
-        <div class="tabs">
-          ${tabs.map(t => `<button class="tab ${state.studioTab===t?'active':''}" data-action="studio-tab" data-tab="${t}">${labels[t]}</button>`).join('')}
-        </div>
-        ${tabs.map(t => `
-          <textarea class="code-area" id="code-${t}" data-code="${t}" style="display:${state.studioTab===t?'block':'none'}" placeholder="${labels[t]} code...">${esc(d[t])}</textarea>
-        `).join('')}
-        <div class="hint" style="font-size:11px;color:var(--dim-2)">💡 تغییرات به‌صورت خودکار در پیش‌نمایش اعمال می‌شوند</div>
-      </div>
-      <div class="studio-panel">
-        <div class="flex-between">
-          <div style="font-size:13px;font-weight:700">👁 پیش‌نمایش زنده</div>
-          <button class="btn small" data-action="studio-preview-refresh">🔄 تازه‌سازی</button>
-        </div>
-        <iframe class="preview-frame" id="studio-preview" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
-        <div class="hint" style="font-size:11px;color:var(--dim-2)">پیش‌نمایش در محیط ایزوله اجرا می‌شود</div>
-      </div>
-    </div>
-  `;
-}
-
-function setupStudioPreview(){
-  // wire inputs
-  const nameEl = document.getElementById('studio-name');
-  const iconEl = document.getElementById('studio-icon');
-  const themeEl = document.getElementById('studio-theme');
-
-  if (nameEl) nameEl.addEventListener('input', (e) => { state.draft.name = e.target.value; });
-  if (iconEl) iconEl.addEventListener('change', (e) => { state.draft.icon = e.target.value; });
-  if (themeEl) themeEl.addEventListener('input', (e) => { state.draft.theme = e.target.value; });
-
-  ['html','css','js'].forEach(t => {
-    const ta = document.getElementById('code-'+t);
-    if (ta) ta.addEventListener('input', (e) => {
-      state.draft[t] = e.target.value;
-      schedulePreview();
-    });
-  });
-
-  updatePreview();
-}
-
-let previewTimer = null;
-function schedulePreview(){
-  clearTimeout(previewTimer);
-  previewTimer = setTimeout(updatePreview, 400);
-}
-function updatePreview(){
-  const frame = document.getElementById('studio-preview');
-  if (!frame) return;
-  const d = state.draft;
-  const doc = `<!DOCTYPE html>
-<html><head><meta charset="utf-8">
-<style>${d.css}</style></head>
-<body>${d.html}
-<script>${d.js}<\/script>
-</body></html>`;
-  frame.srcdoc = doc;
-}
-
-function buildExportHTML(d){
-  return `<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(d.name || 'NEXORA Project')}</title>
-<style>
-${d.css}
-</style>
-</head>
-<body>
-${d.html}
-<script>
-${d.js}
-<\/script>
-</body>
-</html>`;
-}
-
-/* =========================================================
-   VIEW — Projects
-   ========================================================= */
-function viewProjects(){
-  const u = state.currentUser;
-  const list = db.projects.filter(p => p.userId === u.id).sort((a,b) => (b.updatedAt||'').localeCompare(a.updatedAt||''));
-  return `
-    <div class="page-head">
-      <div><h1>📦 پروژه‌های من</h1><p>${list.length} پروژه ذخیره‌شده</p></div>
-      <div class="page-actions">
-        <button class="btn primary" data-action="studio-new">➕ پروژه جدید</button>
-      </div>
-    </div>
-    ${list.length === 0 ? `
-      <div class="empty-state">
-        <div class="ico">📦</div>
-        <h3>هنوز پروژه‌ای ندارید</h3>
-        <p>از استودیو یک پروژه جدید بسازید</p>
-      </div>
-    ` : `
-      <div class="grid grid-3">
-        ${list.map(p => `
-          <div class="project-card">
-            <div class="project-head">
-              <div class="project-icon">${esc(p.icon || '⚡')}</div>
-              <div style="flex:1;min-width:0">
-                <div class="project-name">${esc(p.name)}</div>
-                <div class="project-meta">${fmtDate(p.updatedAt)}</div>
-              </div>
-            </div>
-            <div class="project-actions">
-              <button class="btn small primary" data-action="project-edit" data-id="${p.id}">✏ ویرایش</button>
-              <button class="btn small" data-action="project-export" data-id="${p.id}">⬇ خروجی</button>
-              <button class="btn small" data-action="project-dup" data-id="${p.id}">📑 کپی</button>
-              <button class="btn small danger" data-action="project-del" data-id="${p.id}">🗑</button>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `}
-  `;
-}
-
-/* =========================================================
-   VIEW — Notifications
-   ========================================================= */
-function unreadCount(userId){
-  return db.broadcasts.filter(b => 
-    (b.target === 'all' || b.target === userId) && !(b.readBy || []).includes(userId)
+  const unread=DB.broadcasts.filter(b=>
+    (b.target==='all'||b.target==='vip'||b.target==='free'||b.target===u.id) &&
+    !(b.readBy||[]).includes(u.id)
   ).length;
-}
 
-function viewNotifications(){
-  const u = state.currentUser;
-  const list = db.broadcasts
-    .filter(b => b.target === 'all' || b.target === u.id)
-    .sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
-
-  return `
-    <div class="page-head">
-      <div><h1>🔔 اعلان‌ها</h1><p>${list.length} پیام</p></div>
-      <div class="page-actions">
-        <button class="btn" data-action="notif-mark-all">✔ خواندن همه</button>
+  app.innerHTML=`<div class="app">
+    <div class="ovl ${state.sidebar?'on':''}" data-act="close-side"></div>
+    <aside class="side ${state.sidebar?'on':''}">
+      <div class="side-hd">
+        <div class="logo"><div class="lm">N</div><div class="lt">NEXORA<small>QUEST</small></div></div>
       </div>
-    </div>
-    ${list.length === 0 ? `
-      <div class="empty-state">
-        <div class="ico">🔔</div>
-        <h3>اعلانی ندارید</h3>
-        <p>پیام‌های مدیر در این بخش نمایش داده می‌شوند</p>
-      </div>
-    ` : list.map(b => {
-      const isUnread = !(b.readBy || []).includes(u.id);
-      const tIcon = { info:'ℹ️', success:'✅', warning:'⚠️', danger:'🚨' }[b.type] || '📢';
-      return `
-        <div class="notif-item ${isUnread?'unread':''}" style="margin-bottom:10px">
-          <div class="notif-icon">${tIcon}</div>
-          <div class="notif-body">
-            <div class="notif-title">${esc(b.title)} ${isUnread?'<span class="tag red" style="font-size:9px;padding:1px 6px">جدید</span>':''}</div>
-            <div class="notif-text">${esc(b.body)}</div>
-            <div class="notif-meta">${fmtDate(b.createdAt)}</div>
+      ${navItems.map(it=>`
+        <button class="nav ${state.view===it.v?'on':''}" data-act="nav" data-v="${it.v}">
+          <span class="ico">${it.ic}</span><span style="flex:1">${it.l}</span>
+          ${it.v==='notifications'&&unread?`<span class="tag r" style="padding:1px 6px;font-size:10px">${fmtN(unread)}</span>`:''}
+        </button>`).join('')}
+      ${isStaff()?`
+        <div class="nav-sec">پنل مدیریت</div>
+        ${adminItems.filter(it=>!it.p||hasPerm(it.p)).map(it=>`
+          <button class="nav ${state.view==='admin'&&state.adminSec===it.s?'on':''}"
+            data-act="nav-admin" data-s="${it.s}">
+            <span class="ico">${it.ic}</span><span style="flex:1">${it.l}</span>
+          </button>`).join('')}
+      `:''}
+      <div class="side-ft">
+        <div class="uch">
+          <div class="av">${esc((u.displayName||u.username)[0].toUpperCase())}</div>
+          <div class="uchi">
+            <div class="uchn">${esc(u.displayName||u.username)}</div>
+            <div class="uchr">${ROLES[u.role]||u.role}</div>
           </div>
-          ${isUnread ? `<button class="btn small" data-action="notif-read" data-id="${b.id}">خواندم</button>` : ''}
         </div>
-      `;
-    }).join('')}
-  `;
+        <div class="fb" style="margin-bottom:8px">
+          <span class="cc">🪙 ${fmtN(u.coins)}</span>
+          <span class="tag">Lv ${fmtN(u.level)}</span>
+        </div>
+        <button class="btn blk sm" data-act="logout">🚪 خروج</button>
+      </div>
+    </aside>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div class="tb">
+        <button class="ham" data-act="open-side">☰</button>
+        <div class="logo"><div class="lm" style="width:28px;height:28px;font-size:14px">N</div></div>
+        <span class="cc">🪙 ${fmtN(u.coins)}</span>
+      </div>
+      <main class="main" id="main"></main>
+    </div>
+  </div>`;
+  renderView();
 }
 
-/* =========================================================
-   VIEW — Profile
-   ========================================================= */
-function viewProfile(){
-  const u = state.currentUser;
-  return `
-    <div class="page-head"><div><h1>👤 حساب من</h1><p>مدیریت اطلاعات حساب</p></div></div>
-    <div class="grid grid-2">
-      <div class="card">
-        <h3 style="font-size:15px;margin-bottom:12px">اطلاعات حساب</h3>
-        <div class="kv"><span class="k">نام کاربری</span><span class="v">${esc(u.username)}</span></div>
-        <div class="kv"><span class="k">ایمیل</span><span class="v">${esc(u.email || '—')}</span></div>
-        <div class="kv"><span class="k">نقش</span><span class="v"><span class="tag">${esc(ROLE_LABELS[u.role]||u.role)}</span></span></div>
-        <div class="kv"><span class="k">وضعیت</span><span class="v"><span class="tag green">فعال</span></span></div>
-        <div class="kv"><span class="k">VIP</span><span class="v">${u.vip?'<span class="tag yellow">فعال</span>':'<span class="tag" style="background:rgba(140,140,220,.15);color:var(--dim)">غیرفعال</span>'}</span></div>
-        <div class="kv"><span class="k">تاریخ عضویت</span><span class="v">${fmtDate(u.createdAt)}</span></div>
-        <div class="kv"><span class="k">آخرین ورود</span><span class="v">${u.lastLogin?fmtDate(u.lastLogin):'—'}</span></div>
-      </div>
-      <div class="card">
-        <h3 style="font-size:15px;margin-bottom:12px">تغییر رمز عبور</h3>
-        <form id="change-pass-form">
-          <div class="field"><label>رمز فعلی</label><input class="input" id="cp-old" type="password" required></div>
-          <div class="field"><label>رمز جدید</label><input class="input" id="cp-new" type="password" required minlength="4"></div>
-          <div class="field"><label>تکرار رمز جدید</label><input class="input" id="cp-new2" type="password" required></div>
-          <button class="btn primary" type="submit">تغییر رمز</button>
-        </form>
-      </div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3 style="font-size:15px;margin-bottom:12px">📜 فعالیت‌های اخیر</h3>
-      ${(u.activity || []).length === 0 ? '<p style="color:var(--dim);font-size:13px">فعالیتی ثبت نشده</p>' :
-        u.activity.slice(0,20).map(a => `<div class="kv"><span class="k">${esc(a.action)}</span><span class="v">${fmtDate(a.at)}</span></div>`).join('')}
-    </div>
-  `;
+function renderView(){
+  const m=document.getElementById('main');
+  if(!m) return;
+  const v=state.view;
+  try{
+    if(v==='home') m.innerHTML=viewHome();
+    else if(v==='missions') m.innerHTML=viewMissions();
+    else if(v==='mission-detail') m.innerHTML=viewMissionDetail();
+    else if(v==='create-mission') m.innerHTML=viewCreateMission();
+    else if(v==='wallet') m.innerHTML=viewWallet();
+    else if(v==='shop') m.innerHTML=viewShop();
+    else if(v==='vip') m.innerHTML=viewVip();
+    else if(v==='ranking') m.innerHTML=viewRanking();
+    else if(v==='notifications') m.innerHTML=viewNotifications();
+    else if(v==='profile') m.innerHTML=viewProfile();
+    else if(v==='admin') m.innerHTML=viewAdmin();
+    else m.innerHTML=viewHome();
+  }catch(e){
+    console.error(e);
+    m.innerHTML=`<div class="emp"><div class="ic">⚠️</div><h3>خطا</h3><p>${esc(e.message||'')}</p></div>`;
+  }
 }
 
-/* =========================================================
-   VIEW — Admin (router)
-   ========================================================= */
-function viewAdmin(){
-  const u = state.currentUser;
-  if (!canAccessAdmin(u)) return `<div class="empty-state"><div class="ico">🔒</div><h3>دسترسی ندارید</h3></div>`;
-  const sec = state.adminSection;
-  if (sec === 'dashboard') return viewAdminDashboard();
-  if (sec === 'users') return viewAdminUsers();
-  if (sec === 'vip') return viewAdminVIP();
-  if (sec === 'payments') return viewAdminPayments();
-  if (sec === 'employees') return viewAdminEmployees();
-  if (sec === 'projects') return viewAdminProjects();
-  if (sec === 'settings') return viewAdminSettings();
-  return viewAdminDashboard();
+/* ═══════════ VIEW: HOME ═══════════ */
+function viewHome(){
+  const u=me();
+  const approved=DB.missions.filter(m=>m.status==='approved');
+  const daily=approved.find(m=>m.isDailySpecial)||null;
+  const newest=[...approved].sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,3);
+  const top3=rankUsers('all').slice(0,3);
+  const realMembers=DB.users.length;
+  const onlineNow=DB.users.filter(x=>{
+    if(!x.lastLogin) return false;
+    return (Date.now()-new Date(x.lastLogin).getTime())<15*60*1000;
+  }).length;
+  const displayCounter=DB.settings.displayCounter||0;
+
+  return `<div class="ph">
+    <div><h1>🏠 سلام، ${esc(u.displayName||u.username)}</h1>
+    <p>YOUR LIFE. YOUR QUEST.</p></div>
+    <div class="ph-a">
+      <span class="cc">🪙 ${fmtN(u.coins)}</span>
+      <span class="tag">Lv ${fmtN(u.level)}</span>
+    </div>
+  </div>
+
+  ${daily?`<div class="mcard dy" style="margin-bottom:14px">
+    <div class="mch">
+      <div class="mci">${daily.image?`<img src="${daily.image}" alt="">`:CAT_ICO[daily.category]||'⚔️'}</div>
+      <div style="flex:1;min-width:0">
+        <div class="mcn">${esc(daily.title)}</div>
+        <div class="mcm">${esc(CAT[daily.category]||daily.category)} • ${esc(DIFF[daily.difficulty]||daily.difficulty)}</div>
+        <div class="mct" style="margin-top:4px">
+          <span class="rw">🪙 ${fmtN(daily.coinReward)}</span>
+          ${daily.deadline?`<span class="tag b">⏰ ${fmtD(daily.deadline)}</span>`:''}
+        </div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--silv)">${esc(daily.description.slice(0,140))}${daily.description.length>140?'...':''}</div>
+    <button class="btn g sm" data-act="open-mission" data-id="${daily.id}">مشاهده و شرکت</button>
+  </div>`:''}
+
+  <div class="g g4" style="margin-bottom:14px">
+    <div class="st"><div class="ic">🪙</div><div class="lb">سکه‌های من</div><div class="vl">${fmtN(u.coins)}</div></div>
+    <div class="st"><div class="ic">⭐</div><div class="lb">سطح</div><div class="vl">${fmtN(u.level)}</div></div>
+    <div class="st"><div class="ic">👥</div><div class="lb">اعضای واقعی</div><div class="vl">${fmtN(realMembers)}</div></div>
+    <div class="st"><div class="ic">🟢</div><div class="lb">آنلاین الآن</div><div class="vl">${fmtN(onlineNow)}</div></div>
+  </div>
+
+  ${displayCounter>0?`<div class="card" style="margin-bottom:14px;text-align:center;padding:18px">
+    <div class="sec-badge">شمارنده نمایشی — تنظیم‌شده توسط مدیر</div>
+    <div style="font-size:30px;font-weight:900;margin-top:10px;
+      background:linear-gradient(135deg,#f6e27a,#8b5cf6);
+      -webkit-background-clip:text;background-clip:text;color:transparent">${fmtN(displayCounter)}</div>
+    <div style="font-size:12px;color:var(--dim);margin-top:4px">جامعه NEXORA</div>
+    <div style="font-size:10.5px;color:var(--dim2);margin-top:8px">
+      این عدد نمایشی است — تعداد اعضای واقعی این نسخه: ${fmtN(realMembers)} نفر
+    </div>
+  </div>`:''}
+
+  <div class="ph" style="margin-top:16px"><div><h1 style="font-size:15px">🔥 مأموریت‌های جدید</h1></div>
+    <button class="btn sm" data-act="nav" data-v="missions">همه</button></div>
+  ${newest.length?`<div class="g g3" style="margin-bottom:16px">
+    ${newest.map(m=>missionCard(m)).join('')}
+  </div>`:`<div class="emp" style="margin-bottom:16px"><div class="ic">⚔️</div>
+    <h3>هنوز مأموریتی تأیید نشده</h3><p>اولین مأموریت را بسازید</p></div>`}
+
+  ${top3.length?`<div class="ph" style="margin-top:16px"><div><h1 style="font-size:15px">🏆 کاربران برتر</h1></div>
+    <button class="btn sm" data-act="nav" data-v="ranking">رتبه‌بندی</button></div>
+    <div class="pod">
+      ${[top3[1],top3[0],top3[2]].map((it,i)=>{
+        if(!it) return '<div></div>';
+        const rank=[2,1,3][i];
+        const cls=rank===1?'first':rank===2?'second':'third';
+        const medal=rank===1?'🥇':rank===2?'🥈':'🥉';
+        const u=it.user;
+        return `<div class="pi ${cls}">
+          <div class="rn">${medal}</div>
+          <div class="av">${esc((u.displayName||u.username)[0].toUpperCase())}</div>
+          <div class="nm">${esc(u.displayName||u.username)}</div>
+          <div class="sc">🪙 ${fmtN(it.score)}</div>
+        </div>`;
+      }).join('')}
+    </div>`:''}
+
+  <div class="g g3" style="margin-top:16px">
+    <button class="btn p blk" data-act="nav" data-v="shop">🛒 فروشگاه</button>
+    <button class="btn blk" data-act="nav" data-v="ranking">🏆 رتبه‌بندی</button>
+    <button class="btn g blk" data-act="nav" data-v="create-mission">✨ ساخت مأموریت</button>
+  </div>`;
 }
 
-/* ---------- Dashboard ---------- */
-function viewAdminDashboard(){
-  const totalUsers = db.users.length;
-  const activeUsers = db.users.filter(u => u.status === 'active' && !u.blocked).length;
-  const inactiveUsers = totalUsers - activeUsers;
-  const today = new Date(); today.setHours(0,0,0,0);
-  const newToday = db.users.filter(u => new Date(u.createdAt) >= today).length;
-  const totalProjects = db.projects.length;
-  const totalOutputs = db.projects.filter(p => p.html || p.css || p.js).length;
-
-  return `
-    <div class="page-head"><div><h1>📊 داشبورد</h1><p>آمار کلی سیستم</p></div></div>
-    <div class="grid grid-4" style="margin-bottom:14px">
-      <div class="stat-card"><div class="ico">👥</div><div class="label">کل کاربران</div><div class="value">${totalUsers}</div></div>
-      <div class="stat-card"><div class="ico">✅</div><div class="label">کاربران فعال</div><div class="value">${activeUsers}</div></div>
-      <div class="stat-card"><div class="ico">🚫</div><div class="label">غیرفعال/مسدود</div><div class="value">${inactiveUsers}</div></div>
-      <div class="stat-card"><div class="ico">🆕</div><div class="label">ثبت‌نام امروز</div><div class="value">${newToday}</div></div>
-      <div class="stat-card"><div class="ico">📦</div><div class="label">پروژه‌ها</div><div class="value">${totalProjects}</div></div>
-      <div class="stat-card"><div class="ico">📤</div><div class="label">خروجی‌ها</div><div class="value">${totalOutputs}</div></div>
-      <div class="stat-card"><div class="ico">💬</div><div class="label">پیام‌های ارسالی</div><div class="value">${db.broadcasts.length}</div></div>
-      <div class="stat-card"><div class="ico">💳</div><div class="label">درخواست پرداخت</div><div class="value">${db.payments.length}</div></div>
-    </div>
-
-    <div class="grid grid-2">
-      <div class="card">
-        <h3 style="font-size:15px;margin-bottom:12px">📜 فعالیت‌های اخیر سیستم</h3>
-        ${db.activity.length === 0 ? '<p style="color:var(--dim);font-size:13px">فعالیتی ثبت نشده</p>' :
-          db.activity.slice(0,15).map(a => {
-            const u = db.users.find(x => x.id === a.userId);
-            return `<div class="kv"><span class="k">${esc(u ? u.username : 'ناشناس')} — ${esc(a.action)}</span><span class="v">${fmtDate(a.at)}</span></div>`;
-          }).join('')}
-      </div>
-      <div class="card">
-        <h3 style="font-size:15px;margin-bottom:12px">🆕 آخرین کاربران</h3>
-        ${db.users.slice(-8).reverse().map(u => `
-          <div class="kv">
-            <span class="k">${esc(u.username)} <span class="tag" style="font-size:10px">${esc(ROLE_LABELS[u.role]||u.role)}</span></span>
-            <span class="v">${fmtDate(u.createdAt)}</span>
-          </div>
-        `).join('') || '<p style="color:var(--dim);font-size:13px">کاربری ثبت نشده</p>'}
+function missionCard(m){
+  const parts=DB.participations.filter(p=>p.missionId===m.id).length;
+  const mine=DB.participations.find(p=>p.missionId===m.id&&p.userId===me().id);
+  return `<div class="mcard">
+    <div class="mch">
+      <div class="mci">${m.image?`<img src="${m.image}" alt="">`:CAT_ICO[m.category]||'⚔️'}</div>
+      <div style="flex:1;min-width:0">
+        <div class="mcn">${esc(m.title)}</div>
+        <div class="mcm">${esc(CAT[m.category]||m.category)} • ${esc(DIFF[m.difficulty]||m.difficulty)}</div>
       </div>
     </div>
-  `;
+    <div class="mct">
+      <span class="rw">🪙 ${fmtN(m.coinReward)}</span>
+      <span class="tag s">${fmtN(parts)} شرکت‌کننده</span>
+      ${mine?`<span class="tag ${mine.status==='approved'?'g':mine.status==='rejected'?'r':'y'}">${PST[mine.status]}</span>`:''}
+      ${m.deadline?`<span class="tag b">⏰ ${fmtD(m.deadline)}</span>`:''}
+    </div>
+    <button class="btn g sm" data-act="open-mission" data-id="${m.id}">مشاهده</button>
+  </div>`;
 }
 
-/* ---------- Users ---------- */
-function viewAdminUsers(){
-  const me = state.currentUser;
-  const q = (state._userSearch || '').toLowerCase();
-  const list = db.users.filter(u => !q || u.username.toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q));
+/* ═══════════ VIEW: MISSIONS LIST ═══════════ */
+function viewMissions(){
+  const f=state.missionFilters;
+  const approved=DB.missions.filter(m=>m.status==='approved');
+  let list=[...approved];
+  if(f.cat) list=list.filter(m=>m.category===f.cat);
+  if(f.diff) list=list.filter(m=>m.difficulty===f.diff);
+  if(f.q){
+    const q=f.q.toLowerCase();
+    list=list.filter(m=>m.title.toLowerCase().includes(q)||m.description.toLowerCase().includes(q));
+  }
+  if(f.sort==='reward') list.sort((a,b)=>b.coinReward-a.coinReward);
+  else if(f.sort==='deadline') list.sort((a,b)=>{
+    if(!a.deadline) return 1; if(!b.deadline) return -1;
+    return new Date(a.deadline)-new Date(b.deadline);
+  });
+  else if(f.sort==='popular'){
+    const cnt=id=>DB.participations.filter(p=>p.missionId===id).length;
+    list.sort((a,b)=>cnt(b.id)-cnt(a.id));
+  } else {
+    list.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  }
 
-  return `
-    <div class="page-head">
-      <div><h1>👥 مدیریت کاربران</h1><p>${list.length} کاربر</p></div>
-      <div class="page-actions">
-        <input class="input" style="width:220px" placeholder="🔍 جست‌وجو..." value="${esc(state._userSearch||'')}" data-action="user-search">
-      </div>
+  return `<div class="ph">
+    <div><h1>⚔️ مأموریت‌ها</h1><p>${fmtN(list.length)} مأموریت تأییدشده</p></div>
+    <button class="btn g" data-act="nav" data-v="create-mission">➕ ساخت مأموریت</button>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="g g4" style="gap:8px">
+      <select class="sel" data-act="f-cat">
+        <option value="">همه دسته‌ها</option>
+        ${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${f.cat===k?'selected':''}>${v}</option>`).join('')}
+      </select>
+      <select class="sel" data-act="f-diff">
+        <option value="">همه سختی‌ها</option>
+        ${Object.entries(DIFF).map(([k,v])=>`<option value="${k}" ${f.diff===k?'selected':''}>${v}</option>`).join('')}
+      </select>
+      <select class="sel" data-act="f-sort">
+        <option value="new" ${f.sort==='new'?'selected':''}>جدیدترین</option>
+        <option value="reward" ${f.sort==='reward'?'selected':''}>بیشترین پاداش</option>
+        <option value="popular" ${f.sort==='popular'?'selected':''}>محبوب‌ترین</option>
+        <option value="deadline" ${f.sort==='deadline'?'selected':''}>نزدیک‌ترین مهلت</option>
+      </select>
+      <input class="input" data-act="f-q" placeholder="🔍 جست‌وجو..." value="${esc(f.q)}">
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th>کاربر</th><th>نقش</th><th>وضعیت</th><th>VIP</th><th>عضویت</th><th>عملیات</th>
-        </tr></thead>
-        <tbody>
-          ${list.map(u => {
-            const isMe = u.id === me.id;
-            const isTargetSuper = u.role === 'super_admin';
-            const canModify = !isMe && (me.role === 'super_admin' || !isTargetSuper);
-            return `
-              <tr>
-                <td><div style="font-weight:700">${esc(u.username)}</div><div style="font-size:11px;color:var(--dim)">${esc(u.email||'—')}</div></td>
-                <td><span class="tag ${u.role==='super_admin'?'red':u.role==='admin'?'yellow':''}">${esc(ROLE_LABELS[u.role]||u.role)}</span></td>
-                <td>${u.blocked?'<span class="tag red">مسدود</span>':u.status==='active'?'<span class="tag green">فعال</span>':'<span class="tag">غیرفعال</span>'}</td>
-                <td>${u.vip?'<span class="tag yellow">VIP</span>':'—'}</td>
-                <td style="font-size:11px">${fmtDate(u.createdAt)}</td>
-                <td>
-                  <div class="cell-actions">
-                    <button class="btn small" data-action="user-view" data-id="${u.id}">👁</button>
-                    ${canModify ? `
-                      <button class="btn small ${u.status==='active'?'':'success'}" data-action="user-toggle" data-id="${u.id}">${u.status==='active'?'غیرفعال':'فعال'}</button>
-                      <button class="btn small ${u.blocked?'success':''}" data-action="user-block" data-id="${u.id}">${u.blocked?'رفع مسدودی':'مسدود'}</button>
-                      <button class="btn small danger" data-action="user-del" data-id="${u.id}">حذف</button>
-                    ` : '<span class="tag" style="font-size:10px">محافظت‌شده</span>'}
-                  </div>
-                </td>
-              </tr>
-            `;
-          }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--dim);padding:20px">کاربری یافت نشد</td></tr>'}
-        </tbody>
-      </table>
-    </div>
-  `;
+  </div>
+  ${list.length?`<div class="g g3">${list.map(missionCard).join('')}</div>`:
+    `<div class="emp"><div class="ic">⚔️</div><h3>مأموریتی یافت نشد</h3>
+    <p>فیلترها را تغییر دهید یا مأموریت جدید بسازید</p></div>`}`;
 }
 
-/* ---------- VIP (placeholder only) ---------- */
-function viewAdminVIP(){
-  return `
-    <div class="page-head"><div><h1>⭐ بخش VIP</h1><p>بخش مستقل مدیریت کاربران VIP</p></div></div>
-    <div class="card" style="text-align:center;padding:40px 20px">
-      <div style="font-size:44px;margin-bottom:12px">⭐</div>
-      <h3 style="font-size:17px;margin-bottom:6px">بخش VIP</h3>
-      <p style="color:var(--dim);font-size:13px;max-width:520px;margin:0 auto 16px">
-        این بخش برای مدیریت کاربران VIP در نظر گرفته شده است. طبق دستور کار، در این نسخه
-        <strong style="color:var(--text)">هیچ قابلیت خودکار، خرید اشتراک یا ارتقای خودکار</strong>
-        پیاده‌سازی نشده است. این بخش آمادهٔ توسعهٔ آینده است.
-      </p>
-      <div class="flex-row" style="justify-content:center">
-        <span class="badge-local">حالت آزمایشی محلی</span>
-        <span class="badge-server">قابلیت توسعه‌پذیر</span>
-      </div>
+/* ═══════════ VIEW: MISSION DETAIL ═══════════ */
+function viewMissionDetail(){
+  const m=DB.missions.find(x=>x.id===state.missionId);
+  if(!m) return `<div class="emp"><h3>مأموریت پیدا نشد</h3></div>`;
+  const u=me();
+  const mine=DB.participations.find(p=>p.missionId===m.id&&p.userId===u.id);
+  const creator=DB.users.find(x=>x.id===m.createdBy);
+  const parts=DB.participations.filter(p=>p.missionId===m.id);
+  const deadlinePassed=m.deadline&&new Date(m.deadline)<new Date();
+
+  return `<div class="ph">
+    <div><h1>⚔️ ${esc(m.title)}</h1>
+      <p>${esc(CAT[m.category]||m.category)} • ${esc(DIFF[m.difficulty]||m.difficulty)}</p></div>
+    <button class="btn" data-act="nav" data-v="missions">↩ بازگشت</button>
+  </div>
+  <div class="card glow" style="margin-bottom:12px">
+    ${m.image?`<div style="margin-bottom:12px;border-radius:10px;overflow:hidden;max-height:240px">
+      <img src="${m.image}" style="width:100%;display:block"></div>`:''}
+    <div class="fr" style="margin-bottom:10px">
+      <span class="rw">🪙 ${fmtN(m.coinReward)} سکه</span>
+      <span class="tag ${DIFF_TAG[m.difficulty]}">${esc(DIFF[m.difficulty])}</span>
+      <span class="tag s">${fmtN(parts.length)} شرکت‌کننده</span>
+      ${m.deadline?`<span class="tag b">⏰ ${fmtD(m.deadline)}</span>`:''}
+      ${deadlinePassed?`<span class="tag r">مهلت گذشته</span>`:''}
     </div>
-    <div class="card" style="margin-top:14px">
-      <h3 style="font-size:15px;margin-bottom:12px">کاربران فعلاً VIP</h3>
-      ${db.users.filter(u => u.vip).length === 0
-        ? '<p style="color:var(--dim);font-size:13px">کاربر VIP فعالی وجود ندارد. وضعیت VIP از طریق مدیریت کاربران قابل تغییر دستی است.</p>'
-        : db.users.filter(u => u.vip).map(u => `<div class="kv"><span class="k">${esc(u.username)}</span><span class="v">${esc(ROLE_LABELS[u.role]||u.role)}</span></div>`).join('')}
-    </div>
-  `;
-}
+    <div style="font-size:14px;line-height:1.8;color:var(--silv);white-space:pre-wrap">${esc(m.description)}</div>
+    ${m.completionCriteria?`<div class="dv"></div>
+      <div style="font-size:11.5px;color:var(--dim);font-weight:700;margin-bottom:4px">شرایط تکمیل</div>
+      <div style="font-size:13px;white-space:pre-wrap">${esc(m.completionCriteria)}</div>`:''}
+    <div class="dv"></div>
+    <div class="kv"><span class="k">سازنده</span><span class="v">${esc(creator?creator.displayName||creator.username:'—')}</span></div>
+  </div>
 
-/* ---------- Payments ---------- */
-function viewAdminPayments(){
-  const list = [...db.payments].sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
-  return `
-    <div class="page-head"><div><h1>💳 مدیریت پرداخت‌ها</h1><p>${list.length} درخواست</p></div></div>
-    <div class="info-msg" style="margin-bottom:14px">
-      <span class="badge-server">قابلیت سرورمحور</span> — در این نسخهٔ محلی، درخواست‌ها به‌صورت دستی توسط کاربر ثبت می‌شوند. تأیید پرداخت فقط وضعیت داخلی را تغییر می‌دهد و به درگاه واقعی متصل نیست.
-    </div>
-    ${list.length === 0 ? `
-      <div class="empty-state"><div class="ico">💳</div><h3>درخواست پرداختی وجود ندارد</h3><p>کاربران می‌توانند از پنل خود درخواست ثبت کنند</p></div>
-    ` : `
-      <div class="table-wrap">
-        <table>
-          <thead><tr>
-            <th>کاربر</th><th>مبلغ</th><th>رسید</th><th>وضعیت</th><th>تاریخ</th><th>عملیات</th>
-          </tr></thead>
-          <tbody>
-            ${list.map(p => {
-              const u = db.users.find(x => x.id === p.userId);
-              return `
-                <tr>
-                  <td>${esc(u?u.username:'—')}</td>
-                  <td>${esc(p.amount)}</td>
-                  <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.receipt || '—')}</td>
-                  <td>${p.status==='approved'?'<span class="tag green">تأیید</span>':p.status==='rejected'?'<span class="tag red">رد</span>':'<span class="tag yellow">در انتظار</span>'}</td>
-                  <td style="font-size:11px">${fmtDate(p.createdAt)}</td>
-                  <td>
-                    <div class="cell-actions">
-                      ${p.status === 'pending' ? `
-                        <button class="btn small success" data-action="pay-approve" data-id="${p.id}">✔ تأیید</button>
-                        <button class="btn small danger" data-action="pay-reject" data-id="${p.id}">✖ رد</button>
-                      ` : ''}
-                      <button class="btn small" data-action="pay-view" data-id="${p.id}">👁</button>
-                    </div>
-                  </td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>
-    `}
-  `;
-}
-
-/* ---------- Employees ---------- */
-function viewAdminEmployees(){
-  const me = state.currentUser;
-  const employees = db.users.filter(u => u.role === 'employee');
-  return `
-    <div class="page-head">
-      <div><h1>🧑‍💼 مدیریت کارمندان</h1><p>${employees.length} کارمند</p></div>
-      <div class="page-actions">
-        ${isAdmin(me) ? `<button class="btn primary" data-action="emp-create">➕ ایجاد کارمند</button>` : ''}
-      </div>
-    </div>
-    ${!isAdmin(me) ? '<div class="info-msg">فقط مدیر یا SUPER ADMIN می‌تواند کارمند ایجاد کند.</div>' : ''}
-    ${employees.length === 0 ? `
-      <div class="empty-state"><div class="ico">🧑‍💼</div><h3>کارمندی ثبت نشده</h3><p>از دکمهٔ «ایجاد کارمند» استفاده کنید</p></div>
-    ` : `
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>کارمند</th><th>وضعیت</th><th>عضویت</th><th>عملیات</th></tr></thead>
-          <tbody>
-            ${employees.map(e => `
-              <tr>
-                <td><div style="font-weight:700">${esc(e.username)}</div><div style="font-size:11px;color:var(--dim)">${esc(e.email||'—')}</div></td>
-                <td>${e.blocked?'<span class="tag red">مسدود</span>':e.status==='active'?'<span class="tag green">فعال</span>':'<span class="tag">غیرفعال</span>'}</td>
-                <td style="font-size:11px">${fmtDate(e.createdAt)}</td>
-                <td>
-                  <div class="cell-actions">
-                    <button class="btn small" data-action="user-view" data-id="${e.id}">👁 فعالیت</button>
-                    ${isAdmin(me) ? `
-                      <button class="btn small ${e.status==='active'?'':'success'}" data-action="user-toggle" data-id="${e.id}">${e.status==='active'?'غیرفعال':'فعال'}</button>
-                      <button class="btn small danger" data-action="user-del" data-id="${e.id}">حذف</button>
-                    ` : ''}
-                  </div>
-                </td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-    `}
-  `;
-}
-
-/* ---------- Admin Projects ---------- */
-function viewAdminProjects(){
-  const list = [...db.projects].sort((a,b) => (b.updatedAt||'').localeCompare(a.updatedAt||''));
-  return `
-    <div class="page-head"><div><h1>🗂️ مدیریت پروژه‌ها</h1><p>${list.length} پروژه</p></div></div>
-    ${list.length === 0 ? `
-      <div class="empty-state"><div class="ico">🗂️</div><h3>پروژه‌ای ثبت نشده</h3></div>
-    ` : `
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>پروژه</th><th>کاربر</th><th>وضعیت</th><th>به‌روزرسانی</th><th>عملیات</th></tr></thead>
-          <tbody>
-            ${list.map(p => {
-              const u = db.users.find(x => x.id === p.userId);
-              const hasCode = !!(p.html || p.css || p.js);
-              return `
-                <tr>
-                  <td><div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">${esc(p.icon||'⚡')}</span><span style="font-weight:700">${esc(p.name)}</span></div></td>
-                  <td>${esc(u?u.username:'—')}</td>
-                  <td>${hasCode ? '<span class="tag green">آماده خروجی</span>' : '<span class="tag">خالی</span>'}</td>
-                  <td style="font-size:11px">${fmtDate(p.updatedAt)}</td>
-                  <td>
-                    <div class="cell-actions">
-                      <button class="btn small" data-action="aproject-view" data-id="${p.id}">👁 بررسی</button>
-                      <button class="btn small" data-action="project-export" data-id="${p.id}">⬇ خروجی</button>
-                    </div>
-                  </td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>
-    `}
-  `;
-}
-
-/* ---------- Settings ---------- */
-function viewAdminSettings(){
-  const s = db.settings;
-  const me = state.currentUser;
-  const canEdit = isAdmin(me);
-  return `
-    <div class="page-head"><div><h1>⚙️ تنظیمات</h1><p>مدیریت قابلیت‌ها، اعلان‌ها و پشتیبان‌گیری</p></div></div>
-
-    <div class="grid grid-2">
-      <div class="card">
-        <h3 style="font-size:15px;margin-bottom:12px">🧩 قابلیت‌های برنامه</h3>
-        ${Object.entries(s.features).map(([k,v]) => `
-          <label class="flex-between" style="padding:8px 0;border-bottom:1px dashed rgba(140,140,220,.12);cursor:pointer">
-            <span style="font-size:13px">${k==='studio'?'استودیو':k==='games'?'بازی‌ها':k==='webapps'?'وب‌اپلیکیشن':'فروشگاه‌ها'}</span>
-            <input type="checkbox" ${v?'checked':''} ${canEdit?'':'disabled'} data-action="feature-toggle" data-feature="${k}">
-          </label>
-        `).join('')}
-      </div>
-
-      <div class="card">
-        <h3 style="font-size:15px;margin-bottom:12px">📢 پیام همگانی جدید</h3>
-        <span class="badge-local">حالت آزمایشی محلی</span>
-        <p style="font-size:11px;color:var(--dim);margin:8px 0 12px">
-          ارسال واقعی به همهٔ کاربران نیازمند سرور مشترک است. در این نسخه، پیام در همین مرورگر ذخیره می‌شود و کاربران همین نسخه آن را می‌بینند.
+  ${mine?renderMyPart(m,mine,deadlinePassed):`
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:10px">شرکت در مأموریت</h3>
+      ${deadlinePassed?`<div class="warn">مهلت این مأموریت گذشته است</div>`:
+        `<p style="font-size:13px;color:var(--dim);margin-bottom:12px">
+          با شرکت در این مأموریت، مدرک خود را ارسال کنید. پس از تأیید مدیر، ${fmtN(m.coinReward)} سکه دریافت می‌کنید.
         </p>
-        <form id="broadcast-form">
-          <div class="field"><label>عنوان</label><input class="input" id="bc-title" required></div>
-          <div class="field"><label>متن پیام</label><textarea class="textarea" id="bc-body" required></textarea></div>
-          <div class="field"><label>نوع پیام</label>
-            <select class="select" id="bc-type">
-              <option value="info">اطلاع‌رسانی</option>
-              <option value="success">موفقیت</option>
-              <option value="warning">هشدار</option>
-              <option value="danger">فوری</option>
-            </select>
-          </div>
-          <div class="field"><label>گیرنده</label>
-            <select class="select" id="bc-target">
-              <option value="all">همه کاربران</option>
-              ${db.users.map(u => `<option value="${u.id}">${esc(u.username)}</option>`).join('')}
-            </select>
-          </div>
-          <button class="btn primary" type="submit" ${canEdit?'':'disabled'}>📤 ارسال پیام</button>
-        </form>
-      </div>
+        <button class="btn g" data-act="join-mission" data-id="${m.id}">🚀 شرکت در مأموریت</button>`}
     </div>
-
-    <div class="card" style="margin-top:14px">
-      <h3 style="font-size:15px;margin-bottom:12px">📜 تاریخچه پیام‌های ارسالی</h3>
-      ${db.broadcasts.length === 0 ? '<p style="color:var(--dim);font-size:13px">پیامی ارسال نشده</p>' :
-        db.broadcasts.slice(0,20).map(b => {
-          const targetLabel = b.target === 'all' ? 'همه کاربران' : (db.users.find(u=>u.id===b.target)?.username || 'کاربر');
-          const recipients = b.target === 'all' ? db.users.filter(u=>u.status==='active'&&!u.blocked).length : 1;
-          const readCount = (b.readBy||[]).length;
-          return `
-            <div class="kv">
-              <span class="k"><strong>${esc(b.title)}</strong> — به: ${esc(targetLabel)} — ${readCount}/${recipients} خوانده</span>
-              <span class="v">
-                <button class="btn small danger" data-action="broadcast-del" data-id="${b.id}" ${canEdit?'':'disabled'}>حذف</button>
-              </span>
-            </div>
-          `;
-        }).join('')}
-    </div>
-
-    <div class="grid grid-2" style="margin-top:14px">
-      <div class="card">
-        <h3 style="font-size:15px;margin-bottom:12px">💾 پشتیبان‌گیری و بازیابی</h3>
-        <p style="font-size:12px;color:var(--dim);margin-bottom:12px">کل داده‌های محلی (کاربران، پروژه‌ها، پیام‌ها) را به‌صورت JSON دانلود یا بازیابی کنید.</p>
-        <div class="flex-row">
-          <button class="btn" data-action="backup-export">⬇ دانلود پشتیبان</button>
-          <button class="btn" data-action="backup-import">📤 بازیابی از فایل</button>
-          <button class="btn danger" data-action="backup-reset">⚠ بازنشانی کامل</button>
-        </div>
-        <input type="file" id="backup-import-input" accept=".json,application/json" style="display:none">
-      </div>
-
-      <div class="card">
-        <h3 style="font-size:15px;margin-bottom:12px">📋 گزارش خطا و بازخورد</h3>
-        ${db.settings.errors.length === 0 && db.settings.feedback.length === 0
-          ? '<p style="color:var(--dim);font-size:13px">خطا یا بازخوردی ثبت نشده</p>'
-          : `
-            ${db.settings.errors.slice(0,10).map(e => `<div class="kv"><span class="k" style="color:#fda4af">⚠ ${esc(e.msg||e)}</span><span class="v">${e.at?fmtDate(e.at):''}</span></div>`).join('')}
-            ${db.settings.feedback.slice(0,10).map(f => `<div class="kv"><span class="k">💬 ${esc(f.text||f)}</span><span class="v">${f.at?fmtDate(f.at):''}</span></div>`).join('')}
-          `}
-      </div>
-    </div>
-  `;
+  `}`;
 }
 
-/* =========================================================
-   ACTIONS
-   ========================================================= */
-const ACTIONS = {
-  /* Sidebar */
-  'open-sidebar': () => { state.sidebarOpen = true; renderApp(); },
-  'close-sidebar': () => { state.sidebarOpen = false; renderApp(); },
-  'nav': (el) => {
-    state.view = el.dataset.view;
-    state.sidebarOpen = false;
-    renderApp();
-  },
-  'nav-admin': (el) => {
-    state.view = 'admin';
-    state.adminSection = el.dataset.section;
-    state.sidebarOpen = false;
-    renderApp();
-  },
-  'logout': () => {
-    session = null; saveSession();
-    state.currentUser = null;
-    state.screen = 'auth';
-    state.authMode = 'login';
-    state.authError = '';
-    render();
-  },
+function renderMyPart(m,p,deadlinePassed){
+  const editable=['started','rejected'].includes(p.status);
+  return `<div class="card">
+    <h3 style="font-size:14px;margin-bottom:10px">وضعیت شما در این مأموریت</h3>
+    <div class="kv"><span class="k">وضعیت</span><span class="v">
+      <span class="tag ${p.status==='approved'?'g':p.status==='rejected'?'r':p.status==='submitted'?'b':'y'}">${PST[p.status]}</span>
+    </span></div>
+    ${p.submittedAt?`<div class="kv"><span class="k">زمان ارسال مدرک</span><span class="v">${fmtD(p.submittedAt)}</span></div>`:''}
+    ${p.reviewedAt?`<div class="kv"><span class="k">زمان بررسی</span><span class="v">${fmtD(p.reviewedAt)}</span></div>`:''}
+    ${p.reviewNote?`<div class="kv"><span class="k">یادداشت بررسی</span><span class="v">${esc(p.reviewNote)}</span></div>`:''}
+    ${p.coinsAwarded>0?`<div class="kv"><span class="k">سکه دریافت‌شده</span>
+      <span class="v" style="color:var(--gold2)">🪙 ${fmtN(p.coinsAwarded)}</span></div>`:''}
+    ${p.proofText?`<div class="dv"></div>
+      <div style="font-size:11.5px;color:var(--dim);font-weight:700;margin-bottom:4px">مدرک ارسالی شما</div>
+      <div style="font-size:13px;white-space:pre-wrap">${esc(p.proofText)}</div>`:''}
+    ${p.proofImage?`<div style="margin-top:8px"><img src="${p.proofImage}"
+      style="max-width:100%;border-radius:10px;max-height:240px"></div>`:''}
+    ${editable&&!deadlinePassed?`<div class="dv"></div>
+      <form id="proof-form" data-pid="${p.id}">
+        <div class="fld"><label>متن مدرک * (حداقل ۵ کاراکتر)</label>
+          <textarea class="ta" id="pf-text" required minlength="5" maxlength="2000">${esc(p.proofText||'')}</textarea></div>
+        <div class="fld"><label>تصویر مدرک (اختیاری)</label>
+          <input class="input" id="pf-img" type="file" accept="image/*"></div>
+        <button class="btn g" type="submit">📤 ارسال مدرک برای بررسی</button>
+      </form>`:
+      p.status==='submitted'?`<div class="info" style="margin-top:10px">
+        مدرک شما در حال بررسی توسط مدیر است.</div>`:
+      p.status==='approved'?`<div class="info" style="margin-top:10px;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35);color:#6ee7b7">
+        ✅ این مأموریت با موفقیت تکمیل شد</div>`:''}
+  </div>`;
+}
 
-  /* Auth */
-  'auth-mode': (el) => {
-    state.authMode = el.dataset.mode;
-    state.authError = '';
-    render();
-  },
-
-  /* Studio */
-  'studio-tab': (el) => {
-    state.studioTab = el.dataset.tab;
-    renderCurrentView();
-  },
-  'studio-color': (el) => {
-    state.draft.theme = el.dataset.color;
-    const t = document.getElementById('studio-theme');
-    if (t) t.value = el.dataset.color;
-    updatePreview();
-  },
-  'studio-preview-refresh': () => { updatePreview(); toast('پیش‌نمایش تازه شد'); },
-  'studio-new': () => {
-    if (state.draft.html || state.draft.css || state.draft.js){
-      if (!confirm('کد فعلی پاک می‌شود. ادامه؟')) return;
-    }
-    state.editingProjectId = null;
-    state.draft = { name:'', icon:'⚡', theme:'#8b5cf6', html:'', css:'', js:'' };
-    state.studioTab = 'html';
-    if (state.view === 'app') { state.screen = 'app'; state.view = 'studio'; }
-    else { state.view = 'studio'; }
-    renderApp();
-    toast('پروژه جدید آماده است');
-  },
-  'studio-upload': () => {
-    const inp = document.getElementById('studio-upload-input');
-    if (inp) inp.click();
-  },
-  'studio-copy': async () => {
-    const d = state.draft;
-    const t = d[state.studioTab] || '';
-    try {
-      await navigator.clipboard.writeText(t);
-      toast('کد کپی شد', 'success');
-    } catch(e){
-      // fallback
-      const ta = document.createElement('textarea');
-      ta.value = t; document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); toast('کد کپی شد','success'); }
-      catch(_){ toast('کپی ناموفق','danger'); }
-      ta.remove();
-    }
-  },
-  'studio-clear': () => {
-    if (!confirm('همهٔ کدها پاک شود؟')) return;
-    state.draft.html = ''; state.draft.css = ''; state.draft.js = '';
-    renderCurrentView();
-    toast('کدها پاک شد');
-  },
-  'studio-save': async () => {
-    const u = state.currentUser;
-    const d = state.draft;
-    if (!d.name.trim()){ toast('نام پروژه را وارد کنید','danger'); return; }
-    if (state.editingProjectId){
-      const p = db.projects.find(x => x.id === state.editingProjectId);
-      if (p){
-        p.name = d.name; p.icon = d.icon; p.theme = d.theme;
-        p.html = d.html; p.css = d.css; p.js = d.js;
-        p.updatedAt = now();
-        saveDB();
-        logActivity(u.id, 'بروزرسانی پروژه', p.name);
-        toast('پروژه بروزرسانی شد', 'success');
-      }
-    } else {
-      const p = {
-        id: uid(), userId: u.id,
-        name: d.name, icon: d.icon, theme: d.theme,
-        html: d.html, css: d.css, js: d.js,
-        createdAt: now(), updatedAt: now()
-      };
-      db.projects.push(p);
-      state.editingProjectId = p.id;
-      saveDB();
-      logActivity(u.id, 'ایجاد پروژه', p.name);
-      toast('پروژه ذخیره شد', 'success');
-    }
-  },
-  'studio-export': () => {
-    const d = state.draft;
-    const html = buildExportHTML(d);
-    downloadFile((d.name || 'nexora-project') + '.html', html, 'text/html');
-    toast('فایل HTML دانلود شد', 'success');
-  },
-
-  /* Project actions */
-  'project-edit': (el) => {
-    const p = db.projects.find(x => x.id === el.dataset.id);
-    if (!p) return;
-    state.editingProjectId = p.id;
-    state.draft = { name:p.name, icon:p.icon||'⚡', theme:p.theme||'#8b5cf6', html:p.html||'', css:p.css||'', js:p.js||'' };
-    state.studioTab = 'html';
-    state.view = 'studio';
-    renderApp();
-    toast('پروژه بارگذاری شد');
-  },
-  'project-export': (el) => {
-    const p = db.projects.find(x => x.id === el.dataset.id);
-    if (!p) return;
-    const html = buildExportHTML(p);
-    downloadFile((p.name || 'nexora-project') + '.html', html, 'text/html');
-    toast('فایل HTML دانلود شد', 'success');
-  },
-  'project-dup': (el) => {
-    const p = db.projects.find(x => x.id === el.dataset.id);
-    if (!p) return;
-    const copy = { ...p, id: uid(), name: p.name + ' (کپی)', createdAt: now(), updatedAt: now() };
-    db.projects.push(copy);
-    saveDB();
-    renderCurrentView();
-    toast('پروژه کپی شد', 'success');
-  },
-  'project-del': (el) => {
-    if (!confirm('این پروژه حذف شود؟')) return;
-    const id = el.dataset.id;
-    db.projects = db.projects.filter(p => p.id !== id);
-    saveDB();
-    renderCurrentView();
-    toast('پروژه حذف شد');
-  },
-  'aproject-view': (el) => {
-    const p = db.projects.find(x => x.id === el.dataset.id);
-    if (!p) return;
-    const u = db.users.find(x => x.id === p.userId);
-    modal('بررسی پروژه', `
-      <div class="kv"><span class="k">نام</span><span class="v">${esc(p.name)}</span></div>
-      <div class="kv"><span class="k">کاربر</span><span class="v">${esc(u?u.username:'—')}</span></div>
-      <div class="kv"><span class="k">آیکون</span><span class="v">${esc(p.icon||'—')}</span></div>
-      <div class="kv"><span class="k">رنگ</span><span class="v">${esc(p.theme||'—')}</span></div>
-      <div class="kv"><span class="k">حجم HTML</span><span class="v">${(p.html||'').length} کاراکتر</span></div>
-      <div class="kv"><span class="k">حجم CSS</span><span class="v">${(p.css||'').length} کاراکتر</span></div>
-      <div class="kv"><span class="k">حجم JS</span><span class="v">${(p.js||'').length} کاراکتر</span></div>
-      <div class="kv"><span class="k">ایجاد</span><span class="v">${fmtDate(p.createdAt)}</span></div>
-      <div class="kv"><span class="k">بروزرسانی</span><span class="v">${fmtDate(p.updatedAt)}</span></div>
-    `, `<button class="btn" data-action="close-modal">بستن</button>
-       <button class="btn primary" data-action="aproject-export-modal" data-id="${p.id}">⬇ خروجی HTML</button>`);
-  },
-  'aproject-export-modal': (el) => {
-    const p = db.projects.find(x => x.id === el.dataset.id);
-    if (!p) return;
-    downloadFile((p.name || 'project') + '.html', buildExportHTML(p), 'text/html');
-    closeModal();
-    toast('فایل HTML دانلود شد', 'success');
-  },
-
-  /* Notifications */
-  'notif-read': (el) => {
-    const b = db.broadcasts.find(x => x.id === el.dataset.id);
-    if (!b) return;
-    const uid = state.currentUser.id;
-    b.readBy = b.readBy || [];
-    if (!b.readBy.includes(uid)){ b.readBy.push(uid); saveDB(); }
-    renderCurrentView();
-    renderApp();
-  },
-  'notif-mark-all': () => {
-    const uid = state.currentUser.id;
-    db.broadcasts.forEach(b => {
-      if ((b.target === 'all' || b.target === uid) && !(b.readBy||[]).includes(uid)){
-        b.readBy = b.readBy || [];
-        b.readBy.push(uid);
-      }
-    });
-    saveDB();
-    renderApp();
-    toast('همه خوانده شد', 'success');
-  },
-
-  /* Users */
-  'user-view': (el) => {
-    const u = db.users.find(x => x.id === el.dataset.id);
-    if (!u) return;
-    modal(`اطلاعات ${u.username}`, `
-      <div class="kv"><span class="k">نام کاربری</span><span class="v">${esc(u.username)}</span></div>
-      <div class="kv"><span class="k">ایمیل</span><span class="v">${esc(u.email||'—')}</span></div>
-      <div class="kv"><span class="k">نقش</span><span class="v">${esc(ROLE_LABELS[u.role]||u.role)}</span></div>
-      <div class="kv"><span class="k">وضعیت</span><span class="v">${u.blocked?'مسدود':u.status==='active'?'فعال':'غیرفعال'}</span></div>
-      <div class="kv"><span class="k">عضویت</span><span class="v">${fmtDate(u.createdAt)}</span></div>
-      <div class="kv"><span class="k">آخرین ورود</span><span class="v">${u.lastLogin?fmtDate(u.lastLogin):'—'}</span></div>
-      <div class="divider"></div>
-      <strong style="font-size:13px">📜 تاریخچه فعالیت</strong>
-      <div style="max-height:200px;overflow-y:auto;margin-top:8px">
-        ${(u.activity||[]).slice(0,30).map(a => `<div class="kv"><span class="k">${esc(a.action)}</span><span class="v">${fmtDate(a.at)}</span></div>`).join('') || '<p style="color:var(--dim);font-size:12px">فعالیتی نیست</p>'}
+/* ═══════════ VIEW: CREATE MISSION ═══════════ */
+function viewCreateMission(){
+  return `<div class="ph">
+    <div><h1>✨ ساخت مأموریت</h1><p>پس از تأیید مدیر منتشر می‌شود</p></div>
+    <button class="btn" data-act="nav" data-v="missions">↩ بازگشت</button>
+  </div>
+  <div class="card">
+    <div class="warn">
+      ⚠️ مأموریت‌های خطرناک، آسیب‌زا، تحقیرآمیز و ناقض حریم خصوصی مجاز نیستند.
+      مأموریت شما قبل از انتشار توسط مدیر بررسی می‌شود.
+    </div>
+    <form id="cm-form">
+      <div class="fld"><label>عنوان * (۳ تا ۱۰۰ کاراکتر)</label>
+        <input class="input" id="cm-title" required minlength="3" maxlength="100"></div>
+      <div class="fld"><label>توضیحات * (حداقل ۱۰ کاراکتر)</label>
+        <textarea class="ta" id="cm-desc" required minlength="10" maxlength="2000"></textarea></div>
+      <div class="g g2">
+        <div class="fld"><label>دسته‌بندی *</label>
+          <select class="sel" id="cm-cat" required>
+            ${Object.entries(CAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
+          </select></div>
+        <div class="fld"><label>درجه سختی *</label>
+          <select class="sel" id="cm-diff" required>
+            ${Object.entries(DIFF).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
+          </select></div>
       </div>
-    `);
+      <div class="g g2">
+        <div class="fld"><label>پاداش سکه * (۱ تا ۵۰۰۰۰)</label>
+          <input class="input" id="cm-reward" type="number" min="1" max="50000" value="20" required></div>
+        <div class="fld"><label>مهلت (اختیاری)</label>
+          <input class="input" id="cm-deadline" type="datetime-local"></div>
+      </div>
+      <div class="fld"><label>شرایط تکمیل (اختیاری)</label>
+        <textarea class="ta" id="cm-criteria" maxlength="1000"></textarea></div>
+      <div class="fld"><label>تصویر اختیاری (حداکثر ۵MB)</label>
+        <input class="input" id="cm-img" type="file" accept="image/*"></div>
+      <button class="btn g" type="submit">ارسال برای بررسی</button>
+    </form>
+  </div>`;
+}
+
+/* ═══════════ VIEW: WALLET ═══════════ */
+function viewWallet(){
+  const u=me();
+  const txs=DB.transactions.filter(t=>t.userId===u.id).slice(0,50);
+  return `<div class="ph"><div><h1>💰 کیف پول</h1>
+    <p>سکه‌های NEXORA COIN</p></div></div>
+  <div class="balh">
+    <div class="lb">موجودی فعلی</div>
+    <div class="am">🪙 ${fmtN(u.coins)}</div>
+    <div style="font-size:11px;color:var(--dim);margin-top:6px">NEXORA COIN</div>
+  </div>
+  <div class="ph-a" style="margin-bottom:14px">
+    <button class="btn g" data-act="nav" data-v="shop">🛒 خرید سکه</button>
+    <button class="btn" data-act="nav" data-v="vip">👑 خرید VIP</button>
+  </div>
+  <div class="card">
+    <h3 style="font-size:14px;margin-bottom:10px">📜 تاریخچه تراکنش‌ها</h3>
+    ${txs.length?txs.map(t=>`
+      <div class="kv">
+        <span class="k"><b>${esc(t.description||t.type)}</b>
+          <div style="font-size:10px;color:var(--dim2)">${fmtD(t.createdAt)}</div></span>
+        <span class="v" style="color:${t.amount>0?'#6ee7b7':'#fda4af'}">
+          ${t.amount>0?'+':''}${fmtN(t.amount)}</span>
+      </div>`).join(''):
+      `<p style="color:var(--dim);font-size:13px">هنوز تراکنشی ثبت نشده</p>`}
+  </div>`;
+}
+
+/* ═══════════ VIEW: SHOP ═══════════ */
+function viewShop(){
+  const packages=DB.packages.filter(p=>p.isActive);
+  return `<div class="ph"><div><h1>🛒 فروشگاه سکه</h1>
+    <p>بسته‌های NEXORA COIN</p></div></div>
+  <div class="info">
+    <b>توجه:</b> در این نسخه محلی، خرید آزمایشی است — هیچ پرداخت واقعی انجام نمی‌شود.
+    پس از ثبت درخواست، مدیر می‌تواند آن را تأیید یا رد کند.
+  </div>
+  ${packages.length?`<div class="g g3">${packages.map(p=>{
+    const final=Math.round(p.price*(100-(p.discountPercent||0))/100);
+    return `<div class="card glow">
+      <div style="font-size:16px;font-weight:900;color:var(--gold2);margin-bottom:6px">${esc(p.name)}</div>
+      <div style="font-size:30px;font-weight:900;margin:10px 0">🪙 ${fmtN(p.coins)}</div>
+      <div class="dv"></div>
+      ${p.discountPercent>0?`
+        <div style="font-size:12px;color:var(--dim);text-decoration:line-through">${fmtN(p.price)} تومان</div>
+        <div style="font-size:15px;font-weight:800;color:#6ee7b7">${fmtN(final)} تومان
+          <span class="tag g" style="margin-right:4px">-${p.discountPercent}%</span></div>
+      `:`<div style="font-size:15px;font-weight:800">${fmtN(p.price)} تومان</div>`}
+      <button class="btn g blk" style="margin-top:10px"
+        data-act="buy-package" data-id="${p.id}" data-amount="${final}">
+        درخواست خرید
+      </button>
+    </div>`;
+  }).join('')}</div>`:
+    `<div class="emp"><div class="ic">🛒</div><h3>بسته‌ای موجود نیست</h3>
+      <p>مدیر باید بسته‌های سکه را اضافه کند</p></div>`}
+  <div class="ph" style="margin-top:16px"><div><h1 style="font-size:15px">👑 پلن‌های VIP</h1></div>
+    <button class="btn sm" data-act="nav" data-v="vip">جزئیات</button></div>
+  ${DB.vipPlans.filter(p=>p.isActive).slice(0,3).map(p=>`
+    <div class="card" style="margin-bottom:10px">
+      <div class="fb">
+        <div><b style="color:var(--gold2)">${esc(p.name)}</b>
+          <div style="font-size:11px;color:var(--dim)">${fmtN(p.durationDays)} روز</div></div>
+        <div style="text-align:left">
+          <div style="font-weight:900">${fmtN(p.price)} تومان</div>
+        </div>
+      </div>
+    </div>`).join('')}`;
+}
+
+/* ═══════════ VIEW: VIP ═══════════ */
+function viewVip(){
+  const u=me();
+  const isVip=u.isVip&&(!u.vipUntil||new Date(u.vipUntil)>new Date());
+  return `<div class="ph"><div><h1>👑 اشتراک VIP</h1>
+    <p>امکانات ویژه NEXORA QUEST</p></div></div>
+  ${isVip?`<div class="card glow" style="margin-bottom:14px;text-align:center;padding:20px">
+    <div style="font-size:38px">👑</div>
+    <div style="font-size:17px;font-weight:900;color:var(--gold2);margin:6px 0">شما VIP هستید</div>
+    ${u.vipUntil?`<div style="font-size:12px;color:var(--dim)">تا ${fmtD(u.vipUntil)}</div>`:''}
+  </div>`:''}
+  <div class="info">
+    <b>توجه:</b> خرید در این نسخه محلی آزمایشی است — پس از ثبت درخواست، مدیر تأیید یا رد می‌کند.
+  </div>
+  ${DB.vipPlans.filter(p=>p.isActive).length?`<div class="g g3">
+    ${DB.vipPlans.filter(p=>p.isActive).map(p=>`
+      <div class="card glow">
+        <div style="font-size:16px;font-weight:900;color:var(--gold2);margin-bottom:6px">${esc(p.name)}</div>
+        <div style="font-size:22px;font-weight:900">${fmtN(p.price)}
+          <small style="font-size:11px;color:var(--dim)">تومان</small></div>
+        <div style="font-size:12px;color:var(--dim);margin:6px 0">مدت: ${fmtN(p.durationDays)} روز</div>
+        <div class="dv"></div>
+        <ul style="list-style:none;font-size:13px;line-height:1.9">
+          ${(p.features||[]).map(f=>`<li>✨ ${esc(f)}</li>`).join('')}
+        </ul>
+        <button class="btn g blk" style="margin-top:10px"
+          data-act="buy-vip" data-id="${p.id}" data-price="${p.price}" data-name="${esc(p.name)}">
+          درخواست خرید
+        </button>
+      </div>`).join('')}
+  </div>`:`<div class="emp"><div class="ic">👑</div><h3>پلنی موجود نیست</h3>
+    <p>مدیر باید پلن‌های VIP را اضافه کند</p></div>`}`;
+}
+
+/* ═══════════ VIEW: RANKING ═══════════ */
+function rankUsers(period){
+  const now=new Date();
+  const startOfDay=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const startOfWeek=new Date(now);
+  startOfWeek.setDate(now.getDate()-now.getDay());
+  startOfWeek.setHours(0,0,0,0);
+  const cutoff=period==='daily'?startOfDay:period==='weekly'?startOfWeek:new Date(0);
+
+  const scores={};
+  DB.transactions.forEach(t=>{
+    if(t.type!=='mission_reward') return;
+    if(new Date(t.createdAt)<cutoff) return;
+    scores[t.userId]=(scores[t.userId]||0)+t.amount;
+  });
+  return Object.entries(scores)
+    .map(([userId,score])=>{
+      const user=DB.users.find(u=>u.id===userId);
+      return user?{user,score}:null;
+    })
+    .filter(Boolean)
+    .sort((a,b)=>b.score-a.score);
+}
+
+function viewRanking(){
+  const tab=state.rankingTab;
+  const list=rankUsers(tab);
+  const top3=list.slice(0,3);
+  const rest=list.slice(3);
+  return `<div class="ph"><div><h1>🏆 رتبه‌بندی</h1>
+    <p>بر اساس سکه‌های کسب‌شده</p></div></div>
+  <div class="tabs">
+    <button class="tab ${tab==='daily'?'on':''}" data-act="rank-tab" data-t="daily">امروز</button>
+    <button class="tab ${tab==='weekly'?'on':''}" data-act="rank-tab" data-t="weekly">این هفته</button>
+    <button class="tab ${tab==='all'?'on':''}" data-act="rank-tab" data-t="all">کلی</button>
+  </div>
+  ${list.length===0?`<div class="emp"><div class="ic">🏆</div>
+    <h3>هنوز رتبه‌بندی وجود ندارد</h3>
+    <p>با تکمیل مأموریت‌ها امتیاز جمع کنید</p></div>`:`
+    ${top3.length>=3?`<div class="pod">
+      ${[top3[1],top3[0],top3[2]].map((it,i)=>{
+        const rank=[2,1,3][i];
+        const cls=rank===1?'first':rank===2?'second':'third';
+        const medal=rank===1?'🥇':rank===2?'🥈':'🥉';
+        const u=it.user;
+        return `<div class="pi ${cls}">
+          <div class="rn">${medal}</div>
+          <div class="av">${esc((u.displayName||u.username)[0].toUpperCase())}</div>
+          <div class="nm">${esc(u.displayName||u.username)}</div>
+          <div class="sc">🪙 ${fmtN(it.score)} • Lv ${fmtN(u.level)}</div>
+        </div>`;
+      }).join('')}
+    </div>`:''}
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>کاربر</th><th>سطح</th><th>امتیاز</th></tr></thead>
+      <tbody>
+        ${(top3.length>=3?rest:list).map((it,i)=>{
+          const rank=(top3.length>=3?3:0)+i+1;
+          const u=it.user;
+          return `<tr>
+            <td>#${fmtN(rank)}</td>
+            <td><div style="display:flex;align-items:center;gap:8px">
+              <div class="av" style="width:26px;height:26px;font-size:11px">${esc((u.displayName||u.username)[0].toUpperCase())}</div>
+              <span>${esc(u.displayName||u.username)}</span></div></td>
+            <td>Lv ${fmtN(u.level)}</td>
+            <td>🪙 ${fmtN(it.score)}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table></div>`}`;
+}
+
+/* ═══════════ VIEW: NOTIFICATIONS ═══════════ */
+function viewNotifications(){
+  const u=me();
+  const list=DB.broadcasts.filter(b=>
+    b.target==='all'||b.target==='vip'||b.target==='free'||b.target===u.id
+  ).filter(b=>{
+    if(b.target==='vip'&&!u.isVip) return false;
+    if(b.target==='free'&&u.isVip) return false;
+    return true;
+  }).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+
+  return `<div class="ph"><div><h1>🔔 اعلان‌ها</h1>
+    <p>${fmtN(list.length)} پیام</p></div></div>
+  ${list.length?list.map(b=>{
+    const isUnread=!(b.readBy||[]).includes(u.id);
+    const ico={info:'ℹ️',success:'✅',warning:'⚠️',danger:'🚨'}[b.type]||'📢';
+    return `<div class="ntf ${isUnread?'un':''}">
+      <div class="ntf-i">${ico}</div>
+      <div class="ntf-b">
+        <div class="ntf-t">${esc(b.title)}
+          ${isUnread?'<span class="tag r" style="font-size:9px;padding:1px 6px">جدید</span>':''}</div>
+        <div class="ntf-x">${esc(b.body)}</div>
+        <div class="ntf-m">${fmtD(b.createdAt)}</div>
+      </div>
+      ${isUnread?`<button class="btn sm" data-act="mark-read" data-id="${b.id}">خواندم</button>`:''}
+    </div>`;
+  }).join(''):`<div class="emp"><div class="ic">🔔</div>
+    <h3>اعلانی ندارید</h3></div>`}`;
+}
+
+/* ═══════════ VIEW: PROFILE ═══════════ */
+function viewProfile(){
+  const u=me();
+  const myMissions=DB.participations.filter(p=>p.userId===u.id&&p.status==='approved').length;
+  const isVip=u.isVip&&(!u.vipUntil||new Date(u.vipUntil)>new Date());
+  return `<div class="ph"><div><h1>👤 پروفایل من</h1>
+    <p>مدیریت حساب کاربری</p></div></div>
+  <div class="g g2">
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:12px">اطلاعات حساب</h3>
+      <div class="kv"><span class="k">نام کاربری</span><span class="v">${esc(u.username)}</span></div>
+      <div class="kv"><span class="k">نام نمایشی</span><span class="v">${esc(u.displayName||'—')}</span></div>
+      <div class="kv"><span class="k">نقش</span><span class="v"><span class="tag">${ROLES[u.role]||u.role}</span></span></div>
+      <div class="kv"><span class="k">سطح</span><span class="v">Lv ${fmtN(u.level)}</span></div>
+      <div class="kv"><span class="k">سکه</span><span class="v" style="color:var(--gold2)">🪙 ${fmtN(u.coins)}</span></div>
+      <div class="kv"><span class="k">مأموریت‌های تکمیل‌شده</span><span class="v">${fmtN(myMissions)}</span></div>
+      <div class="kv"><span class="k">VIP</span><span class="v">${isVip?
+        '<span class="tag g">فعال</span>':'<span class="tag s">غیرفعال</span>'}</span></div>
+      <div class="kv"><span class="k">عضویت</span><span class="v">${fmtD(u.createdAt)}</span></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:12px">ویرایش پروفایل</h3>
+      <form id="pf-form">
+        <div class="fld"><label>نام نمایشی</label>
+          <input class="input" id="pf-d" value="${esc(u.displayName||'')}" maxlength="40"></div>
+        <div class="fld"><label>بیوگرافی</label>
+          <textarea class="ta" id="pf-b" maxlength="300">${esc(u.bio||'')}</textarea></div>
+        <button class="btn g" type="submit">ذخیره</button>
+      </form>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="font-size:14px;margin-bottom:10px">📜 فعالیت‌های اخیر من</h3>
+    ${(u.activity||[]).slice(0,20).map(a=>`
+      <div class="kv"><span class="k">${esc(a.action)}</span>
+        <span class="v" style="font-size:11px">${fmtD(a.at)}</span></div>`).join('')||
+      `<p style="color:var(--dim);font-size:13px">فعالیتی ثبت نشده</p>`}
+  </div>`;
+}
+
+/* ═══════════ VIEW: ADMIN ═══════════ */
+function viewAdmin(){
+  if(!isStaff()) return `<div class="emp"><div class="ic">🔒</div>
+    <h3>دسترسی ندارید</h3></div>`;
+  const s=state.adminSec;
+  if(s==='dashboard') return adminDashboard();
+  if(s==='users') return adminUsers();
+  if(s==='missions') return adminMissions();
+  if(s==='coins') return adminCoins();
+  if(s==='shop') return adminShop();
+  if(s==='vip') return adminVip();
+  if(s==='orders') return adminOrders();
+  if(s==='admins') return adminAdmins();
+  if(s==='employees') return adminEmployees();
+  if(s==='broadcasts') return adminBroadcasts();
+  if(s==='counter') return adminCounter();
+  if(s==='settings') return adminSettings();
+  return adminDashboard();
+}
+
+/* ----- Dashboard ----- */
+function adminDashboard(){
+  const realUsers=DB.users.filter(u=>true).length;
+  const activeUsers=DB.users.filter(u=>u.status==='active').length;
+  const today=new Date();today.setHours(0,0,0,0);
+  const newToday=DB.users.filter(u=>new Date(u.createdAt)>=today).length;
+  const pendingMissions=DB.missions.filter(m=>m.status==='pending').length;
+  const pendingParts=DB.participations.filter(p=>p.status==='submitted').length;
+  const pendingOrders=DB.orders.filter(o=>o.status==='pending').length;
+  const totalCoins=DB.users.reduce((s,u)=>s+(u.coins||0),0);
+
+  return `<div class="ph"><div><h1>📊 داشبورد</h1>
+    <p>آمار کلی سیستم</p></div></div>
+  <div class="g g4" style="margin-bottom:12px">
+    <div class="st"><div class="ic">👥</div><div class="lb">کاربران</div>
+      <div class="vl">${fmtN(realUsers)}</div></div>
+    <div class="st"><div class="ic">✅</div><div class="lb">فعال</div>
+      <div class="vl">${fmtN(activeUsers)}</div></div>
+    <div class="st"><div class="ic">🆕</div><div class="lb">ثبت‌نام امروز</div>
+      <div class="vl">${fmtN(newToday)}</div></div>
+    <div class="st"><div class="ic">🪙</div><div class="lb">سکه در گردش</div>
+      <div class="vl">${fmtN(totalCoins)}</div></div>
+    <div class="st"><div class="ic">⏳</div><div class="lb">مأموریت در انتظار</div>
+      <div class="vl">${fmtN(pendingMissions)}</div></div>
+    <div class="st"><div class="ic">📝</div><div class="lb">مدارک در انتظار</div>
+      <div class="vl">${fmtN(pendingParts)}</div></div>
+    <div class="st"><div class="ic">💳</div><div class="lb">سفارش در انتظار</div>
+      <div class="vl">${fmtN(pendingOrders)}</div></div>
+    <div class="st"><div class="ic">⚔️</div><div class="lb">کل مأموریت‌ها</div>
+      <div class="vl">${fmtN(DB.missions.length)}</div></div>
+  </div>
+  <div class="g g2">
+    <div class="card"><h3 style="font-size:14px;margin-bottom:10px">📜 آخرین فعالیت‌ها</h3>
+      ${DB.activity.slice(0,12).map(a=>{
+        const u=DB.users.find(x=>x.id===a.userId);
+        return `<div class="kv"><span class="k">${esc(u?u.username:'—')} — ${esc(a.action)}</span>
+          <span class="v" style="font-size:11px">${fmtD(a.at)}</span></div>`;
+      }).join('')||`<p style="color:var(--dim);font-size:12px">فعالیتی ثبت نشده</p>`}
+    </div>
+    <div class="card"><h3 style="font-size:14px;margin-bottom:10px">🆕 آخرین کاربران</h3>
+      ${DB.users.slice(-8).reverse().map(u=>`
+        <div class="kv"><span class="k">${esc(u.username)}
+          <span class="tag s" style="font-size:9px">${ROLES[u.role]||u.role}</span></span>
+          <span class="v" style="font-size:11px">${fmtD(u.createdAt)}</span></div>
+      `).join('')||`<p style="color:var(--dim);font-size:12px">کاربری ثبت نشده</p>`}
+    </div>
+  </div>`;
+}
+
+/* ----- Users ----- */
+function adminUsers(){
+  const q=state.adminFilters.userQ.toLowerCase();
+  const list=DB.users.filter(u=>
+    !q||u.username.toLowerCase().includes(q)||
+    (u.displayName||'').toLowerCase().includes(q)
+  );
+  return `<div class="ph">
+    <div><h1>👥 کاربران</h1><p>${fmtN(list.length)} کاربر</p></div>
+    <input class="input" style="max-width:220px" id="usr-q"
+      placeholder="🔍 جست‌وجو..." value="${esc(state.adminFilters.userQ)}">
+  </div>
+  ${list.length?`<div class="tw"><table>
+    <thead><tr><th>کاربر</th><th>نقش</th><th>وضعیت</th><th>سکه</th><th>عملیات</th></tr></thead>
+    <tbody>${list.map(u=>{
+      const isMe=u.id===me().id;
+      const protectedSuper=u.role==='super_admin'&&!isSuper();
+      return `<tr>
+        <td><b>${esc(u.username)}</b>
+          <div style="font-size:11px;color:var(--dim)">${esc(u.displayName||'—')}</div></td>
+        <td><span class="tag ${u.role==='super_admin'?'r':u.role==='admin'?'p':u.role==='employee'?'y':''}">${ROLES[u.role]||u.role}</span></td>
+        <td>${u.status==='active'?'<span class="tag g">فعال</span>':
+             u.status==='banned'?'<span class="tag r">مسدود</span>':
+             '<span class="tag">غیرفعال</span>'}</td>
+        <td>🪙 ${fmtN(u.coins)}</td>
+        <td><div class="ca">
+          ${protectedSuper||isMe?'<span class="tag s" style="font-size:9px">محافظت‌شده</span>':`
+            <button class="btn sm" data-act="u-toggle" data-id="${u.id}">
+              ${u.status==='active'?'غیرفعال':'فعال'}</button>
+            <button class="btn sm ${u.status==='banned'?'s':'d'}" data-act="u-ban" data-id="${u.id}">
+              ${u.status==='banned'?'رفع مسدودی':'مسدود'}</button>
+            ${isSuper()&&u.role!=='super_admin'?`
+              <button class="btn sm" data-act="u-role" data-id="${u.id}">نقش</button>`:''}
+            <button class="btn sm d" data-act="u-del" data-id="${u.id}">حذف</button>`}
+        </div></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`:`<div class="emp"><p>کاربری یافت نشد</p></div>`}`;
+}
+
+/* ----- Missions Review ----- */
+function adminMissions(){
+  const tab=state.adminFilters.missionTab;
+  const list=DB.missions.filter(m=>m.status===tab)
+    .sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  return `<div class="ph"><div><h1>⚔️ بررسی مأموریت‌ها</h1>
+    <p>${fmtN(list.length)} مورد</p></div></div>
+  <div class="tabs">
+    <button class="tab ${tab==='pending'?'on':''}" data-act="am-tab" data-t="pending">
+      در انتظار (${fmtN(DB.missions.filter(m=>m.status==='pending').length)})</button>
+    <button class="tab ${tab==='approved'?'on':''}" data-act="am-tab" data-t="approved">تأییدشده</button>
+    <button class="tab ${tab==='rejected'?'on':''}" data-act="am-tab" data-t="rejected">ردشده</button>
+  </div>
+  ${list.length?`<div class="g g3">${list.map(m=>{
+    const creator=DB.users.find(u=>u.id===m.createdBy);
+    return `<div class="card">
+      <div class="mcn">${esc(m.title)}</div>
+      <div class="mcm">${esc(CAT[m.category])} • ${esc(DIFF[m.difficulty])} • 🪙 ${fmtN(m.coinReward)}</div>
+      <div style="font-size:12px;margin:8px 0;color:var(--silv)">${esc(m.description.slice(0,120))}...</div>
+      <div class="mcm">سازنده: ${esc(creator?creator.displayName||creator.username:'—')}</div>
+      ${m.reviewNote?`<div style="font-size:11px;color:var(--dim);margin-top:6px">یادداشت: ${esc(m.reviewNote)}</div>`:''}
+      <div class="fr" style="margin-top:10px">
+        ${m.status==='pending'?`
+          <button class="btn s sm" data-act="am-approve" data-id="${m.id}">✔ تأیید</button>
+          <button class="btn d sm" data-act="am-reject" data-id="${m.id}">✖ رد</button>`:
+          m.status==='approved'?`
+            <button class="btn sm" data-act="am-daily" data-id="${m.id}">
+              ${m.isDailySpecial?'⭐ حذف ویژه':'⭐ ویژه روز'}</button>`:''}
+      </div>
+    </div>`;
+  }).join('')}</div>`:`<div class="emp"><p>مأموریتی در این وضعیت نیست</p></div>`}`;
+}
+
+/* ----- Coins ----- */
+function adminCoins(){
+  const txs=DB.transactions.slice(0,100);
+  return `<div class="ph"><div><h1>🪙 مدیریت سکه</h1>
+    <p>${fmtN(DB.transactions.length)} تراکنش</p></div></div>
+  ${txs.length?`<div class="tw"><table>
+    <thead><tr><th>کاربر</th><th>مبلغ</th><th>نوع</th><th>توضیح</th><th>موجودی پس از</th><th>تاریخ</th></tr></thead>
+    <tbody>${txs.map(t=>{
+      const u=DB.users.find(x=>x.id===t.userId);
+      return `<tr>
+        <td>${esc(u?u.username:'—')}</td>
+        <td style="color:${t.amount>0?'#6ee7b7':'#fda4af'};font-weight:700">
+          ${t.amount>0?'+':''}${fmtN(t.amount)}</td>
+        <td><span class="tag s">${esc(t.type)}</span></td>
+        <td style="font-size:12px">${esc(t.description||'—')}</td>
+        <td>${fmtN(t.balanceAfter)}</td>
+        <td style="font-size:11px">${fmtD(t.createdAt)}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`:`<div class="emp"><p>تراکنشی ثبت نشده</p></div>`}`;
+}
+
+/* ----- Shop Management ----- */
+function adminShop(){
+  return `<div class="ph">
+    <div><h1>🛍 مدیریت فروشگاه</h1><p>بسته‌های سکه</p></div>
+    <button class="btn g" data-act="pkg-new">➕ بسته جدید</button>
+  </div>
+  ${DB.packages.length?`<div class="tw"><table>
+    <thead><tr><th>نام</th><th>سکه</th><th>قیمت</th><th>تخفیف</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+    <tbody>${DB.packages.map(p=>`<tr>
+      <td><b>${esc(p.name)}</b></td>
+      <td>🪙 ${fmtN(p.coins)}</td>
+      <td>${fmtN(p.price)}</td>
+      <td>${fmtN(p.discountPercent||0)}%</td>
+      <td>${p.isActive?'<span class="tag g">فعال</span>':'<span class="tag s">غیرفعال</span>'}</td>
+      <td><div class="ca">
+        <button class="btn sm" data-act="pkg-edit" data-id="${p.id}">✏</button>
+        <button class="btn sm ${p.isActive?'':'s'}" data-act="pkg-toggle" data-id="${p.id}">
+          ${p.isActive?'غیرفعال':'فعال'}</button>
+        <button class="btn sm d" data-act="pkg-del" data-id="${p.id}">🗑</button>
+      </div></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`:`<div class="emp"><p>بسته‌ای ثبت نشده</p></div>`}`;
+}
+
+/* ----- VIP Management ----- */
+function adminVip(){
+  return `<div class="ph">
+    <div><h1>👑 مدیریت VIP</h1><p>پلن‌های اشتراک</p></div>
+    <button class="btn g" data-act="vip-new">➕ پلن جدید</button>
+  </div>
+  ${DB.vipPlans.length?`<div class="tw"><table>
+    <thead><tr><th>نام</th><th>قیمت</th><th>مدت (روز)</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+    <tbody>${DB.vipPlans.map(p=>`<tr>
+      <td><b>${esc(p.name)}</b></td>
+      <td>${fmtN(p.price)}</td>
+      <td>${fmtN(p.durationDays)}</td>
+      <td>${p.isActive?'<span class="tag g">فعال</span>':'<span class="tag s">غیرفعال</span>'}</td>
+      <td><div class="ca">
+        <button class="btn sm" data-act="vip-edit" data-id="${p.id}">✏</button>
+        <button class="btn sm ${p.isActive?'':'s'}" data-act="vip-toggle" data-id="${p.id}">
+          ${p.isActive?'غیرفعال':'فعال'}</button>
+        <button class="btn sm d" data-act="vip-del" data-id="${p.id}">🗑</button>
+      </div></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`:`<div class="emp"><p>پلنی ثبت نشده</p></div>`}`;
+}
+
+/* ----- Orders ----- */
+function adminOrders(){
+  const tab=state.adminFilters.orderTab;
+  const list=DB.orders.filter(o=>o.status===tab)
+    .sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  return `<div class="ph"><div><h1>💳 سفارش‌های آزمایشی</h1>
+    <p>${fmtN(list.length)} مورد</p></div></div>
+  <div class="info">
+    <b>یادآوری:</b> این سفارش‌ها آزمایشی‌اند — هیچ پرداخت واقعی انجام نمی‌شود.
+    تأیید = اعمال سکه یا VIP در همین نسخه محلی.
+  </div>
+  <div class="tabs">
+    <button class="tab ${tab==='pending'?'on':''}" data-act="ao-tab" data-t="pending">
+      در انتظار (${fmtN(DB.orders.filter(o=>o.status==='pending').length)})</button>
+    <button class="tab ${tab==='approved'?'on':''}" data-act="ao-tab" data-t="approved">تأییدشده</button>
+    <button class="tab ${tab==='rejected'?'on':''}" data-act="ao-tab" data-t="rejected">ردشده</button>
+  </div>
+  ${list.length?list.map(o=>{
+    const u=DB.users.find(x=>x.id===o.userId);
+    return `<div class="card" style="margin-bottom:10px">
+      <div class="fb">
+        <div>
+          <b>${esc(u?u.displayName||u.username:'—')}</b>
+          <span class="tag ${o.type==='vip'?'y':'p'}">${o.type==='vip'?'VIP':'بسته سکه'}</span>
+          <div style="font-size:11px;color:var(--dim);margin-top:3px">
+            ${esc(o.targetName||'')} • ${fmtN(o.amount)} تومان • ${fmtD(o.createdAt)}</div>
+        </div>
+        <div class="ca">
+          ${o.status==='pending'?`
+            <button class="btn s sm" data-act="o-approve" data-id="${o.id}">✔ تأیید</button>
+            <button class="btn d sm" data-act="o-reject" data-id="${o.id}">✖ رد</button>`:
+            `<span class="tag ${o.status==='approved'?'g':'r'}">${OST[o.status]}</span>`}
+        </div>
+      </div>
+      ${o.adminNote?`<div style="font-size:11px;color:var(--dim);margin-top:6px">یادداشت مدیر: ${esc(o.adminNote)}</div>`:''}
+    </div>`;
+  }).join(''):`<div class="emp"><p>سفارشی در این وضعیت نیست</p></div>`}`;
+}
+
+/* ----- Admins ----- */
+function adminAdmins(){
+  const admins=DB.users.filter(u=>u.role==='admin'||u.role==='super_admin');
+  return `<div class="ph">
+    <div><h1>🛡 ادمین‌ها</h1><p>${fmtN(admins.length)} حساب</p></div>
+    ${isSuper()?`<button class="btn g" data-act="adm-new">➕ ادمین جدید</button>`:''}
+  </div>
+  ${!isSuper()?`<div class="info">فقط <b>SUPER ADMIN</b> می‌تواند ادمین بسازد یا سطح دسترسی را تغییر دهد.</div>`:''}
+  ${admins.length?`<div class="tw"><table>
+    <thead><tr><th>نام کاربری</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+    <tbody>${admins.map(a=>{
+      const isMe=a.id===me().id;
+      const prot=a.role==='super_admin'&&!isSuper();
+      return `<tr>
+        <td><b>${esc(a.username)}</b>
+          <div style="font-size:11px;color:var(--dim)">${esc(a.displayName||'—')}</div></td>
+        <td><span class="tag ${a.role==='super_admin'?'r':'p'}">${ROLES[a.role]}</span></td>
+        <td>${a.status==='active'?'<span class="tag g">فعال</span>':'<span class="tag">غیرفعال</span>'}</td>
+        <td><div class="ca">
+          ${isMe||prot?'<span class="tag s" style="font-size:9px">محافظت‌شده</span>':`
+            ${isSuper()&&a.role==='admin'?`
+              <button class="btn sm" data-act="adm-to-user" data-id="${a.id}">تبدیل به کاربر</button>`:''}
+            <button class="btn sm" data-act="u-toggle" data-id="${a.id}">
+              ${a.status==='active'?'غیرفعال':'فعال'}</button>
+            <button class="btn sm d" data-act="u-del" data-id="${a.id}">حذف</button>`}
+        </div></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`:`<div class="emp"><p>ادمینی ثبت نشده</p></div>`}`;
+}
+
+/* ----- Employees ----- */
+function adminEmployees(){
+  const emp=DB.users.filter(u=>u.role==='employee');
+  return `<div class="ph">
+    <div><h1>🧑‍💼 کارمندان</h1><p>${fmtN(emp.length)} کارمند</p></div>
+    ${isAdmin()?`<button class="btn g" data-act="emp-new">➕ کارمند جدید</button>`:''}
+  </div>
+  ${!isAdmin()?`<div class="info">فقط مدیر یا SUPER ADMIN می‌تواند کارمند بسازد.</div>`:''}
+  ${emp.length?`<div class="tw"><table>
+    <thead><tr><th>کارمند</th><th>دسترسی‌ها</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+    <tbody>${emp.map(e=>`<tr>
+      <td><b>${esc(e.username)}</b>
+        <div style="font-size:11px;color:var(--dim)">${esc(e.displayName||'—')}</div></td>
+      <td>${(e.permissions||[]).map(p=>{
+        const pp=PERMS.find(x=>x.k===p);
+        return `<span class="tag s" style="font-size:9px">${pp?pp.l:p}</span>`;
+      }).join(' ')||'<span class="tag s" style="font-size:9px">هیچ</span>'}</td>
+      <td>${e.status==='active'?'<span class="tag g">فعال</span>':'<span class="tag">غیرفعال</span>'}</td>
+      <td><div class="ca">
+        ${isAdmin()?`
+          <button class="btn sm" data-act="emp-perms" data-id="${e.id}">✏ دسترسی‌ها</button>
+          <button class="btn sm" data-act="u-toggle" data-id="${e.id}">
+            ${e.status==='active'?'غیرفعال':'فعال'}</button>
+          <button class="btn sm d" data-act="u-del" data-id="${e.id}">حذف</button>`:''}
+      </div></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`:`<div class="emp"><p>کارمندی ثبت نشده</p></div>`}`;
+}
+
+/* ----- Broadcasts ----- */
+function adminBroadcasts(){
+  const list=[...DB.broadcasts].sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  return `<div class="ph"><div><h1>📢 پیام همگانی</h1>
+    <p>${fmtN(list.length)} پیام</p></div></div>
+  <div class="info">
+    <b>توجه:</b> در نسخه محلی، پیام‌ها فقط برای کاربران همین مرورگر قابل مشاهده‌اند.
+    ارسال واقعی به همه کاربران نیازمند سرور است.
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h3 style="font-size:14px;margin-bottom:10px">ارسال پیام جدید</h3>
+    <form id="bc-form">
+      <div class="fld"><label>عنوان *</label>
+        <input class="input" id="bc-t" required maxlength="100"></div>
+      <div class="fld"><label>متن پیام *</label>
+        <textarea class="ta" id="bc-b" required maxlength="1000"></textarea></div>
+      <div class="g g2">
+        <div class="fld"><label>نوع پیام</label>
+          <select class="sel" id="bc-ty">
+            <option value="info">اطلاع‌رسانی</option>
+            <option value="success">موفقیت</option>
+            <option value="warning">هشدار</option>
+            <option value="danger">فوری</option>
+          </select></div>
+        <div class="fld"><label>گیرندگان</label>
+          <select class="sel" id="bc-tg">
+            <option value="all">همه کاربران</option>
+            <option value="vip">کاربران VIP</option>
+            <option value="free">کاربران رایگان</option>
+            ${DB.users.map(u=>`<option value="${u.id}">${esc(u.username)}</option>`).join('')}
+          </select></div>
+      </div>
+      <button class="btn g" type="submit">📤 ارسال پیام</button>
+    </form>
+  </div>
+  ${list.length?list.map(b=>{
+    const targetLabel=b.target==='all'?'همه':
+      b.target==='vip'?'VIP':b.target==='free'?'رایگان':
+      (DB.users.find(u=>u.id===b.target)?.username||'کاربر');
+    return `<div class="card" style="margin-bottom:10px">
+      <div class="fb">
+        <div><b>${esc(b.title)}</b>
+          <div style="font-size:11px;color:var(--dim);margin-top:3px">
+            به: ${esc(targetLabel)} • ${(b.readBy||[]).length} خوانده • ${fmtD(b.createdAt)}</div></div>
+        <button class="btn d sm" data-act="bc-del" data-id="${b.id}">حذف</button>
+      </div>
+    </div>`;
+  }).join(''):`<div class="emp"><p>پیامی ارسال نشده</p></div>`}`;
+}
+
+/* ----- Counter ----- */
+function adminCounter(){
+  return `<div class="ph"><div><h1>🔢 شمارنده جامعه NEXORA</h1>
+    <p>تنظیم شمارنده نمایشی</p></div></div>
+  <div class="card">
+    <div class="sec-badge">این یک شمارنده نمایشی است</div>
+    <p style="font-size:13px;color:var(--dim);margin:12px 0">
+      این عدد در صفحه اصلی با برچسب «شمارنده نمایشی» نمایش داده می‌شود و
+      <b>به‌عنوان تعداد اعضای واقعی معرفی نمی‌شود</b>. تعداد اعضای واقعی این نسخه محلی:
+      <b>${fmtN(DB.users.length)}</b> نفر است.
+    </p>
+    <form id="ctr-form">
+      <div class="fld"><label>مقدار شمارنده (۰ تا ۱۰۰۰۰۰۰)</label>
+        <input class="input" id="ctr-v" type="number" min="0" max="1000000"
+          value="${DB.settings.displayCounter||0}"></div>
+      <button class="btn g" type="submit">ذخیره</button>
+      ${(DB.settings.displayCounter||0)>0?`<button class="btn d" type="button"
+        data-act="ctr-reset">غیرفعال کردن (۰)</button>`:''}
+    </form>
+  </div>`;
+}
+
+/* ----- Settings ----- */
+function adminSettings(){
+  return `<div class="ph"><div><h1>⚙️ تنظیمات</h1>
+    <p>مدیریت کلی برنامه</p></div></div>
+  <div class="g g2">
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:10px">📊 اطلاعات سیستم</h3>
+      <div class="kv"><span class="k">نسخه</span><span class="v">1.0.0</span></div>
+      <div class="kv"><span class="k">حالت</span><span class="v"><span class="tag y">آزمایشی محلی</span></span></div>
+      <div class="kv"><span class="k">ذخیره‌سازی</span><span class="v">LocalStorage</span></div>
+      <div class="kv"><span class="k">تعداد کاربران</span><span class="v">${fmtN(DB.users.length)}</span></div>
+      <div class="kv"><span class="k">تعداد مأموریت‌ها</span><span class="v">${fmtN(DB.missions.length)}</span></div>
+      <div class="kv"><span class="k">تعداد تراکنش‌ها</span><span class="v">${fmtN(DB.transactions.length)}</span></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:10px">💾 مدیریت داده</h3>
+      <p style="font-size:12px;color:var(--dim);margin-bottom:12px">
+        پشتیبان‌گیری و بازنشانی کل داده‌ها. این عملیات قابل بازگشت نیست.
+      </p>
+      <div class="fr">
+        <button class="btn" data-act="exp-data">⬇ دانلود پشتیبان</button>
+        <button class="btn" data-act="imp-data">📤 بازیابی</button>
+        <button class="btn d" data-act="reset-data">⚠ بازنشانی کامل</button>
+      </div>
+      <input type="file" id="imp-input" accept=".json" style="display:none">
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="font-size:14px;margin-bottom:10px">📜 گزارش فعالیت‌های سیستم</h3>
+    ${DB.activity.slice(0,30).map(a=>{
+      const u=DB.users.find(x=>x.id===a.userId);
+      return `<div class="kv"><span class="k">${esc(u?u.username:'سیستم')} — ${esc(a.action)}</span>
+        <span class="v" style="font-size:11px">${fmtD(a.at)}</span></div>`;
+    }).join('')||`<p style="color:var(--dim);font-size:13px">فعالیتی ثبت نشده</p>`}
+  </div>`;
+}
+
+/* ═══════════ ACTIONS ═══════════ */
+const A={
+  'close-modal':()=>closeModal(),
+  'open-side':()=>{state.sidebar=true;renderApp();},
+  'close-side':()=>{state.sidebar=false;renderApp();},
+  'nav':(el)=>{state.view=el.dataset.v;state.sidebar=false;renderApp();},
+  'nav-admin':(el)=>{state.view='admin';state.adminSec=el.dataset.s;state.sidebar=false;renderApp();},
+  'logout':()=>{
+    session=null;saveSess();
+    state.screen='auth';state.view='home';state.authMode='login';state.authError='';
+    render();
   },
-  'user-toggle': (el) => {
-    const u = db.users.find(x => x.id === el.dataset.id);
-    if (!u) return;
-    u.status = u.status === 'active' ? 'inactive' : 'active';
-    saveDB();
-    renderCurrentView();
-    toast(u.status === 'active' ? 'کاربر فعال شد' : 'کاربر غیرفعال شد', 'success');
+  'auth-mode':(el)=>{state.authMode=el.dataset.m;state.authError='';render();},
+  
+  /* Missions filters */
+  'f-cat':(el)=>{state.missionFilters.cat=el.value;renderView();},
+  'f-diff':(el)=>{state.missionFilters.diff=el.value;renderView();},
+  'f-sort':(el)=>{state.missionFilters.sort=el.value;renderView();},
+  'f-q':(el)=>{state.missionFilters.q=el.value;renderView();},
+
+  /* Mission open/join */
+  'open-mission':(el)=>{state.missionId=el.dataset.id;state.view='mission-detail';renderApp();},
+  'join-mission':(el)=>{
+    const m=DB.missions.find(x=>x.id===el.dataset.id);
+    if(!m) return;
+    if(m.status!=='approved'){toast('مأموریت تأیید نشده','d');return;}
+    if(m.deadline&&new Date(m.deadline)<new Date()){toast('مهلت گذشته','d');return;}
+    if(DB.participations.find(p=>p.missionId===m.id&&p.userId===me().id)){toast('قبلاً شرکت کرده‌اید');return;}
+    DB.participations.push({
+      id:uid(),missionId:m.id,userId:me().id,status:'started',
+      proofText:'',proofImage:'',submittedAt:null,reviewedAt:null,reviewedBy:null,
+      reviewNote:'',coinsAwarded:0,createdAt:now()
+    });
+    saveDB(); logAct('شرکت در مأموریت',{missionId:m.id}); saveDB();
+    renderView(); toast('شروع شد! مدرک خود را ارسال کنید','s');
   },
-  'user-block': (el) => {
-    const u = db.users.find(x => x.id === el.dataset.id);
-    if (!u) return;
-    u.blocked = !u.blocked;
-    saveDB();
-    renderCurrentView();
-    toast(u.blocked ? 'کاربر مسدود شد' : 'مسدودی برداشته شد', 'success');
-  },
-  'user-del': (el) => {
-    const u = db.users.find(x => x.id === el.dataset.id);
-    if (!u) return;
-    if (!confirm(`حساب ${u.username} حذف شود؟ تمام پروژه‌های او هم حذف می‌شوند.`)) return;
-    db.users = db.users.filter(x => x.id !== u.id);
-    db.projects = db.projects.filter(p => p.userId !== u.id);
-    saveDB();
-    renderCurrentView();
-    toast('کاربر حذف شد');
+  'logout-close':()=>{},
+
+  /* Ranking tabs */
+  'rank-tab':(el)=>{state.rankingTab=el.dataset.t;renderView();},
+
+  /* Notifications mark read */
+  'mark-read':(el)=>{
+    const b=DB.broadcasts.find(x=>x.id===el.dataset.id);
+    if(!b) return;
+    b.readBy=b.readBy||[];
+    if(!b.readBy.includes(me().id)) b.readBy.push(me().id);
+    saveDB(); renderView(); renderApp();
   },
 
-  /* Payments */
-  'pay-approve': (el) => {
-    const p = db.payments.find(x => x.id === el.dataset.id);
-    if (!p) return;
-    p.status = 'approved';
-    p.reviewedAt = now();
-    p.reviewedBy = state.currentUser.id;
-    saveDB();
-    renderCurrentView();
-    toast('پرداخت تأیید شد', 'success');
+  /* Buy package */
+  'buy-package':(el)=>{
+    const p=DB.packages.find(x=>x.id===el.dataset.id);
+    if(!p) return;
+    DB.orders.unshift({
+      id:uid(),userId:me().id,type:'package',targetId:p.id,
+      targetName:p.name,amount:Number(el.dataset.amount),
+      status:'pending',adminNote:'',reviewedBy:null,reviewedAt:null,createdAt:now()
+    });
+    saveDB(); logAct('درخواست خرید بسته سکه',{packageId:p.id}); saveDB();
+    toast('درخواست شما ثبت شد — منتظر تأیید مدیر','s');
   },
-  'pay-reject': (el) => {
-    const p = db.payments.find(x => x.id === el.dataset.id);
-    if (!p) return;
-    const note = prompt('دلیل رد پرداخت:', '');
-    if (note === null) return;
-    p.status = 'rejected';
-    p.note = note;
-    p.reviewedAt = now();
-    p.reviewedBy = state.currentUser.id;
-    saveDB();
-    renderCurrentView();
-    toast('پرداخت رد شد');
+  'buy-vip':(el)=>{
+    const p=DB.vipPlans.find(x=>x.id===el.dataset.id);
+    if(!p) return;
+    DB.orders.unshift({
+      id:uid(),userId:me().id,type:'vip',targetId:p.id,
+      targetName:p.name,amount:Number(el.dataset.price),
+      status:'pending',adminNote:'',reviewedBy:null,reviewedAt:null,createdAt:now()
+    });
+    saveDB(); logAct('درخواست خرید VIP',{planId:p.id}); saveDB();
+    toast('درخواست شما ثبت شد — منتظر تأیید مدیر','s');
   },
-  'pay-view': (el) => {
-    const p = db.payments.find(x => x.id === el.dataset.id);
-    if (!p) return;
-    const u = db.users.find(x => x.id === p.userId);
-    modal('جزئیات پرداخت', `
-      <div class="kv"><span class="k">کاربر</span><span class="v">${esc(u?u.username:'—')}</span></div>
-      <div class="kv"><span class="k">مبلغ</span><span class="v">${esc(p.amount)}</span></div>
-      <div class="kv"><span class="k">رسید</span><span class="v">${esc(p.receipt||'—')}</span></div>
-      <div class="kv"><span class="k">وضعیت</span><span class="v">${p.status==='approved'?'تأیید':p.status==='rejected'?'رد':'در انتظار'}</span></div>
-      <div class="kv"><span class="k">تاریخ ثبت</span><span class="v">${fmtDate(p.createdAt)}</span></div>
-      ${p.note ? `<div class="kv"><span class="k">توضیح</span><span class="v">${esc(p.note)}</span></div>` : ''}
+
+  /* Users admin */
+  'u-toggle':(el)=>{
+    const u=DB.users.find(x=>x.id===el.dataset.id);
+    if(!u) return;
+    u.status=u.status==='active'?'inactive':'active';
+    saveDB(); renderView();
+    toast(u.status==='active'?'فعال شد':'غیرفعال شد','s');
+  },
+  'u-ban':(el)=>{
+    const u=DB.users.find(x=>x.id===el.dataset.id);
+    if(!u) return;
+    u.status=u.status==='banned'?'active':'banned';
+    saveDB(); renderView();
+    toast(u.status==='banned'?'مسدود شد':'مسدودی برداشته شد','s');
+  },
+  'u-role':(el)=>{
+    const u=DB.users.find(x=>x.id===el.dataset.id);
+    if(!u||!isSuper()) return;
+    modal('تغییر نقش کاربر', `
+      <div class="fld"><label>کاربر: ${esc(u.username)}</label>
+        <select class="sel" id="role-sel">
+          <option value="user" ${u.role==='user'?'selected':''}>کاربر</option>
+          <option value="employee" ${u.role==='employee'?'selected':''}>کارمند</option>
+          <option value="admin" ${u.role==='admin'?'selected':''}>ادمین</option>
+        </select></div>
+    `, `<button class="btn" data-act="close-modal">لغو</button>
+        <button class="btn g" data-act="u-role-save" data-id="${u.id}">ذخیره</button>`);
+  },
+  'u-role-save':(el)=>{
+    const u=DB.users.find(x=>x.id===el.dataset.id);
+    const sel=document.getElementById('role-sel');
+    if(!u||!sel||!isSuper()) return;
+    const newRole=sel.value;
+    if(u.role==='super_admin'&&newRole!=='super_admin'){
+      toast('نمی‌توان SUPER ADMIN را تغییر داد','d'); return;
+    }
+    u.role=newRole;
+    saveDB(); closeModal(); renderView();
+    toast('نقش تغییر کرد','s');
+  },
+  'u-del':(el)=>{
+    const u=DB.users.find(x=>x.id===el.dataset.id);
+    if(!u) return;
+    if(u.role==='super_admin'){toast('SUPER ADMIN قابل حذف نیست','d');return;}
+    if(u.id===me().id){toast('نمی‌توانید خودتان را حذف کنید','d');return;}
+    if(!confirm(`حذف حساب ${u.username}؟ پروژه‌ها و مدارک او هم حذف می‌شوند.`)) return;
+    DB.users=DB.users.filter(x=>x.id!==u.id);
+    DB.missions=DB.missions.filter(m=>m.createdBy!==u.id);
+    DB.participations=DB.participations.filter(p=>p.userId!==u.id);
+    DB.transactions=DB.transactions.filter(t=>t.userId!==u.id);
+    DB.orders=DB.orders.filter(o=>o.userId!==u.id);
+    saveDB(); renderView();
+    toast('کاربر حذف شد','s');
+  },
+
+  /* Missions admin */
+  'am-tab':(el)=>{state.adminFilters.missionTab=el.dataset.t;renderView();},
+  'am-approve':(el)=>{
+    const m=DB.missions.find(x=>x.id===el.dataset.id);
+    if(!m) return;
+    m.status='approved'; m.approvedBy=me().id; m.approvedAt=now(); m.reviewNote='';
+    saveDB(); logAct('تأیید مأموریت',{missionId:m.id}); saveDB();
+    renderView(); toast('تأیید شد','s');
+  },
+  'am-reject':(el)=>{
+    const m=DB.missions.find(x=>x.id===el.dataset.id);
+    if(!m) return;
+    modal('رد مأموریت', `
+      <div class="fld"><label>دلیل رد *</label>
+        <textarea class="ta" id="rej-note" required></textarea></div>
+    `, `<button class="btn" data-act="close-modal">لغو</button>
+        <button class="btn d" data-act="am-reject-save" data-id="${m.id}">رد مأموریت</button>`);
+  },
+  'am-reject-save':(el)=>{
+    const m=DB.missions.find(x=>x.id===el.dataset.id);
+    const note=(document.getElementById('rej-note')?.value||'').trim();
+    if(!m) return;
+    if(!note){toast('دلیل رد الزامی است','d');return;}
+    m.status='rejected'; m.approvedBy=me().id; m.approvedAt=now();
+    m.reviewNote=note.slice(0,500);
+    saveDB(); logAct('رد مأموریت',{missionId:m.id,note}); saveDB();
+    closeModal(); renderView(); toast('رد شد');
+  },
+  'am-daily':(el)=>{
+    const m=DB.missions.find(x=>x.id===el.dataset.id);
+    if(!m) return;
+    if(!m.isDailySpecial){
+      DB.missions.forEach(x=>x.isDailySpecial=false);
+    }
+    m.isDailySpecial=!m.isDailySpecial;
+    saveDB(); renderView();
+    toast(m.isDailySpecial?'به‌عنوان ویژه روز تنظیم شد':'حذف شد','s');
+  },
+
+  /* Packages */
+  'pkg-new':()=>pkgForm(null),
+  'pkg-edit':(el)=>{
+    const p=DB.packages.find(x=>x.id===el.dataset.id);
+    if(p) pkgForm(p);
+  },
+  'pkg-toggle':(el)=>{
+    const p=DB.packages.find(x=>x.id===el.dataset.id);
+    if(!p) return;
+    p.isActive=!p.isActive;
+    saveDB(); renderView();
+  },
+  'pkg-del':(el)=>{
+    if(!confirm('این بسته حذف شود؟')) return;
+    DB.packages=DB.packages.filter(p=>p.id!==el.dataset.id);
+    saveDB(); renderView(); toast('حذف شد');
+  },
+  'pkg-save':(el)=>{
+    const id=el.dataset.id;
+    const name=document.getElementById('pk-n').value.trim();
+    const coins=Number(document.getElementById('pk-c').value);
+    const price=Number(document.getElementById('pk-p').value);
+    const disc=Number(document.getElementById('pk-d').value)||0;
+    if(!name||coins<1||price<1){toast('اطلاعات را کامل پر کنید','d');return;}
+    if(id){
+      const p=DB.packages.find(x=>x.id===id);
+      if(p){p.name=name;p.coins=coins;p.price=price;p.discountPercent=disc;}
+    } else {
+      DB.packages.push({id:uid(),name,coins,price,discountPercent:disc,isActive:true});
+    }
+    saveDB(); closeModal(); renderView(); toast('ذخیره شد','s');
+  },
+
+  /* VIP plans */
+  'vip-new':()=>vipForm(null),
+  'vip-edit':(el)=>{
+    const p=DB.vipPlans.find(x=>x.id===el.dataset.id);
+    if(p) vipForm(p);
+  },
+  'vip-toggle':(el)=>{
+    const p=DB.vipPlans.find(x=>x.id===el.dataset.id);
+    if(!p) return;
+    p.isActive=!p.isActive;
+    saveDB(); renderView();
+  },
+  'vip-del':(el)=>{
+    if(!confirm('این پلن حذف شود؟')) return;
+    DB.vipPlans=DB.vipPlans.filter(p=>p.id!==el.dataset.id);
+    saveDB(); renderView(); toast('حذف شد');
+  },
+  'vip-save':(el)=>{
+    const id=el.dataset.id;
+    const name=document.getElementById('vp-n').value.trim();
+    const price=Number(document.getElementById('vp-p').value);
+    const days=Number(document.getElementById('vp-d').value);
+    const features=(document.getElementById('vp-f').value||'').split('\n').filter(x=>x.trim()).map(x=>x.trim());
+    if(!name||price<1||days<1){toast('اطلاعات را کامل پر کنید','d');return;}
+    if(id){
+      const p=DB.vipPlans.find(x=>x.id===id);
+      if(p){p.name=name;p.price=price;p.durationDays=days;p.features=features;}
+    } else {
+      DB.vipPlans.push({id:uid(),name,price,durationDays:days,features,isActive:true});
+    }
+    saveDB(); closeModal(); renderView(); toast('ذخیره شد','s');
+  },
+
+  /* Orders */
+  'ao-tab':(el)=>{state.adminFilters.orderTab=el.dataset.t;renderView();},
+  'o-approve':(el)=>{
+    const o=DB.orders.find(x=>x.id===el.dataset.id);
+    if(!o||o.status!=='pending') return;
+    o.status='approved'; o.reviewedBy=me().id; o.reviewedAt=now();
+    if(o.type==='package'){
+      const p=DB.packages.find(x=>x.id===o.targetId);
+      if(p) addTx(o.userId,p.coins,'purchase',`خرید ${p.name}`);
+    } else if(o.type==='vip'){
+      const plan=DB.vipPlans.find(x=>x.id===o.targetId);
+      const u=DB.users.find(x=>x.id===o.userId);
+      if(plan&&u){
+        u.isVip=true;
+        const until=new Date();
+        until.setDate(until.getDate()+plan.durationDays);
+        u.vipUntil=until.toISOString();
+      }
+    }
+    saveDB(); logAct('تأیید سفارش',{orderId:o.id}); saveDB();
+    renderView(); toast('سفارش تأیید شد','s');
+  },
+  'o-reject':(el)=>{
+    const o=DB.orders.find(x=>x.id===el.dataset.id);
+    if(!o||o.status!=='pending') return;
+    const note=prompt('دلیل رد سفارش (اختیاری):','');
+    if(note===null) return;
+    o.status='rejected'; o.adminNote=note; o.reviewedBy=me().id; o.reviewedAt=now();
+    saveDB(); renderView(); toast('رد شد');
+  },
+
+  /* Admins */
+  'adm-new':()=>{
+    if(!isSuper()){toast('فقط SUPER ADMIN','d');return;}
+    modal('ایجاد ادمین جدید', `
+      <div class="fld"><label>نام کاربری</label>
+        <input class="input" id="ad-u" required pattern="[a-zA-Z0-9_]+"></div>
+      <div class="fld"><label>نام نمایشی</label>
+        <input class="input" id="ad-d" required></div>
+      <div class="fld"><label>رمز عبور (حداقل ۶)</label>
+        <input class="input" id="ad-p" type="password" required minlength="6"></div>
+      <button class="btn g" data-act="adm-save">ایجاد</button>
     `);
+  },
+  'adm-save':()=>{
+    if(!isSuper()) return;
+    const username=document.getElementById('ad-u').value.trim();
+    const display=document.getElementById('ad-d').value.trim();
+    const pass=document.getElementById('ad-p').value;
+    if(!username||!display||pass.length<6){toast('اطلاعات معتبر نیست','d');return;}
+    if(DB.users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
+      toast('نام کاربری تکراری است','d'); return;
+    }
+    DB.users.push({
+      id:uid(),username,passwordHash:hashP(pass),displayName:display,email:'',
+      bio:'',avatar:'',role:'admin',permissions:[],coins:0,xp:0,level:1,
+      isVip:false,vipUntil:null,status:'active',createdAt:now(),lastLogin:null,
+      activity:[{at:now(),action:'ایجاد ادمین'}]
+    });
+    saveDB(); closeModal(); renderView();
+    logAct('ایجاد ادمین',{username}); saveDB();
+    toast('ادمین ساخته شد','s');
+  },
+  'adm-to-user':(el)=>{
+    if(!isSuper()){toast('فقط SUPER ADMIN','d');return;}
+    const u=DB.users.find(x=>x.id===el.dataset.id);
+    if(!u||u.role==='super_admin') return;
+    u.role='user';
+    saveDB(); renderView(); toast('به کاربر تبدیل شد','s');
   },
 
   /* Employees */
-  'emp-create': () => {
+  'emp-new':()=>{
+    if(!isAdmin()){toast('دسترسی ندارید','d');return;}
     modal('ایجاد کارمند جدید', `
-      <form id="emp-form">
-        <div class="field"><label>نام کاربری</label><input class="input" id="emp-username" required minlength="3"></div>
-        <div class="field"><label>ایمیل (اختیاری)</label><input class="input" id="emp-email" type="email"></div>
-        <div class="field"><label>کد ورود (رمز عبور)</label><input class="input" id="emp-code" required minlength="4"></div>
-        <div class="field"><label>سطح دسترسی</label>
-          <select class="select" id="emp-role">
-            <option value="employee">کارمند</option>
-            ${isSuperAdmin(state.currentUser) ? '<option value="admin">مدیر</option>' : ''}
-          </select>
-        </div>
-        <button class="btn primary block" type="submit">ایجاد</button>
-      </form>
-    `, `<button class="btn" data-action="close-modal">لغو</button>`);
-
-    document.getElementById('emp-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const username = document.getElementById('emp-username').value.trim();
-      const email = document.getElementById('emp-email').value.trim();
-      const code = document.getElementById('emp-code').value;
-      const role = document.getElementById('emp-role').value;
-      if (role === 'admin' && !isSuperAdmin(state.currentUser)){
-        toast('فقط SUPER ADMIN می‌تواند مدیر بسازد','danger');
-        return;
-      }
-      try {
-        await createUser({ username, email, password: code, role });
-        closeModal();
-        renderCurrentView();
-        toast('کارمند ایجاد شد', 'success');
-      } catch(err){
-        toast(err.message, 'danger');
-      }
+      <div class="fld"><label>نام کاربری</label>
+        <input class="input" id="em-u" required pattern="[a-zA-Z0-9_]+"></div>
+      <div class="fld"><label>نام نمایشی</label>
+        <input class="input" id="em-d" required></div>
+      <div class="fld"><label>رمز عبور (حداقل ۶)</label>
+        <input class="input" id="em-p" type="password" required minlength="6"></div>
+      <div class="fld"><label>دسترسی‌ها</label>
+        ${PERMS.map(p=>`
+          <label style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px">
+            <input type="checkbox" data-perm value="${p.k}"> ${p.l}
+          </label>`).join('')}
+      </div>
+      <button class="btn g" data-act="emp-save">ایجاد</button>
+    `);
+  },
+  'emp-save':()=>{
+    if(!isAdmin()) return;
+    const username=document.getElementById('em-u').value.trim();
+    const display=document.getElementById('em-d').value.trim();
+    const pass=document.getElementById('em-p').value;
+    const perms=[...document.querySelectorAll('[data-perm]:checked')].map(x=>x.value);
+    if(!username||!display||pass.length<6){toast('اطلاعات معتبر نیست','d');return;}
+    if(DB.users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
+      toast('نام کاربری تکراری است','d'); return;
+    }
+    DB.users.push({
+      id:uid(),username,passwordHash:hashP(pass),displayName:display,email:'',
+      bio:'',avatar:'',role:'employee',permissions:perms,coins:0,xp:0,level:1,
+      isVip:false,vipUntil:null,status:'active',createdAt:now(),lastLogin:null,
+      activity:[{at:now(),action:'ایجاد کارمند'}]
     });
+    saveDB(); closeModal(); renderView();
+    logAct('ایجاد کارمند',{username}); saveDB();
+    toast('کارمند ساخته شد','s');
+  },
+  'emp-perms':(el)=>{
+    if(!isAdmin()) return;
+    const u=DB.users.find(x=>x.id===el.dataset.id);
+    if(!u||u.role!=='employee') return;
+    modal(`دسترسی‌های ${u.username}`, `
+      <div class="fld">${PERMS.map(p=>`
+        <label style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px">
+          <input type="checkbox" data-perm value="${p.k}" ${(u.permissions||[]).includes(p.k)?'checked':''}> ${p.l}
+        </label>`).join('')}</div>
+      <button class="btn g" data-act="emp-perms-save" data-id="${u.id}">ذخیره</button>
+    `);
+  },
+  'emp-perms-save':(el)=>{
+    const u=DB.users.find(x=>x.id===el.dataset.id);
+    if(!u) return;
+    u.permissions=[...document.querySelectorAll('[data-perm]:checked')].map(x=>x.value);
+    saveDB(); closeModal(); renderView(); toast('ذخیره شد','s');
   },
 
-  /* Broadcast */
-  'broadcast-del': (el) => {
-    if (!confirm('این پیام حذف شود؟')) return;
-    db.broadcasts = db.broadcasts.filter(b => b.id !== el.dataset.id);
-    saveDB();
-    renderCurrentView();
-    toast('پیام حذف شد');
+  /* Broadcasts */
+  'bc-del':(el)=>{
+    if(!confirm('این پیام حذف شود؟')) return;
+    DB.broadcasts=DB.broadcasts.filter(b=>b.id!==el.dataset.id);
+    saveDB(); renderView(); toast('حذف شد');
   },
 
-  /* Settings toggles */
-  'feature-toggle': (el) => {
-    const f = el.dataset.feature;
-    db.settings.features[f] = el.checked;
-    saveDB();
-    toast('تنظیمات ذخیره شد');
+  /* Counter */
+  'ctr-reset':()=>{
+    DB.settings.displayCounter=0;
+    saveDB(); renderView(); toast('شمارنده غیرفعال شد','s');
   },
 
-  /* Backup */
-  'backup-export': () => {
-    downloadFile('nexora-backup-' + Date.now() + '.json', JSON.stringify(db, null, 2), 'application/json');
-    toast('پشتیبان دانلود شد', 'success');
+  /* Settings data */
+  'exp-data':()=>{
+    const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='nexora-quest-backup-'+Date.now()+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast('پشتیبان دانلود شد','s');
   },
-  'backup-import': () => {
-    document.getElementById('backup-import-input').click();
-  },
-  'backup-reset': () => {
-    if (!confirm('کل داده‌ها پاک و به حالت اولیه برگردد؟ این کار قابل بازگشت نیست.')) return;
-    db = defaultDB();
-    saveDB();
-    session = null; saveSession();
-    state.currentUser = null;
-    state.screen = 'setup';
+  'imp-data':()=>{document.getElementById('imp-input').click();},
+  'reset-data':()=>{
+    if(!confirm('کل داده‌های محلی پاک شود؟ این کار قابل بازگشت نیست.')) return;
+    if(!confirm('مطمئنید؟ همه کاربران، پروژه‌ها، سکه‌ها، مأموریت‌ها پاک می‌شوند.')) return;
+    DB=emptyDB(); saveDB();
+    session=null; saveSess();
+    state.screen='setup';
     render();
-  },
-
-  /* Modal */
-  'close-modal': () => closeModal()
+    toast('داده‌ها بازنشانی شد','s');
+  }
 };
 
-/* ---------- Global event handler ---------- */
-app.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-action]');
-  if (!el) return;
-  const action = el.dataset.action;
-  const fn = ACTIONS[action];
-  if (fn){
-    e.preventDefault();
-    try { fn(el, e); } catch(err){ console.error(err); toast('خطا در اجرای عملیات', 'danger'); }
-  }
-});
-
-/* ---------- Search input (users) ---------- */
-document.addEventListener('input', (e) => {
-  const el = e.target.closest('[data-action="user-search"]');
-  if (el){
-    state._userSearch = el.value;
-    // re-render only the table via full view refresh
-    renderCurrentView();
-    // Keep focus + cursor
-    const newEl = document.querySelector('[data-action="user-search"]');
-    if (newEl){ newEl.focus(); newEl.setSelectionRange(el.value.length, el.value.length); }
-  }
-});
-
-/* ---------- File upload handler ---------- */
-document.addEventListener('change', (e) => {
-  if (e.target.id === 'studio-upload-input'){
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      state.draft.html = ev.target.result;
-      state.studioTab = 'html';
-      if (!state.draft.name) state.draft.name = file.name.replace(/\.html?$/i, '');
-      renderCurrentView();
-      toast('فایل HTML بارگذاری شد', 'success');
-    };
-    reader.readAsText(file);
-    e.target.value = '';
-  }
-
-  if (e.target.id === 'backup-import-input'){
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      try {
-        const parsed = JSON.parse(ev.target.result);
-        if (!parsed.users || !parsed.projects) throw new Error('فایل معتبر نیست');
-        db = parsed;
-        saveDB();
-        session = null; saveSession();
-        state.currentUser = null;
-        state.screen = 'setup';
-        render();
-        toast('بازیابی موفق', 'success');
-      } catch(err){
-        toast('فایل پشتیبان معتبر نیست', 'danger');
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = '';
-  }
-});
-
-/* ---------- Form handler (change password + broadcast) ---------- */
-document.addEventListener('submit', async (e) => {
-  if (e.target.id === 'change-pass-form'){
-    e.preventDefault();
-    const u = state.currentUser;
-    const oldP = document.getElementById('cp-old').value;
-    const newP = document.getElementById('cp-new').value;
-    const newP2 = document.getElementById('cp-new2').value;
-    const oldHash = await hashPassword(oldP);
-    if (oldHash !== u.passwordHash){ toast('رمز فعلی اشتباه است','danger'); return; }
-    if (newP !== newP2){ toast('رمزهای جدید یکسان نیستند','danger'); return; }
-    if (newP.length < 4){ toast('رمز حداقل ۴ کاراکتر','danger'); return; }
-    u.passwordHash = await hashPassword(newP);
-    saveDB();
-    toast('رمز تغییر کرد', 'success');
-    document.getElementById('cp-old').value = '';
-    document.getElementById('cp-new').value = '';
-    document.getElementById('cp-new2').value = '';
-  }
-
-  if (e.target.id === 'broadcast-form'){
-    e.preventDefault();
-    if (!isAdmin(state.currentUser)){ toast('دسترسی ندارید','danger'); return; }
-    const title = document.getElementById('bc-title').value.trim();
-    const body = document.getElementById('bc-body').value.trim();
-    const type = document.getElementById('bc-type').value;
-    const target = document.getElementById('bc-target').value;
-    if (!title || !body){ toast('عنوان و متن الزامی است','danger'); return; }
-    db.broadcasts.push({
-      id: uid(), title, body, type, target,
-      createdAt: now(),
-      createdBy: state.currentUser.id,
-      readBy: []
-    });
-    saveDB();
-    logActivity(state.currentUser.id, 'ارسال پیام همگانی', title);
-    renderCurrentView();
-    toast('پیام ارسال شد', 'success');
-  }
-});
-
-/* ---------- Escape modal ---------- */
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
-});
-
-/* ---------- Download helper ---------- */
-function downloadFile(filename, content, mime){
-  const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
+/* ═══════════ FORM HELPERS ═══════════ */
+function pkgForm(p){
+  modal(p?'ویرایش بسته':'بسته جدید', `
+    <div class="fld"><label>نام بسته *</label>
+      <input class="input" id="pk-n" value="${p?esc(p.name):''}" required></div>
+    <div class="fld"><label>تعداد سکه *</label>
+      <input class="input" id="pk-c" type="number" min="1" value="${p?p.coins:''}" required></div>
+    <div class="fld"><label>قیمت (تومان) *</label>
+      <input class="input" id="pk-p" type="number" min="1" value="${p?p.price:''}" required></div>
+    <div class="fld"><label>تخفیف (٪)</label>
+      <input class="input" id="pk-d" type="number" min="0" max="99" value="${p?p.discountPercent||0:0}"></div>
+    <button class="btn g" data-act="pkg-save" data-id="${p?p.id:''}">ذخیره</button>
+  `);
+}
+function vipForm(p){
+  modal(p?'ویرایش پلن VIP':'پلن VIP جدید', `
+    <div class="fld"><label>نام پلن *</label>
+      <input class="input" id="vp-n" value="${p?esc(p.name):''}" required></div>
+    <div class="fld"><label>قیمت (تومان) *</label>
+      <input class="input" id="vp-p" type="number" min="1" value="${p?p.price:''}" required></div>
+    <div class="fld"><label>مدت (روز) *</label>
+      <input class="input" id="vp-d" type="number" min="1" value="${p?p.durationDays:''}" required></div>
+    <div class="fld"><label>امکانات (هر خط یک مورد)</label>
+      <textarea class="ta" id="vp-f">${p?esc((p.features||[]).join('\n')):''}</textarea></div>
+    <button class="btn g" data-act="vip-save" data-id="${p?p.id:''}">ذخیره</button>
+  `);
 }
 
-/* =========================================================
-   INIT
-   ========================================================= */
-async function init(){
-  loadDB();
-  loadSession();
+/* ═══════════ GLOBAL EVENT DELEGATION ═══════════ */
+document.addEventListener('click', e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el) return;
+  const act=el.dataset.act;
+  if(A[act]){
+    e.preventDefault();
+    try{ A[act](el, e); }
+    catch(err){ console.error(err); toast('خطا: '+(err.message||'نامشخص'),'d'); }
+  }
+});
 
-  if (db.users.length === 0){
-    state.screen = 'setup';
-  } else if (session && session.userId){
-    const u = db.users.find(x => x.id === session.userId);
-    if (u && u.status === 'active' && !u.blocked){
-      state.currentUser = u;
-      state.screen = 'app';
-      state.view = 'studio';
+/* Input change handlers */
+document.addEventListener('change', async e=>{
+  const el=e.target;
+  /* Mission filters */
+  if(el.dataset.act==='f-cat'||el.dataset.act==='f-diff'||el.dataset.act==='f-sort'){
+    A[el.dataset.act](el); return;
+  }
+  if(el.dataset.act==='f-q'){
+    A['f-q'](el); return;
+  }
+  /* User search */
+  if(el.id==='usr-q'){
+    state.adminFilters.userQ=el.value;
+    renderView();
+    const n=document.getElementById('usr-q');
+    if(n){n.focus();n.setSelectionRange(el.value.length,el.value.length);}
+    return;
+  }
+  /* Backup import */
+  if(el.id==='imp-input'){
+    const f=el.files[0];
+    if(!f) return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      try{
+        const parsed=JSON.parse(ev.target.result);
+        if(!parsed.users||!parsed.missions) throw new Error('فایل معتبر نیست');
+        DB=parsed; saveDB();
+        session=null; saveSess();
+        state.screen='setup';
+        render();
+        toast('بازیابی موفق','s');
+      }catch(err){toast('فایل معتبر نیست','d');}
+    };
+    r.readAsText(f);
+    el.value='';
+  }
+});
+
+/* Form submit handlers */
+document.addEventListener('submit', async e=>{
+  const f=e.target;
+  
+  /* Create mission */
+  if(f.id==='cm-form'){
+    e.preventDefault();
+    const title=document.getElementById('cm-title').value.trim();
+    const desc=document.getElementById('cm-desc').value.trim();
+    const cat=document.getElementById('cm-cat').value;
+    const diff=document.getElementById('cm-diff').value;
+    const reward=Number(document.getElementById('cm-reward').value);
+    const deadline=document.getElementById('cm-deadline').value;
+    const criteria=document.getElementById('cm-criteria').value.trim();
+    const imgInput=document.getElementById('cm-img');
+    
+    if(!title||!desc||!cat||!diff||reward<1){
+      toast('اطلاعات را کامل پر کنید','d'); return;
+    }
+    if(deadline&&new Date(deadline)<=new Date()){
+      toast('مهلت باید در آینده باشد','d'); return;
+    }
+    
+    let imgData='';
+    if(imgInput&&imgInput.files[0]){
+      try { imgData=await compressImg(imgInput.files[0]); }
+      catch(err){ toast('خطا در پردازش تصویر','d'); return; }
+    }
+    
+    DB.missions.push({
+      id:uid(),title,description:desc,category:cat,difficulty:diff,
+      coinReward:reward,image:imgData,
+      deadline:deadline?new Date(deadline).toISOString():null,
+      completionCriteria:criteria,status:'pending',
+      createdBy:me().id,approvedBy:null,approvedAt:null,reviewNote:'',
+      isDailySpecial:false,createdAt:now()
+    });
+    saveDB(); logAct('ساخت مأموریت',{title}); saveDB();
+    toast('مأموریت ارسال شد — منتظر تأیید مدیر','s');
+    state.view='missions'; renderApp();
+    return;
+  }
+  
+  /* Submit proof */
+  if(f.id==='proof-form'){
+    e.preventDefault();
+    const pid=f.dataset.pid;
+    const p=DB.participations.find(x=>x.id===pid);
+    if(!p) return;
+    const text=document.getElementById('pf-text').value.trim();
+    const imgInput=document.getElementById('pf-img');
+    if(text.length<5){toast('متن مدرک حداقل ۵ کاراکتر','d');return;}
+    let imgData=p.proofImage||'';
+    if(imgInput&&imgInput.files[0]){
+      try { imgData=await compressImg(imgInput.files[0]); }
+      catch(err){ toast('خطا در تصویر','d'); return; }
+    }
+    p.proofText=text; p.proofImage=imgData;
+    p.status='submitted'; p.submittedAt=now();
+    p.reviewedAt=null; p.reviewedBy=null; p.reviewNote='';
+    saveDB(); logAct('ارسال مدرک',{participationId:p.id}); saveDB();
+    renderView(); toast('مدرک ارسال شد — منتظر بررسی مدیر','s');
+    return;
+  }
+  
+  /* Profile edit */
+  if(f.id==='pf-form'){
+    e.preventDefault();
+    const u=me();
+    u.displayName=document.getElementById('pf-d').value.trim()||u.username;
+    u.bio=document.getElementById('pf-b').value.trim();
+    saveDB(); renderView(); toast('ذخیره شد','s');
+    return;
+  }
+  
+  /* Broadcast */
+  if(f.id==='bc-form'){
+    e.preventDefault();
+    const title=document.getElementById('bc-t').value.trim();
+    const body=document.getElementById('bc-b').value.trim();
+    const type=document.getElementById('bc-ty').value;
+    const target=document.getElementById('bc-tg').value;
+    if(!title||!body){toast('عنوان و متن الزامی','d');return;}
+    DB.broadcasts.push({
+      id:uid(),title,body,type,target,
+      createdBy:me().id,createdAt:now(),readBy:[]
+    });
+    saveDB(); logAct('ارسال پیام همگانی',{title}); saveDB();
+    renderView(); toast('پیام ارسال شد','s');
+    return;
+  }
+  
+  /* Counter */
+  if(f.id==='ctr-form'){
+    e.preventDefault();
+    const v=Number(document.getElementById('ctr-v').value)||0;
+    if(v<0||v>1000000){toast('مقدار باید بین ۰ تا ۱۰۰۰۰۰۰','d');return;}
+    DB.settings.displayCounter=v;
+    saveDB(); renderView(); toast('ذخیره شد','s');
+    return;
+  }
+  
+  /* Change password (via profile - skip for now) */
+});
+
+/* ═══════════ INIT ═══════════ */
+function init(){
+  loadDB(); loadSess();
+  if(DB.users.length===0){
+    state.screen='setup';
+  } else if(session&&session.userId){
+    const u=DB.users.find(x=>x.id===session.userId);
+    if(u&&u.status==='active'){
+      state.screen='app'; state.view='home';
+      u.lastLogin=now();
+      saveDB();
     } else {
-      session = null; saveSession();
-      state.screen = 'auth';
+      session=null; saveSess();
+      state.screen='auth';
     }
   } else {
-    state.screen = 'auth';
+    state.screen='auth';
   }
-
   render();
 }
 
 init();
 
-/* ---------- Global error capture (local demo) ---------- */
-window.addEventListener('error', (e) => {
-  try {
-    if (db && db.settings){
-      db.settings.errors.unshift({ msg: String(e.message||e.error||'unknown'), at: now() });
-      if (db.settings.errors.length > 50) db.settings.errors = db.settings.errors.slice(0,50);
-      saveDB();
-    }
-  } catch(_){}
-});
-window.addEventListener('unhandledrejection', (e) => {
-  try {
-    if (db && db.settings){
-      db.settings.errors.unshift({ msg: String(e.reason||'promise rejection'), at: now() });
-      if (db.settings.errors.length > 50) db.settings.errors = db.settings.errors.slice(0,50);
-      saveDB();
-    }
-  } catch(_){}
-});
+/* Global error handler */
+window.addEventListener('error',e=>{console.error('[NQ]',e.error||e.message);});
+window.addEventListener('unhandledrejection',e=>{console.error('[NQ] Promise:',e.reason);});
 
 })();
 </script>
