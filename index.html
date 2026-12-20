@@ -8,38 +8,60 @@
 <title>NEXORA: PARALLEL EXISTENCE</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:system-ui,-apple-system,sans-serif;touch-action:none;overscroll-behavior:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:system-ui,-apple-system,sans-serif;touch-action:none;overscroll-behavior:none;color:#fff}
 #game{position:fixed;inset:0}
 canvas{display:block;width:100%;height:100%}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:10}
-.hud-top{position:absolute;top:0;left:0;right:0;padding:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hud-top{position:absolute;top:0;left:0;right:0;padding:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
 #world-badge{padding:8px 16px;border-radius:24px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);color:#fff;font-size:11px;letter-spacing:2px;font-weight:700;border:1px solid rgba(255,255,255,.25);transition:all .4s;white-space:nowrap}
 #level-info{color:#fff;font-size:11px;text-align:right;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 #level-info .name{font-size:14px;font-weight:800;letter-spacing:1.5px;margin-bottom:2px}
+#stats-bar{position:absolute;top:64px;left:12px;right:12px;display:flex;gap:8px;font-size:11px;pointer-events:none}
+.stat-pill{background:rgba(0,0,0,.55);backdrop-filter:blur(10px);padding:5px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.18);font-weight:700;letter-spacing:.5px}
+.stat-pill.energy{color:#4af0ff;border-color:rgba(74,240,255,.4);flex:1;max-width:200px;position:relative;overflow:hidden}
+.stat-pill.energy .bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#4af0ff,#2a8aff);opacity:.35;transition:width .2s}
+.stat-pill.energy .txt{position:relative;z-index:1}
+.stat-pill.crystal{color:#ffe94a;border-color:rgba(255,233,74,.4)}
+.stat-pill.xp{color:#c04aff;border-color:rgba(192,74,255,.4)}
 #joystick{position:fixed;left:24px;bottom:24px;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);pointer-events:auto;z-index:20;touch-action:none;backdrop-filter:blur(8px)}
 #joystick-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin-left:-28px;margin-top:-28px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.7);box-shadow:0 4px 12px rgba(0,0,0,.4);will-change:transform}
 #buttons{position:fixed;right:16px;bottom:16px;width:180px;height:180px;z-index:20;pointer-events:none}
 .btn{position:absolute;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.3);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;transition:transform .08s,background .15s,box-shadow .15s;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .btn:active,.btn.pressed{transform:scale(.9);box-shadow:0 0 20px currentColor}
 #btn-jump{right:0;bottom:88px;width:78px;height:78px;font-size:12px}
-#btn-interact{right:88px;bottom:8px;width:64px;height:64px}
+#btn-interact{right:88px;bottom:8px;width:64px;height:64px;font-size:10px}
 #btn-world{right:0;bottom:0;width:78px;height:78px;font-size:22px;font-weight:900}
 .btn.world-A{border-color:#4af0ff;color:#4af0ff;background:rgba(74,240,255,.12)}
 .btn.world-B{border-color:#ff4a8a;color:#ff4a8a;background:rgba(255,74,138,.12)}
 .btn.world-C{border-color:#4affaa;color:#4affaa;background:rgba(74,255,170,.12)}
-#overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;backdrop-filter:blur(20px)}
+.btn.energy-low{border-color:#ff4444;color:#ff4444;background:rgba(255,68,68,.12);animation:pulse 0.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;backdrop-filter:blur(20px)}
 #overlay.hidden{display:none}
-.panel{background:linear-gradient(135deg,rgba(20,30,50,.97),rgba(8,12,22,.97));border:1px solid rgba(74,240,255,.35);border-radius:20px;padding:32px 24px;max-width:420px;width:100%;text-align:center;color:#fff;box-shadow:0 24px 80px rgba(74,240,255,.25)}
+.panel{background:linear-gradient(135deg,rgba(20,30,50,.97),rgba(8,12,22,.97));border:1px solid rgba(74,240,255,.35);border-radius:20px;padding:32px 24px;max-width:460px;width:100%;text-align:center;color:#fff;box-shadow:0 24px 80px rgba(74,240,255,.25);max-height:88vh;overflow-y:auto}
 .panel h1{font-size:28px;letter-spacing:6px;margin-bottom:4px;color:#4af0ff;text-shadow:0 0 20px rgba(74,240,255,.6)}
 .panel h2{font-size:11px;letter-spacing:4px;margin-bottom:20px;opacity:.7;font-weight:400}
 .panel p{font-size:13px;line-height:1.65;margin-bottom:20px;opacity:.85}
-.panel button{background:linear-gradient(135deg,#4af0ff,#2a8aff);border:none;color:#001;font-weight:800;padding:14px 32px;border-radius:12px;font-size:13px;letter-spacing:2px;cursor:pointer;margin:4px;touch-action:manipulation;box-shadow:0 6px 20px rgba(74,240,255,.4);min-width:120px}
+.panel button{background:linear-gradient(135deg,#4af0ff,#2a8aff);border:none;color:#001;font-weight:800;padding:14px 28px;border-radius:12px;font-size:13px;letter-spacing:2px;cursor:pointer;margin:4px;touch-action:manipulation;box-shadow:0 6px 20px rgba(74,240,255,.4);min-width:130px}
 .panel button.secondary{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;box-shadow:none}
-#toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.88);color:#fff;padding:14px 26px;border-radius:30px;font-size:13px;border:1px solid rgba(74,240,255,.5);opacity:0;transition:opacity .35s;pointer-events:none;z-index:50;letter-spacing:1px;box-shadow:0 0 30px rgba(74,240,255,.3);text-align:center;max-width:80vw}
+.panel button.gold{background:linear-gradient(135deg,#ffd76a,#b8860b);color:#1a1200;box-shadow:0 6px 20px rgba(255,215,106,.4)}
+.level-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0;text-align:left}
+.level-card{background:rgba(74,240,255,.08);border:1px solid rgba(74,240,255,.3);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .2s;display:flex;justify-content:space-between;align-items:center}
+.level-card:hover{background:rgba(74,240,255,.16);transform:translateX(4px)}
+.level-card.locked{opacity:.4;cursor:not-allowed;border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.03)}
+.level-card.secret{border-color:rgba(255,233,74,.4);background:rgba(255,233,74,.08)}
+.level-card .lname{font-weight:800;letter-spacing:1px;font-size:13px}
+.level-card .lsub{font-size:10px;opacity:.65;margin-top:2px}
+.level-card .lscore{font-size:11px;color:#ffe94a;font-weight:700}
+#toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.9);color:#fff;padding:14px 26px;border-radius:30px;font-size:13px;border:1px solid rgba(74,240,255,.5);opacity:0;transition:opacity .35s;pointer-events:none;z-index:50;letter-spacing:1px;box-shadow:0 0 30px rgba(74,240,255,.3);text-align:center;max-width:80vw}
 #toast.show{opacity:1}
+#toast.achievement{border-color:#ffe94a;background:linear-gradient(135deg,rgba(50,40,0,.95),rgba(30,25,0,.95));box-shadow:0 0 30px rgba(255,233,74,.6)}
+#toast.achievement::before{content:'🏆 '}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
 #loading{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;color:#4af0ff;font-size:12px;letter-spacing:4px;z-index:200;transition:opacity .6s}
 #loading.hidden{opacity:0;pointer-events:none}
+#admin-link{position:fixed;top:12px;right:12px;z-index:30;background:rgba(255,215,106,.15);border:1px solid rgba(255,215,106,.5);color:#ffd76a;font-size:10px;padding:6px 10px;border-radius:20px;letter-spacing:1px;font-weight:700;cursor:pointer;display:none}
+#admin-link.show{display:block}
 </style>
 </head>
 <body>
@@ -52,7 +74,16 @@ canvas{display:block;width:100%;height:100%}
       <div id="score-info">SCORE 0 · 00:00</div>
     </div>
   </div>
+  <div id="stats-bar">
+    <div class="stat-pill energy" id="energy-pill">
+      <div class="bar" id="energy-bar" style="width:100%"></div>
+      <div class="txt">⚡ <span id="energy-txt">100</span></div>
+    </div>
+    <div class="stat-pill crystal">💎 <span id="crystal-txt">0/0</span></div>
+    <div class="stat-pill xp">LV <span id="level-txt">1</span></div>
+  </div>
 </div>
+<a href="admin.html" id="admin-link">⚙ ADMIN</a>
 <div id="joystick"><div id="joystick-knob"></div></div>
 <div id="buttons">
   <div class="btn" id="btn-jump">JUMP</div>
@@ -63,11 +94,12 @@ canvas{display:block;width:100%;height:100%}
 <div id="flash"></div>
 <div id="loading">INITIALIZING NEXORA...</div>
 <div id="overlay">
-  <div class="panel">
+  <div class="panel" id="main-panel">
     <h1>NEXORA</h1>
     <h2>PARALLEL EXISTENCE</h2>
-    <p>You awaken in a fractured reality. Shift between three parallel worlds to overcome obstacles and uncover the truth of the multiverse.</p>
-    <button id="start-btn">BEGIN</button>
+    <p>You awaken in a fractured reality. Shift between three parallel worlds, collect crystals, and uncover the truth of the multiverse.</p>
+    <button id="continue-btn">CONTINUE</button>
+    <button id="levels-btn" class="secondary">LEVEL SELECT</button>
     <button id="reset-btn" class="secondary">RESET PROGRESS</button>
   </div>
 </div>
@@ -78,45 +110,130 @@ canvas{display:block;width:100%;height:100%}
 import * as THREE from 'three';
 
 // ═══════════════════════════════════════════════════════════
-//  CONFIG & STATE
+//  CONFIG
 // ═══════════════════════════════════════════════════════════
 const WORLDS = {
   A: { name:'ORIGIN', fog:0x1a3a5c, fogD:0.012, amb:0x3a5a8c, sun:0xffe0b0, sunI:1.5,
-       accent:0x4af0ff, sky:[0x0a1a2a,0x2a4a6a], ground:0x1e3a55 },
+       accent:0x4af0ff, sky:[0x0a1a2a,0x2a4a6a], ground:0x1e3a55,
+       particles:{color:0x88ddff, count:180, size:0.14, speed:0.6} },
   B: { name:'MIRROR', fog:0x3a1a2c, fogD:0.016, amb:0x6a2a4c, sun:0xffaa66, sunI:1.3,
-       accent:0xff4a8a, sky:[0x2a0a1a,0x6a2a4a], ground:0x3a1a2c },
+       accent:0xff4a8a, sky:[0x2a0a1a,0x6a2a4a], ground:0x3a1a2c,
+       particles:{color:0xff88bb, count:200, size:0.16, speed:0.9} },
   C: { name:'AETHER', fog:0x1a3a2a, fogD:0.010, amb:0x3a7a5a, sun:0x88ffcc, sunI:1.7,
-       accent:0x4affaa, sky:[0x0a2a1a,0x2a6a4a], ground:0x1a3a2a }
+       accent:0x4affaa, sky:[0x0a2a1a,0x2a6a4a], ground:0x1a3a2a,
+       particles:{color:0x88ffcc, count:220, size:0.12, speed:0.5} }
 };
 const WORLD_ORDER = ['A','B','C'];
 
+const ENERGY_MAX = 100;
+const ENERGY_COST = 20;
+const ENERGY_REGEN = 10;
+
+const XP_PER_CRYSTAL = 15;
+const XP_PER_LEVEL = 50;
+const XP_PERFECT_BONUS = 100;
+
+const ACHIEVEMENTS = [
+  { id:'first_steps',    name:'First Steps',    desc:'Complete any level',                 xp:50 },
+  { id:'world_walker',   name:'World Walker',   desc:'Switch worlds 10 times',             xp:40 },
+  { id:'crystal_hunter', name:'Crystal Hunter', desc:'Collect 10 crystals',                xp:60 },
+  { id:'speed_runner',   name:'Speed Runner',   desc:'Complete a level under 60s',         xp:80 },
+  { id:'perfect_run',    name:'Perfect Run',    desc:'Collect all crystals in a level',    xp:120 },
+  { id:'explorer',       name:'Explorer',       desc:'Discover the secret level',          xp:150 },
+  { id:'level_up_3',     name:'Ascendant',      desc:'Reach character level 3',            xp:100 },
+  { id:'fracture',       name:'Fracture',       desc:'Complete level 2',                   xp:70 },
+  { id:'convergence',    name:'Convergence',    desc:'Complete level 3',                   xp:100 },
+  { id:'master',         name:'Multiverse Master', desc:'Complete level 5',                xp:200 }
+];
+
+// ═══════════════════════════════════════════════════════════
+//  STORAGE
+// ═══════════════════════════════════════════════════════════
+const SAVE_KEY = 'nexora_save_v1';
+const PLAYER_KEY = 'nexora_player_v1';
+const ADMIN_KEY = 'nexora_admin_config_v1';
+
+function loadJSON(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+}
+function saveJSON(key, obj) {
+  try { localStorage.setItem(key, JSON.stringify(obj)); } catch {}
+}
+
+const defaultPlayer = () => ({
+  xp: 0,
+  charLevel: 1,
+  achievements: [],
+  totalCrystals: 0,
+  totalPlaytime: 0,
+  bestScores: {},
+  completedLevels: [],
+  secretUnlocked: false,
+  playCount: 0,
+  worldSwitches: 0,
+  createdAt: Date.now()
+});
+
+let player = loadJSON(PLAYER_KEY, defaultPlayer());
+if (!player.createdAt) player = defaultPlayer();
+player.achievements = player.achievements || [];
+player.bestScores = player.bestScores || {};
+player.completedLevels = player.completedLevels || [];
+
+function savePlayer() { saveJSON(PLAYER_KEY, player); }
+
+// XP to next level: level N requires N*100 cumulative-ish
+function xpForLevel(lv) { return (lv - 1) * 100 + (lv - 1) * (lv - 1) * 25; }
+function computeCharLevel(xp) {
+  let lv = 1;
+  while (lv < 10 && xp >= xpForLevel(lv + 1)) lv++;
+  return lv;
+}
+
+function gainXP(amount) {
+  player.xp += amount;
+  const newLevel = computeCharLevel(player.xp);
+  if (newLevel > player.charLevel) {
+    player.charLevel = newLevel;
+    toast(`LEVEL UP! Character Level ${newLevel}`, 2500);
+    if (newLevel >= 3) unlockAchievement('level_up_3');
+  }
+  savePlayer();
+  updateXPHUD();
+}
+
+function unlockAchievement(id) {
+  if (player.achievements.includes(id)) return;
+  const ach = ACHIEVEMENTS.find(a => a.id === id);
+  if (!ach) return;
+  player.achievements.push(id);
+  gainXP(ach.xp);
+  savePlayer();
+  toast(`ACHIEVEMENT: ${ach.name}`, 3000);
+  const t = document.getElementById('toast');
+  t.classList.add('achievement');
+  setTimeout(() => t.classList.remove('achievement'), 3200);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════
 const state = {
   world: 'A',
   level: 0,
   score: 0,
-  totalScore: 0,
   startTime: 0,
   checkpoint: null,
   worldCooldown: 0,
   running: false,
   interactTarget: null,
-  complete: false
+  complete: false,
+  energy: ENERGY_MAX,
+  crystalsCollected: 0,
+  totalCrystals: 0,
+  sessionSwitches: 0,
+  secretUnlocked: player.secretUnlocked || false
 };
-
-const SAVE_KEY = 'nexora_save_v1';
-function saveProgress() {
-  localStorage.setItem(SAVE_KEY, JSON.stringify({
-    level: state.level,
-    totalScore: state.totalScore,
-    unlocked: Math.max(state.level, 0)
-  }));
-}
-function loadProgress() {
-  try {
-    const d = JSON.parse(localStorage.getItem(SAVE_KEY));
-    return d || { level: 0, totalScore: 0, unlocked: 0 };
-  } catch { return { level: 0, totalScore: 0, unlocked: 0 }; }
-}
 
 // ═══════════════════════════════════════════════════════════
 //  RENDERER / SCENE
@@ -136,33 +253,29 @@ scene.fog = new THREE.FogExp2(WORLDS.A.fog, WORLDS.A.fogD);
 const camera = new THREE.PerspectiveCamera(62, window.innerWidth/window.innerHeight, 0.1, 200);
 camera.position.set(0, 6, 12);
 
-// Lights
 const ambientLight = new THREE.AmbientLight(WORLDS.A.amb, 0.7);
 scene.add(ambientLight);
 const sunLight = new THREE.DirectionalLight(WORLDS.A.sun, WORLDS.A.sunI);
 sunLight.position.set(25, 45, 18);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(1024, 1024);
-sunLight.shadow.camera.left = -35;
-sunLight.shadow.camera.right = 35;
-sunLight.shadow.camera.top = 35;
-sunLight.shadow.camera.bottom = -35;
-sunLight.shadow.camera.near = 1;
-sunLight.shadow.camera.far = 120;
+sunLight.shadow.camera.left = -35; sunLight.shadow.camera.right = 35;
+sunLight.shadow.camera.top = 35; sunLight.shadow.camera.bottom = -35;
+sunLight.shadow.camera.near = 1; sunLight.shadow.camera.far = 120;
 sunLight.shadow.bias = -0.0005;
 scene.add(sunLight);
 const rimLight = new THREE.DirectionalLight(WORLDS.A.accent, 0.9);
 rimLight.position.set(-20, 12, -18);
 scene.add(rimLight);
 
-// Sky dome
+// Sky
 const skyGeo = new THREE.SphereGeometry(120, 32, 16);
 const skyMat = new THREE.ShaderMaterial({
-  uniforms: { topColor:{value:new THREE.Color(WORLDS.A.sky[0])},
-              bottomColor:{value:new THREE.Color(WORLDS.A.sky[1])},
-              offset:{value:30}, exponent:{value:0.6} },
-  vertexShader: `varying vec3 vWP; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vWP=wp.xyz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-  fragmentShader: `uniform vec3 topColor; uniform vec3 bottomColor; uniform float offset; uniform float exponent; varying vec3 vWP;
+  uniforms:{ topColor:{value:new THREE.Color(WORLDS.A.sky[0])},
+             bottomColor:{value:new THREE.Color(WORLDS.A.sky[1])},
+             offset:{value:30}, exponent:{value:0.6} },
+  vertexShader:`varying vec3 vWP; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vWP=wp.xyz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`uniform vec3 topColor; uniform vec3 bottomColor; uniform float offset; uniform float exponent; varying vec3 vWP;
     void main(){ float h=normalize(vWP+offset).y; gl_FragColor=vec4(mix(bottomColor,topColor,max(pow(max(h,0.0),exponent),0.0)),1.0); }`,
   side: THREE.BackSide
 });
@@ -182,35 +295,88 @@ scene.add(new THREE.Mesh(skyGeo, skyMat));
   scene.add(new THREE.Points(g, new THREE.PointsMaterial({color:0xffffff,size:0.4,transparent:true,opacity:0.85,sizeAttenuation:true})));
 }
 
+// Per-world ambient particle field
+const ambientParticles = (() => {
+  const N = 300;
+  const g = new THREE.BufferGeometry();
+  const pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    pos[i*3] = (Math.random() - 0.5) * 60;
+    pos[i*3+1] = Math.random() * 25;
+    pos[i*3+2] = (Math.random() - 0.5) * 80;
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.PointsMaterial({ color: WORLDS.A.particles.color, size: 0.14, transparent: true, opacity: 0.6, sizeAttenuation: true, depthWrite: false });
+  const points = new THREE.Points(g, m);
+  scene.add(points);
+  return { points, mat: m, geo: g };
+})();
+
 // ═══════════════════════════════════════════════════════════
-//  AUDIO (procedural)
+//  AUDIO (procedural + ambient)
 // ═══════════════════════════════════════════════════════════
 const audio = {
-  ctx:null,
-  init(){ if(this.ctx) return; try { this.ctx = new (window.AudioContext||window.webkitAudioContext)(); } catch {} },
-  tone(freq, dur=0.12, type='sine', vol=0.12, slideTo=null){
-    if(!this.ctx) return;
-    const o=this.ctx.createOscillator(), g=this.ctx.createGain();
-    o.type=type; o.frequency.value=freq;
-    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime+dur);
-    g.gain.value=vol;
-    g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime+dur);
-    o.connect(g); g.connect(this.ctx.destination);
-    o.start(); o.stop(this.ctx.currentTime+dur);
+  ctx: null,
+  ambientNode: null,
+  masterGain: null,
+  init() {
+    if (this.ctx) return;
+    try {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = 0.5;
+      this.masterGain.connect(this.ctx.destination);
+      this._startAmbient();
+    } catch {}
   },
-  jump(){ this.tone(380, 0.14, 'square', 0.09, 520); },
-  land(){ this.tone(140, 0.12, 'sine', 0.10); },
-  worldChange(){ this.tone(280,0.14,'sawtooth',0.09,420); setTimeout(()=>this.tone(480,0.16,'sawtooth',0.09,700),90); },
-  hurt(){ this.tone(90, 0.24, 'sawtooth', 0.14, 60); },
-  complete(){ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>this.tone(f,0.32,'triangle',0.14),i*130)); },
-  interact(){ this.tone(660, 0.1, 'triangle', 0.09); }
+  _startAmbient() {
+    if (!this.ctx) return;
+    // Low drone
+    const o1 = this.ctx.createOscillator();
+    o1.type = 'sine'; o1.frequency.value = 55;
+    const g1 = this.ctx.createGain(); g1.gain.value = 0.04;
+    o1.connect(g1).connect(this.masterGain);
+    o1.start();
+    // Fifth harmonic
+    const o2 = this.ctx.createOscillator();
+    o2.type = 'sine'; o2.frequency.value = 82.5;
+    const g2 = this.ctx.createGain(); g2.gain.value = 0.025;
+    o2.connect(g2).connect(this.masterGain);
+    o2.start();
+    this.ambientNode = { o1, o2, g1, g2 };
+  },
+  setWorldAmbient(worldKey) {
+    if (!this.ambientNode || !this.ctx) return;
+    const baseFreq = { A: 55, B: 65.4, C: 49 }. [worldKey] || 55;
+    const ratio = { A: 1.5, B: 1.5, C: 2 }[worldKey] || 1.5;
+    this.ambientNode.o1.frequency.setTargetAtTime(baseFreq, this.ctx.currentTime, 0.5);
+    this.ambientNode.o2.frequency.setTargetAtTime(baseFreq * ratio, this.ctx.currentTime, 0.5);
+  },
+  tone(freq, dur=0.12, type='sine', vol=0.12, slideTo=null) {
+    if (!this.ctx) return;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime + dur);
+    g.gain.value = vol;
+    g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+    o.connect(g); g.connect(this.masterGain);
+    o.start(); o.stop(this.ctx.currentTime + dur);
+  },
+  jump() { this.tone(380, 0.14, 'square', 0.09, 520); },
+  land() { this.tone(140, 0.12, 'sine', 0.10); },
+  crystal() { this.tone(880, 0.10, 'triangle', 0.08, 1320); setTimeout(()=>this.tone(1320, 0.14, 'triangle', 0.06, 1760), 80); },
+  worldChange() { this.tone(280, 0.14, 'sawtooth', 0.09, 420); setTimeout(()=>this.tone(480, 0.16, 'sawtooth', 0.09, 700), 90); },
+  hurt() { this.tone(90, 0.24, 'sawtooth', 0.14, 60); },
+  complete() { [523,659,784,1047].forEach((f,i)=>setTimeout(()=>this.tone(f, 0.32, 'triangle', 0.14), i*130)); },
+  interact() { this.tone(660, 0.1, 'triangle', 0.09); },
+  deny() { this.tone(220, 0.2, 'square', 0.10, 150); }
 };
 
 // ═══════════════════════════════════════════════════════════
 //  CHARACTER
 // ═══════════════════════════════════════════════════════════
 class Character {
-  constructor(){
+  constructor() {
     this.group = new THREE.Group();
     this.position = new THREE.Vector3();
     this.velocity = new THREE.Vector3();
@@ -219,6 +385,7 @@ class Character {
     this.animTime = 0;
     this.speed = 0;
     this.currentPlatform = null;
+    this.landingSquash = 0;
 
     const armorMat = new THREE.MeshStandardMaterial({ color:0x161a26, roughness:0.45, metalness:0.85 });
     const trimMat = new THREE.MeshStandardMaterial({ color:0xe8f4ff, roughness:0.25, metalness:0.9, emissive:0x4af0ff, emissiveIntensity:0.8 });
@@ -233,9 +400,12 @@ class Character {
 
     const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.62, 8, 16), armorMat);
     torso.position.y = 1.02; torso.castShadow = true;
+    this.torsoMesh = torso;
+    this.torsoBaseY = 1.02;
 
     const core = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), trimMat);
     core.position.set(0, 1.12, 0.22);
+    this.coreMesh = core;
 
     const backSpike = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.35, 6), armorMat);
     backSpike.position.set(0, 1.15, -0.2); backSpike.rotation.x = -0.4;
@@ -245,17 +415,14 @@ class Character {
     this.leftLeg = this._limb(-0.13, 0.62, 0.58, armorMat);
     this.rightLeg = this._limb(0.13, 0.62, 0.58, armorMat);
 
-    // Soft glow around core
-    const glowGeo = new THREE.SphereGeometry(0.18, 10, 10);
     const glowMat = new THREE.MeshBasicMaterial({ color:0x4af0ff, transparent:true, opacity:0.28 });
-    const glow = new THREE.Mesh(glowGeo, glowMat);
+    const glow = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), glowMat);
     glow.position.set(0, 1.12, 0.22);
     this.glowMat = glowMat;
 
     this.group.add(head, visor, torso, core, backSpike, this.leftArm, this.rightArm, this.leftLeg, this.rightLeg, glow);
-    this.torsoMesh = torso;
   }
-  _limb(x, y, len, mat){
+  _limb(x, y, len, mat) {
     const pivot = new THREE.Group();
     pivot.position.set(x, y, 0);
     const limb = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, len, 6, 12), mat);
@@ -264,17 +431,17 @@ class Character {
     pivot.add(limb);
     return pivot;
   }
-  reset(pos){
+  reset(pos) {
     this.position.copy(pos);
     this.velocity.set(0,0,0);
     this.grounded = false;
     this.group.position.copy(pos);
+    this.landingSquash = 0;
   }
-  update(dt, moveInput, jumpPressed){
+  update(dt, moveInput, jumpPressed) {
     const wasGrounded = this.grounded;
     this.grounded = false;
 
-    // Horizontal movement: velocity-target interpolation
     const maxSpeed = 6.5;
     const targetVX = moveInput.x * maxSpeed;
     const targetVZ = moveInput.z * maxSpeed;
@@ -283,7 +450,6 @@ class Character {
     this.velocity.x += (targetVX - this.velocity.x) * alpha;
     this.velocity.z += (targetVZ - this.velocity.z) * alpha;
 
-    // Face movement direction
     const hSpeed = Math.hypot(this.velocity.x, this.velocity.z);
     if (hSpeed > 0.3) {
       const target = Math.atan2(this.velocity.x, this.velocity.z);
@@ -293,34 +459,35 @@ class Character {
       this.facing += d * Math.min(dt*12, 1);
     }
 
-    // Jump
-    if (jumpPressed && wasGrounded){
+    if (jumpPressed && wasGrounded) {
       this.velocity.y = 8.8;
       audio.jump();
     }
 
-    // Gravity
     this.velocity.y -= 22 * dt;
     if (this.velocity.y < -28) this.velocity.y = -28;
 
-    // Integrate
     const prevY = this.position.y;
     this.position.x += this.velocity.x * dt;
     this.position.y += this.velocity.y * dt;
     this.position.z += this.velocity.z * dt;
 
-    // Collisions (top-only)
+    // Collisions
     const activePlatforms = getPlatformsForWorld(state.world);
     const cr = 0.35;
-    for (const p of activePlatforms){
-      const top = p.y + p.h/2;
-      const left = p.x - p.w/2 - cr, right = p.x + p.w/2 + cr;
-      const front = p.z - p.d/2 - cr, back = p.z + p.d/2 + cr;
+    for (const p of activePlatforms) {
+      const top = p.getY() + p.h/2;
+      const px = p.getX(), pz = p.getZ();
+      const left = px - p.w/2 - cr, right = px + p.w/2 + cr;
+      const front = pz - p.d/2 - cr, back = pz + p.d/2 + cr;
       if (this.position.x >= left && this.position.x <= right &&
-          this.position.z >= front && this.position.z <= back){
-        if (this.velocity.y <= 0 && this.position.y <= top + 0.15 && this.position.y >= top - 0.6){
-          if (prevY >= top - 0.5){
-            if (!this.grounded && this.velocity.y < -1.5) audio.land();
+          this.position.z >= front && this.position.z <= back) {
+        if (this.velocity.y <= 0 && this.position.y <= top + 0.15 && this.position.y >= top - 0.6) {
+          if (prevY >= top - 0.5) {
+            if (!this.grounded && this.velocity.y < -1.5) {
+              audio.land();
+              this.landingSquash = Math.min(1, Math.abs(this.velocity.y) / 15);
+            }
             this.position.y = top;
             this.velocity.y = 0;
             this.grounded = true;
@@ -331,37 +498,54 @@ class Character {
     }
     if (!this.grounded) this.currentPlatform = null;
 
-    // Update mesh
     this.group.position.copy(this.position);
     this.group.rotation.y = this.facing;
 
-    // Animate
     this.speed = hSpeed;
     this.animTime += dt;
     this._animate(dt);
   }
-  _animate(dt){
+  _animate(dt) {
     const s = this.speed;
-    if (!this.grounded){
-      this.leftLeg.rotation.x = -0.45;
-      this.rightLeg.rotation.x = -0.45;
-      this.leftArm.rotation.x = -0.8;
-      this.rightArm.rotation.x = -0.8;
-      this.torsoMesh.position.y = 1.02;
-    } else if (s > 0.4){
-      const freq = s > 4.5 ? 13 : 9;
-      const amp = Math.min(s/6.5, 1.2);
-      this.leftLeg.rotation.x = Math.sin(this.animTime*freq)*0.6*amp;
-      this.rightLeg.rotation.x = -Math.sin(this.animTime*freq)*0.6*amp;
-      this.leftArm.rotation.x = -Math.sin(this.animTime*freq)*0.55*amp;
-      this.rightArm.rotation.x = Math.sin(this.animTime*freq)*0.55*amp;
-      this.torsoMesh.position.y = 1.02 + Math.abs(Math.sin(this.animTime*freq))*0.06*amp;
+    // Landing squash decay
+    if (this.landingSquash > 0) this.landingSquash = Math.max(0, this.landingSquash - dt * 4);
+    const squash = this.landingSquash;
+
+    if (!this.grounded) {
+      const rising = this.velocity.y > 0;
+      this.leftLeg.rotation.x = -0.45 - (rising ? -0.3 : 0.15);
+      this.rightLeg.rotation.x = -0.45 - (rising ? -0.3 : 0.15);
+      this.leftArm.rotation.x = -0.8 - (rising ? -0.5 : 0);
+      this.rightArm.rotation.x = -0.8 - (rising ? -0.5 : 0);
+      this.torsoMesh.position.y = this.torsoBaseY + (rising ? 0.05 : -0.05);
+      this.torsoMesh.scale.set(1, 1 + (rising ? 0.05 : -0.05), 1);
+    } else if (s > 0.4) {
+      const isRunning = s > 4.5;
+      const freq = isRunning ? 14 : 9.5;
+      const amp = Math.min(s / 6.5, 1.2);
+      const cycle = Math.sin(this.animTime * freq);
+      const cycle2 = Math.sin(this.animTime * freq * 2);
+      this.leftLeg.rotation.x = cycle * 0.65 * amp;
+      this.rightLeg.rotation.x = -cycle * 0.65 * amp;
+      this.leftArm.rotation.x = -cycle * 0.55 * amp - (isRunning ? 0.35 : 0);
+      this.rightArm.rotation.x = cycle * 0.55 * amp - (isRunning ? 0.35 : 0);
+      this.torsoMesh.position.y = this.torsoBaseY + Math.abs(cycle2) * 0.06 * amp;
+      this.torsoMesh.rotation.x = isRunning ? 0.12 : 0.04;
+      this.torsoMesh.scale.set(1, 1, 1);
     } else {
+      const breathe = Math.sin(this.animTime * 2) * 0.5 + 0.5;
       this.leftLeg.rotation.x *= 0.85;
       this.rightLeg.rotation.x *= 0.85;
-      this.leftArm.rotation.x = Math.sin(this.animTime*2)*0.08;
-      this.rightArm.rotation.x = -Math.sin(this.animTime*2)*0.08;
-      this.torsoMesh.position.y = 1.02 + Math.sin(this.animTime*2)*0.02;
+      this.leftArm.rotation.x = Math.sin(this.animTime * 2) * 0.08 - 0.05;
+      this.rightArm.rotation.x = -Math.sin(this.animTime * 2) * 0.08 - 0.05;
+      this.torsoMesh.position.y = this.torsoBaseY + breathe * 0.025;
+      this.torsoMesh.rotation.x = 0;
+      this.torsoMesh.scale.set(1, 1 + breathe * 0.008, 1);
+    }
+
+    // Squash effect on landing
+    if (squash > 0) {
+      this.torsoMesh.scale.set(1 + squash * 0.12, 1 - squash * 0.18, 1 + squash * 0.12);
     }
   }
 }
@@ -370,7 +554,7 @@ class Character {
 //  CAMERA
 // ═══════════════════════════════════════════════════════════
 class ThirdPersonCamera {
-  constructor(cam){
+  constructor(cam) {
     this.cam = cam;
     this.yaw = 0;
     this.pitch = 0.35;
@@ -381,9 +565,9 @@ class ThirdPersonCamera {
     this.raycaster = new THREE.Raycaster();
     this.initialized = false;
   }
-  update(dt, targetPos, obstacles){
+  update(dt, targetPos, obstacles) {
     const desiredTarget = targetPos.clone().add(new THREE.Vector3(0, 1.55, 0));
-    if (!this.initialized){
+    if (!this.initialized) {
       this.target.copy(desiredTarget);
       this.currentLook.copy(desiredTarget);
       this.initialized = true;
@@ -403,7 +587,7 @@ class ThirdPersonCamera {
     this.raycaster.set(this.target, dir);
     this.raycaster.far = dist;
     const hits = this.raycaster.intersectObjects(obstacles, false);
-    if (hits.length > 0){
+    if (hits.length > 0) {
       const hitDist = Math.max(1.8, hits[0].distance - 0.35);
       desired.copy(this.target).add(dir.multiplyScalar(hitDist));
     }
@@ -413,21 +597,24 @@ class ThirdPersonCamera {
     this.currentLook.lerp(this.target, 1 - Math.pow(0.0005, dt));
     this.cam.lookAt(this.currentLook);
   }
-  addYawPitch(dx, dy){
+  addYawPitch(dx, dy) {
     this.yaw -= dx * 0.007;
     this.pitch = Math.max(-0.15, Math.min(1.15, this.pitch + dy * 0.007));
   }
-  snap(){ this.initialized = false; }
+  snap() { this.initialized = false; }
 }
 
 // ═══════════════════════════════════════════════════════════
 //  WORLD SYSTEM
 // ═══════════════════════════════════════════════════════════
-let worldObjects = [];   // all meshes/groups with userData.worlds
-let collidables = [];    // solid meshes for camera raycast
+let worldObjects = [];
+let collidables = [];
+let movingPlatforms = [];
+let gates = [];
+let crystals = [];
 
 const worldSystem = {
-  set(key, immediate=false){
+  set(key, immediate = false) {
     state.world = key;
     const w = WORLDS[key];
     scene.fog.color.setHex(w.fog);
@@ -438,37 +625,40 @@ const worldSystem = {
     rimLight.color.setHex(w.accent);
     skyMat.uniforms.topColor.value.setHex(w.sky[0]);
     skyMat.uniforms.bottomColor.value.setHex(w.sky[1]);
+    ambientParticles.mat.color.setHex(w.particles.color);
+    ambientParticles.mat.size = w.particles.size;
 
-    for (const obj of worldObjects){
+    for (const obj of worldObjects) {
       const wk = obj.userData.worlds || 'ABC';
       const isSolid = wk.includes(key);
-      if (obj.userData.solidMesh){
+      if (obj.userData.solidMesh) {
         obj.userData.solidMesh.visible = isSolid;
         obj.userData.ghostMesh.visible = !isSolid && wk !== 'ABC';
       } else {
         obj.visible = isSolid;
       }
     }
-    // Update character emissive
-    if (character){
+
+    if (character) {
       character.trimMat.emissive.setHex(w.accent);
       character.glowMat.color.setHex(w.accent);
     }
-    // If character was on a platform that's now ghost -> unground
-    if (character && character.grounded && character.currentPlatform){
+
+    if (character && character.grounded && character.currentPlatform) {
       const wk = character.currentPlatform.worlds || 'ABC';
-      if (!wk.includes(key)){
+      if (!wk.includes(key)) {
         character.grounded = false;
         character.currentPlatform = null;
       }
     }
-    // HUD
+
     updateWorldHUD();
+    if (audio.ctx) audio.setWorldAmbient(key);
     if (!immediate) audio.worldChange();
   }
 };
 
-function updateWorldHUD(){
+function updateWorldHUD() {
   const badge = document.getElementById('world-badge');
   const btn = document.getElementById('btn-world');
   const w = WORLDS[state.world];
@@ -477,13 +667,16 @@ function updateWorldHUD(){
   badge.style.color = '#' + w.accent.toString(16).padStart(6,'0');
   btn.className = 'btn world-' + state.world;
   btn.textContent = state.world;
+  if (state.energy < ENERGY_COST) btn.classList.add('energy-low');
+  else btn.classList.remove('energy-low');
 }
 
 // ═══════════════════════════════════════════════════════════
-//  LEVEL DATA
+//  LEVELS DATA (Extended with crystals, moving, gates, secrets)
 // ═══════════════════════════════════════════════════════════
-// Each platform: {x,y,z,w,h,d,worlds}
-// worlds: 'ABC' = solid everywhere, 'A'/'B'/'C' = solid only in that world, 'AB' etc.
+// Platform: {x,y,z,w,h,d,worlds, moving?:{dx,dy,dz,speed,phase}}
+// Crystals: {x,y,z}
+// Gates: {x,y,z, to:{x,y,z}, worlds}
 
 const LEVELS = [
   {
@@ -498,15 +691,17 @@ const LEVELS = [
       { x:0, y:1.55, z:-16, w:4, h:0.5, d:4, worlds:'A' },
       { x:0, y:1.6, z:-23, w:8, h:0.8, d:8, worlds:'ABC' }
     ],
-    goal: { x:0, y:1.6, z:-23 },
-    checkpoints: [
-      { x:0, y:1.3, z:2 },
-      { x:0, y:1.85, z:-10 }
+    crystals: [
+      { x:0, y:2.5, z:2 }, { x:0, y:2.6, z:-4 },
+      { x:0, y:2.8, z:-10 }, { x:0, y:3, z:-16 },
+      { x:2, y:2.8, z:-23 }
     ],
+    goal: { x:0, y:1.6, z:-23 },
+    checkpoints: [{ x:0, y:1.3, z:2 }, { x:0, y:1.85, z:-10 }],
     parTime: 75,
     hints: [
       { x:0, z:5, text:'Move with joystick. Tap JUMP to leap.' },
-      { x:0, z:0, text:'Gap ahead. Press the WORLD button to shift to B.' },
+      { x:0, z:0, text:'Gap ahead. Press WORLD to shift to B.' },
       { x:0, z:-7, text:'Switch to C to cross the next gap.' },
       { x:0, z:-13, text:'Switch to A to continue.' }
     ]
@@ -525,17 +720,21 @@ const LEVELS = [
       { x:-4, y:2.1, z:-22, w:5, h:0.6, d:5, worlds:'C' },
       { x:-4, y:1.8, z:-29, w:8, h:0.8, d:8, worlds:'ABC' }
     ],
+    crystals: [
+      { x:0, y:2.5, z:5 }, { x:0, y:2.8, z:-1 },
+      { x:4, y:3.2, z:-6 }, { x:4, y:3.6, z:-12 },
+      { x:0, y:3.9, z:-17 }, { x:-4, y:3.6, z:-22 },
+      { x:-4, y:3.3, z:-29 }
+    ],
     goal: { x:-4, y:1.8, z:-29 },
     checkpoints: [
-      { x:0, y:1.3, z:5 },
-      { x:4, y:2.4, z:-12 },
-      { x:-4, y:2.1, z:-22 }
+      { x:0, y:1.3, z:5 }, { x:4, y:2.4, z:-12 }, { x:-4, y:2.1, z:-22 }
     ],
     parTime: 110,
     hints: [
       { x:0, z:7, text:'Only World A has a foothold here.' },
       { x:0, z:2, text:'Shift to B to continue.' },
-      { x:2, z:-3, text:'C holds the next platform - drift right.' },
+      { x:2, z:-3, text:'C holds the next platform — drift right.' },
       { x:4, z:-9, text:'Back to A. Keep moving.' },
       { x:2, z:-14, text:'B ahead. Then C. Then the gate.' }
     ]
@@ -558,12 +757,18 @@ const LEVELS = [
       { x:0, y:4.1, z:-40, w:4, h:0.5, d:4, worlds:'C' },
       { x:0, y:4.1, z:-46, w:8, h:0.8, d:8, worlds:'ABC' }
     ],
+    crystals: [
+      { x:0, y:2.7, z:8 }, { x:-4, y:3, z:3 },
+      { x:-4, y:3.4, z:-3 }, { x:0, y:3.8, z:-8 },
+      { x:4, y:4.1, z:-13 }, { x:4, y:4.4, z:-19 },
+      { x:0, y:4.7, z:-24 }, { x:-4, y:5, z:-29 },
+      { x:-4, y:5.3, z:-35 }, { x:0, y:5.6, z:-40 },
+      { x:0, y:5.6, z:-46 }
+    ],
     goal: { x:0, y:4.1, z:-46 },
     checkpoints: [
-      { x:0, y:1.5, z:8 },
-      { x:-4, y:2.2, z:-3 },
-      { x:4, y:2.9, z:-13 },
-      { x:0, y:3.5, z:-24 },
+      { x:0, y:1.5, z:8 }, { x:-4, y:2.2, z:-3 },
+      { x:4, y:2.9, z:-13 }, { x:0, y:3.5, z:-24 },
       { x:0, y:4.4, z:-40 }
     ],
     parTime: 160,
@@ -573,6 +778,92 @@ const LEVELS = [
       { x:-4, z:0, text:'B ahead.' },
       { x:0, z:-5, text:'C, then A.' }
     ]
+  },
+  {
+    name: 'VELOCITY',
+    subtitle: 'Moving Shadows',
+    spawn: { x:0, y:1.3, z:12 },
+    platforms: [
+      { x:0, y:1, z:12, w:6, h:0.6, d:6, worlds:'ABC' },
+      { x:0, y:1, z:6, w:4, h:0.5, d:4, worlds:'A', moving:{ dx:0, dy:0, dz:3, speed:1.0, phase:0 } },
+      { x:0, y:1.4, z:0, w:4, h:0.5, d:4, worlds:'B', moving:{ dx:3, dy:0, dz:0, speed:1.2, phase:1 } },
+      { x:0, y:1.9, z:-6, w:4, h:0.5, d:4, worlds:'C', moving:{ dx:0, dy:1.2, dz:0, speed:0.9, phase:0.5 } },
+      { x:3, y:2.3, z:-12, w:4, h:0.5, d:4, worlds:'A', moving:{ dx:0, dy:0, dz:3, speed:1.4, phase:0 } },
+      { x:0, y:2.7, z:-18, w:4, h:0.5, d:4, worlds:'B' },
+      { x:-3, y:3.1, z:-24, w:4, h:0.5, d:4, worlds:'C' },
+      { x:0, y:3.5, z:-30, w:8, h:0.8, d:8, worlds:'ABC' }
+    ],
+    crystals: [
+      { x:0, y:3, z:6 }, { x:0, y:3.4, z:0 },
+      { x:0, y:3.9, z:-6 }, { x:3, y:4.3, z:-12 },
+      { x:0, y:4.7, z:-18 }, { x:-3, y:5.1, z:-24 },
+      { x:0, y:5.5, z:-30 }
+    ],
+    goal: { x:0, y:3.5, z:-30 },
+    checkpoints: [{ x:0, y:1.5, z:6 }, { x:0, y:2.4, z:-18 }],
+    parTime: 130,
+    hints: [
+      { x:0, z:8, text:'Platforms move. Wait for them.' },
+      { x:0, z:3, text:'Time your jump carefully.' }
+    ]
+  },
+  {
+    name: 'SINGULARITY',
+    subtitle: 'The Final Weave',
+    spawn: { x:0, y:1.3, z:14 },
+    platforms: [
+      { x:0, y:1, z:14, w:6, h:0.6, d:6, worlds:'ABC' },
+      { x:0, y:1.3, z:8, w:4, h:0.5, d:4, worlds:'C' },
+      { x:5, y:1.7, z:4, w:4, h:0.5, d:4, worlds:'A', moving:{ dx:0, dy:0, dz:3, speed:1.1, phase:0 } },
+      { x:0, y:2.2, z:-2, w:4, h:0.5, d:4, worlds:'B' },
+      { x:-5, y:2.6, z:-8, w:4, h:0.5, d:4, worlds:'C', moving:{ dx:3, dy:0, dz:0, speed:1.3, phase:0.7 } },
+      { x:0, y:3, z:-14, w:4, h:0.5, d:4, worlds:'A' },
+      { x:4, y:3.4, z:-20, w:4, h:0.5, d:4, worlds:'B', moving:{ dx:0, dy:1.5, dz:0, speed:1.0, phase:0.3 } },
+      { x:0, y:3.8, z:-26, w:4, h:0.5, d:4, worlds:'C' },
+      { x:-4, y:4.2, z:-32, w:4, h:0.5, d:4, worlds:'A', moving:{ dx:0, dy:0, dz:3, speed:1.5, phase:1 } },
+      { x:0, y:4.6, z:-38, w:8, h:0.8, d:8, worlds:'ABC' }
+    ],
+    crystals: [
+      { x:0, y:3, z:8 }, { x:5, y:3.4, z:4 },
+      { x:0, y:3.9, z:-2 }, { x:-5, y:4.3, z:-8 },
+      { x:0, y:4.7, z:-14 }, { x:4, y:5.1, z:-20 },
+      { x:0, y:5.5, z:-26 }, { x:-4, y:5.9, z:-32 },
+      { x:0, y:6.3, z:-38 }
+    ],
+    goal: { x:0, y:4.6, z:-38 },
+    checkpoints: [
+      { x:0, y:1.6, z:8 }, { x:0, y:2.5, z:-2 },
+      { x:0, y:3.3, z:-14 }, { x:0, y:4.1, z:-26 }
+    ],
+    parTime: 200,
+    hints: [
+      { x:0, z:11, text:'The Singularity awaits. Everything you learned converges here.' },
+      { x:0, z:5, text:'C, then A through the moving field.' },
+      { x:0, z:-5, text:'B next. Then C, then A.' }
+    ]
+  },
+  {
+    name: 'ECHO',
+    subtitle: 'Secret Chamber',
+    secret: true,
+    spawn: { x:0, y:1.3, z:6 },
+    platforms: [
+      { x:0, y:1, z:6, w:5, h:0.6, d:5, worlds:'ABC' },
+      { x:3, y:1.5, z:0, w:3, h:0.5, d:3, worlds:'A' },
+      { x:-3, y:2, z:-5, w:3, h:0.5, d:3, worlds:'B' },
+      { x:3, y:2.5, z:-10, w:3, h:0.5, d:3, worlds:'C' },
+      { x:-3, y:3, z:-15, w:3, h:0.5, d:3, worlds:'A' },
+      { x:0, y:3.5, z:-20, w:5, h:0.8, d:5, worlds:'ABC' }
+    ],
+    crystals: [
+      { x:3, y:3, z:0 }, { x:-3, y:3.5, z:-5 },
+      { x:3, y:4, z:-10 }, { x:-3, y:4.5, z:-15 },
+      { x:0, y:5, z:-20 }
+    ],
+    goal: { x:0, y:3.5, z:-20 },
+    checkpoints: [{ x:0, y:1.5, z:6 }, { x:0, y:2.9, z:-10 }],
+    parTime: 90,
+    hints: [{ x:0, z:4, text:'The Echo Chamber. Hidden fragment of reality.' }]
   }
 ];
 
@@ -585,80 +876,141 @@ let currentLevel = null;
 let goalMesh = null;
 let goalReached = false;
 
-function getPlatformsForWorld(worldKey){
-  if (!currentLevel) return [];
-  return currentLevel.platforms.filter(p => (p.worlds || 'ABC').includes(worldKey));
+// Platform wrapper to handle moving platforms uniformly
+class PlatformWrapper {
+  constructor(p, mesh) {
+    this.baseX = p.x; this.baseY = p.y; this.baseZ = p.z;
+    this.x = p.x; this.y = p.y; this.z = p.z;
+    this.w = p.w; this.h = p.h; this.d = p.d;
+    this.worlds = p.worlds || 'ABC';
+    this.mesh = mesh;
+    this.moving = p.moving;
+    this.t = 0;
+    this.phase = p.moving?.phase || 0;
+  }
+  getX() { return this.x; }
+  getY() { return this.y; }
+  getZ() { return this.z; }
+  update(dt) {
+    if (!this.moving) return;
+    this.t += dt * (this.moving.speed || 1);
+    const s = Math.sin(this.t + this.phase);
+    const nx = this.baseX + (this.moving.dx || 0) * s;
+    const ny = this.baseY + (this.moving.dy || 0) * s;
+    const nz = this.baseZ + (this.moving.dz || 0) * s;
+    this.x = nx; this.y = ny; this.z = nz;
+    if (this.mesh) this.mesh.position.set(nx, ny, nz);
+  }
+  reset() {
+    this.x = this.baseX; this.y = this.baseY; this.z = this.baseZ;
+    this.t = 0;
+    if (this.mesh) this.mesh.position.set(this.x, this.y, this.z);
+  }
 }
 
-function clearLevel(){
-  for (const obj of worldObjects){
+let platformWrappers = [];
+
+function getPlatformsForWorld(worldKey) {
+  return platformWrappers.filter(p => p.worlds.includes(worldKey));
+}
+
+function clearLevel() {
+  for (const obj of worldObjects) {
     scene.remove(obj);
-    if (obj.geometry) obj.geometry.dispose();
-    if (obj.material){
-      if (Array.isArray(obj.material)) obj.material.forEach(m=>m.dispose());
-      else obj.material.dispose();
-    }
+    obj.traverse && obj.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) {
+        if (Array.isArray(o.material)) o.material.forEach(m => m.dispose());
+        else o.material.dispose();
+      }
+    });
   }
   worldObjects = [];
   collidables = [];
+  movingPlatforms = [];
+  gates = [];
+  crystals = [];
+  platformWrappers = [];
 }
 
-function createPlatformObject(p){
+function createPlatformObject(p) {
   const worldKeys = p.worlds || 'ABC';
   const baseColor = p.color || WORLDS.A.ground;
   const group = new THREE.Group();
   group.position.set(p.x, p.y, p.z);
   group.userData.worlds = worldKeys;
-  group.userData.platform = p;
 
   const solidMat = new THREE.MeshStandardMaterial({
-    color: baseColor, roughness: 0.55, metalness: 0.55,
-    emissive: 0x000000, emissiveIntensity: 0
+    color: baseColor, roughness: 0.55, metalness: 0.55
   });
   const solidMesh = new THREE.Mesh(new THREE.BoxGeometry(p.w, p.h, p.d), solidMat);
   solidMesh.castShadow = true;
   solidMesh.receiveShadow = true;
 
-  // Edge trim (thin glowing border on top)
   const edgeGeo = new THREE.BoxGeometry(p.w*0.98, 0.04, p.d*0.98);
   const edgeMat = new THREE.MeshBasicMaterial({ color: 0x4af0ff, transparent:true, opacity:0.35 });
   const edge = new THREE.Mesh(edgeGeo, edgeMat);
   edge.position.y = p.h/2 + 0.02;
   solidMesh.add(edge);
 
-  // Ghost version (visible only when not solid)
-  const ghostMat = new THREE.MeshBasicMaterial({
-    color: 0xffffff, transparent:true, opacity:0.14, depthWrite:false
-  });
+  const ghostMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent:true, opacity:0.14, depthWrite:false });
   const ghostMesh = new THREE.Mesh(new THREE.BoxGeometry(p.w, p.h, p.d), ghostMat);
-  ghostMesh.userData.ghost = true;
 
   group.add(solidMesh, ghostMesh);
   group.userData.solidMesh = solidMesh;
   group.userData.ghostMesh = ghostMesh;
-
-  // Store edge for later tinting
   group.userData.edgeMat = edgeMat;
+
+  // Mark moving platforms with glow
+  if (p.moving) {
+    edgeMat.opacity = 0.7;
+    edgeMat.color.setHex(0xffe94a);
+  }
 
   return group;
 }
 
-function createCrystal(x, y, z, color){
+function createCrystal(x, y, z) {
   const g = new THREE.Group();
   const m = new THREE.MeshStandardMaterial({
-    color: color, emissive: color, emissiveIntensity: 0.7,
-    roughness: 0.2, metalness: 0.9, transparent: true, opacity: 0.9
+    color: 0xffe94a, emissive: 0xffe94a, emissiveIntensity: 0.8,
+    roughness: 0.2, metalness: 0.9, transparent: true, opacity: 0.95
   });
-  const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.6, 0), m);
-  crystal.position.y = 1;
+  const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), m);
+  crystal.position.y = 0;
   crystal.castShadow = true;
   g.add(crystal);
+  // Halo
+  const haloMat = new THREE.MeshBasicMaterial({ color: 0xffe94a, transparent: true, opacity: 0.25 });
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.75, 12, 12), haloMat);
+  g.add(halo);
   g.position.set(x, y, z);
   g.userData.anim = true;
+  g.userData.crystalMesh = crystal;
+  g.userData.halo = halo;
   return g;
 }
 
-function createGoalPillar(x, y, z){
+function createGate(x, y, z, to, worlds) {
+  const g = new THREE.Group();
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xff00ff, transparent: true, opacity: 0.85 });
+  const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.1, 8, 32), ringMat);
+  r1.rotation.x = Math.PI/2;
+  g.add(r1);
+  const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.08, 8, 32), ringMat);
+  r2.rotation.x = Math.PI/2;
+  g.add(r2);
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(0.6, 12, 12), new THREE.MeshBasicMaterial({ color: 0xff00ff, transparent: true, opacity: 0.35 }));
+  g.add(glow);
+  g.position.set(x, y + 1.2, z);
+  g.userData.rings = [r1, r2];
+  g.userData.glow = glow;
+  g.userData.to = to;
+  g.userData.worlds = worlds || 'ABC';
+  return g;
+}
+
+function createGoalPillar(x, y, z) {
   const g = new THREE.Group();
   const baseMat = new THREE.MeshStandardMaterial({ color: 0x1a1a2a, metalness: 0.9, roughness: 0.3 });
   const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.8, 4, 8), baseMat);
@@ -676,7 +1028,6 @@ function createGoalPillar(x, y, z){
   ring2.position.y = 5.2;
   g.add(ring2);
 
-  // Inner glow
   const glowMat = new THREE.MeshBasicMaterial({ color: 0x4af0ff, transparent: true, opacity: 0.35 });
   const glow = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 12), glowMat);
   glow.position.y = 4.8;
@@ -690,64 +1041,83 @@ function createGoalPillar(x, y, z){
   return g;
 }
 
-function buildLevel(levelIndex){
+function buildLevel(levelIndex) {
   clearLevel();
   const def = LEVELS[levelIndex];
+  if (!def) return;
   currentLevel = def;
 
   // Platforms
-  for (const p of def.platforms){
+  for (const p of def.platforms) {
     const obj = createPlatformObject(p);
     scene.add(obj);
     worldObjects.push(obj);
-    // Only solid meshes should block camera
     collidables.push(obj.userData.solidMesh);
+    const wrapper = new PlatformWrapper(p, obj);
+    platformWrappers.push(wrapper);
+    if (p.moving) movingPlatforms.push(wrapper);
   }
 
-  // Decorative crystals
-  const decoLocs = [
-    { x: -6, y: 0.5, z: def.spawn.z - 2, color: 0x4af0ff, worlds: 'A' },
-    { x: 6, y: 0.5, z: def.spawn.z - 2, color: 0xff4a8a, worlds: 'B' },
-    { x: -8, y: 0.5, z: def.goal.z + 6, color: 0x4affaa, worlds: 'C' }
-  ];
-  for (const d of decoLocs){
-    const c = createCrystal(d.x, d.y, d.z, d.color);
-    c.userData.worlds = d.worlds;
-    scene.add(c);
-    worldObjects.push(c);
+  // Crystals
+  if (def.crystals) {
+    for (const c of def.crystals) {
+      const crystalObj = createCrystal(c.x, c.y, c.z);
+      crystalObj.userData.worlds = 'ABC'; // crystals visible in all worlds
+      crystalObj.userData.collected = false;
+      crystalObj.userData.crystalData = c;
+      scene.add(crystalObj);
+      worldObjects.push(crystalObj);
+      crystals.push(crystalObj);
+    }
+  }
+  state.crystalsCollected = 0;
+  state.totalCrystals = crystals.length;
+
+  // Gates
+  if (def.gates) {
+    for (const g of def.gates) {
+      const gate = createGate(g.x, g.y, g.z, g.to, g.worlds);
+      scene.add(gate);
+      worldObjects.push(gate);
+      gates.push(gate);
+    }
   }
 
-  // Goal pillar
+  // Goal
   goalMesh = createGoalPillar(def.goal.x, def.goal.y + 0.4, def.goal.z);
   goalMesh.userData.worlds = 'ABC';
   scene.add(goalMesh);
   worldObjects.push(goalMesh);
 
-  // Init character
-  if (!character){
+  // Character
+  if (!character) {
     character = new Character();
     scene.add(character.group);
   }
   character.reset(new THREE.Vector3(def.spawn.x, def.spawn.y, def.spawn.z));
 
-  // Init camera
+  // Camera
   if (!tpc) tpc = new ThirdPersonCamera(camera);
   tpc.snap();
   tpc.yaw = 0; tpc.pitch = 0.35;
 
-  // Set spawn as checkpoint
+  // State
   state.checkpoint = { x: def.spawn.x, y: def.spawn.y, z: def.spawn.z };
   state.score = 0;
   state.startTime = performance.now();
+  state.energy = ENERGY_MAX;
+  state.sessionSwitches = 0;
   goalReached = false;
+  hintShown.clear();
 
-  // Apply world visuals (A by default)
   state.world = 'A';
   worldSystem.set('A', true);
 
-  // HUD
   document.getElementById('level-name').textContent = def.name;
   toast(`LEVEL ${levelIndex+1}: ${def.name} — ${def.subtitle}`, 2500);
+  updateEnergyHUD();
+  updateCrystalHUD();
+  updateXPHUD();
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -760,12 +1130,11 @@ const input = {
   worldQueued: false
 };
 
-// Joystick
 const joyEl = document.getElementById('joystick');
 const knobEl = document.getElementById('joystick-knob');
-let joyPointerId = null, joyStart = {x:0, y:0};
+let joyPointerId = null, joyStart = { x: 0, y: 0 };
 
-function joyStartHandler(e){
+function joyStartHandler(e) {
   e.preventDefault();
   if (joyPointerId !== null) return;
   joyPointerId = e.pointerId;
@@ -774,7 +1143,7 @@ function joyStartHandler(e){
   joyStart.y = r.top + r.height/2;
   joyEl.setPointerCapture(e.pointerId);
 }
-function joyMoveHandler(e){
+function joyMoveHandler(e) {
   if (e.pointerId !== joyPointerId) return;
   const dx = e.clientX - joyStart.x;
   const dy = e.clientY - joyStart.y;
@@ -786,7 +1155,7 @@ function joyMoveHandler(e){
   input.joy.x = nx / maxR;
   input.joy.y = -ny / maxR;
 }
-function joyEndHandler(e){
+function joyEndHandler(e) {
   if (e.pointerId !== joyPointerId) return;
   joyPointerId = null;
   knobEl.style.transform = 'translate(0,0)';
@@ -797,8 +1166,7 @@ joyEl.addEventListener('pointermove', joyMoveHandler);
 joyEl.addEventListener('pointerup', joyEndHandler);
 joyEl.addEventListener('pointercancel', joyEndHandler);
 
-// Buttons
-function bindButton(id, onDown){
+function bindButton(id, onDown) {
   const el = document.getElementById(id);
   el.addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -813,13 +1181,24 @@ bindButton('btn-jump', () => { input.jumpQueued = true; });
 bindButton('btn-interact', () => { input.interactQueued = true; });
 bindButton('btn-world', () => {
   if (state.worldCooldown > 0) return;
+  if (state.energy < ENERGY_COST) {
+    audio.deny();
+    toast('NOT ENOUGH ENERGY', 1200);
+    return;
+  }
+  state.energy -= ENERGY_COST;
   state.worldCooldown = 0.35;
+  state.sessionSwitches++;
+  player.worldSwitches = (player.worldSwitches || 0) + 1;
+  if (player.worldSwitches >= 10) unlockAchievement('world_walker');
+  savePlayer();
   const idx = WORLD_ORDER.indexOf(state.world);
   const next = WORLD_ORDER[(idx + 1) % 3];
   worldSystem.set(next);
+  updateEnergyHUD();
 });
 
-// Camera touch (canvas)
+// Camera touch
 let camPointerId = null, camLastX = 0, camLastY = 0;
 const canvasEl = renderer.domElement;
 canvasEl.addEventListener('pointerdown', (e) => {
@@ -835,22 +1214,17 @@ canvasEl.addEventListener('pointermove', (e) => {
   camLastX = e.clientX; camLastY = e.clientY;
   if (tpc) tpc.addYawPitch(dx, dy);
 });
-canvasEl.addEventListener('pointerup', (e) => {
-  if (e.pointerId === camPointerId) camPointerId = null;
-});
-canvasEl.addEventListener('pointercancel', (e) => {
-  if (e.pointerId === camPointerId) camPointerId = null;
-});
+canvasEl.addEventListener('pointerup', (e) => { if (e.pointerId === camPointerId) camPointerId = null; });
+canvasEl.addEventListener('pointercancel', (e) => { if (e.pointerId === camPointerId) camPointerId = null; });
 
-// Keyboard (debug / desktop)
+// Keyboard
 window.addEventListener('keydown', (e) => {
-  if (e.code === 'Space') { input.jumpQueued = true; }
+  if (e.code === 'Space') { e.preventDefault(); input.jumpQueued = true; }
   if (e.code === 'KeyE') { input.interactQueued = true; }
-  if (e.code === 'KeyQ') {
-    if (state.worldCooldown <= 0){
-      state.worldCooldown = 0.35;
-      const idx = WORLD_ORDER.indexOf(state.world);
-      worldSystem.set(WORLD_ORDER[(idx + 1) % 3]);
+  if (e.code === 'KeyQ' || e.code === 'Tab') {
+    e.preventDefault();
+    if (state.worldCooldown <= 0) {
+      document.getElementById('btn-world').dispatchEvent(new PointerEvent('pointerdown'));
     }
   }
 });
@@ -858,14 +1232,14 @@ window.addEventListener('keydown', (e) => {
 // ═══════════════════════════════════════════════════════════
 //  UI HELPERS
 // ═══════════════════════════════════════════════════════════
-function toast(msg, dur = 2200){
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), dur);
+const toastEl = document.getElementById('toast');
+function toast(msg, dur = 2200) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastEl._t);
+  toastEl._t = setTimeout(() => toastEl.classList.remove('show'), dur);
 }
-function flashScreen(hexColor, opacity = 0.7, dur = 400){
+function flashScreen(hexColor, opacity = 0.7, dur = 400) {
   const el = document.getElementById('flash');
   el.style.background = '#' + hexColor.toString(16).padStart(6,'0');
   el.style.transition = 'none';
@@ -875,9 +1249,22 @@ function flashScreen(hexColor, opacity = 0.7, dur = 400){
     el.style.opacity = 0;
   });
 }
-function updateScoreHUD(){
-  const def = currentLevel;
-  if (!def) return;
+function updateEnergyHUD() {
+  const pct = Math.max(0, Math.min(100, (state.energy / ENERGY_MAX) * 100));
+  document.getElementById('energy-bar').style.width = pct + '%';
+  document.getElementById('energy-txt').textContent = Math.floor(state.energy);
+  const btn = document.getElementById('btn-world');
+  if (state.energy < ENERGY_COST) btn.classList.add('energy-low');
+  else btn.classList.remove('energy-low');
+}
+function updateCrystalHUD() {
+  document.getElementById('crystal-txt').textContent = `${state.crystalsCollected}/${state.totalCrystals}`;
+}
+function updateXPHUD() {
+  document.getElementById('level-txt').textContent = player.charLevel;
+}
+function updateScoreHUD() {
+  if (!currentLevel) return;
   const elapsed = Math.floor((performance.now() - state.startTime) / 1000);
   const mm = String(Math.floor(elapsed/60)).padStart(2,'0');
   const ss = String(elapsed%60).padStart(2,'0');
@@ -886,15 +1273,15 @@ function updateScoreHUD(){
 setInterval(updateScoreHUD, 250);
 
 // ═══════════════════════════════════════════════════════════
-//  WORLD SWITCH PARTICLES
+//  WORLD SWITCH EFFECTS
 // ═══════════════════════════════════════════════════════════
 const worldParticles = [];
-function spawnWorldParticles(pos, colorHex){
-  const N = 28;
+function spawnWorldParticles(pos, colorHex) {
+  const N = 30;
   const geo = new THREE.BufferGeometry();
   const positions = new Float32Array(N*3);
   const velocities = [];
-  for (let i=0; i<N; i++){
+  for (let i=0; i<N; i++) {
     positions[i*3] = pos.x;
     positions[i*3+1] = pos.y + 1.2;
     positions[i*3+2] = pos.z;
@@ -907,17 +1294,17 @@ function spawnWorldParticles(pos, colorHex){
     ));
   }
   geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const mat = new THREE.PointsMaterial({ color: colorHex, size: 0.22, transparent: true, opacity: 1, sizeAttenuation: true });
+  const mat = new THREE.PointsMaterial({ color: colorHex, size: 0.22, transparent: true, opacity: 1, sizeAttenuation: true, depthWrite: false });
   const pts = new THREE.Points(geo, mat);
   scene.add(pts);
   worldParticles.push({ pts, geo, mat, velocities, age: 0 });
 }
 
-function updateWorldParticles(dt){
-  for (let i = worldParticles.length - 1; i >= 0; i--){
+function updateWorldParticles(dt) {
+  for (let i = worldParticles.length - 1; i >= 0; i--) {
     const p = worldParticles[i];
     p.age += dt;
-    if (p.age > 1.3){
+    if (p.age > 1.3) {
       scene.remove(p.pts);
       p.geo.dispose();
       p.mat.dispose();
@@ -925,7 +1312,7 @@ function updateWorldParticles(dt){
       continue;
     }
     const posAttr = p.geo.attributes.position;
-    for (let j=0; j<p.velocities.length; j++){
+    for (let j=0; j<p.velocities.length; j++) {
       const v = p.velocities[j];
       posAttr.array[j*3] += v.x * dt;
       posAttr.array[j*3+1] += (v.y - p.age * 4) * dt;
@@ -938,12 +1325,10 @@ function updateWorldParticles(dt){
   }
 }
 
-// Wrap worldSystem.set to trigger particle
 const _origSet = worldSystem.set.bind(worldSystem);
-worldSystem.set = function(key, immediate=false){
-  const prev = state.world;
+worldSystem.set = function(key, immediate = false) {
   _origSet(key, immediate);
-  if (!immediate && character){
+  if (!immediate && character) {
     spawnWorldParticles(character.position, WORLDS[key].accent);
     flashScreen(WORLDS[key].accent, 0.55, 450);
   }
@@ -953,29 +1338,72 @@ worldSystem.set = function(key, immediate=false){
 //  GAME LOOP
 // ═══════════════════════════════════════════════════════════
 const clock = new THREE.Clock();
-let hintShown = new Set();
+const hintShown = new Set();
 
-function updateHints(){
+function updateHints() {
   const def = currentLevel;
   if (!def || !def.hints) return;
-  for (let i=0; i<def.hints.length; i++){
+  for (let i=0; i<def.hints.length; i++) {
     const h = def.hints[i];
     const key = `${state.level}-${i}`;
     if (hintShown.has(key)) continue;
     const dx = character.position.x - h.x;
     const dz = character.position.z - h.z;
-    if (Math.hypot(dx, dz) < 2.5){
+    if (Math.hypot(dx, dz) < 2.5) {
       hintShown.add(key);
-      toast(h.text, 3000);
+      toast(h.text, 3200);
     }
   }
 }
 
-function checkGoal(){
+function checkCrystals() {
+  for (const c of crystals) {
+    if (c.userData.collected) continue;
+    const dx = character.position.x - c.position.x;
+    const dy = character.position.y + 1 - c.position.y;
+    const dz = character.position.z - c.position.z;
+    if (Math.hypot(dx, dz) < 1.3 && Math.abs(dy) < 1.8) {
+      c.userData.collected = true;
+      c.visible = false;
+      state.crystalsCollected++;
+      state.score += 25;
+      player.totalCrystals = (player.totalCrystals || 0) + 1;
+      gainXP(XP_PER_CRYSTAL);
+      audio.crystal();
+      spawnWorldParticles(c.position, 0xffe94a);
+      updateCrystalHUD();
+      if (player.totalCrystals >= 10) unlockAchievement('crystal_hunter');
+      if (state.crystalsCollected === state.totalCrystals && state.totalCrystals > 0) {
+        unlockAchievement('perfect_run');
+      }
+      savePlayer();
+    }
+  }
+}
+
+function checkGates() {
+  for (const gate of gates) {
+    if (!gate.userData.worlds.includes(state.world)) continue;
+    const dx = character.position.x - gate.position.x;
+    const dz = character.position.z - gate.position.z;
+    if (Math.hypot(dx, dz) < 1.0 && Math.abs(character.position.y - gate.position.y) < 2) {
+      // Teleport
+      const to = gate.userData.to;
+      character.reset(new THREE.Vector3(to.x, to.y, to.z));
+      spawnWorldParticles(character.position, 0xff00ff);
+      flashScreen(0xff00ff, 0.6, 500);
+      audio.worldChange();
+      toast('TELEPORTED', 1200);
+      tpc.snap();
+    }
+  }
+}
+
+function checkGoal() {
   if (!goalMesh || goalReached) return;
   const gp = goalMesh.position;
   const cp = character.position;
-  if (Math.hypot(cp.x - gp.x, cp.z - gp.z) < 2.2 && Math.abs(cp.y - gp.y) < 3){
+  if (Math.hypot(cp.x - gp.x, cp.z - gp.z) < 2.2 && Math.abs(cp.y - gp.y) < 3) {
     goalReached = true;
     state.complete = true;
     state.score += 100;
@@ -983,7 +1411,7 @@ function checkGoal(){
   }
 }
 
-function completeLevel(){
+function completeLevel() {
   state.running = false;
   audio.complete();
   flashScreen(0xffffff, 0.8, 600);
@@ -992,124 +1420,119 @@ function completeLevel(){
   const def = currentLevel;
   const timeBonus = Math.max(0, (def.parTime - elapsed) * 3);
   state.score += timeBonus;
-  state.totalScore += state.score;
+
+  // XP
+  let xpGained = XP_PER_LEVEL;
+  const perfect = state.crystalsCollected === state.totalCrystals && state.totalCrystals > 0;
+  if (perfect) xpGained += XP_PERFECT_BONUS;
+  gainXP(xpGained);
+
+  // Achievements
+  unlockAchievement('first_steps');
+  if (elapsed < 60) unlockAchievement('speed_runner');
+  if (state.level === 1) unlockAchievement('fracture');
+  if (state.level === 2) unlockAchievement('convergence');
+  if (state.level === 4) unlockAchievement('master');
+
+  // Track progress
+  if (!player.completedLevels.includes(state.level)) player.completedLevels.push(state.level);
+  const best = player.bestScores[state.level] || 0;
+  if (state.score > best) player.bestScores[state.level] = state.score;
+
+  // Unlock secret level via perfect run
+  if (perfect && !state.secretUnlocked && !player.secretUnlocked) {
+    player.secretUnlocked = true;
+    state.secretUnlocked = true;
+    unlockAchievement('explorer');
+  }
+
+  savePlayer();
 
   const nextIdx = state.level + 1;
-  const hasNext = nextIdx < LEVELS.length;
+  const hasNext = nextIdx < LEVELS.length && (!LEVELS[nextIdx].secret || player.secretUnlocked);
 
   const panel = document.querySelector('.panel');
   panel.innerHTML = `
     <h1>LEVEL COMPLETE</h1>
     <h2>${def.name}</h2>
     <p style="font-size:15px;color:#4af0ff;margin-bottom:8px">SCORE: ${state.score}</p>
-    <p style="margin-bottom:20px">Time: ${elapsed}s &nbsp;·&nbsp; Time Bonus: +${timeBonus}</p>
+    <p>Time: ${elapsed}s &nbsp;·&nbsp; Time Bonus: +${timeBonus}</p>
+    <p>Crystals: ${state.crystalsCollected}/${state.totalCrystals} ${perfect ? '★ PERFECT ★' : ''}</p>
+    <p style="color:#c04aff;font-weight:700">+${xpGained} XP &nbsp;·&nbsp; Level ${player.charLevel}</p>
     ${hasNext
-      ? '<button id="next-btn">NEXT: ' + LEVELS[nextIdx].name + '</button>'
+      ? `<button id="next-btn">NEXT: ${LEVELS[nextIdx].name}</button>`
       : '<button id="next-btn">PLAY AGAIN</button>'}
-    <button id="menu-btn" class="secondary">MAIN MENU</button>
+    <button id="menu-btn" class="secondary">LEVEL SELECT</button>
   `;
   document.getElementById('overlay').classList.remove('hidden');
 
   document.getElementById('next-btn').onclick = () => {
     document.getElementById('overlay').classList.add('hidden');
-    if (hasNext){
+    if (hasNext) {
       state.level = nextIdx;
-      state.score = 0;
-      saveProgress();
       buildLevel(state.level);
       state.running = true;
       state.startTime = performance.now();
     } else {
       state.level = 0;
-      state.totalScore = 0;
-      saveProgress();
       buildLevel(0);
       state.running = true;
       state.startTime = performance.now();
     }
   };
   document.getElementById('menu-btn').onclick = () => {
-    location.reload();
+    showLevelSelect();
   };
-
-  saveProgress();
 }
 
-function gameLoop(){
-  requestAnimationFrame(gameLoop);
-  const dt = Math.min(clock.getDelta(), 0.05);
+function showLevelSelect() {
+  const panel = document.querySelector('.panel');
+  let html = '<h1>LEVEL SELECT</h1><h2>NEXORA · PARALLEL EXISTENCE</h2><div class="level-grid">';
+  LEVELS.forEach((lvl, i) => {
+    const completed = player.completedLevels.includes(i);
+    const locked = lvl.secret && !player.secretUnlocked;
+    const best = player.bestScores[i] || 0;
+    html += `<div class="level-card ${locked ? 'locked' : ''} ${lvl.secret ? 'secret' : ''}" data-idx="${i}">
+      <div>
+        <div class="lname">${lvl.secret ? '★ ' : ''}${lvl.name}</div>
+        <div class="lsub">${lvl.subtitle}${locked ? ' · LOCKED' : ''}${completed ? ' · ✓' : ''}</div>
+      </div>
+      <div class="lscore">${best > 0 ? best : ''}</div>
+    </div>`;
+  });
+  html += '</div><button id="close-select" class="secondary">CLOSE</button>';
+  panel.innerHTML = html;
+  document.getElementById('overlay').classList.remove('hidden');
 
-  if (state.worldCooldown > 0) state.worldCooldown -= dt;
-
-  if (state.running && character){
-    // Compute movement from joystick relative to camera yaw
-    const yaw = tpc ? tpc.yaw : 0;
-    const jx = input.joy.x;
-    const jy = input.joy.y;
-    // forward = (-sin yaw, -cos yaw), right = (cos yaw, -sin yaw)
-    const moveX = -Math.sin(yaw) * jy + Math.cos(yaw) * jx;
-    const moveZ = -Math.cos(yaw) * jy - Math.sin(yaw) * jx;
-    const moveVec = { x: moveX, z: moveZ };
-
-    const jump = input.jumpQueued;
-    input.jumpQueued = false;
-
-    character.update(dt, moveVec, jump);
-
-    // Fall detection
-    if (character.position.y < -15){
-      respawn();
-    }
-
-    // Hints & goal
-    updateHints();
-    checkGoal();
-
-    // Update goal animation
-    if (goalMesh){
-      goalMesh.userData.goalRings.forEach((r, i) => {
-        r.rotation.z += dt * (i === 0 ? 1.2 : -1.6);
-      });
-      const glowMat = goalMesh.userData.goalGlowMat;
-      const wc = WORLDS[state.world].accent;
-      goalMesh.userData.goalRingMat.color.setHex(wc);
-      glowMat.color.setHex(wc);
-      glowMat.opacity = 0.3 + Math.sin(performance.now()*0.003) * 0.15;
-    }
-
-    // Update crystals animation
-    for (const obj of worldObjects){
-      if (obj.userData.anim && obj.visible){
-        obj.children[0].rotation.y += dt * 0.8;
-        obj.children[0].position.y = 1 + Math.sin(performance.now()*0.002 + obj.position.x) * 0.15;
+  document.querySelectorAll('.level-card').forEach(card => {
+    card.onclick = () => {
+      if (card.classList.contains('locked')) {
+        audio.deny();
+        toast('Complete a level with all crystals to unlock', 2500);
+        return;
       }
-    }
-
-    // Edge trim color sync with world
-    const wc = WORLDS[state.world].accent;
-    for (const obj of worldObjects){
-      if (obj.userData.edgeMat){
-        obj.userData.edgeMat.color.setHex(wc);
-      }
-    }
-
-    // Camera
-    if (tpc){
-      const obstacles = [];
-      for (const obj of worldObjects){
-        if (obj.userData.solidMesh && obj.userData.solidMesh.visible){
-          obstacles.push(obj.userData.solidMesh);
-        }
-      }
-      tpc.update(dt, character.position, obstacles);
-    }
-  }
-
-  updateWorldParticles(dt);
-  renderer.render(scene, camera);
+      state.level = parseInt(card.dataset.idx);
+      document.getElementById('overlay').classList.add('hidden');
+      buildLevel(state.level);
+      state.running = true;
+      state.startTime = performance.now();
+    };
+  });
+  document.getElementById('close-select').onclick = () => {
+    document.getElementById('overlay').classList.remove('hidden');
+    document.getElementById('main-panel').innerHTML = `
+      <h1>NEXORA</h1>
+      <h2>PARALLEL EXISTENCE</h2>
+      <p>Choose your path.</p>
+      <button id="continue-btn">CONTINUE</button>
+      <button id="levels-btn" class="secondary">LEVEL SELECT</button>
+      <button id="reset-btn" class="secondary">RESET PROGRESS</button>
+    `;
+    wireMainMenu();
+  };
 }
 
-function respawn(){
+function respawn() {
   if (!state.checkpoint) return;
   character.reset(new THREE.Vector3(state.checkpoint.x, state.checkpoint.y, state.checkpoint.z));
   character.velocity.set(0,0,0);
@@ -1118,6 +1541,104 @@ function respawn(){
   flashScreen(0xff2222, 0.7, 500);
   state.score = Math.max(0, state.score - 20);
   toast('FALLEN — respawned at checkpoint', 1500);
+}
+
+function gameLoop() {
+  requestAnimationFrame(gameLoop);
+  const dt = Math.min(clock.getDelta(), 0.05);
+
+  if (state.worldCooldown > 0) state.worldCooldown -= dt;
+
+  // Energy regen
+  if (state.running && state.energy < ENERGY_MAX) {
+    state.energy = Math.min(ENERGY_MAX, state.energy + ENERGY_REGEN * dt);
+    updateEnergyHUD();
+  }
+
+  if (state.running && character) {
+    // Update moving platforms
+    for (const p of movingPlatforms) p.update(dt);
+
+    const yaw = tpc ? tpc.yaw : 0;
+    const jx = input.joy.x, jy = input.joy.y;
+    const moveX = -Math.sin(yaw) * jy + Math.cos(yaw) * jx;
+    const moveZ = -Math.cos(yaw) * jy - Math.sin(yaw) * jx;
+    const jump = input.jumpQueued;
+    input.jumpQueued = false;
+
+    character.update(dt, { x: moveX, z: moveZ }, jump);
+
+    if (character.position.y < -15) respawn();
+
+    updateHints();
+    checkCrystals();
+    checkGates();
+    checkGoal();
+
+    // Goal animation
+    if (goalMesh) {
+      goalMesh.userData.goalRings.forEach((r, i) => {
+        r.rotation.z += dt * (i === 0 ? 1.2 : -1.6);
+      });
+      const wc = WORLDS[state.world].accent;
+      goalMesh.userData.goalRingMat.color.setHex(wc);
+      goalMesh.userData.goalGlowMat.color.setHex(wc);
+      goalMesh.userData.goalGlowMat.opacity = 0.3 + Math.sin(performance.now()*0.003) * 0.15;
+    }
+
+    // Crystals animation
+    for (const c of crystals) {
+      if (c.userData.collected) continue;
+      if (c.userData.crystalMesh) {
+        c.userData.crystalMesh.rotation.y += dt * 1.5;
+        c.userData.crystalMesh.rotation.x += dt * 0.5;
+        c.position.y += Math.sin(performance.now() * 0.003 + c.position.x) * dt * 0.5;
+      }
+      if (c.userData.halo) {
+        c.userData.halo.scale.setScalar(1 + Math.sin(performance.now() * 0.004) * 0.15);
+      }
+    }
+
+    // Gates animation
+    for (const g of gates) {
+      g.userData.rings.forEach((r, i) => {
+        r.rotation.z += dt * (i === 0 ? 1.5 : -2);
+      });
+    }
+
+    // Edge trim color
+    const wc = WORLDS[state.world].accent;
+    for (const obj of worldObjects) {
+      if (obj.userData.edgeMat && !obj.userData.movingEdge) {
+        obj.userData.edgeMat.color.setHex(wc);
+      }
+    }
+
+    // Camera
+    if (tpc) {
+      const obstacles = [];
+      for (const obj of worldObjects) {
+        if (obj.userData.solidMesh && obj.userData.solidMesh.visible) {
+          obstacles.push(obj.userData.solidMesh);
+        }
+      }
+      tpc.update(dt, character.position, obstacles);
+    }
+  }
+
+  // Ambient particles drift
+  {
+    const posAttr = ambientParticles.geo.attributes.position;
+    const dt2 = dt * WORLDS[state.world].particles.speed;
+    for (let i = 0; i < posAttr.count; i++) {
+      posAttr.array[i*3 + 1] += dt2 * 0.3;
+      if (posAttr.array[i*3 + 1] > 26) posAttr.array[i*3 + 1] = 0;
+    }
+    posAttr.needsUpdate = true;
+  }
+
+  updateWorldParticles(dt);
+  renderer.render(scene, camera);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1130,34 +1651,920 @@ window.addEventListener('resize', () => {
 });
 
 // ═══════════════════════════════════════════════════════════
-//  STARTUP
+//  MENU WIRING
 // ═══════════════════════════════════════════════════════════
-document.getElementById('start-btn').addEventListener('click', () => {
-  audio.init();
-  document.getElementById('overlay').classList.add('hidden');
-  const save = loadProgress();
-  state.level = 0;
-  buildLevel(state.level);
-  state.running = true;
-  state.startTime = performance.now();
-});
+function wireMainMenu() {
+  document.getElementById('continue-btn').onclick = () => {
+    audio.init();
+    document.getElementById('overlay').classList.add('hidden');
+    buildLevel(state.level);
+    state.running = true;
+    state.startTime = performance.now();
+  };
+  document.getElementById('levels-btn').onclick = () => showLevelSelect();
+  document.getElementById('reset-btn').onclick = () => {
+    if (confirm('Reset all progress? This cannot be undone.')) {
+      localStorage.removeItem(SAVE_KEY);
+      localStorage.removeItem(PLAYER_KEY);
+      location.reload();
+    }
+  };
+}
+wireMainMenu();
 
-document.getElementById('reset-btn').addEventListener('click', () => {
-  localStorage.removeItem(SAVE_KEY);
-  toast('Progress reset', 1500);
-});
-
-// Kickoff
-buildLevel(0); // pre-load for performance
-state.running = false;
 document.getElementById('loading').classList.add('hidden');
+buildLevel(0);
+state.running = false;
 gameLoop();
 
-// Halt loop when hidden (battery)
+// Show admin link
+document.getElementById('admin-link').classList.add('show');
+
+// Visibility handling
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && audio.ctx) audio.ctx.suspend();
   else if (audio.ctx) audio.ctx.resume();
 });
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>NEXORA SUPER ADMIN</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100%;background:#0a0a0a;font-family:system-ui,-apple-system,sans-serif;color:#e8e8e8;overflow-x:hidden}
+body{background:radial-gradient(ellipse at top,#1a1408 0%,#050505 60%)}
+#app{min-height:100vh;display:flex;flex-direction:column}
+/* LOGIN / SETUP SCREEN */
+#auth-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at top,#1a1408 0%,#050505 70%);z-index:100;padding:20px}
+#auth-screen.hidden{display:none}
+.auth-card{background:linear-gradient(135deg,rgba(30,22,10,.98),rgba(10,8,4,.98));border:1px solid rgba(255,215,106,.4);border-radius:20px;padding:40px 28px;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 80px rgba(255,215,106,.15)}
+.auth-card h1{font-size:26px;letter-spacing:5px;color:#ffd76a;margin-bottom:4px;text-shadow:0 0 20px rgba(255,215,106,.5);font-weight:900}
+.auth-card .sub{font-size:10px;letter-spacing:3px;color:#8a7a4a;margin-bottom:28px;font-weight:700}
+.auth-card p{font-size:12px;color:#a89870;margin-bottom:20px;line-height:1.6}
+.auth-card input{width:100%;padding:14px 16px;background:rgba(0,0,0,.5);border:1px solid rgba(255,215,106,.3);border-radius:10px;color:#ffd76a;font-size:14px;margin-bottom:12px;outline:none;font-family:inherit;letter-spacing:2px}
+.auth-card input:focus{border-color:#ffd76a;box-shadow:0 0 12px rgba(255,215,106,.3)}
+.auth-card input::placeholder{color:#5a4a2a;letter-spacing:1px}
+.auth-card button{width:100%;padding:14px;background:linear-gradient(135deg,#ffd76a,#b8860b);border:none;border-radius:10px;color:#1a1200;font-weight:900;font-size:13px;letter-spacing:3px;cursor:pointer;margin-top:8px;box-shadow:0 6px 20px rgba(255,215,106,.35)}
+.auth-card .error{color:#ff4444;font-size:11px;margin-top:12px;min-height:16px}
+.auth-card .back{display:block;margin-top:16px;color:#8a7a4a;font-size:11px;text-decoration:none;letter-spacing:1px}
+/* MAIN LAYOUT */
+#main-screen{display:none;min-height:100vh;flex-direction:row}
+#main-screen.show{display:flex}
+@media (max-width:800px){#main-screen.show{flex-direction:column}}
+/* SIDEBAR */
+#sidebar{width:240px;background:linear-gradient(180deg,rgba(20,15,5,.98),rgba(8,6,2,.98));border-right:1px solid rgba(255,215,106,.2);padding:20px 0;display:flex;flex-direction:column;flex-shrink:0}
+@media (max-width:800px){#sidebar{width:100%;flex-direction:row;padding:12px;overflow-x:auto;border-right:none;border-bottom:1px solid rgba(255,215,106,.2);position:sticky;top:0;z-index:50}}
+#sidebar .brand{padding:0 20px 20px;font-size:15px;font-weight:900;letter-spacing:3px;color:#ffd76a;text-shadow:0 0 10px rgba(255,215,106,.4)}
+@media (max-width:800px){#sidebar .brand{padding:0 12px 0 0;font-size:13px;white-space:nowrap}}
+#sidebar .brand .sub{font-size:8px;letter-spacing:2px;color:#8a7a4a;margin-top:3px;font-weight:700}
+.nav-item{padding:12px 20px;cursor:pointer;font-size:12px;letter-spacing:1.5px;color:#a89870;border-left:3px solid transparent;transition:all .2s;display:flex;align-items:center;gap:10px;font-weight:700}
+.nav-item:hover{background:rgba(255,215,106,.06);color:#ffd76a}
+.nav-item.active{background:rgba(255,215,106,.12);color:#ffd76a;border-left-color:#ffd76a}
+@media (max-width:800px){.nav-item{padding:10px 14px;border-left:none;border-bottom:3px solid transparent;white-space:nowrap;font-size:11px;flex-shrink:0}.nav-item.active{border-left:none;border-bottom-color:#ffd76a}}
+.nav-item .icon{font-size:14px}
+#sidebar .logout{margin-top:auto;padding:12px 20px;cursor:pointer;font-size:11px;color:#ff6666;letter-spacing:1.5px;font-weight:700;border-top:1px solid rgba(255,215,106,.1)}
+@media (max-width:800px){#sidebar .logout{margin-top:0;margin-left:auto;border-top:none;padding:10px 14px}}
+/* CONTENT */
+#content{flex:1;padding:24px;overflow-y:auto;max-width:1400px;margin:0 auto;width:100%}
+@media (max-width:800px){#content{padding:16px}}
+.tab{display:none}
+.tab.active{display:block}
+.tab h2{font-size:20px;letter-spacing:3px;color:#ffd76a;margin-bottom:20px;text-shadow:0 0 10px rgba(255,215,106,.3);font-weight:900}
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{background:linear-gradient(135deg,rgba(30,22,10,.8),rgba(15,12,5,.8));border:1px solid rgba(255,215,106,.25);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#ffd76a,transparent)}
+.stat-card .label{font-size:10px;letter-spacing:2px;color:#8a7a4a;font-weight:700;margin-bottom:8px}
+.stat-card .value{font-size:28px;color:#ffd76a;font-weight:900;letter-spacing:1px}
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;background:rgba(0,0,0,.3);border-radius:12px;overflow:hidden;font-size:12px}
+.data-table th{background:rgba(255,215,106,.1);padding:12px;text-align:left;font-size:10px;letter-spacing:1.5px;color:#ffd76a;font-weight:800;text-transform:uppercase;border-bottom:1px solid rgba(255,215,106,.3)}
+.data-table td{padding:12px;border-bottom:1px solid rgba(255,215,106,.08);color:#c8b880}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(255,215,106,.04)}
+.data-table .actions{display:flex;gap:6px}
+@media (max-width:800px){.data-table{font-size:11px}.data-table th,.data-table td{padding:8px 6px}}
+/* BUTTONS */
+.btn{padding:9px 16px;border-radius:8px;border:none;font-size:11px;letter-spacing:1px;font-weight:800;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,#ffd76a,#b8860b);color:#1a1200}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,215,106,.4)}
+.btn-danger{background:rgba(255,68,68,.15);border:1px solid rgba(255,68,68,.4);color:#ff6666}
+.btn-danger:hover{background:rgba(255,68,68,.25)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,215,106,.3);color:#ffd76a}
+.btn-ghost:hover{background:rgba(255,215,106,.1)}
+.btn-sm{padding:6px 10px;font-size:10px}
+/* FORM */
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:10px;letter-spacing:1.5px;color:#8a7a4a;font-weight:700;margin-bottom:6px;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;background:rgba(0,0,0,.5);border:1px solid rgba(255,215,106,.25);border-radius:8px;color:#ffd76a;font-size:13px;font-family:inherit;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#ffd76a;box-shadow:0 0 8px rgba(255,215,106,.25)}
+.form-group input::placeholder{color:#5a4a2a}
+.form-group textarea{resize:vertical;min-height:70px}
+.form-row{display:flex;gap:12px;flex-wrap:wrap}
+.form-row .form-group{flex:1;min-width:180px}
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:linear-gradient(135deg,rgba(30,22,10,.98),rgba(10,8,4,.98));border:1px solid rgba(255,215,106,.4);border-radius:16px;padding:24px;max-width:520px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 24px 80px rgba(255,215,106,.2)}
+.modal-content h3{font-size:15px;letter-spacing:2px;color:#ffd76a;margin-bottom:20px;font-weight:900}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+/* TOAST */
+#admin-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(30,22,10,.98);border:1px solid rgba(255,215,106,.5);color:#ffd76a;padding:12px 24px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1px;z-index:300;opacity:0;transition:all .35s;box-shadow:0 8px 24px rgba(255,215,106,.3)}
+#admin-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#admin-toast.error{border-color:rgba(255,68,68,.5);color:#ff6666}
+/* SETTINGS */
+.settings-section{background:rgba(0,0,0,.25);border:1px solid rgba(255,215,106,.15);border-radius:12px;padding:20px;margin-bottom:16px}
+.settings-section h3{font-size:13px;letter-spacing:2px;color:#ffd76a;margin-bottom:16px;font-weight:800}
+/* ACHIEVEMENTS */
+.ach-item{display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,.3);border:1px solid rgba(255,215,106,.15);border-radius:10px;margin-bottom:8px}
+.ach-item .name{font-size:12px;color:#ffd76a;font-weight:800;letter-spacing:1px}
+.ach-item .desc{font-size:10px;color:#8a7a4a;margin-top:2px}
+.ach-item .xp{font-size:11px;color:#c04aff;font-weight:800}
+/* EMPTY */
+.empty{padding:32px;text-align:center;color:#8a7a4a;font-size:12px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen">
+    <div class="auth-card">
+      <h1>NEXORA</h1>
+      <div class="sub">SUPER ADMIN</div>
+      <p id="auth-desc">Loading...</p>
+      <input type="password" id="pass1" placeholder="PASSWORD" autocomplete="off">
+      <input type="password" id="pass2" placeholder="CONFIRM PASSWORD" autocomplete="off" style="display:none">
+      <button id="auth-btn">SET PASSWORD</button>
+      <div class="error" id="auth-error"></div>
+      <a href="index.html" class="back">← BACK TO GAME</a>
+    </div>
+  </div>
+
+  <!-- MAIN SCREEN -->
+  <div id="main-screen">
+    <div id="sidebar">
+      <div class="brand">
+        NEXORA
+        <div class="sub">SUPER ADMIN</div>
+      </div>
+      <div class="nav-item active" data-tab="dashboard"><span class="icon">📊</span> DASHBOARD</div>
+      <div class="nav-item" data-tab="games"><span class="icon">🎮</span> GAMES</div>
+      <div class="nav-item" data-tab="levels"><span class="icon">🗺️</span> LEVELS</div>
+      <div class="nav-item" data-tab="users"><span class="icon">👤</span> USERS</div>
+      <div class="nav-item" data-tab="scoring"><span class="icon">🏆</span> SCORING</div>
+      <div class="nav-item" data-tab="subscription"><span class="icon">⭐</span> SUBSCRIPTION</div>
+      <div class="nav-item" data-tab="settings"><span class="icon">⚙️</span> SETTINGS</div>
+      <div class="logout" id="logout-btn">LOGOUT</div>
+    </div>
+    <div id="content">
+      <div class="tab active" id="tab-dashboard">
+        <h2>DASHBOARD</h2>
+        <div class="card-grid" id="dashboard-stats"></div>
+        <div class="settings-section">
+          <h3>RECENT ACTIVITY</h3>
+          <div id="recent-activity"></div>
+        </div>
+      </div>
+      <div class="tab" id="tab-games">
+        <h2>GAMES MANAGEMENT</h2>
+        <button class="btn btn-primary" onclick="openGameModal()">+ ADD GAME</button>
+        <div style="margin-top:16px" id="games-list"></div>
+      </div>
+      <div class="tab" id="tab-levels">
+        <h2>LEVELS MANAGEMENT</h2>
+        <button class="btn btn-primary" onclick="openLevelModal()">+ ADD LEVEL</button>
+        <div style="margin-top:16px" id="levels-list"></div>
+      </div>
+      <div class="tab" id="tab-users">
+        <h2>LOCAL USERS</h2>
+        <div id="users-list"></div>
+      </div>
+      <div class="tab" id="tab-scoring">
+        <h2>SCORING & ACHIEVEMENTS</h2>
+        <div class="settings-section">
+          <h3>XP & REWARD CONFIG</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>XP per Crystal</label>
+              <input type="number" id="xp-crystal" min="0" max="500">
+            </div>
+            <div class="form-group">
+              <label>XP per Level Complete</label>
+              <input type="number" id="xp-level" min="0" max="1000">
+            </div>
+            <div class="form-group">
+              <label>Perfect Bonus XP</label>
+              <input type="number" id="xp-perfect" min="0" max="1000">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveScoringConfig()">SAVE</button>
+        </div>
+        <div class="settings-section">
+          <h3>ACHIEVEMENTS</h3>
+          <div id="achievements-list"></div>
+        </div>
+      </div>
+      <div class="tab" id="tab-subscription">
+        <h2>SUBSCRIPTION</h2>
+        <div class="settings-section">
+          <h3>PREMIUM PLAN</h3>
+          <div class="form-group">
+            <label>Plan Name</label>
+            <input type="text" id="sub-name" placeholder="NEXORA PREMIUM">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Display Price</label>
+              <input type="text" id="sub-price" placeholder="$9.99 / month">
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="sub-enabled">
+                <option value="false">DISABLED</option>
+                <option value="true">ENABLED</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Premium Games (comma-separated IDs)</label>
+            <input type="text" id="sub-games" placeholder="1, 3">
+          </div>
+          <p style="font-size:10px;color:#8a7a4a;margin-bottom:16px;letter-spacing:1px">Note: This is a display-only config. No real payment processing.</p>
+          <button class="btn btn-primary" onclick="saveSubscription()">SAVE</button>
+        </div>
+      </div>
+      <div class="tab" id="tab-settings">
+        <h2>GENERAL SETTINGS</h2>
+        <div class="settings-section">
+          <h3>CLUB IDENTITY</h3>
+          <div class="form-group">
+            <label>Club Name</label>
+            <input type="text" id="set-name" placeholder="NEXORA GAME CLUB">
+          </div>
+          <div class="form-group">
+            <label>Slogan</label>
+            <input type="text" id="set-slogan" placeholder="Play Beyond Reality">
+          </div>
+          <button class="btn btn-primary" onclick="saveGeneralSettings()">SAVE</button>
+        </div>
+        <div class="settings-section">
+          <h3>APPEARANCE</h3>
+          <div class="form-group">
+            <label>Theme</label>
+            <select id="set-theme">
+              <option value="dark-gold">Dark Gold (default)</option>
+              <option value="dark-cyan">Dark Cyan</option>
+              <option value="dark-red">Dark Red</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="saveTheme()">SAVE</button>
+        </div>
+        <div class="settings-section">
+          <h3>AUDIO</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Music Enabled</label>
+              <select id="set-music">
+                <option value="true">ON</option>
+                <option value="false">OFF</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>SFX Enabled</label>
+              <select id="set-sfx">
+                <option value="true">ON</option>
+                <option value="false">OFF</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveAudioSettings()">SAVE</button>
+        </div>
+        <div class="settings-section">
+          <h3>DANGER ZONE</h3>
+          <div class="form-row">
+            <button class="btn btn-danger" onclick="changeAdminPassword()">CHANGE ADMIN PASSWORD</button>
+            <button class="btn btn-danger" onclick="clearAllData()">CLEAR ALL DATA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content" id="modal-content"></div>
+</div>
+
+<div id="admin-toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  STORAGE
+// ═══════════════════════════════════════════════════════════
+const ADMIN_KEY = 'nexora_admin_config_v1';
+const PLAYER_KEY = 'nexora_player_v1';
+
+function loadJSON(key, fb) { try { return JSON.parse(localStorage.getItem(key)) || fb; } catch { return fb; } }
+function saveJSON(key, obj) { try { localStorage.setItem(key, JSON.stringify(obj)); } catch {} }
+
+const defaultConfig = () => ({
+  passwordHash: null,
+  passwordSalt: null,
+  settings: {
+    clubName: 'NEXORA GAME CLUB',
+    slogan: 'Play Beyond Reality',
+    theme: 'dark-gold',
+    musicEnabled: true,
+    sfxEnabled: true
+  },
+  games: [
+    { id: 1, name: 'PARALLEL EXISTENCE', path: 'index.html', active: true, premium: false, description: 'Three-world puzzle adventure' }
+  ],
+  levels: [
+    { id: 1, gameId: 1, name: 'GENESIS', difficulty: 'Easy', reward: 100, active: true },
+    { id: 2, gameId: 1, name: 'FRACTURE', difficulty: 'Normal', reward: 150, active: true },
+    { id: 3, gameId: 1, name: 'RESONANCE', difficulty: 'Hard', reward: 200, active: true },
+    { id: 4, gameId: 1, name: 'VELOCITY', difficulty: 'Hard', reward: 250, active: true },
+    { id: 5, gameId: 1, name: 'SINGULARITY', difficulty: 'Expert', reward: 350, active: true },
+    { id: 6, gameId: 1, name: 'ECHO', difficulty: 'Secret', reward: 500, active: true }
+  ],
+  scoring: {
+    xpPerCrystal: 15,
+    xpPerLevel: 50,
+    xpPerPerfect: 100
+  },
+  subscription: {
+    name: 'NEXORA PREMIUM',
+    price: '$9.99 / month',
+    enabled: false,
+    premiumGames: []
+  },
+  achievements: [
+    { id:'first_steps', name:'First Steps', desc:'Complete any level', xp:50, active:true },
+    { id:'world_walker', name:'World Walker', desc:'Switch worlds 10 times', xp:40, active:true },
+    { id:'crystal_hunter', name:'Crystal Hunter', desc:'Collect 10 crystals', xp:60, active:true },
+    { id:'speed_runner', name:'Speed Runner', desc:'Complete a level under 60s', xp:80, active:true },
+    { id:'perfect_run', name:'Perfect Run', desc:'Collect all crystals in a level', xp:120, active:true },
+    { id:'explorer', name:'Explorer', desc:'Discover the secret level', xp:150, active:true },
+    { id:'level_up_3', name:'Ascendant', desc:'Reach character level 3', xp:100, active:true },
+    { id:'fracture', name:'Fracture', desc:'Complete level 2', xp:70, active:true },
+    { id:'convergence', name:'Convergence', desc:'Complete level 3', xp:100, active:true },
+    { id:'master', name:'Multiverse Master', desc:'Complete level 5', xp:200, active:true }
+  ]
+});
+
+let config = loadJSON(ADMIN_KEY, null);
+if (!config) { config = defaultConfig(); saveJSON(ADMIN_KEY, config); }
+// Ensure all keys exist
+const def = defaultConfig();
+for (const k in def) if (!(k in config)) config[k] = def[k];
+
+// ═══════════════════════════════════════════════════════════
+//  PASSWORD HASH (SHA-256 via SubtleCrypto, fallback simple)
+// ═══════════════════════════════════════════════════════════
+async function hashPassword(pw, salt) {
+  const data = new TextEncoder().encode(salt + ':' + pw);
+  if (window.crypto && window.crypto.subtle) {
+    try {
+      const hash = await window.crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
+    } catch {}
+  }
+  // Fallback: simple FNV-ish
+  let h = 2166136261;
+  for (const b of data) { h ^= b; h = (h * 16777619) >>> 0; }
+  return h.toString(16);
+}
+
+function generateSalt() {
+  const a = new Uint8Array(16);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
+  else for (let i=0; i<16; i++) a[i] = Math.floor(Math.random()*256);
+  return Array.from(a).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════════════════════
+const authScreen = document.getElementById('auth-screen');
+const mainScreen = document.getElementById('main-screen');
+const authDesc = document.getElementById('auth-desc');
+const pass1 = document.getElementById('pass1');
+const pass2 = document.getElementById('pass2');
+const authBtn = document.getElementById('auth-btn');
+const authError = document.getElementById('auth-error');
+
+function showAuthSetup() {
+  authDesc.textContent = 'First-time setup. Create your admin password. It will be required to access this panel.';
+  pass2.style.display = 'block';
+  authBtn.textContent = 'SET PASSWORD';
+  pass1.value = ''; pass2.value = ''; authError.textContent = '';
+  authBtn.onclick = handleSetup;
+}
+
+function showAuthLogin() {
+  authDesc.textContent = 'Enter your admin password to access the panel.';
+  pass2.style.display = 'none';
+  authBtn.textContent = 'LOGIN';
+  pass1.value = ''; pass2.value = ''; authError.textContent = '';
+  authBtn.onclick = handleLogin;
+}
+
+async function handleSetup() {
+  const p1 = pass1.value, p2 = pass2.value;
+  if (p1.length < 4) { authError.textContent = 'Password must be at least 4 characters.'; return; }
+  if (p1 !== p2) { authError.textContent = 'Passwords do not match.'; return; }
+  const salt = generateSalt();
+  const hash = await hashPassword(p1, salt);
+  config.passwordHash = hash;
+  config.passwordSalt = salt;
+  saveJSON(ADMIN_KEY, config);
+  authError.textContent = '';
+  toastAdmin('Password set. Welcome, admin.');
+  enterDashboard();
+}
+
+async function handleLogin() {
+  const pw = pass1.value;
+  if (!pw) { authError.textContent = 'Password required.'; return; }
+  const hash = await hashPassword(pw, config.passwordSalt || '');
+  if (hash === config.passwordHash) {
+    authError.textContent = '';
+    enterDashboard();
+  } else {
+    authError.textContent = 'Incorrect password.';
+    pass1.value = '';
+  }
+}
+
+function enterDashboard() {
+  authScreen.classList.add('hidden');
+  mainScreen.classList.add('show');
+  refreshAll();
+}
+
+document.getElementById('logout-btn').onclick = () => {
+  mainScreen.classList.remove('show');
+  authScreen.classList.remove('hidden');
+  showAuthLogin();
+};
+
+// ═══════════════════════════════════════════════════════════
+//  TAB NAVIGATION
+// ═══════════════════════════════════════════════════════════
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.onclick = () => {
+    const tab = item.dataset.tab;
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    item.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+    refreshTab(tab);
+  };
+});
+
+function refreshTab(tab) {
+  if (tab === 'dashboard') renderDashboard();
+  if (tab === 'games') renderGames();
+  if (tab === 'levels') renderLevels();
+  if (tab === 'users') renderUsers();
+  if (tab === 'scoring') renderScoring();
+  if (tab === 'subscription') renderSubscription();
+  if (tab === 'settings') renderSettings();
+}
+
+function refreshAll() {
+  renderDashboard();
+  renderGames();
+  renderLevels();
+  renderUsers();
+  renderScoring();
+  renderSubscription();
+  renderSettings();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════════
+function toastAdmin(msg, isError = false) {
+  const t = document.getElementById('admin-toast');
+  t.textContent = msg;
+  t.classList.toggle('error', isError);
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════════════════════════
+function renderDashboard() {
+  const player = loadJSON(PLAYER_KEY, null);
+  const totalGames = config.games.length;
+  const activeGames = config.games.filter(g => g.active).length;
+  const totalLevels = config.levels.length;
+  const totalPlayCount = player ? (player.playCount || 0) : 0;
+  const bestScore = player && player.bestScores
+    ? Math.max(0, ...Object.values(player.bestScores))
+    : 0;
+  const totalAchievements = player && player.achievements ? player.achievements.length : 0;
+
+  document.getElementById('dashboard-stats').innerHTML = `
+    <div class="stat-card"><div class="label">TOTAL GAMES</div><div class="value">${totalGames}</div></div>
+    <div class="stat-card"><div class="label">ACTIVE GAMES</div><div class="value">${activeGames}</div></div>
+    <div class="stat-card"><div class="label">TOTAL LEVELS</div><div class="value">${totalLevels}</div></div>
+    <div class="stat-card"><div class="label">PLAY COUNT</div><div class="value">${totalPlayCount}</div></div>
+    <div class="stat-card"><div class="label">BEST SCORE</div><div class="value">${bestScore}</div></div>
+    <div class="stat-card"><div class="label">ACHIEVEMENTS</div><div class="value">${totalAchievements}</div></div>
+  `;
+
+  const recent = document.getElementById('recent-activity');
+  if (!player) {
+    recent.innerHTML = '<div class="empty">No player data yet. Launch the game to create a profile.</div>';
+  } else {
+    const rows = [
+      ['Player Level', player.charLevel || 1],
+      ['Total XP', player.xp || 0],
+      ['Crystals Collected', player.totalCrystals || 0],
+      ['World Switches', player.worldSwitches || 0],
+      ['Levels Completed', (player.completedLevels || []).length],
+      ['Secret Level Unlocked', player.secretUnlocked ? 'Yes' : 'No']
+    ];
+    recent.innerHTML = '<table class="data-table"><tbody>' +
+      rows.map(([k, v]) => `<tr><td>${k}</td><td style="color:#ffd76a;font-weight:700">${v}</td></tr>`).join('') +
+      '</tbody></table>';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  GAMES
+// ═══════════════════════════════════════════════════════════
+function renderGames() {
+  const list = document.getElementById('games-list');
+  if (config.games.length === 0) {
+    list.innerHTML = '<div class="empty">No games. Add one.</div>';
+    return;
+  }
+  list.innerHTML = `<table class="data-table"><thead><tr>
+    <th>ID</th><th>NAME</th><th>PATH</th><th>STATUS</th><th>TYPE</th><th>ACTIONS</th>
+  </tr></thead><tbody>${config.games.map(g => `
+    <tr>
+      <td>${g.id}</td>
+      <td style="color:#ffd76a;font-weight:700">${g.name}</td>
+      <td>${g.path}</td>
+      <td>${g.active ? '✓ Active' : '✗ Disabled'}</td>
+      <td>${g.premium ? '⭐ Premium' : 'Free'}</td>
+      <td class="actions">
+        <button class="btn btn-ghost btn-sm" onclick="toggleGameActive(${g.id})">${g.active ? 'Disable' : 'Enable'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleGamePremium(${g.id})">${g.premium ? 'Make Free' : 'Make Premium'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="openGameModal(${g.id})">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteGame(${g.id})">Delete</button>
+      </td>
+    </tr>
+  `).join('')}</tbody></table>`;
+}
+
+function openGameModal(id) {
+  const editing = id != null;
+  const game = editing ? config.games.find(g => g.id === id) : { name:'', path:'', active:true, premium:false, description:'' };
+  document.getElementById('modal-content').innerHTML = `
+    <h3>${editing ? 'EDIT GAME' : 'ADD GAME'}</h3>
+    <div class="form-group"><label>Name</label><input type="text" id="g-name" value="${game.name || ''}" placeholder="MY GAME"></div>
+    <div class="form-group"><label>Path (HTML file)</label><input type="text" id="g-path" value="${game.path || ''}" placeholder="mygame.html"></div>
+    <div class="form-group"><label>Description</label><textarea id="g-desc" placeholder="Short description">${game.description || ''}</textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>Active</label><select id="g-active">
+        <option value="true" ${game.active ? 'selected' : ''}>YES</option>
+        <option value="false" ${!game.active ? 'selected' : ''}>NO</option>
+      </select></div>
+      <div class="form-group"><label>Premium</label><select id="g-premium">
+        <option value="false" ${!game.premium ? 'selected' : ''}>FREE</option>
+        <option value="true" ${game.premium ? 'selected' : ''}>PREMIUM</option>
+      </select></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">CANCEL</button>
+      <button class="btn btn-primary" onclick="saveGame(${editing ? id : 'null'})">SAVE</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('show');
+}
+
+function saveGame(id) {
+  const name = document.getElementById('g-name').value.trim();
+  const path = document.getElementById('g-path').value.trim();
+  const description = document.getElementById('g-desc').value.trim();
+  const active = document.getElementById('g-active').value === 'true';
+  const premium = document.getElementById('g-premium').value === 'true';
+  if (!name || !path) { toastAdmin('Name and Path required', true); return; }
+  if (id == null) {
+    const newId = Math.max(0, ...config.games.map(g => g.id)) + 1;
+    config.games.push({ id: newId, name, path, active, premium, description });
+  } else {
+    const g = config.games.find(g => g.id === id);
+    Object.assign(g, { name, path, active, premium, description });
+  }
+  saveJSON(ADMIN_KEY, config);
+  closeModal();
+  renderGames();
+  toastAdmin('Game saved');
+}
+
+function toggleGameActive(id) {
+  const g = config.games.find(g => g.id === id);
+  g.active = !g.active;
+  saveJSON(ADMIN_KEY, config);
+  renderGames();
+  toastAdmin('Status updated');
+}
+function toggleGamePremium(id) {
+  const g = config.games.find(g => g.id === id);
+  g.premium = !g.premium;
+  saveJSON(ADMIN_KEY, config);
+  renderGames();
+  toastAdmin('Type updated');
+}
+function deleteGame(id) {
+  if (!confirm('Delete this game?')) return;
+  config.games = config.games.filter(g => g.id !== id);
+  saveJSON(ADMIN_KEY, config);
+  renderGames();
+  toastAdmin('Game deleted');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  LEVELS
+// ═══════════════════════════════════════════════════════════
+function renderLevels() {
+  const list = document.getElementById('levels-list');
+  if (config.levels.length === 0) {
+    list.innerHTML = '<div class="empty">No levels. Add one.</div>';
+    return;
+  }
+  list.innerHTML = `<table class="data-table"><thead><tr>
+    <th>ID</th><th>NAME</th><th>GAME</th><th>DIFFICULTY</th><th>REWARD</th><th>STATUS</th><th>ACTIONS</th>
+  </tr></thead><tbody>${config.levels.map(l => {
+    const game = config.games.find(g => g.id === l.gameId);
+    return `
+    <tr>
+      <td>${l.id}</td>
+      <td style="color:#ffd76a;font-weight:700">${l.name}</td>
+      <td>${game ? game.name : '?'}</td>
+      <td>${l.difficulty}</td>
+      <td>${l.reward}</td>
+      <td>${l.active ? '✓' : '✗'}</td>
+      <td class="actions">
+        <button class="btn btn-ghost btn-sm" onclick="toggleLevelActive(${l.id})">${l.active ? 'Disable' : 'Enable'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="openLevelModal(${l.id})">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteLevel(${l.id})">Delete</button>
+      </td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+function openLevelModal(id) {
+  const editing = id != null;
+  const level = editing ? config.levels.find(l => l.id === id) : { name:'', gameId: config.games[0]?.id || 1, difficulty:'Normal', reward:100, active:true };
+  const gameOpts = config.games.map(g => `<option value="${g.id}" ${g.id === level.gameId ? 'selected' : ''}>${g.name}</option>`).join('');
+  document.getElementById('modal-content').innerHTML = `
+    <h3>${editing ? 'EDIT LEVEL' : 'ADD LEVEL'}</h3>
+    <div class="form-group"><label>Name</label><input type="text" id="l-name" value="${level.name || ''}" placeholder="LEVEL NAME"></div>
+    <div class="form-group"><label>Game</label><select id="l-game">${gameOpts}</select></div>
+    <div class="form-row">
+      <div class="form-group"><label>Difficulty</label><select id="l-diff">
+        ${['Easy','Normal','Hard','Expert','Secret'].map(d => `<option value="${d}" ${d === level.difficulty ? 'selected' : ''}>${d}</option>`).join('')}
+      </select></div>
+      <div class="form-group"><label>Reward</label><input type="number" id="l-reward" value="${level.reward || 100}" min="0"></div>
+    </div>
+    <div class="form-group"><label>Active</label><select id="l-active">
+      <option value="true" ${level.active ? 'selected' : ''}>YES</option>
+      <option value="false" ${!level.active ? 'selected' : ''}>NO</option>
+    </select></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">CANCEL</button>
+      <button class="btn btn-primary" onclick="saveLevel(${editing ? id : 'null'})">SAVE</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('show');
+}
+
+function saveLevel(id) {
+  const name = document.getElementById('l-name').value.trim();
+  const gameId = parseInt(document.getElementById('l-game').value);
+  const difficulty = document.getElementById('l-diff').value;
+  const reward = parseInt(document.getElementById('l-reward').value) || 0;
+  const active = document.getElementById('l-active').value === 'true';
+  if (!name) { toastAdmin('Name required', true); return; }
+  if (id == null) {
+    const newId = Math.max(0, ...config.levels.map(l => l.id)) + 1;
+    config.levels.push({ id: newId, gameId, name, difficulty, reward, active });
+  } else {
+    const l = config.levels.find(l => l.id === id);
+    Object.assign(l, { gameId, name, difficulty, reward, active });
+  }
+  saveJSON(ADMIN_KEY, config);
+  closeModal();
+  renderLevels();
+  toastAdmin('Level saved');
+}
+
+function toggleLevelActive(id) {
+  const l = config.levels.find(l => l.id === id);
+  l.active = !l.active;
+  saveJSON(ADMIN_KEY, config);
+  renderLevels();
+}
+function deleteLevel(id) {
+  if (!confirm('Delete this level?')) return;
+  config.levels = config.levels.filter(l => l.id !== id);
+  saveJSON(ADMIN_KEY, config);
+  renderLevels();
+  toastAdmin('Level deleted');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  USERS
+// ═══════════════════════════════════════════════════════════
+function renderUsers() {
+  const player = loadJSON(PLAYER_KEY, null);
+  const list = document.getElementById('users-list');
+  if (!player) {
+    list.innerHTML = '<div class="empty">No local user profiles found. Play the game to create one.</div>';
+    return;
+  }
+  const achievements = (player.achievements || []).map(id => {
+    const a = config.achievements.find(x => x.id === id);
+    return a ? a.name : id;
+  });
+  list.innerHTML = `
+    <table class="data-table">
+      <thead><tr><th>PROPERTY</th><th>VALUE</th></tr></thead>
+      <tbody>
+        <tr><td>Character Level</td><td style="color:#ffd76a;font-weight:700">${player.charLevel || 1}</td></tr>
+        <tr><td>Total XP</td><td style="color:#c04aff;font-weight:700">${player.xp || 0}</td></tr>
+        <tr><td>Total Crystals</td><td style="color:#ffe94a;font-weight:700">${player.totalCrystals || 0}</td></tr>
+        <tr><td>World Switches</td><td>${player.worldSwitches || 0}</td></tr>
+        <tr><td>Levels Completed</td><td>${(player.completedLevels || []).length} / ${config.levels.length}</td></tr>
+        <tr><td>Secret Unlocked</td><td>${player.secretUnlocked ? '✓ Yes' : '✗ No'}</td></tr>
+        <tr><td>Play Count</td><td>${player.playCount || 0}</td></tr>
+        <tr><td>Achievements</td><td>${achievements.length ? achievements.join(', ') : '—'}</td></tr>
+        <tr><td>Best Scores</td><td>${Object.entries(player.bestScores || {}).map(([k,v]) => `L${parseInt(k)+1}: ${v}`).join(' · ') || '—'}</td></tr>
+      </tbody>
+    </table>
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SCORING
+// ═══════════════════════════════════════════════════════════
+function renderScoring() {
+  document.getElementById('xp-crystal').value = config.scoring.xpPerCrystal;
+  document.getElementById('xp-level').value = config.scoring.xpPerLevel;
+  document.getElementById('xp-perfect').value = config.scoring.xpPerPerfect;
+  const aList = document.getElementById('achievements-list');
+  aList.innerHTML = config.achievements.map(a => `
+    <div class="ach-item">
+      <div>
+        <div class="name">${a.name}</div>
+        <div class="desc">${a.desc}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="xp">+${a.xp} XP</span>
+        <button class="btn btn-ghost btn-sm" onclick="toggleAch('${a.id}')">${a.active ? 'On' : 'Off'}</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveScoringConfig() {
+  config.scoring.xpPerCrystal = parseInt(document.getElementById('xp-crystal').value) || 0;
+  config.scoring.xpPerLevel = parseInt(document.getElementById('xp-level').value) || 0;
+  config.scoring.xpPerPerfect = parseInt(document.getElementById('xp-perfect').value) || 0;
+  saveJSON(ADMIN_KEY, config);
+  toastAdmin('Scoring config saved');
+}
+function toggleAch(id) {
+  const a = config.achievements.find(x => x.id === id);
+  a.active = !a.active;
+  saveJSON(ADMIN_KEY, config);
+  renderScoring();
+  toastAdmin('Achievement toggled');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SUBSCRIPTION
+// ═══════════════════════════════════════════════════════════
+function renderSubscription() {
+  document.getElementById('sub-name').value = config.subscription.name;
+  document.getElementById('sub-price').value = config.subscription.price;
+  document.getElementById('sub-enabled').value = String(config.subscription.enabled);
+  document.getElementById('sub-games').value = (config.subscription.premiumGames || []).join(', ');
+}
+function saveSubscription() {
+  config.subscription.name = document.getElementById('sub-name').value.trim();
+  config.subscription.price = document.getElementById('sub-price').value.trim();
+  config.subscription.enabled = document.getElementById('sub-enabled').value === 'true';
+  const gamesStr = document.getElementById('sub-games').value;
+  config.subscription.premiumGames = gamesStr.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n));
+  saveJSON(ADMIN_KEY, config);
+  toastAdmin('Subscription saved');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SETTINGS
+// ═══════════════════════════════════════════════════════════
+function renderSettings() {
+  document.getElementById('set-name').value = config.settings.clubName;
+  document.getElementById('set-slogan').value = config.settings.slogan;
+  document.getElementById('set-theme').value = config.settings.theme;
+  document.getElementById('set-music').value = String(config.settings.musicEnabled);
+  document.getElementById('set-sfx').value = String(config.settings.sfxEnabled);
+}
+function saveGeneralSettings() {
+  config.settings.clubName = document.getElementById('set-name').value.trim() || 'NEXORA GAME CLUB';
+  config.settings.slogan = document.getElementById('set-slogan').value.trim() || 'Play Beyond Reality';
+  saveJSON(ADMIN_KEY, config);
+  toastAdmin('Settings saved');
+}
+function saveTheme() {
+  config.settings.theme = document.getElementById('set-theme').value;
+  saveJSON(ADMIN_KEY, config);
+  applyTheme(config.settings.theme);
+  toastAdmin('Theme saved');
+}
+function applyTheme(theme) {
+  // Simple theme switcher - updates accent colors via CSS variables
+  const root = document.documentElement;
+  const themes = {
+    'dark-gold': { accent: '#ffd76a', bg1: '#1a1408', bg2: '#050505' },
+    'dark-cyan': { accent: '#4af0ff', bg1: '#08141a', bg2: '#020506' },
+    'dark-red': { accent: '#ff4a4a', bg1: '#1a0808', bg2: '#050202' }
+  };
+  const t = themes[theme] || themes['dark-gold'];
+  root.style.setProperty('--accent', t.accent);
+  // Simpler: just reload for now
+}
+function saveAudioSettings() {
+  config.settings.musicEnabled = document.getElementById('set-music').value === 'true';
+  config.settings.sfxEnabled = document.getElementById('set-sfx').value === 'true';
+  saveJSON(ADMIN_KEY, config);
+  toastAdmin('Audio settings saved');
+}
+
+async function changeAdminPassword() {
+  const newPw = prompt('Enter NEW admin password (min 4 chars):');
+  if (!newPw) return;
+  if (newPw.length < 4) { toastAdmin('Password too short', true); return; }
+  const salt = generateSalt();
+  const hash = await hashPassword(newPw, salt);
+  config.passwordHash = hash;
+  config.passwordSalt = salt;
+  saveJSON(ADMIN_KEY, config);
+  toastAdmin('Password changed');
+}
+
+function clearAllData() {
+  if (!confirm('This will DELETE ALL data (game progress + admin config). Continue?')) return;
+  if (!confirm('Are you absolutely sure? This cannot be undone.')) return;
+  localStorage.removeItem(ADMIN_KEY);
+  localStorage.removeItem(PLAYER_KEY);
+  localStorage.removeItem('nexora_save_v1');
+  location.reload();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  MODAL HELPERS
+// ═══════════════════════════════════════════════════════════
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+document.getElementById('modal').addEventListener('click', (e) => {
+  if (e.target.id === 'modal') closeModal();
+});
+
+// ═══════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════
+if (!config.passwordHash) {
+  showAuthSetup();
+} else {
+  showAuthLogin();
+}
+
+// Enter key handler
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !authScreen.classList.contains('hidden')) {
+    authBtn.click();
+  }
+});
+
+// Apply saved theme on load (basic)
+applyTheme(config.settings.theme);
 </script>
 </body>
 </html>
