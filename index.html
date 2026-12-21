@@ -5,74 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0a0a0f">
 <title>NEXORA AI CAMERA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#08080c; --bg2:#0f0f16; --bg3:#15151f;
-  --surface:rgba(255,255,255,.04); --surface2:rgba(255,255,255,.08);
-  --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.16);
-  --gold:#d4af37; --gold2:#f5d76e; --silver:#c8c8d0;
-  --purple:#7c3aed; --purple2:#a78bfa;
-  --text:#fff; --text2:#9a9aae; --text3:#5a5a70;
-  --danger:#ef4444; --success:#10b981; --warn:#f59e0b;
-  --grad-gold:linear-gradient(135deg,#d4af37 0%,#f5d76e 100%);
-  --grad-purple:linear-gradient(135deg,#7c3aed 0%,#a78bfa 100%);
-  --grad-dark:linear-gradient(180deg,#0f0f16 0%,#08080c 100%);
+  --bg:#08080c;--bg2:#0f0f16;--surface:rgba(255,255,255,.04);--surface2:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.16);
+  --gold:#d4af37;--silver:#c8c8d0;--purple:#7c3aed;--purple2:#a78bfa;
+  --text:#fff;--text2:#9a9aae;--text3:#5a5a70;
+  --danger:#ef4444;--success:#10b981;
+  --grad-gold:linear-gradient(135deg,#d4af37,#f5d76e);
+  --grad-purple:linear-gradient(135deg,#7c3aed,#a78bfa);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
-body{
-  font-family:'Vazirmatn',system-ui,-apple-system,sans-serif;
-  background:var(--bg); color:var(--text);
-  direction:rtl; -webkit-font-smoothing:antialiased;
-  overscroll-behavior:none;
-}
-button,input,select,textarea{font-family:inherit;color:inherit}
+body{font-family:'Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--text);direction:rtl;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button,input,select,textarea{font-family:inherit;color:inherit;font-size:inherit}
 button{cursor:pointer;border:none;background:none}
-input,select,textarea{outline:none}
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:0;height:0}
-.glass{
-  background:var(--surface);
-  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-  border:1px solid var(--border);
-}
-.grad-text{
-  background:var(--grad-gold);
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
+.grad-text{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
-/* ============ AUTH SCREEN ============ */
-#auth-screen{
-  position:fixed; inset:0; z-index:1000;
-  background:radial-gradient(ellipse at top,#1a1330 0%,#08080c 60%);
-  display:flex; flex-direction:column;
-  padding:20px; overflow-y:auto;
-}
+/* AUTH */
+#auth-screen{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at top,#1a1330,#08080c 60%);display:flex;flex-direction:column;padding:20px;overflow-y:auto}
 .auth-hero{padding:48px 20px 24px;text-align:center}
-.auth-logo{
-  font-size:42px; font-weight:700; letter-spacing:3px;
-  background:linear-gradient(135deg,#d4af37,#f5d76e,#a78bfa);
-  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 20px rgba(212,175,55,.3));
-}
+.auth-logo{font-size:42px;font-weight:700;letter-spacing:3px;background:linear-gradient(135deg,#d4af37,#f5d76e,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px rgba(212,175,55,.3))}
 .auth-sub{color:var(--text2);font-size:13px;margin-top:6px;letter-spacing:2px}
 .auth-form{max-width:420px;width:100%;margin:0 auto}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;font-weight:500}
-.field input, .field select{
-  width:100%; padding:13px 16px; border-radius:12px;
-  background:var(--surface); border:1px solid var(--border);
-  font-size:14px; transition:.2s; color:var(--text);
-}
+.field input,.field select{width:100%;padding:13px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:14px;transition:.2s;color:var(--text)}
 .field input:focus{border-color:var(--gold);background:var(--surface2)}
-.btn{
-  width:100%; padding:14px; border-radius:12px;
-  font-size:15px; font-weight:600; transition:.2s;
-  display:flex; align-items:center; justify-content:center; gap:8px;
-}
+.btn{width:100%;padding:14px;border-radius:12px;font-size:15px;font-weight:600;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-primary{background:var(--grad-gold);color:#000}
 .btn-primary:active{transform:scale(.98)}
 .btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--text)}
@@ -82,314 +45,126 @@ input,select,textarea{outline:none}
 .auth-switch a{color:var(--gold);cursor:pointer;font-weight:500}
 .auth-msg{padding:12px;border-radius:10px;font-size:13px;margin-bottom:14px;text-align:center}
 .auth-msg.error{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#ff9a9a}
-.auth-msg.success{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#6ee7b7}
-.avatar-upload{
-  display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px;
-}
-.avatar-preview{
-  width:88px; height:88px; border-radius:50%;
-  background:var(--surface2); border:2px solid var(--border2);
-  display:flex; align-items:center; justify-content:center;
-  overflow:hidden; font-size:32px; position:relative;
-}
+.avatar-upload{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px}
+.avatar-preview{width:88px;height:88px;border-radius:50%;background:var(--surface2);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:32px;position:relative;cursor:pointer}
 .avatar-preview img{width:100%;height:100%;object-fit:cover}
-.avatar-preview::after{
-  content:'+'; position:absolute; inset:0; display:flex;
-  align-items:center; justify-content:center;
-  font-size:28px; color:var(--gold);
-  background:rgba(0,0,0,.4); opacity:0; transition:.2s;
-}
-.avatar-preview:hover::after{opacity:1}
 
-/* ============ MAIN APP ============ */
+/* APP */
 #app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
-
-.app-header{
-  height:56px; display:flex; align-items:center; justify-content:space-between;
-  padding:0 16px; border-bottom:1px solid var(--border);
-  background:rgba(8,8,12,.8); backdrop-filter:blur(20px);
-  position:relative; z-index:10;
-}
+.app-header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--border);background:rgba(8,8,12,.8);backdrop-filter:blur(20px);position:relative;z-index:10;flex-shrink:0}
 .header-logo{font-size:16px;font-weight:700;letter-spacing:2px}
-.header-user{display:flex;align-items:center;gap:10px}
-.header-avatar{
-  width:34px;height:34px;border-radius:50%;overflow:hidden;
-  border:1px solid var(--border2); cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--surface2); font-size:14px;
-}
+.header-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:1px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;background:var(--surface2);font-size:14px}
 .header-avatar img{width:100%;height:100%;object-fit:cover}
-
 .app-content{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;padding-bottom:70px}
-
-.section{display:none;padding:16px;animation:fadeIn .3s ease}
+.section{display:none;padding:16px;animation:fadeIn .3s}
 .section.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* Bottom nav */
-.bottom-nav{
-  position:absolute; bottom:0; left:0; right:0; height:64px;
-  display:flex; align-items:center; justify-content:space-around;
-  background:rgba(8,8,12,.92); backdrop-filter:blur(24px);
-  border-top:1px solid var(--border);
-  padding:0 8px; z-index:50;
-}
-.nav-item{
-  display:flex; flex-direction:column; align-items:center; gap:3px;
-  font-size:10px; color:var(--text3); padding:8px 12px;
-  border-radius:10px; transition:.2s; min-width:52px;
-}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-around;background:rgba(8,8,12,.92);backdrop-filter:blur(24px);border-top:1px solid var(--border);padding:0 4px;z-index:50}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--text3);padding:8px 6px;border-radius:10px;transition:.2s;min-width:48px}
 .nav-item.active{color:var(--gold)}
 .nav-item svg{width:22px;height:22px;fill:currentColor}
 
-/* ============ HOME ============ */
-.home-hero{
-  padding:32px 20px 24px; text-align:center;
-  background:radial-gradient(ellipse at top,#1a1330 0%,transparent 70%);
-  border-radius:20px; margin-bottom:16px;
-}
-.home-title{
-  font-size:30px;font-weight:700;letter-spacing:3px;
-  background:linear-gradient(135deg,#d4af37,#f5d76e,#a78bfa);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
+/* HOME */
+.home-hero{padding:32px 20px 24px;text-align:center;background:radial-gradient(ellipse at top,#1a1330,transparent 70%);border-radius:20px;margin-bottom:16px}
+.home-title{font-size:30px;font-weight:700;letter-spacing:3px;background:linear-gradient(135deg,#d4af37,#f5d76e,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .home-sub{color:var(--text2);font-size:12px;margin-top:8px;letter-spacing:1px}
-.home-stats{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;
-}
-.stat-card{
-  padding:16px;border-radius:14px;
-  background:var(--surface);border:1px solid var(--border);
-}
+.home-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-card{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
 .stat-label{font-size:11px;color:var(--text2);margin-bottom:6px}
 .stat-value{font-size:22px;font-weight:700;color:var(--gold)}
-
 .quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quick-action{
-  padding:18px;border-radius:14px;
-  background:var(--surface);border:1px solid var(--border);
-  display:flex;flex-direction:column;gap:8px;cursor:pointer;
-  transition:.2s;
-}
+.quick-action{padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:.2s}
 .quick-action:active{transform:scale(.97);background:var(--surface2)}
-.quick-action-icon{
-  width:40px;height:40px;border-radius:10px;
-  background:var(--grad-purple);
-  display:flex;align-items:center;justify-content:center;
-  font-size:20px;
-}
+.quick-action-icon{width:40px;height:40px;border-radius:10px;background:var(--grad-purple);display:flex;align-items:center;justify-content:center;font-size:20px}
 .quick-action.gold .quick-action-icon{background:var(--grad-gold);color:#000}
 .quick-action-label{font-size:13px;font-weight:500}
 
 /* ============ CAMERA ============ */
-#camera-section{padding:0;height:100%;display:none;position:relative}
-#camera-section.active{display:flex;flex-direction:column}
-.camera-stage{
-  flex:1; position:relative; background:#000; overflow:hidden;
-  display:flex; align-items:center; justify-content:center;
-}
-#comp-canvas{
-  max-width:100%; max-height:100%; width:auto; height:auto;
-  display:block;
-}
-.camera-overlay-top{
-  position:absolute; top:12px; left:12px; right:12px;
-  display:flex; justify-content:space-between; align-items:center;
-  z-index:5; pointer-events:none;
-}
-.camera-badge{
-  padding:6px 12px; border-radius:20px;
-  background:rgba(0,0,0,.6); backdrop-filter:blur(10px);
-  font-size:11px; color:#fff; font-weight:500;
-  border:1px solid var(--border2);
-  pointer-events:auto;
-}
-.rec-indicator{
-  padding:6px 12px; border-radius:20px;
-  background:rgba(239,68,68,.9);
-  font-size:12px; color:#fff; font-weight:600;
-  display:flex; align-items:center; gap:6px;
-}
-.rec-dot{
-  width:8px;height:8px;border-radius:50%;background:#fff;
-  animation:pulse 1s infinite;
-}
+#camera-section{padding:0;height:100%;position:relative;flex-direction:column;overflow:hidden}
+#camera-section.active{display:flex}
+.camera-stage{flex:1;position:relative;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0}
+#cam-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none}
+#comp-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.camera-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.85);z-index:5;color:var(--text2);font-size:13px}
+.camera-error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(8,8,12,.96);padding:24px;text-align:center;z-index:10}
+.camera-error-icon{font-size:48px}
+.camera-error-title{font-size:15px;font-weight:600;color:#fff}
+.camera-error-msg{font-size:12px;color:var(--text2);line-height:1.7;max-width:300px}
+.camera-overlay-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:6;pointer-events:none}
+.camera-badge{padding:6px 12px;border-radius:20px;background:rgba(0,0,0,.65);backdrop-filter:blur(10px);font-size:11px;color:#fff;font-weight:500;border:1px solid var(--border2);pointer-events:auto}
+.rec-indicator{padding:6px 12px;border-radius:20px;background:rgba(239,68,68,.9);font-size:12px;color:#fff;font-weight:600;display:flex;align-items:center;gap:6px}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-.camera-controls{
-  padding:12px 16px; background:rgba(8,8,12,.95);
-  backdrop-filter:blur(20px); border-top:1px solid var(--border);
-}
-.filter-strip{
-  display:flex; gap:8px; overflow-x:auto; padding-bottom:12px;
-  scrollbar-width:none;
-}
-.filter-chip{
-  flex-shrink:0; padding:10px 14px; border-radius:12px;
-  background:var(--surface); border:1px solid var(--border);
-  font-size:12px; white-space:nowrap; transition:.2s;
-  cursor:pointer; display:flex; align-items:center; gap:6px;
-}
-.filter-chip.active{
-  background:var(--grad-gold); color:#000;
-  border-color:transparent; font-weight:600;
-}
-.filter-chip-icon{font-size:14px}
-
-.camera-row{display:flex; align-items:center; justify-content:space-between; gap:12px}
-.rec-btn{
-  width:70px; height:70px; border-radius:50%;
-  background:var(--grad-gold);
-  display:flex; align-items:center; justify-content:center;
-  transition:.2s; position:relative;
-}
+.camera-controls{padding:12px 16px;background:rgba(8,8,12,.95);backdrop-filter:blur(20px);border-top:1px solid var(--border);flex-shrink:0}
+.filter-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.filter-chip{flex-shrink:0;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:12px;white-space:nowrap;transition:.2s;cursor:pointer;display:flex;align-items:center;gap:6px}
+.filter-chip.active{background:var(--grad-gold);color:#000;border-color:transparent;font-weight:600}
+.filter-chip.disabled{opacity:.4;pointer-events:none}
+.camera-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rec-btn{width:70px;height:70px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;transition:.2s;position:relative}
 .rec-btn:active{transform:scale(.94)}
 .rec-btn.recording{background:var(--danger)}
-.rec-btn-inner{
-  width:56px;height:56px;border-radius:50%;
-  background:#fff; transition:.2s;
-}
-.rec-btn.recording .rec-btn-inner{
-  border-radius:8px; width:28px; height:28px; background:#fff;
-}
-.cam-mini-btn{
-  width:44px;height:44px;border-radius:50%;
-  background:var(--surface); border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  font-size:18px; transition:.2s;
-}
+.rec-btn-inner{width:56px;height:56px;border-radius:50%;background:#fff;transition:.2s}
+.rec-btn.recording .rec-btn-inner{border-radius:8px;width:28px;height:28px}
+.cam-mini-btn{width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;transition:.2s}
 .cam-mini-btn:active{transform:scale(.9);background:var(--surface2)}
-.intensity-slider{
-  flex:1; height:4px; border-radius:2px;
-  background:var(--surface2);
-  -webkit-appearance:none; appearance:none; outline:none;
-}
-.intensity-slider::-webkit-slider-thumb{
-  -webkit-appearance:none; width:18px; height:18px; border-radius:50%;
-  background:var(--gold); cursor:pointer;
-  border:2px solid #fff;
-}
+.cam-mini-btn:disabled{opacity:.4}
+.intensity-slider{flex:1;height:4px;border-radius:2px;background:var(--surface2);-webkit-appearance:none;appearance:none;outline:none}
+.intensity-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);border:2px solid #fff}
 .intensity-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:11px;color:var(--text2)}
 
-/* ============ VIDEOS ============ */
+/* VIDEOS */
 .videos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.video-card{
-  border-radius:12px; overflow:hidden; background:var(--surface);
-  border:1px solid var(--border); cursor:pointer;
-}
-.video-thumb{
-  width:100%; aspect-ratio:9/16; background:#000;
-  display:flex;align-items:center;justify-content:center;
-  font-size:32px; color:var(--text3);
-  position:relative; overflow:hidden;
-}
+.video-card{border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer}
+.video-thumb{width:100%;aspect-ratio:9/16;background:#000;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--text3);position:relative;overflow:hidden}
 .video-thumb video{width:100%;height:100%;object-fit:cover}
 .video-meta{padding:8px 10px}
 .video-name{font-size:12px;font-weight:500;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .video-info{font-size:10px;color:var(--text2);display:flex;justify-content:space-between}
-.video-actions{
-  position:absolute; bottom:8px; left:8px; right:8px;
-  display:flex; gap:4px;
-}
-.video-action-btn{
-  flex:1; padding:6px; border-radius:8px;
-  background:rgba(0,0,0,.75); backdrop-filter:blur(10px);
-  font-size:11px; color:#fff; display:flex; align-items:center; justify-content:center;
-  gap:4px; border:1px solid var(--border2);
-}
-.empty-state{
-  text-align:center;padding:60px 20px;color:var(--text3);
-}
+.video-actions{position:absolute;bottom:8px;left:8px;right:8px;display:flex;gap:4px}
+.video-action-btn{flex:1;padding:6px;border-radius:8px;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);font-size:11px;color:#fff;display:flex;align-items:center;justify-content:center;border:1px solid var(--border2)}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text3)}
 .empty-state-icon{font-size:48px;margin-bottom:12px;opacity:.5}
 .empty-state-text{font-size:14px}
 
-/* ============ STUDIO ============ */
-.studio-preview{
-  width:100%; max-height:50vh; border-radius:14px;
-  background:#000; overflow:hidden; margin-bottom:16px;
-  display:flex; align-items:center; justify-content:center;
-}
-.studio-preview video, .studio-preview canvas{
-  max-width:100%; max-height:50vh; display:block;
-}
-.studio-presets{
-  display:flex; gap:8px; overflow-x:auto; padding-bottom:12px;
-  margin-bottom:12px;
-}
-.preset-chip{
-  flex-shrink:0; padding:10px 14px; border-radius:10px;
-  background:var(--surface); border:1px solid var(--border);
-  font-size:12px; cursor:pointer; transition:.2s;
-}
+/* STUDIO */
+.studio-preview{width:100%;max-height:50vh;border-radius:14px;background:#000;overflow:hidden;margin-bottom:16px;display:flex;align-items:center;justify-content:center}
+.studio-preview video{max-width:100%;max-height:50vh;display:block}
+.studio-presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:12px}
+.preset-chip{flex-shrink:0;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:12px;cursor:pointer;transition:.2s}
 .preset-chip.active{background:var(--grad-purple);border-color:transparent;color:#fff}
 .slider-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .slider-row label{font-size:12px;color:var(--text2);min-width:80px}
 .slider-row input{flex:1}
 .slider-value{font-size:11px;color:var(--gold);min-width:40px;text-align:left}
 
-/* ============ PROFILE / SETTINGS ============ */
-.card{
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:14px; padding:16px; margin-bottom:12px;
-}
+/* PROFILE / SETTINGS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
 .card-title{font-size:14px;font-weight:600;margin-bottom:12px}
-.profile-header{
-  display:flex;align-items:center;gap:14px;padding:20px 16px;
-  border-radius:16px; background:var(--grad-purple);
-  margin-bottom:16px;
-}
-.profile-avatar{
-  width:64px;height:64px;border-radius:50%;overflow:hidden;
-  background:rgba(255,255,255,.2); display:flex;
-  align-items:center;justify-content:center;font-size:26px;
-  border:2px solid rgba(255,255,255,.3);
-}
+.profile-header{display:flex;align-items:center;gap:14px;padding:20px 16px;border-radius:16px;background:var(--grad-purple);margin-bottom:16px}
+.profile-avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid rgba(255,255,255,.3)}
 .profile-avatar img{width:100%;height:100%;object-fit:cover}
 .profile-name{font-size:16px;font-weight:600}
 .profile-username{font-size:12px;opacity:.8;margin-top:2px}
-.profile-badge{
-  display:inline-block;padding:2px 8px;border-radius:6px;
-  font-size:10px;font-weight:600;margin-top:6px;
-  background:rgba(255,255,255,.2);
-}
-.setting-row{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 0; border-bottom:1px solid var(--border);
-}
+.profile-badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:600;margin-top:6px;background:rgba(255,255,255,.2)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);gap:12px}
 .setting-row:last-child{border-bottom:none}
 .setting-label{font-size:13px}
 .setting-desc{font-size:11px;color:var(--text2);margin-top:2px}
-.toggle{
-  width:44px;height:24px;border-radius:12px;
-  background:var(--surface2); position:relative; transition:.2s;
-  cursor:pointer; border:1px solid var(--border);
-}
-.toggle::after{
-  content:''; position:absolute; top:2px; right:2px;
-  width:18px; height:18px; border-radius:50%;
-  background:var(--text2); transition:.2s;
-}
+.toggle{width:44px;height:24px;border-radius:12px;background:var(--surface2);position:relative;transition:.2s;cursor:pointer;border:1px solid var(--border);flex-shrink:0}
+.toggle::after{content:'';position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:var(--text2);transition:.2s}
 .toggle.on{background:var(--grad-gold)}
-.toggle.on::after{background:#fff; right:calc(100% - 20px)}
+.toggle.on::after{background:#fff;right:calc(100% - 20px)}
 
-/* ============ ADMIN ============ */
+/* ADMIN */
 .admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.admin-stat{
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:12px; padding:14px;
-}
+.admin-stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
 .admin-stat-num{font-size:22px;font-weight:700;color:var(--gold)}
 .admin-stat-label{font-size:11px;color:var(--text2);margin-top:4px}
-.user-row{
-  display:flex;align-items:center;gap:12px;padding:12px;
-  border-bottom:1px solid var(--border);
-}
+.user-row{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--border)}
 .user-row:last-child{border-bottom:none}
-.user-row-avatar{
-  width:36px;height:36px;border-radius:50%;background:var(--surface2);
-  display:flex;align-items:center;justify-content:center;font-size:14px;
-  overflow:hidden; flex-shrink:0;
-}
+.user-row-avatar{width:36px;height:36px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:14px;overflow:hidden;flex-shrink:0}
 .user-row-avatar img{width:100%;height:100%;object-fit:cover}
 .user-row-info{flex:1;min-width:0}
 .user-row-name{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -399,162 +174,79 @@ input,select,textarea{outline:none}
 .tag.user{background:var(--surface2);color:var(--text2)}
 .tag.premium{background:var(--grad-purple);color:#fff}
 
-/* ============ MODAL ============ */
-.modal{
-  position:fixed; inset:0; z-index:900;
-  background:rgba(0,0,0,.75); backdrop-filter:blur(10px);
-  display:flex; align-items:flex-end; justify-content:center;
-  padding:0;
-}
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);display:flex;align-items:flex-end;justify-content:center}
 .modal.hidden{display:none}
-.modal-content{
-  width:100%; max-width:520px; max-height:85vh; overflow-y:auto;
-  background:var(--bg2); border-radius:24px 24px 0 0;
-  border:1px solid var(--border); border-bottom:none;
-  animation:slideUp .3s ease;
-  padding:20px;
-}
+.modal-content{width:100%;max-width:520px;max-height:85vh;overflow-y:auto;background:var(--bg2);border-radius:24px 24px 0 0;border:1px solid var(--border);border-bottom:none;animation:slideUp .3s;padding:20px}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .modal-title{font-size:16px;font-weight:600}
-.modal-close{
-  width:32px;height:32px;border-radius:50%;background:var(--surface2);
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;color:var(--text2);
-}
+.modal-close{width:32px;height:32px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2)}
 
-/* Toast */
-.toast{
-  position:fixed; bottom:80px; left:50%; transform:translateX(-50%);
-  padding:12px 20px; border-radius:12px;
-  background:rgba(20,20,30,.95); backdrop-filter:blur(20px);
-  border:1px solid var(--border2);
-  font-size:13px; z-index:999; color:#fff;
-  animation:toastIn .3s ease;
-  max-width:90vw;
-}
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:12px;background:rgba(20,20,30,.95);backdrop-filter:blur(20px);border:1px solid var(--border2);font-size:13px;z-index:999;color:#fff;animation:toastIn .3s;max-width:90vw}
 .toast.success{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.15)}
 .toast.error{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.15)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
-
-/* Loading */
-.loading{
-  display:flex;align-items:center;justify-content:center;
-  padding:40px; gap:12px; color:var(--text2); font-size:13px;
-}
-.spinner{
-  width:20px;height:20px;border-radius:50%;
-  border:2px solid var(--border2); border-top-color:var(--gold);
-  animation:spin 1s linear infinite;
-}
+.spinner{width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);border-top-color:var(--gold);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* Responsive tweaks */
-@media (min-width:600px){
-  .app-content{max-width:600px;margin:0 auto;width:100%}
-  .app-header{max-width:600px;margin:0 auto;width:100%}
-  .bottom-nav{max-width:600px;margin:0 auto;width:100%}
-}
 </style>
 </head>
 <body>
 
-<!-- ============ AUTH SCREEN ============ -->
+<!-- AUTH -->
 <div id="auth-screen">
-  <div class="auth-hero">
-    <div class="auth-logo">NEXORA</div>
-    <div class="auth-sub">AI CAMERA STUDIO</div>
-  </div>
+  <div class="auth-hero"><div class="auth-logo">NEXORA</div><div class="auth-sub">AI CAMERA STUDIO</div></div>
   <div class="auth-form">
     <div id="auth-msg" class="auth-msg hidden"></div>
-    
     <div id="register-form">
       <div class="avatar-upload">
         <div class="avatar-preview" id="reg-avatar-preview">👤</div>
         <input type="file" id="reg-avatar-input" accept="image/*" hidden>
         <div style="font-size:11px;color:var(--text2)">تصویر پروفایل (اختیاری)</div>
       </div>
-      <div class="field">
-        <label>نام کاربری *</label>
-        <input id="reg-username" type="text" placeholder="username" autocomplete="username" maxlength="20">
-      </div>
-      <div class="field">
-        <label>نام نمایشی *</label>
-        <input id="reg-display" type="text" placeholder="نام شما" maxlength="30">
-      </div>
-      <div class="field">
-        <label>رمز عبور *</label>
-        <input id="reg-password" type="password" placeholder="حداقل ۶ کاراکتر" autocomplete="new-password">
-      </div>
-      <div class="field">
-        <label>تکرار رمز عبور *</label>
-        <input id="reg-password2" type="password" placeholder="رمز را دوباره وارد کنید" autocomplete="new-password">
-      </div>
+      <div class="field"><label>نام کاربری *</label><input id="reg-username" type="text" autocomplete="username" maxlength="20"></div>
+      <div class="field"><label>نام نمایشی *</label><input id="reg-display" type="text" maxlength="30"></div>
+      <div class="field"><label>رمز عبور *</label><input id="reg-password" type="password" autocomplete="new-password"></div>
+      <div class="field"><label>تکرار رمز عبور *</label><input id="reg-password2" type="password" autocomplete="new-password"></div>
       <button class="btn btn-primary" id="reg-submit">ایجاد حساب</button>
-      <div class="auth-switch">
-        حساب دارید؟ <a id="show-login">وارد شوید</a>
-      </div>
+      <div class="auth-switch">حساب دارید؟ <a id="show-login">وارد شوید</a></div>
     </div>
-
     <div id="login-form" class="hidden">
-      <div class="field">
-        <label>نام کاربری</label>
-        <input id="login-username" type="text" placeholder="username" autocomplete="username">
-      </div>
-      <div class="field">
-        <label>رمز عبور</label>
-        <input id="login-password" type="password" placeholder="رمز عبور" autocomplete="current-password">
-      </div>
+      <div class="field"><label>نام کاربری</label><input id="login-username" type="text" autocomplete="username"></div>
+      <div class="field"><label>رمز عبور</label><input id="login-password" type="password" autocomplete="current-password"></div>
       <button class="btn btn-primary" id="login-submit">ورود</button>
-      <div class="auth-switch">
-        حساب ندارید؟ <a id="show-register">ثبت‌نام کنید</a>
-      </div>
+      <div class="auth-switch">حساب ندارید؟ <a id="show-register">ثبت‌نام کنید</a></div>
     </div>
   </div>
 </div>
 
-<!-- ============ MAIN APP ============ -->
+<!-- APP -->
 <div id="app" class="hidden">
   <header class="app-header">
     <div class="header-logo grad-text">NEXORA</div>
-    <div class="header-user">
-      <div class="header-avatar" id="header-avatar" onclick="App.goTo('profile')">👤</div>
-    </div>
+    <div class="header-avatar" id="header-avatar" onclick="App.goTo('profile')">👤</div>
   </header>
-
   <main class="app-content">
     <!-- HOME -->
     <section id="home-section" class="section active">
-      <div class="home-hero">
-        <div class="home-title">NEXORA AI CAMERA</div>
-        <div class="home-sub">استودیوی هوشمند ویدئو</div>
-      </div>
+      <div class="home-hero"><div class="home-title">NEXORA AI CAMERA</div><div class="home-sub">استودیوی هوشمند ویدئو</div></div>
       <div class="home-stats">
-        <div class="stat-card">
-          <div class="stat-label">ویدئوهای من</div>
-          <div class="stat-value" id="stat-videos">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">فیلترهای فعال</div>
-          <div class="stat-value" id="stat-filters">7</div>
-        </div>
+        <div class="stat-card"><div class="stat-label">ویدئوهای من</div><div class="stat-value" id="stat-videos">0</div></div>
+        <div class="stat-card"><div class="stat-label">فیلترهای فعال</div><div class="stat-value" id="stat-filters">0</div></div>
       </div>
       <div class="quick-actions">
         <div class="quick-action gold" onclick="App.goTo('camera')">
-          <div class="quick-action-icon">📷</div>
-          <div class="quick-action-label">AI CAMERA</div>
+          <div class="quick-action-icon">📷</div><div class="quick-action-label">AI CAMERA</div>
         </div>
         <div class="quick-action" onclick="App.goTo('studio')">
-          <div class="quick-action-icon">🎬</div>
-          <div class="quick-action-label">VIDEO STUDIO</div>
+          <div class="quick-action-icon">🎬</div><div class="quick-action-label">VIDEO STUDIO</div>
         </div>
         <div class="quick-action" onclick="App.goTo('videos')">
-          <div class="quick-action-icon">🎞️</div>
-          <div class="quick-action-label">ویدئوهای من</div>
+          <div class="quick-action-icon">🎞️</div><div class="quick-action-label">ویدئوهای من</div>
         </div>
         <div class="quick-action" onclick="App.goTo('profile')">
-          <div class="quick-action-icon">👤</div>
-          <div class="quick-action-label">پروفایل</div>
+          <div class="quick-action-icon">👤</div><div class="quick-action-label">پروفایل</div>
         </div>
       </div>
     </section>
@@ -562,13 +254,22 @@ input,select,textarea{outline:none}
     <!-- CAMERA -->
     <section id="camera-section" class="section">
       <div class="camera-stage">
+        <video id="cam-video" playsinline muted autoplay></video>
         <canvas id="comp-canvas"></canvas>
-        <video id="cam-video" playsinline muted style="display:none"></video>
+        <div id="camera-loading" class="camera-loading">
+          <div class="spinner"></div>
+          <div>در حال راه‌اندازی دوربین...</div>
+        </div>
+        <div id="camera-error" class="camera-error hidden">
+          <div class="camera-error-icon">📷</div>
+          <div class="camera-error-title">دوربین در دسترس نیست</div>
+          <div id="camera-error-msg" class="camera-error-msg"></div>
+          <button class="btn btn-primary" id="camera-retry-btn" style="max-width:200px;margin-top:8px">تلاش مجدد</button>
+        </div>
         <div class="camera-overlay-top">
           <div class="camera-badge" id="camera-status">در حال آماده‌سازی...</div>
           <div class="rec-indicator hidden" id="rec-indicator">
-            <div class="rec-dot"></div>
-            <span id="rec-time">00:00</span>
+            <div class="rec-dot"></div><span id="rec-time">00:00</span>
           </div>
         </div>
       </div>
@@ -591,63 +292,25 @@ input,select,textarea{outline:none}
     <section id="studio-section" class="section">
       <div class="card">
         <div class="card-title">🎬 AI VIDEO STUDIO</div>
-        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">
-          ویرایش ویدئو با فیلترهای رنگی و افکت‌های سینمایی (پردازش محلی)
-        </div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">ویرایش ویدئو با فیلترهای رنگی و افکت‌های سینمایی (پردازش محلی)</div>
         <input type="file" id="studio-file" accept="video/*" hidden>
         <button class="btn btn-primary" id="studio-pick-btn">انتخاب ویدئو از دستگاه</button>
         <button class="btn btn-secondary" id="studio-pick-saved" style="margin-top:8px">انتخاب از ویدئوهای ذخیره‌شده</button>
       </div>
-
       <div id="studio-editor" class="hidden">
-        <div class="studio-preview">
-          <video id="studio-video" playsinline controls muted></video>
-        </div>
-        <div class="card">
-          <div class="card-title">فیلترهای رنگی</div>
-          <div class="studio-presets" id="studio-presets"></div>
-        </div>
+        <div class="studio-preview"><video id="studio-video" playsinline controls muted></video></div>
+        <div class="card"><div class="card-title">فیلترهای رنگی</div><div class="studio-presets" id="studio-presets"></div></div>
         <div class="card">
           <div class="card-title">تنظیمات دستی</div>
-          <div class="slider-row">
-            <label>روشنایی</label>
-            <input type="range" id="st-brightness" min="50" max="150" value="100">
-            <span class="slider-value" id="st-brightness-val">100</span>
-          </div>
-          <div class="slider-row">
-            <label>کنتراست</label>
-            <input type="range" id="st-contrast" min="50" max="150" value="100">
-            <span class="slider-value" id="st-contrast-val">100</span>
-          </div>
-          <div class="slider-row">
-            <label>اشباع رنگ</label>
-            <input type="range" id="st-saturate" min="0" max="200" value="100">
-            <span class="slider-value" id="st-saturate-val">100</span>
-          </div>
+          <div class="slider-row"><label>روشنایی</label><input type="range" id="st-brightness" min="50" max="150" value="100"><span class="slider-value" id="st-brightness-val">100</span></div>
+          <div class="slider-row"><label>کنتراست</label><input type="range" id="st-contrast" min="50" max="150" value="100"><span class="slider-value" id="st-contrast-val">100</span></div>
+          <div class="slider-row"><label>اشباع رنگ</label><input type="range" id="st-saturate" min="0" max="200" value="100"><span class="slider-value" id="st-saturate-val">100</span></div>
         </div>
         <div class="card">
           <div class="card-title">افکت‌های تصویری</div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-label">وینیت (لبه‌های تیره)</div>
-              <div class="setting-desc">افکت سینمایی</div>
-            </div>
-            <div class="toggle" data-effect="vignette"></div>
-          </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-label">گرین فیلم</div>
-              <div class="setting-desc">بافت کلاسیک</div>
-            </div>
-            <div class="toggle" data-effect="grain"></div>
-          </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-label">گلوی نور</div>
-              <div class="setting-desc">نور ملایم سینمایی</div>
-            </div>
-            <div class="toggle" data-effect="glow"></div>
-          </div>
+          <div class="setting-row"><div><div class="setting-label">وینیت</div><div class="setting-desc">لبه‌های تیره</div></div><div class="toggle" data-effect="vignette"></div></div>
+          <div class="setting-row"><div><div class="setting-label">گرین فیلم</div><div class="setting-desc">بافت کلاسیک</div></div><div class="toggle" data-effect="grain"></div></div>
+          <div class="setting-row"><div><div class="setting-label">گلوی نور</div><div class="setting-desc">نور ملایم</div></div><div class="toggle" data-effect="glow"></div></div>
         </div>
         <button class="btn btn-purple" id="studio-export-btn">خروجی ویدئو ویرایش‌شده</button>
         <button class="btn btn-secondary" id="studio-cancel-btn" style="margin-top:8px">انصراف</button>
@@ -665,7 +328,7 @@ input,select,textarea{outline:none}
 
     <!-- PROFILE -->
     <section id="profile-section" class="section">
-      <div class="profile-header" id="profile-header">
+      <div class="profile-header">
         <div class="profile-avatar" id="profile-avatar">👤</div>
         <div style="flex:1;min-width:0">
           <div class="profile-name" id="profile-name">-</div>
@@ -675,18 +338,8 @@ input,select,textarea{outline:none}
       </div>
       <div class="card">
         <div class="card-title">اطلاعات حساب</div>
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">تاریخ ایجاد</div>
-            <div class="setting-desc" id="profile-created">-</div>
-          </div>
-        </div>
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">تعداد ویدئوها</div>
-            <div class="setting-desc" id="profile-video-count">0</div>
-          </div>
-        </div>
+        <div class="setting-row"><div><div class="setting-label">تاریخ ایجاد</div><div class="setting-desc" id="profile-created">-</div></div></div>
+        <div class="setting-row"><div><div class="setting-label">تعداد ویدئوها</div><div class="setting-desc" id="profile-video-count">0</div></div></div>
       </div>
       <div class="card">
         <div class="card-title">مدیریت</div>
@@ -700,49 +353,22 @@ input,select,textarea{outline:none}
     <section id="settings-section" class="section">
       <div class="card">
         <div class="card-title">⚙️ تنظیمات</div>
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">کیفیت ضبط</div>
-            <div class="setting-desc">رزولوشن خروجی</div>
-          </div>
+        <div class="setting-row"><div><div class="setting-label">کیفیت ضبط</div><div class="setting-desc">رزولوشن خروجی</div></div>
           <select id="quality-select" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text)">
-            <option value="720">720p</option>
-            <option value="1080">1080p</option>
+            <option value="720">720p</option><option value="1080">1080p</option>
           </select>
         </div>
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">استفاده از میکروفون</div>
-            <div class="setting-desc">ضبط صدا همراه تصویر</div>
-          </div>
-          <div class="toggle on" data-setting="mic"></div>
-        </div>
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">تشخیص چهره</div>
-            <div class="setting-desc">فعال‌سازی فیلترهای سه‌بعدی</div>
-          </div>
-          <div class="toggle on" data-setting="facedetect"></div>
-        </div>
+        <div class="setting-row"><div><div class="setting-label">استفاده از میکروفون</div><div class="setting-desc">ضبط صدا همراه تصویر</div></div><div class="toggle on" data-setting="mic"></div></div>
+        <div class="setting-row"><div><div class="setting-label">تشخیص چهره</div><div class="setting-desc">فعال‌سازی فیلترهای سه‌بعدی</div></div><div class="toggle on" data-setting="facedetect"></div></div>
       </div>
       <div class="card">
         <div class="card-title">فضای ذخیره‌سازی</div>
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">حجم مصرفی</div>
-            <div class="setting-desc" id="storage-usage">در حال محاسبه...</div>
-          </div>
-        </div>
+        <div class="setting-row"><div><div class="setting-label">حجم مصرفی</div><div class="setting-desc" id="storage-usage">در حال محاسبه...</div></div></div>
         <button class="btn btn-danger" id="clear-temp-btn">پاک‌سازی فایل‌های موقت</button>
       </div>
       <div class="card">
         <div class="card-title">درباره</div>
-        <div style="font-size:12px;color:var(--text2);line-height:1.8">
-          NEXORA AI CAMERA<br>
-          نسخه 1.0.0<br>
-          پردازش کاملاً محلی — بدون API پولی<br>
-          MediaPipe FaceLandmarker + Three.js
-        </div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.8">NEXORA AI CAMERA<br>نسخه 1.0.1<br>پردازش محلی — MediaPipe + Three.js</div>
       </div>
     </section>
 
@@ -751,28 +377,13 @@ input,select,textarea{outline:none}
       <div class="card">
         <div class="card-title">👑 پنل SUPER ADMIN</div>
         <div class="admin-stats">
-          <div class="admin-stat">
-            <div class="admin-stat-num" id="admin-users-count">0</div>
-            <div class="admin-stat-label">کاربران</div>
-          </div>
-          <div class="admin-stat">
-            <div class="admin-stat-num" id="admin-videos-count">0</div>
-            <div class="admin-stat-label">ویدئوها</div>
-          </div>
-          <div class="admin-stat">
-            <div class="admin-stat-num" id="admin-filters-count">0</div>
-            <div class="admin-stat-label">فیلترها</div>
-          </div>
-          <div class="admin-stat">
-            <div class="admin-stat-num" id="admin-storage">0</div>
-            <div class="admin-stat-label">مگابایت</div>
-          </div>
+          <div class="admin-stat"><div class="admin-stat-num" id="admin-users-count">0</div><div class="admin-stat-label">کاربران</div></div>
+          <div class="admin-stat"><div class="admin-stat-num" id="admin-videos-count">0</div><div class="admin-stat-label">ویدئوها</div></div>
+          <div class="admin-stat"><div class="admin-stat-num" id="admin-filters-count">0</div><div class="admin-stat-label">فیلترها</div></div>
+          <div class="admin-stat"><div class="admin-stat-num" id="admin-storage">0</div><div class="admin-stat-label">مگابایت</div></div>
         </div>
       </div>
-      <div class="card">
-        <div class="card-title">مدیریت کاربران</div>
-        <div id="admin-users-list"></div>
-      </div>
+      <div class="card"><div class="card-title">مدیریت کاربران</div><div id="admin-users-list"></div></div>
       <div class="card">
         <div class="card-title">مدیریت فیلترها</div>
         <div id="admin-filters-list"></div>
@@ -780,19 +391,12 @@ input,select,textarea{outline:none}
       </div>
       <div class="card">
         <div class="card-title">تنظیمات عمومی</div>
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">نام برنامه</div>
-          </div>
+        <div class="setting-row"><div class="setting-label">نام برنامه</div>
           <input type="text" id="admin-app-name" value="NEXORA AI CAMERA" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;width:160px;color:var(--text)">
         </div>
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">حداکثر رزولوشن رایگان</div>
-          </div>
+        <div class="setting-row"><div class="setting-label">حداکثر رزولوشن رایگان</div>
           <select id="admin-free-res" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text)">
-            <option value="720">720p</option>
-            <option value="1080">1080p</option>
+            <option value="720">720p</option><option value="1080">1080p</option>
           </select>
         </div>
         <button class="btn btn-primary" id="admin-save-settings" style="margin-top:8px">ذخیره تنظیمات</button>
@@ -801,1012 +405,742 @@ input,select,textarea{outline:none}
   </main>
 
   <nav class="bottom-nav" id="bottom-nav">
-    <button class="nav-item active" data-tab="home">
-      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      <span>خانه</span>
-    </button>
-    <button class="nav-item" data-tab="camera">
-      <svg viewBox="0 0 24 24"><path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
-      <span>دوربین</span>
-    </button>
-    <button class="nav-item" data-tab="studio">
-      <svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
-      <span>استودیو</span>
-    </button>
-    <button class="nav-item" data-tab="videos">
-      <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
-      <span>ویدئوها</span>
-    </button>
-    <button class="nav-item" data-tab="profile">
-      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-      <span>پروفایل</span>
-    </button>
-    <button class="nav-item hidden" data-tab="admin" id="admin-nav">
-      <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-      <span>مدیریت</span>
-    </button>
+    <button class="nav-item active" data-tab="home"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>خانه</span></button>
+    <button class="nav-item" data-tab="camera"><svg viewBox="0 0 24 24"><path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg><span>دوربین</span></button>
+    <button class="nav-item" data-tab="studio"><svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg><span>استودیو</span></button>
+    <button class="nav-item" data-tab="videos"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg><span>ویدئوها</span></button>
+    <button class="nav-item" data-tab="profile"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>پروفایل</span></button>
+    <button class="nav-item hidden" data-tab="admin" id="admin-nav"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg><span>مدیریت</span></button>
   </nav>
 </div>
 
-<!-- Modal Container -->
-<div id="modal" class="modal hidden">
-  <div class="modal-content">
-    <div class="modal-header">
-      <div class="modal-title" id="modal-title"></div>
-      <button class="modal-close" onclick="App.closeModal()">✕</button>
-    </div>
-    <div id="modal-body"></div>
-  </div>
-</div>
-
+<div id="modal" class="modal hidden"><div class="modal-content"><div class="modal-header"><div class="modal-title" id="modal-title"></div><button class="modal-close" onclick="App.closeModal()">✕</button></div><div id="modal-body"></div></div></div>
 <div id="toast-container"></div>
 
 <script type="module">
-// ============================================
-// NEXORA AI CAMERA - Complete App
-// ============================================
-
-// Import Three.js and MediaPipe
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 
 // ============ CONSTANTS ============
-const DB_NAME = 'nexora_db';
-const DB_VERSION = 1;
-const AVATAR_PLACEHOLDER = '👤';
+const DB_NAME='nexora_db', DB_VERSION=1;
+const BUILT_IN_FILTERS=[
+  {id:'robot',name:'ماسک رباتیک',type:'robot',enabled:true,builtIn:true,icon:'🤖'},
+  {id:'space',name:'چهره فضایی',type:'space',enabled:true,builtIn:true,icon:'👽'},
+  {id:'fantasy',name:'ماسک فانتزی',type:'fantasy',enabled:true,builtIn:true,icon:'👑'},
+  {id:'glow',name:'نور سینمایی',type:'glow',enabled:true,builtIn:true,icon:'✨'},
+  {id:'eyes',name:'چشم‌های ویژه',type:'eyes',enabled:true,builtIn:true,icon:'👁️'},
+  {id:'animated',name:'افکت متحرک',type:'animated',enabled:true,builtIn:true,icon:'🎭'},
+  {id:'color',name:'رنگی سینمایی',type:'color',enabled:true,builtIn:true,icon:'🎨'},
+];
 
 // ============ STATE ============
-const state = {
-  currentUser: null,
-  users: [],
-  videos: [],
-  filters: [],
-  currentFilter: null,
-  currentFilterIntensity: 1.0,
-  videoStream: null,
-  facingMode: 'user',
-  faceLandmarker: null,
-  threeRenderer: null,
-  threeScene: null,
-  threeCamera: null,
-  faceGroup: null,
-  filterMesh: null,
-  recording: false,
-  recorder: null,
-  recordedChunks: [],
-  recordingStartTime: 0,
-  recordedBlob: null,
-  lastVideoTime: -1,
-  faceDetected: false,
-  renderLoopRunning: false,
-  composerCanvas: null,
-  composerCtx: null,
-  studio: {
-    video: null,
-    sourceBlob: null,
-    sourceUrl: null,
-    settings: {brightness:100, contrast:100, saturate:100},
-    preset: 'none',
-    effects: {vignette:false, grain:false, glow:false},
-    recording: false,
-    recorder: null,
-    chunks: [],
-  },
+const state={
+  currentUser:null, users:[], videos:[], filters:[],
+  currentFilter:null, currentFilterIntensity:1.0,
+  videoStream:null, facingMode:'user',
+  faceLandmarker:null, faceGroup:null,
+  recording:false, recorder:null, recordedChunks:[], recordingStartTime:0,
+  studio:{sourceBlob:null,sourceUrl:null,settings:{brightness:100,contrast:100,saturate:100},preset:'none',effects:{vignette:false,grain:false,glow:false}},
 };
 
 // ============ DB ============
-class DB {
-  constructor() { this.db = null; }
-  async open() {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = e => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains('users'))
-          db.createObjectStore('users', {keyPath: 'username'});
-        if (!db.objectStoreNames.contains('videos')) {
-          const s = db.createObjectStore('videos', {keyPath: 'id'});
-          s.createIndex('userId', 'userId', {unique: false});
-        }
-        if (!db.objectStoreNames.contains('filters'))
-          db.createObjectStore('filters', {keyPath: 'id'});
-        if (!db.objectStoreNames.contains('settings'))
-          db.createObjectStore('settings', {keyPath: 'key'});
+class DB{
+  constructor(){this.db=null;}
+  async open(){
+    return new Promise((res,rej)=>{
+      const r=indexedDB.open(DB_NAME,DB_VERSION);
+      r.onupgradeneeded=e=>{
+        const d=e.target.result;
+        if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});
+        if(!d.objectStoreNames.contains('videos')){const s=d.createObjectStore('videos',{keyPath:'id'});s.createIndex('userId','userId',{unique:false});}
+        if(!d.objectStoreNames.contains('filters'))d.createObjectStore('filters',{keyPath:'id'});
+        if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});
       };
-      req.onsuccess = () => { this.db = req.result; resolve(this.db); };
-      req.onerror = () => reject(req.error);
+      r.onsuccess=()=>{this.db=r.result;res(this.db);};
+      r.onerror=()=>rej(r.error);
     });
   }
-  async tx(store, mode='readonly') {
-    return this.db.transaction(store, mode).objectStore(store);
-  }
-  async get(store, key) {
-    return new Promise((res, rej) => {
-      const r = this.db.transaction(store).objectStore(store).get(key);
-      r.onsuccess = () => res(r.result);
-      r.onerror = () => rej(r.error);
-    });
-  }
-  async put(store, val) {
-    return new Promise((res, rej) => {
-      const r = this.db.transaction(store, 'readwrite').objectStore(store).put(val);
-      r.onsuccess = () => res(r.result);
-      r.onerror = () => rej(r.error);
-    });
-  }
-  async del(store, key) {
-    return new Promise((res, rej) => {
-      const r = this.db.transaction(store, 'readwrite').objectStore(store).delete(key);
-      r.onsuccess = () => res();
-      r.onerror = () => rej(r.error);
-    });
-  }
-  async all(store) {
-    return new Promise((res, rej) => {
-      const r = this.db.transaction(store).objectStore(store).getAll();
-      r.onsuccess = () => res(r.result);
-      r.onerror = () => rej(r.error);
-    });
-  }
-  async allByIndex(store, index, val) {
-    return new Promise((res, rej) => {
-      const r = this.db.transaction(store).objectStore(store).index(index).getAll(val);
-      r.onsuccess = () => res(r.result);
-      r.onerror = () => rej(r.error);
-    });
-  }
+  get(s,k){return new Promise((res,rej)=>{const r=this.db.transaction(s).objectStore(s).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+  put(s,v){return new Promise((res,rej)=>{const r=this.db.transaction(s,'readwrite').objectStore(s).put(v);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+  del(s,k){return new Promise((res,rej)=>{const r=this.db.transaction(s,'readwrite').objectStore(s).delete(k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+  all(s){return new Promise((res,rej)=>{const r=this.db.transaction(s).objectStore(s).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+  allByIndex(s,i,v){return new Promise((res,rej)=>{const r=this.db.transaction(s).objectStore(s).index(i).getAll(v);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 }
-const db = new DB();
+const db=new DB();
 
 // ============ AUTH ============
-const Auth = {
-  async hashPassword(password, salt) {
-    const enc = new TextEncoder();
-    const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
-    const bits = await crypto.subtle.deriveBits(
-      {name: 'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash: 'SHA-256'},
-      key, 256
-    );
-    return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+const Auth={
+  async hashPassword(pw,salt){
+    const enc=new TextEncoder();
+    const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+    const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},k,256);
+    return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
   },
-  async createUser(username, displayName, password, avatarData, isSuperAdmin) {
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const saltHex = Array.from(salt).map(b => b.toString(16).padStart(2, '0')).join('');
-    const hash = await this.hashPassword(password, saltHex);
-    const user = {
-      username, displayName, salt: saltHex, passwordHash: hash,
-      avatar: avatarData || null,
-      createdAt: Date.now(),
-      role: isSuperAdmin ? 'super_admin' : 'user',
-      isPremium: !!isSuperAdmin,
-    };
-    await db.put('users', user);
+  async createUser(u,d,p,av,isSuper){
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    const saltHex=Array.from(salt).map(b=>b.toString(16).padStart(2,'0')).join('');
+    const user={username:u,displayName:d,salt:saltHex,passwordHash:await this.hashPassword(p,saltHex),avatar:av||null,createdAt:Date.now(),role:isSuper?'super_admin':'user',isPremium:!!isSuper};
+    await db.put('users',user);
     return user;
   },
-  async verifyUser(username, password) {
-    const user = await db.get('users', username);
-    if (!user) return null;
-    const hash = await this.hashPassword(password, user.salt);
-    if (hash !== user.passwordHash) return null;
-    return user;
+  async verifyUser(u,p){
+    const user=await db.get('users',u);
+    if(!user)return null;
+    return (await this.hashPassword(p,user.salt))===user.passwordHash?user:null;
   },
-  async changePassword(username, newPassword) {
-    const user = await db.get('users', username);
-    if (!user) return false;
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const saltHex = Array.from(salt).map(b => b.toString(16).padStart(2, '0')).join('');
-    user.salt = saltHex;
-    user.passwordHash = await this.hashPassword(newPassword, saltHex);
-    await db.put('users', user);
-    return true;
+  async changePassword(u,newPw){
+    const user=await db.get('users',u); if(!user)return false;
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    const saltHex=Array.from(salt).map(b=>b.toString(16).padStart(2,'0')).join('');
+    user.salt=saltHex; user.passwordHash=await this.hashPassword(newPw,saltHex);
+    await db.put('users',user); return true;
   },
-  async hasAnyUser() {
-    const users = await db.all('users');
-    return users.length > 0;
-  },
-  async saveSession(username) {
-    localStorage.setItem('nexora_session', username);
-  },
-  async getSession() {
-    const username = localStorage.getItem('nexora_session');
-    if (!username) return null;
-    return await db.get('users', username);
-  },
-  clearSession() { localStorage.removeItem('nexora_session'); },
+  async hasAnyUser(){return (await db.all('users')).length>0;},
+  saveSession(u){localStorage.setItem('nexora_session',u);},
+  async getSession(){const u=localStorage.getItem('nexora_session');return u?await db.get('users',u):null;},
+  clearSession(){localStorage.removeItem('nexora_session');},
 };
 
-// ============ UI HELPERS ============
-const UI = {
-  toast(msg, type='') {
-    const el = document.createElement('div');
-    el.className = 'toast ' + type;
-    el.textContent = msg;
+// ============ UI ============
+const UI={
+  toast(msg,type=''){
+    const el=document.createElement('div');
+    el.className='toast '+type; el.textContent=msg;
     document.getElementById('toast-container').appendChild(el);
-    setTimeout(() => el.remove(), 3000);
+    setTimeout(()=>el.remove(),3500);
   },
-  show(id) { document.getElementById(id).classList.remove('hidden'); },
-  hide(id) { document.getElementById(id).classList.add('hidden'); },
-  fmtTime(sec) {
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  },
-  fmtSize(bytes) {
-    if (bytes < 1024) return bytes + 'B';
-    if (bytes < 1048576) return (bytes/1024).toFixed(1) + 'KB';
-    return (bytes/1048576).toFixed(1) + 'MB';
-  },
-  fmtDate(ts) {
-    return new Date(ts).toLocaleDateString('fa-IR', {year:'numeric', month:'long', day:'numeric'});
-  },
-  avatarHTML(user) {
-    if (user?.avatar) return `<img src="${user.avatar}" alt="">`;
-    return `<span>${(user?.displayName || user?.username || '?')[0].toUpperCase()}</span>`;
-  },
+  show(id){document.getElementById(id).classList.remove('hidden');},
+  hide(id){document.getElementById(id).classList.add('hidden');},
+  fmtTime(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;},
+  fmtSize(b){if(b<1024)return b+'B';if(b<1048576)return (b/1024).toFixed(1)+'KB';return (b/1048576).toFixed(1)+'MB';},
+  fmtDate(t){return new Date(t).toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'});},
+  avatarHTML(u){return u?.avatar?`<img src="${u.avatar}">`:`<span>${(u?.displayName||u?.username||'?')[0].toUpperCase()}</span>`;},
 };
-
-// ============ BUILT-IN FILTERS ============
-const BUILT_IN_FILTERS = [
-  { id: 'robot', name: 'ماسک رباتیک', type: 'robot', enabled: true, builtIn: true, icon: '🤖' },
-  { id: 'space', name: 'چهره فضایی', type: 'space', enabled: true, builtIn: true, icon: '👽' },
-  { id: 'fantasy', name: 'ماسک فانتزی', type: 'fantasy', enabled: true, builtIn: true, icon: '👑' },
-  { id: 'glow', name: 'نور سینمایی', type: 'glow', enabled: true, builtIn: true, icon: '✨' },
-  { id: 'eyes', name: 'چشم‌های ویژه', type: 'eyes', enabled: true, builtIn: true, icon: '👁️' },
-  { id: 'animated', name: 'افکت متحرک', type: 'animated', enabled: true, builtIn: true, icon: '🎭' },
-  { id: 'color', name: 'رنگی سینمایی', type: 'color', enabled: true, builtIn: true, icon: '🎨' },
-];
 
 // ============ FILTER ENGINE (3D) ============
-const FilterEngine = {
-  initRenderer(canvas) {
-    state.threeRenderer = new THREE.WebGLRenderer({
-      canvas, alpha: true, antialias: true, preserveDrawingBuffer: true,
-    });
-    state.threeRenderer.setPixelRatio(1);
-    state.threeRenderer.setSize(canvas.width, canvas.height, false);
-    state.threeRenderer.setClearColor(0x000000, 0);
-
-    state.threeScene = new THREE.Scene();
-    const aspect = canvas.width / canvas.height;
-    // Orthographic camera: -aspect..aspect in X, -1..1 in Y (matches landmark normalized coords)
-    state.threeCamera = new THREE.OrthographicCamera(-aspect, aspect, 1, -1, 0.1, 100);
-    state.threeCamera.position.z = 10;
-
-    // Lighting
-    const ambient = new THREE.AmbientLight(0xffffff, 0.7);
-    state.threeScene.add(ambient);
-    const dir1 = new THREE.DirectionalLight(0xffffff, 1.2);
-    dir1.position.set(2, 3, 5);
-    state.threeScene.add(dir1);
-    const dir2 = new THREE.DirectionalLight(0xa78bfa, 0.6);
-    dir2.position.set(-3, -2, 4);
-    state.threeScene.add(dir2);
-
-    // Face group
-    state.faceGroup = new THREE.Group();
-    state.faceGroup.visible = false;
-    state.threeScene.add(state.faceGroup);
-  },
-
-  buildFilter(filter) {
-    // Clear old
-    while (state.faceGroup.children.length) {
-      const c = state.faceGroup.children[0];
+const FilterEngine={
+  buildFilter(filter){
+    if(!state.faceGroup)return;
+    while(state.faceGroup.children.length){
+      const c=state.faceGroup.children[0];
       state.faceGroup.remove(c);
-      if (c.geometry) c.geometry.dispose();
-      if (c.material) {
-        if (Array.isArray(c.material)) c.material.forEach(m => m.dispose());
-        else c.material.dispose();
-      }
+      if(c.geometry)c.geometry.dispose();
+      if(c.material){const mats=Array.isArray(c.material)?c.material:[c.material];mats.forEach(m=>m.dispose());}
     }
-    const type = filter.type;
-    switch(type) {
-      case 'robot': this.buildRobot(filter); break;
-      case 'space': this.buildSpace(filter); break;
-      case 'fantasy': this.buildFantasy(filter); break;
-      case 'glow': this.buildGlow(filter); break;
-      case 'eyes': this.buildEyes(filter); break;
-      case 'animated': this.buildAnimated(filter); break;
-      case 'color': this.buildColor(filter); break;
+    if(!filter||filter.type==='color')return;
+    switch(filter.type){
+      case 'robot':this.buildRobot();break;
+      case 'space':this.buildSpace();break;
+      case 'fantasy':this.buildFantasy();break;
+      case 'glow':this.buildGlow();break;
+      case 'eyes':this.buildEyes();break;
+      case 'animated':this.buildAnimated();break;
     }
   },
-
-  // ---- Robot Mask ----
-  buildRobot(filter) {
-    const g = state.faceGroup;
-    // Eyes (spheres)
-    const eyeGeo = new THREE.SphereGeometry(0.28, 24, 24);
-    const eyeMat = new THREE.MeshStandardMaterial({
-      color: 0x4fc3f7, metalness: 0.95, roughness: 0.15,
-      emissive: 0x0088cc, emissiveIntensity: 0.6,
-    });
-    const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
-    leftEye.position.set(-0.5, 0.05, 0.2);
-    g.add(leftEye);
-    const rightEye = new THREE.Mesh(eyeGeo, eyeMat.clone());
-    rightEye.position.set(0.5, 0.05, 0.2);
-    g.add(rightEye);
-
-    // Eye rims (torus)
-    const rimGeo = new THREE.TorusGeometry(0.32, 0.05, 12, 32);
-    const rimMat = new THREE.MeshStandardMaterial({color: 0x888899, metalness: 1, roughness: 0.2});
-    const leftRim = new THREE.Mesh(rimGeo, rimMat);
-    leftRim.position.set(-0.5, 0.05, 0.15);
-    g.add(leftRim);
-    const rightRim = new THREE.Mesh(rimGeo, rimMat.clone());
-    rightRim.position.set(0.5, 0.05, 0.15);
-    g.add(rightRim);
-
-    // Nose (small pyramid)
-    const noseGeo = new THREE.ConeGeometry(0.15, 0.3, 4);
-    const noseMat = new THREE.MeshStandardMaterial({color: 0x666677, metalness: 0.9, roughness: 0.3});
-    const nose = new THREE.Mesh(noseGeo, noseMat);
-    nose.position.set(0, -0.15, 0.3);
-    nose.rotation.y = Math.PI/4;
-    g.add(nose);
-
-    // Jaw (cylinder)
-    const jawGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.15, 16);
-    const jawMat = new THREE.MeshStandardMaterial({color: 0x555566, metalness: 0.9, roughness: 0.3});
-    const jaw = new THREE.Mesh(jawGeo, jawMat);
-    jaw.position.set(0, -0.55, 0.1);
-    jaw.rotation.x = Math.PI/2;
-    jaw.scale.set(1.0, 1.0, 0.8);
-    g.add(jaw);
-
-    // Antenna (on forehead)
-    const antGeo = new THREE.CylinderGeometry(0.03, 0.03, 0.35, 8);
-    const antMat = new THREE.MeshStandardMaterial({color: 0xd4af37, metalness: 1, roughness: 0.1, emissive: 0xd4af37, emissiveIntensity: 0.4});
-    const ant = new THREE.Mesh(antGeo, antMat);
-    ant.position.set(0, 0.75, 0);
-    g.add(ant);
-    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12),
-      new THREE.MeshStandardMaterial({color: 0xff3333, emissive: 0xff3333, emissiveIntensity: 1}));
-    tip.position.set(0, 0.95, 0);
-    g.add(tip);
-
-    state.filterMesh = {tip, leftEye, rightEye};
+  buildRobot(){
+    const g=state.faceGroup;
+    const eyeGeo=new THREE.SphereGeometry(0.28,20,20);
+    const eyeMat=new THREE.MeshStandardMaterial({color:0x4fc3f7,metalness:.95,roughness:.15,emissive:0x0088cc,emissiveIntensity:.6});
+    const l=new THREE.Mesh(eyeGeo,eyeMat); l.position.set(-0.5,0.05,0.2); g.add(l);
+    const r=new THREE.Mesh(eyeGeo,eyeMat.clone()); r.position.set(0.5,0.05,0.2); g.add(r);
+    const rimGeo=new THREE.TorusGeometry(0.32,0.05,10,24);
+    const rimMat=new THREE.MeshStandardMaterial({color:0x888899,metalness:1,roughness:.2});
+    const lr=new THREE.Mesh(rimGeo,rimMat); lr.position.set(-0.5,0.05,0.15); g.add(lr);
+    const rr=new THREE.Mesh(rimGeo,rimMat.clone()); rr.position.set(0.5,0.05,0.15); g.add(rr);
+    const nose=new THREE.Mesh(new THREE.ConeGeometry(0.15,0.3,4),new THREE.MeshStandardMaterial({color:0x666677,metalness:.9,roughness:.3}));
+    nose.position.set(0,-0.15,0.3); nose.rotation.y=Math.PI/4; g.add(nose);
+    const jaw=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.15,16),new THREE.MeshStandardMaterial({color:0x555566,metalness:.9,roughness:.3}));
+    jaw.position.set(0,-0.55,0.1); jaw.rotation.x=Math.PI/2; jaw.scale.set(1,1,0.8); g.add(jaw);
+    const ant=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.35,8),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:1,roughness:.1,emissive:0xd4af37,emissiveIntensity:.4}));
+    ant.position.set(0,0.75,0); g.add(ant);
+    const tip=new THREE.Mesh(new THREE.SphereGeometry(0.08,10,10),new THREE.MeshStandardMaterial({color:0xff3333,emissive:0xff3333,emissiveIntensity:1}));
+    tip.position.set(0,0.95,0); g.add(tip);
+    state.faceGroup.userData.anim=()=>{tip.material.emissiveIntensity=0.6+Math.sin(performance.now()/250)*0.4;};
   },
-
-  // ---- Space Face ----
-  buildSpace(filter) {
-    const g = state.faceGroup;
-    // Glowing rings around eyes
-    const ringGeo = new THREE.TorusGeometry(0.35, 0.06, 12, 32);
-    const ringMat = new THREE.MeshStandardMaterial({
-      color: 0xa78bfa, metalness: 0.8, roughness: 0.2,
-      emissive: 0x7c3aed, emissiveIntensity: 0.9,
-    });
-    const leftRing = new THREE.Mesh(ringGeo, ringMat);
-    leftRing.position.set(-0.5, 0.05, 0.15);
-    g.add(leftRing);
-    const rightRing = new THREE.Mesh(ringGeo, ringMat.clone());
-    rightRing.position.set(0.5, 0.05, 0.15);
-    g.add(rightRing);
-
-    // Floating particles
-    const particles = [];
-    for (let i = 0; i < 15; i++) {
-      const size = 0.02 + Math.random() * 0.04;
-      const p = new THREE.Mesh(
-        new THREE.SphereGeometry(size, 8, 8),
-        new THREE.MeshStandardMaterial({
-          color: i % 2 ? 0xa78bfa : 0x4fc3f7,
-          emissive: i % 2 ? 0x7c3aed : 0x0088cc,
-          emissiveIntensity: 1.5,
-        })
-      );
-      p.position.set(
-        (Math.random() - 0.5) * 2,
-        (Math.random() - 0.5) * 2,
-        0.2 + Math.random() * 0.5
-      );
-      p.userData.baseY = p.position.y;
-      p.userData.phase = Math.random() * Math.PI * 2;
-      p.userData.speed = 0.5 + Math.random() * 1.5;
-      g.add(p);
-      particles.push(p);
+  buildSpace(){
+    const g=state.faceGroup;
+    const ringGeo=new THREE.TorusGeometry(0.35,0.06,10,24);
+    const ringMat=new THREE.MeshStandardMaterial({color:0xa78bfa,metalness:.8,roughness:.2,emissive:0x7c3aed,emissiveIntensity:.9});
+    const l=new THREE.Mesh(ringGeo,ringMat); l.position.set(-0.5,0.05,0.15); g.add(l);
+    const r=new THREE.Mesh(ringGeo,ringMat.clone()); r.position.set(0.5,0.05,0.15); g.add(r);
+    const particles=[];
+    for(let i=0;i<12;i++){
+      const s=0.02+Math.random()*0.04;
+      const p=new THREE.Mesh(new THREE.SphereGeometry(s,6,6),new THREE.MeshStandardMaterial({color:i%2?0xa78bfa:0x4fc3f7,emissive:i%2?0x7c3aed:0x0088cc,emissiveIntensity:1.5}));
+      p.position.set((Math.random()-0.5)*2,(Math.random()-0.5)*2,0.2+Math.random()*0.5);
+      p.userData={baseY:p.position.y,phase:Math.random()*Math.PI*2,speed:.5+Math.random()*1.5};
+      g.add(p); particles.push(p);
     }
-
-    // Halo
-    const haloGeo = new THREE.TorusGeometry(1.1, 0.02, 8, 64);
-    const haloMat = new THREE.MeshStandardMaterial({
-      color: 0x4fc3f7, emissive: 0x4fc3f7, emissiveIntensity: 1.2,
-      transparent: true, opacity: 0.8,
-    });
-    const halo = new THREE.Mesh(haloGeo, haloMat);
-    halo.position.set(0, 0.5, -0.5);
-    g.add(halo);
-
-    state.filterMesh = {particles, halo, leftRing, rightRing};
+    const halo=new THREE.Mesh(new THREE.TorusGeometry(1.1,0.02,8,48),new THREE.MeshStandardMaterial({color:0x4fc3f7,emissive:0x4fc3f7,emissiveIntensity:1.2,transparent:true,opacity:.8}));
+    halo.position.set(0,0.5,-0.5); g.add(halo);
+    state.faceGroup.userData.anim=()=>{
+      const t=performance.now()/1000;
+      particles.forEach(p=>{p.position.y=p.userData.baseY+Math.sin(t*p.userData.speed+p.userData.phase)*0.15;});
+      halo.rotation.z=t*0.3; halo.material.opacity=0.6+Math.sin(t*2)*0.3;
+    };
   },
-
-  // ---- Fantasy Mask ----
-  buildFantasy(filter) {
-    const g = state.faceGroup;
-    // Crown of 5 gems
-    const crownColors = [0xd4af37, 0xf5d76e, 0xa78bfa, 0xd4af37, 0xf5d76e];
-    for (let i = 0; i < 5; i++) {
-      const gemGeo = new THREE.OctahedronGeometry(0.12, 0);
-      const gemMat = new THREE.MeshStandardMaterial({
-        color: crownColors[i], metalness: 0.7, roughness: 0.1,
-        emissive: crownColors[i], emissiveIntensity: 0.4,
-      });
-      const gem = new THREE.Mesh(gemGeo, gemMat);
-      gem.position.set(-0.4 + i * 0.2, 0.85, 0);
-      g.add(gem);
-    }
-    // Decorative arcs
-    const arcGeo = new THREE.TorusGeometry(0.6, 0.02, 8, 32, Math.PI);
-    const arcMat = new THREE.MeshStandardMaterial({
-      color: 0xd4af37, metalness: 1, roughness: 0.1, emissive: 0xd4af37, emissiveIntensity: 0.3,
+  buildFantasy(){
+    const g=state.faceGroup;
+    const colors=[0xd4af37,0xf5d76e,0xa78bfa,0xd4af37,0xf5d76e];
+    colors.forEach((c,i)=>{
+      const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.12,0),new THREE.MeshStandardMaterial({color:c,metalness:.7,roughness:.1,emissive:c,emissiveIntensity:.4}));
+      gem.position.set(-0.4+i*0.2,0.85,0); g.add(gem);
     });
-    const arc = new THREE.Mesh(arcGeo, arcMat);
-    arc.position.set(0, 0.55, 0);
-    g.add(arc);
-    const arc2 = arc.clone();
-    arc2.scale.setScalar(1.15);
-    arc2.position.y = 0.5;
-    g.add(arc2);
-
-    // Cheek gems
-    const cheekGeo = new THREE.SphereGeometry(0.08, 12, 12);
-    const cheekMat = new THREE.MeshStandardMaterial({
-      color: 0xff6ec7, emissive: 0xff6ec7, emissiveIntensity: 0.6,
-      metalness: 0.5, roughness: 0.2,
-    });
-    const leftCheek = new THREE.Mesh(cheekGeo, cheekMat);
-    leftCheek.position.set(-0.55, -0.4, 0.3);
-    g.add(leftCheek);
-    const rightCheek = new THREE.Mesh(cheekGeo, cheekMat.clone());
-    rightCheek.position.set(0.55, -0.4, 0.3);
-    g.add(rightCheek);
-
-    state.filterMesh = {arc, arc2};
+    const arcMat=new THREE.MeshStandardMaterial({color:0xd4af37,metalness:1,roughness:.1,emissive:0xd4af37,emissiveIntensity:.3});
+    const arc=new THREE.Mesh(new THREE.TorusGeometry(0.6,0.02,8,24,Math.PI),arcMat);
+    arc.position.set(0,0.55,0); g.add(arc);
+    const arc2=arc.clone(); arc2.scale.setScalar(1.15); arc2.position.y=0.5; g.add(arc2);
+    const cheekMat=new THREE.MeshStandardMaterial({color:0xff6ec7,emissive:0xff6ec7,emissiveIntensity:.6,metalness:.5,roughness:.2});
+    const lc=new THREE.Mesh(new THREE.SphereGeometry(0.08,10,10),cheekMat); lc.position.set(-0.55,-0.4,0.3); g.add(lc);
+    const rc=new THREE.Mesh(new THREE.SphereGeometry(0.08,10,10),cheekMat.clone()); rc.position.set(0.55,-0.4,0.3); g.add(rc);
+    state.faceGroup.userData.anim=()=>{const t=performance.now()/1000;arc.rotation.z=Math.sin(t)*0.1;arc2.rotation.z=-Math.sin(t*1.3)*0.1;};
   },
-
-  // ---- Glow (cinematic light) ----
-  buildGlow(filter) {
-    const g = state.faceGroup;
-    // Soft glow around face
-    const glowGeo = new THREE.CircleGeometry(1.8, 32);
-    const glowMat = new THREE.MeshBasicMaterial({
-      color: 0xd4af37, transparent: true, opacity: 0.15,
-      side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-    });
-    const glow = new THREE.Mesh(glowGeo, glowMat);
-    glow.position.set(0, -0.2, -0.5);
-    g.add(glow);
-
-    // Two glowing orbs beside face
-    const orbGeo = new THREE.SphereGeometry(0.15, 16, 16);
-    const orbMat = new THREE.MeshBasicMaterial({
-      color: 0xf5d76e, transparent: true, opacity: 0.7,
-      blending: THREE.AdditiveBlending,
-    });
-    const orb1 = new THREE.Mesh(orbGeo, orbMat);
-    orb1.position.set(-1.5, 0.3, 0);
-    g.add(orb1);
-    const orb2 = new THREE.Mesh(orbGeo, orbMat.clone());
-    orb2.position.set(1.5, 0.3, 0);
-    g.add(orb2);
-
-    state.filterMesh = {glow, orb1, orb2};
+  buildGlow(){
+    const g=state.faceGroup;
+    const glow=new THREE.Mesh(new THREE.CircleGeometry(1.8,24),new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:.15,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+    glow.position.set(0,-0.2,-0.5); g.add(glow);
+    const orbMat=new THREE.MeshBasicMaterial({color:0xf5d76e,transparent:true,opacity:.7,blending:THREE.AdditiveBlending});
+    const o1=new THREE.Mesh(new THREE.SphereGeometry(0.15,12,12),orbMat); o1.position.set(-1.5,0.3,0); g.add(o1);
+    const o2=new THREE.Mesh(new THREE.SphereGeometry(0.15,12,12),orbMat.clone()); o2.position.set(1.5,0.3,0); g.add(o2);
+    state.faceGroup.userData.anim=()=>{const t=performance.now()/1000;glow.material.opacity=0.1+Math.sin(t*1.5)*0.08;o1.position.y=0.3+Math.sin(t*1.5)*0.3;o2.position.y=0.3+Math.cos(t*1.5)*0.3;};
   },
-
-  // ---- Special Eyes ----
-  buildEyes(filter) {
-    const g = state.faceGroup;
-    const irisGeo = new THREE.TorusGeometry(0.28, 0.04, 16, 32);
-    const irisMat = new THREE.MeshStandardMaterial({
-      color: 0x00e5ff, emissive: 0x00e5ff, emissiveIntensity: 1.5,
-      metalness: 0.5, roughness: 0.2,
+  buildEyes(){
+    const g=state.faceGroup;
+    const mat=new THREE.MeshStandardMaterial({color:0x00e5ff,emissive:0x00e5ff,emissiveIntensity:1.5,metalness:.5,roughness:.2});
+    const li=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.04,12,24),mat); li.position.set(-0.5,0.05,0.25); g.add(li);
+    const ri=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.04,12,24),mat.clone()); ri.position.set(0.5,0.05,0.25); g.add(ri);
+    const gMat=new THREE.MeshBasicMaterial({color:0x00e5ff,transparent:true,opacity:.6,blending:THREE.AdditiveBlending});
+    const lg=new THREE.Mesh(new THREE.TorusGeometry(0.38,0.02,12,24),gMat); lg.position.set(-0.5,0.05,0.15); g.add(lg);
+    const rg=new THREE.Mesh(new THREE.TorusGeometry(0.38,0.02,12,24),gMat.clone()); rg.position.set(0.5,0.05,0.15); g.add(rg);
+    state.faceGroup.userData.anim=()=>{const t=performance.now()/1000;li.rotation.z=t*2;ri.rotation.z=-t*2;lg.scale.setScalar(1+Math.sin(t*4)*0.15);rg.scale.setScalar(1+Math.sin(t*4)*0.15);};
+  },
+  buildAnimated(){
+    const g=state.faceGroup;
+    const spheres=[];
+    [0xd4af37,0xa78bfa,0x4fc3f7].forEach((c,i)=>{
+      const s=new THREE.Mesh(new THREE.SphereGeometry(0.12,12,12),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.5,metalness:.5,roughness:.2}));
+      s.position.set(-0.3+i*0.3,0.9,0); s.userData={baseY:0.9,phase:i*1.2}; g.add(s); spheres.push(s);
     });
-    const leftIris = new THREE.Mesh(irisGeo, irisMat);
-    leftIris.position.set(-0.5, 0.05, 0.25);
-    g.add(leftIris);
-    const rightIris = new THREE.Mesh(irisGeo, irisMat.clone());
-    rightIris.position.set(0.5, 0.05, 0.25);
-    g.add(rightIris);
-
-    // Outer glow ring
-    const glowRingGeo = new THREE.TorusGeometry(0.38, 0.02, 16, 32);
-    const glowRingMat = new THREE.MeshBasicMaterial({
-      color: 0x00e5ff, transparent: true, opacity: 0.6,
-      blending: THREE.AdditiveBlending,
-    });
-    const leftGlow = new THREE.Mesh(glowRingGeo, glowRingMat);
-    leftGlow.position.set(-0.5, 0.05, 0.15);
-    g.add(leftGlow);
-    const rightGlow = new THREE.Mesh(glowRingGeo, glowRingMat.clone());
-    rightGlow.position.set(0.5, 0.05, 0.15);
-    g.add(rightGlow);
-
-    state.filterMesh = {leftIris, rightIris, leftGlow, rightGlow};
+    const rMat=new THREE.MeshStandardMaterial({color:0xa78bfa,emissive:0xa78bfa,emissiveIntensity:.8,metalness:.8,roughness:.2});
+    const r1=new THREE.Mesh(new THREE.TorusGeometry(0.9,0.02,8,48),rMat); r1.position.set(0,-0.2,-0.2); r1.rotation.x=Math.PI/2.5; g.add(r1);
+    const r2=new THREE.Mesh(new THREE.TorusGeometry(0.9,0.02,8,48),rMat.clone()); r2.position.set(0,-0.2,-0.2); r2.rotation.x=-Math.PI/2.5; g.add(r2);
+    state.faceGroup.userData.anim=()=>{
+      const t=performance.now()/1000;
+      spheres.forEach(s=>{s.position.y=s.userData.baseY+Math.sin(t*3+s.userData.phase)*0.12;s.rotation.y=t*2;});
+      r1.rotation.z=t*0.8; r2.rotation.z=-t*0.8;
+    };
   },
-
-  // ---- Animated Face ----
-  buildAnimated(filter) {
-    const g = state.faceGroup;
-    // Bouncing spheres above head
-    const spheres = [];
-    for (let i = 0; i < 3; i++) {
-      const s = new THREE.Mesh(
-        new THREE.SphereGeometry(0.12, 16, 16),
-        new THREE.MeshStandardMaterial({
-          color: [0xd4af37, 0xa78bfa, 0x4fc3f7][i],
-          emissive: [0xd4af37, 0xa78bfa, 0x4fc3f7][i],
-          emissiveIntensity: 0.5,
-          metalness: 0.5, roughness: 0.2,
-        })
-      );
-      s.position.set(-0.3 + i * 0.3, 0.9, 0);
-      s.userData.baseY = 0.9;
-      s.userData.phase = i * 1.2;
-      g.add(s);
-      spheres.push(s);
-    }
-    // Spinning rings around face
-    const ringGeo = new THREE.TorusGeometry(0.9, 0.02, 8, 64);
-    const ringMat = new THREE.MeshStandardMaterial({
-      color: 0xa78bfa, emissive: 0xa78bfa, emissiveIntensity: 0.8,
-      metalness: 0.8, roughness: 0.2,
-    });
-    const ring1 = new THREE.Mesh(ringGeo, ringMat);
-    ring1.position.set(0, -0.2, -0.2);
-    ring1.rotation.x = Math.PI / 2.5;
-    g.add(ring1);
-    const ring2 = new THREE.Mesh(ringGeo, ringMat.clone());
-    ring2.position.set(0, -0.2, -0.2);
-    ring2.rotation.x = -Math.PI / 2.5;
-    g.add(ring2);
-
-    state.filterMesh = {spheres, ring1, ring2};
-  },
-
-  // ---- Color (cinematic) — handled via CSS filter, no 3D ----
-  buildColor(filter) {
-    // No 3D objects; handled by canvas filter
-    state.filterMesh = null;
-  },
-
-  // Update animation each frame
-  animate(t) {
-    const m = state.filterMesh;
-    if (!m) return;
-    if (m.tip) m.tip.material.emissiveIntensity = 0.6 + Math.sin(t * 4) * 0.4;
-    if (m.particles) {
-      for (const p of m.particles) {
-        p.position.y = p.userData.baseY + Math.sin(t * p.userData.speed + p.userData.phase) * 0.15;
-        p.material.emissiveIntensity = 1 + Math.sin(t * 3 + p.userData.phase) * 0.5;
-      }
-    }
-    if (m.halo) {
-      m.halo.rotation.z = t * 0.3;
-      m.halo.material.opacity = 0.6 + Math.sin(t * 2) * 0.3;
-    }
-    if (m.arc) m.arc.rotation.z = Math.sin(t) * 0.1;
-    if (m.arc2) m.arc2.rotation.z = -Math.sin(t * 1.3) * 0.1;
-    if (m.glow) {
-      m.glow.material.opacity = 0.1 + Math.sin(t * 1.5) * 0.08;
-    }
-    if (m.orb1) m.orb1.position.y = 0.3 + Math.sin(t * 1.5) * 0.3;
-    if (m.orb2) m.orb2.position.y = 0.3 + Math.cos(t * 1.5) * 0.3;
-    if (m.leftIris) {
-      m.leftIris.rotation.z = t * 2;
-      m.rightIris.rotation.z = -t * 2;
-      m.leftGlow.scale.setScalar(1 + Math.sin(t * 4) * 0.15);
-      m.rightGlow.scale.setScalar(1 + Math.sin(t * 4) * 0.15);
-    }
-    if (m.spheres) {
-      for (const s of m.spheres) {
-        s.position.y = s.userData.baseY + Math.sin(t * 3 + s.userData.phase) * 0.12;
-        s.rotation.y = t * 2;
-      }
-      m.ring1.rotation.z = t * 0.8;
-      m.ring2.rotation.z = -t * 0.8;
-    }
-  },
-
-  // Update face group transform from landmarks
-  updateFaceGroup(landmarks, canvasW, canvasH) {
-    if (!landmarks || !state.faceGroup) {
-      if (state.faceGroup) state.faceGroup.visible = false;
-      return;
-    }
-    state.faceGroup.visible = true;
-
-    const leftEye = landmarks[33];
-    const rightEye = landmarks[263];
-    const nose = landmarks[1];
-    const forehead = landmarks[10];
-    const chin = landmarks[152];
-    const leftEar = landmarks[234];
-    const rightEar = landmarks[454];
-
-    // Face center (normalized)
-    const cx = (leftEye.x + rightEye.x) / 2;
-    const cy = (leftEye.y + rightEye.y) / 2 + (chin.y - forehead.y) * 0.3;
-
-    const aspect = canvasW / canvasH;
-    // Map normalized [0,1] to Three.js [-aspect, aspect] x [-1, 1]
-    const tx = (cx * 2 - 1) * aspect;
-    const ty = -(cy * 2 - 1);
-
-    // Face scale based on inter-ocular distance
-    const eyeDistNorm = Math.hypot(rightEye.x - leftEye.x, rightEye.y - leftEye.y);
-    const eyeDistThree = eyeDistNorm * 2 * aspect;
-    // Face scale: eye dist = 1.0 units in local coords (eyes at ±0.5)
-    const faceScale = eyeDistThree;
-
-    // Rotation
-    // Roll: angle of eye line
-    const roll = Math.atan2(rightEye.y - leftEye.y, rightEye.x - leftEye.x);
-    // Yaw: nose horizontal deviation from ear midpoint
-    const earMidX = (leftEar.x + rightEar.x) / 2;
-    const earSpan = Math.hypot(rightEar.x - leftEar.x, rightEar.y - leftEar.y);
-    const yaw = Math.atan2(nose.x - earMidX, earSpan);
-    // Pitch: nose vertical deviation from eye line
-    const eyeMidY = (leftEye.y + rightEye.y) / 2;
-    const faceHeight = Math.hypot(chin.x - forehead.x, chin.y - forehead.y);
-    const pitch = Math.atan2(nose.y - eyeMidY, faceHeight);
-
-    state.faceGroup.position.set(tx, ty, 0);
+  updateFaceGroup(landmarks,w,h){
+    if(!state.faceGroup)return;
+    if(!landmarks){state.faceGroup.visible=false;return;}
+    state.faceGroup.visible=true;
+    const lE=landmarks[33], rE=landmarks[263], nose=landmarks[1], fh=landmarks[10], chin=landmarks[152], lEr=landmarks[234], rEr=landmarks[454];
+    const cx=(lE.x+rE.x)/2, cy=(lE.y+rE.y)/2+(chin.y-fh.y)*0.3;
+    const aspect=w/h;
+    const tx=(cx*2-1)*aspect, ty=-(cy*2-1);
+    const eyeDist=Math.hypot(rE.x-lE.x,rE.y-lE.y);
+    const faceScale=eyeDist*2*aspect;
+    const roll=Math.atan2(rE.y-lE.y,rE.x-lE.x);
+    const earMidX=(lEr.x+rEr.x)/2;
+    const earSpan=Math.hypot(rEr.x-lEr.x,rEr.y-lEr.y);
+    const yaw=Math.atan2(nose.x-earMidX,earSpan);
+    const eyeMidY=(lE.y+rE.y)/2;
+    const faceH=Math.hypot(chin.x-fh.x,chin.y-fh.y);
+    const pitch=Math.atan2(nose.y-eyeMidY,faceH);
+    state.faceGroup.position.set(tx,ty,0);
     state.faceGroup.scale.setScalar(faceScale);
-    // In Three.js, positive Z rotation = counterclockwise. Image Y is flipped, so negate roll.
-    state.faceGroup.rotation.set(pitch * 0.5, -yaw * 0.8, -roll);
+    state.faceGroup.rotation.set(pitch*0.5,-yaw*0.8,-roll);
+  },
+  setIntensity(intensity){
+    if(!state.faceGroup)return;
+    state.faceGroup.traverse(obj=>{
+      if(obj.material){
+        const mats=Array.isArray(obj.material)?obj.material:[obj.material];
+        mats.forEach(m=>{
+          if(m.userData.baseOpacity===undefined)m.userData.baseOpacity=m.opacity??1;
+          m.opacity=m.userData.baseOpacity*intensity;
+          if(intensity<0.99)m.transparent=true;
+        });
+      }
+    });
   },
 };
 
-// ============ CAMERA MODULE ============
-const CameraModule = {
-  videoEl: null,
-  canvas: null,
-  ctx: null,
+// ============ CAMERA MODULE (REWRITTEN) ============
+const CameraModule={
+  stream:null,
+  facingMode:'user',
+  running:false,
+  rafId:null,
+  videoEl:null,
+  canvasEl:null,
+  ctx:null,
+  threeRenderer:null,
+  threeScene:null,
+  threeCamera:null,
+  lastRenderTime:0,
+  lastDetectTime:0,
+  targetRenderFPS:30,
+  targetDetectFPS:10,
+  faceDetectorLoaded:false,
+  faceDetectorLoading:false,
+  faceDetected:false,
 
-  async start() {
-    this.videoEl = document.getElementById('cam-video');
-    this.canvas = document.getElementById('comp-canvas');
-    this.ctx = this.canvas.getContext('2d');
+  async start(facingMode){
+    if(facingMode)this.facingMode=facingMode;
+    const video=document.getElementById('cam-video');
+    const canvas=document.getElementById('comp-canvas');
+    const loading=document.getElementById('camera-loading');
+    const error=document.getElementById('camera-error');
+    this.videoEl=video;
+    this.canvasEl=canvas;
 
-    try {
-      // Stop existing
-      this.stop();
-      const quality = parseInt(localStorage.getItem('nexora_quality') || '720');
-      const constraints = {
-        video: {
-          facingMode: state.facingMode,
-          width: {ideal: quality === 1080 ? 1920 : 1280},
-          height: {ideal: quality === 1080 ? 1080 : 720},
-        },
-        audio: localStorage.getItem('nexora_mic') !== 'false',
+    // Reset UI
+    error.classList.add('hidden');
+    loading.classList.remove('hidden');
+    video.style.display='none';
+    canvas.style.display='none';
+    document.getElementById('camera-status').textContent='در حال راه‌اندازی...';
+
+    // Clean any previous stream
+    this.cleanStream();
+
+    // 1) Support check
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      loading.classList.add('hidden');
+      this.showError('مرورگر شما از دوربین پشتیبانی نمی‌کند یا صفحه در محیط امن (HTTPS) باز نشده است.');
+      return;
+    }
+    if(!window.isSecureContext){
+      loading.classList.add('hidden');
+      this.showError('دوربین فقط در HTTPS یا localhost کار می‌کند. لطفاً از طریق HTTPS باز کنید.');
+      return;
+    }
+
+    // 2) Try getUserMedia
+    try{
+      const quality=parseInt(localStorage.getItem('nexora_quality')||'720');
+      const targetW=quality===1080?1920:1280;
+      const targetH=quality===1080?1080:720;
+      const constraints={
+        video:{facingMode:{ideal:this.facingMode},width:{ideal:targetW},height:{ideal:targetH}},
+        audio:false,
       };
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
-      state.videoStream = stream;
-      this.videoEl.srcObject = stream;
-      await this.videoEl.play();
-      // Wait for dimensions
-      await new Promise(r => {
-        if (this.videoEl.videoWidth > 0) r();
-        else this.videoEl.onloadedmetadata = r;
-      });
-      this.canvas.width = this.videoEl.videoWidth;
-      this.canvas.height = this.videoEl.videoHeight;
-
-      // Init three.js if needed
-      if (!state.threeRenderer) {
-        FilterEngine.initRenderer(this.canvas);
-      } else {
-        state.threeRenderer.setSize(this.canvas.width, this.canvas.height, false);
-        const aspect = this.canvas.width / this.canvas.height;
-        state.threeCamera.left = -aspect;
-        state.threeCamera.right = aspect;
-        state.threeCamera.updateProjectionMatrix();
+      let stream;
+      try{
+        stream=await navigator.mediaDevices.getUserMedia(constraints);
+      }catch(e){
+        if(e.name==='OverconstrainedError'||e.name==='ConstraintNotSatisfiedError'){
+          stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:this.facingMode},audio:false});
+        }else{throw e;}
       }
 
-      // Start render loop
-      if (!state.renderLoopRunning) {
-        state.renderLoopRunning = true;
-        this.renderLoop();
-      }
+      this.stream=stream;
+      state.videoStream=stream;
+      state.facingMode=this.facingMode;
 
-      document.getElementById('camera-status').textContent = 'دوربین آماده';
-      // Load face detector
-      this.loadFaceDetector();
-    } catch(e) {
-      console.error('Camera error:', e);
-      UI.toast('خطا در دسترسی به دوربین: ' + e.message, 'error');
-      document.getElementById('camera-status').textContent = 'دوربین در دسترس نیست';
-    }
-  },
+      // Attach to video
+      video.srcObject=stream;
+      video.muted=true; video.playsInline=true; video.autoplay=true;
 
-  stop() {
-    if (state.videoStream) {
-      state.videoStream.getTracks().forEach(t => t.stop());
-      state.videoStream = null;
-    }
-    state.renderLoopRunning = false;
-    state.faceDetected = false;
-    if (state.faceGroup) state.faceGroup.visible = false;
-  },
-
-  async loadFaceDetector() {
-    if (state.faceLandmarker) return;
-    try {
-      document.getElementById('camera-status').textContent = 'بارگذاری مدل چهره...';
-      const vision = await FilesetResolver.forVisionTasks(
-        'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
-      );
-      state.faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
-        baseOptions: {
-          modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
-          delegate: 'GPU',
-        },
-        runningMode: 'VIDEO',
-        numFaces: 1,
-        outputFaceBlendshapes: true,
-        outputFacialTransformationMatrixes: true,
+      // Wait for ready
+      await new Promise((res,rej)=>{
+        if(video.readyState>=2&&video.videoWidth>0){res();return;}
+        const onReady=()=>{if(video.videoWidth>0){video.removeEventListener('loadedmetadata',onReady);res();}};
+        video.addEventListener('loadedmetadata',onReady);
+        const t=setTimeout(()=>rej(new Error('زمان انتظار برای آماده شدن دوربین تمام شد')),12000);
+        const origRes=res;
+        res=()=>{clearTimeout(t);origRes();};
+        video.play().catch(()=>{});
       });
-      document.getElementById('camera-status').textContent = 'چهره آماده';
-    } catch(e) {
-      console.error('Face detector error:', e);
-      document.getElementById('camera-status').textContent = 'خطا در بارگذاری مدل چهره';
-      UI.toast('مدل تشخیص چهره بارگذاری نشد؛ فیلترهای سه‌بعدی غیرفعال می‌شوند', 'error');
+
+      if(!video.videoWidth||!video.videoHeight)throw new Error('ابعاد ویدئو نامعتبر است');
+
+      // Success
+      loading.classList.add('hidden');
+      video.style.display='block';
+      document.getElementById('camera-status').textContent='دوربین آماده';
+      document.getElementById('btn-switch-cam').disabled=false;
+
+      // If a filter was already active, re-apply (e.g., after switching cameras)
+      if(state.currentFilter){
+        this.applyFilter(state.currentFilter);
+      }
+    }catch(e){
+      console.error('Camera start error:',e);
+      loading.classList.add('hidden');
+      this.handleCameraError(e);
     }
   },
 
-  renderLoop() {
-    if (!state.renderLoopRunning) return;
-    const video = this.videoEl;
-    const canvas = this.canvas;
-    const ctx = this.ctx;
-    if (!video || video.readyState < 2) {
-      requestAnimationFrame(() => this.renderLoop());
+  handleCameraError(e){
+    let msg='خطای ناشناخته';
+    switch(e.name){
+      case 'NotAllowedError':
+      case 'PermissionDeniedError':
+        msg='دسترسی به دوربین رد شد. لطفاً در تنظیمات مرورگر، مجوز دوربین (Camera) را برای این سایت فعال کنید، سپس صفحه را رفرش کنید.';
+        break;
+      case 'NotFoundError':
+      case 'DevicesNotFoundError':
+        msg='دوربینی روی این دستگاه یافت نشد.';
+        break;
+      case 'NotReadableError':
+      case 'TrackStartError':
+        msg='دوربین توسط برنامه دیگری در حال استفاده است. سایر برنامه‌های دوربین را ببندید و دوباره تلاش کنید.';
+        break;
+      case 'OverconstrainedError':
+        msg='تنظیمات درخواستی دوربین توسط این دستگاه پشتیبانی نمی‌شود.';
+        break;
+      case 'SecurityError':
+        msg='دسترسی به دوربین به دلایل امنیتی ممنوع است.';
+        break;
+      case 'AbortError':
+        msg='درخواست دسترسی به دوربین لغو شد.';
+        break;
+      default:
+        msg=e.message||'خطای ناشناخته در دسترسی به دوربین';
+    }
+    this.showError(msg);
+  },
+
+  showError(msg){
+    document.getElementById('camera-error-msg').textContent=msg;
+    document.getElementById('camera-error').classList.remove('hidden');
+    document.getElementById('camera-status').textContent='خطا';
+    document.getElementById('btn-switch-cam').disabled=true;
+  },
+
+  cleanStream(){
+    if(this.stream){
+      this.stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}});
+      this.stream=null;
+    }
+    state.videoStream=null;
+    const video=this.videoEl||document.getElementById('cam-video');
+    if(video){try{video.pause();video.srcObject=null;}catch(e){}}
+  },
+
+  stop(){
+    this.stopRenderLoop();
+    this.cleanStream();
+    this.faceDetected=false;
+    if(state.faceGroup)state.faceGroup.visible=false;
+    const video=document.getElementById('cam-video');
+    const canvas=document.getElementById('comp-canvas');
+    if(video)video.style.display='none';
+    if(canvas)canvas.style.display='none';
+    // Clear old error and loading state visually
+    document.getElementById('camera-error').classList.add('hidden');
+    document.getElementById('camera-loading').classList.add('hidden');
+    document.getElementById('camera-status').textContent='دوربین متوقف شد';
+  },
+
+  async switchCamera(){
+    const newMode=this.facingMode==='user'?'environment':'user';
+    await this.start(newMode);
+  },
+
+  applyFilter(filter){
+    state.currentFilter=filter;
+    const video=this.videoEl||document.getElementById('cam-video');
+    const canvas=this.canvasEl||document.getElementById('comp-canvas');
+    if(!video||!canvas)return;
+
+    // No filter → show video directly, no rendering
+    if(!filter){
+      this.stopRenderLoop();
+      video.style.display='block';
+      canvas.style.display='none';
       return;
     }
 
-    // Resize canvas if needed
-    if (canvas.width !== video.videoWidth && video.videoWidth > 0) {
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      if (state.threeRenderer) {
-        state.threeRenderer.setSize(canvas.width, canvas.height, false);
-        const aspect = canvas.width / canvas.height;
-        state.threeCamera.left = -aspect;
-        state.threeCamera.right = aspect;
-        state.threeCamera.updateProjectionMatrix();
+    // Filter active → canvas over video
+    video.style.display='none';
+    canvas.style.display='block';
+
+    // Init three.js (offscreen canvas — CRITICAL FIX!)
+    if(!this.threeRenderer)this.initThreeJS();
+    if(!this.ctx)this.ctx=canvas.getContext('2d');
+
+    // Build filter mesh
+    if(filter.type!=='color'){
+      FilterEngine.buildFilter(filter);
+      FilterEngine.setIntensity(state.currentFilterIntensity);
+      // Lazy-load face detector only when needed
+      if(!this.faceDetectorLoaded&&!this.faceDetectorLoading&&localStorage.getItem('nexora_facedetect')!=='false'){
+        this.loadFaceDetector();
       }
     }
 
-    // Draw video frame
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    this.startRenderLoop();
+  },
 
-    // Apply color CSS filter if "color" filter active
-    const colorFilter = state.currentFilter?.type === 'color';
-    if (colorFilter) {
-      // Note: applied on three.js output below, but three.js has no color filter for itself.
-      // We'll apply the filter to the canvas at the end.
-    }
+  initThreeJS(){
+    // ⚠️ KEY FIX: use a SEPARATE offscreen canvas for WebGL.
+    // The visible canvas is 2D-only.
+    const offscreen=document.createElement('canvas');
+    this.threeRenderer=new THREE.WebGLRenderer({
+      canvas:offscreen,
+      alpha:true,
+      antialias:false,
+      preserveDrawingBuffer:true,
+      powerPreference:'default',
+    });
+    this.threeRenderer.setPixelRatio(1);
+    this.threeRenderer.setClearColor(0x000000,0);
 
-    // Face detection
-    const faceDetectOn = localStorage.getItem('nexora_facedetect') !== 'false';
-    if (faceDetectOn && state.faceLandmarker && !state.recording) {
-      if (video.currentTime !== state.lastVideoTime) {
-        state.lastVideoTime = video.currentTime;
-        try {
-          const result = state.faceLandmarker.detectForVideo(video, performance.now());
-          if (result?.faceLandmarks?.[0]) {
-            state.faceDetected = true;
-            FilterEngine.updateFaceGroup(result.faceLandmarks[0], canvas.width, canvas.height);
-          } else {
-            state.faceDetected = false;
-            FilterEngine.updateFaceGroup(null);
-          }
-        } catch(e) {}
-      }
-    } else if (state.faceLandmarker && state.recording) {
-      // Still detect during recording
-      if (video.currentTime !== state.lastVideoTime) {
-        state.lastVideoTime = video.currentTime;
-        try {
-          const result = state.faceLandmarker.detectForVideo(video, performance.now());
-          if (result?.faceLandmarks?.[0]) {
-            FilterEngine.updateFaceGroup(result.faceLandmarks[0], canvas.width, canvas.height);
-          } else {
-            FilterEngine.updateFaceGroup(null);
-          }
-        } catch(e) {}
-      }
-    }
+    this.threeScene=new THREE.Scene();
+    this.threeCamera=new THREE.OrthographicCamera(-1,1,1,-1,0.1,100);
+    this.threeCamera.position.z=10;
 
-    // Apply face scale from intensity
-    if (state.faceGroup && state.faceGroup.visible) {
-      const baseScale = state.faceGroup.scale.x;
-      // Don't modify baseScale here; intensity applies to material opacity/offsets
-    }
+    const ambient=new THREE.AmbientLight(0xffffff,0.7);
+    this.threeScene.add(ambient);
+    const dir=new THREE.DirectionalLight(0xffffff,1.2);
+    dir.position.set(2,3,5);
+    this.threeScene.add(dir);
 
-    // Three.js render
-    if (state.threeRenderer && state.currentFilter && state.currentFilter.type !== 'color') {
-      FilterEngine.animate(performance.now() / 1000);
-      // Intensity on opacity
-      const intensity = state.currentFilterIntensity;
-      state.threeScene.traverse(obj => {
-        if (obj.material && obj.material.transparent) {
-          if (obj.userData.baseOpacity === undefined) obj.userData.baseOpacity = obj.material.opacity;
-          obj.material.opacity = obj.userData.baseOpacity * intensity;
-        }
+    state.faceGroup=new THREE.Group();
+    state.faceGroup.visible=false;
+    this.threeScene.add(state.faceGroup);
+  },
+
+  async loadFaceDetector(){
+    if(this.faceDetectorLoaded||this.faceDetectorLoading)return;
+    this.faceDetectorLoading=true;
+    try{
+      document.getElementById('camera-status').textContent='بارگذاری مدل چهره...';
+      const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+      state.faceLandmarker=await FaceLandmarker.createFromOptions(vision,{
+        baseOptions:{
+          modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+          delegate:'GPU',
+        },
+        runningMode:'VIDEO',
+        numFaces:1,
+        outputFaceBlendshapes:false,
+        outputFacialTransformationMatrixes:false,
       });
-      state.threeRenderer.render(state.threeScene, state.threeCamera);
-      ctx.drawImage(state.threeRenderer.domElement, 0, 0, canvas.width, canvas.height);
+      this.faceDetectorLoaded=true;
+      this.faceDetectorLoading=false;
+      if(this.stream)document.getElementById('camera-status').textContent='چهره آماده';
+    }catch(e){
+      console.error('Face detector error:',e);
+      this.faceDetectorLoading=false;
+      document.getElementById('camera-status').textContent='مدل چهره بارگذاری نشد';
+      UI.toast('مدل تشخیص چهره بارگذاری نشد؛ فیلتر سه‌بعدی کار نمی‌کند','error');
+    }
+  },
+
+  startRenderLoop(){
+    if(this.running)return;
+    // Adaptive FPS for midrange phones
+    const cores=navigator.hardwareConcurrency||4;
+    this.targetRenderFPS=cores<=4?24:30;
+    this.targetDetectFPS=cores<=4?6:12;
+    this.running=true;
+    this.lastRenderTime=0;
+    this.lastDetectTime=0;
+    this.rafId=requestAnimationFrame(this.renderLoop);
+  },
+
+  stopRenderLoop(){
+    this.running=false;
+    if(this.rafId){cancelAnimationFrame(this.rafId);this.rafId=null;}
+  },
+
+  renderLoop:function(now){
+    const self=CameraModule;
+    if(!self.running)return;
+    const video=self.videoEl, canvas=self.canvasEl, ctx=self.ctx;
+    if(!video||video.readyState<2||!video.videoWidth){
+      self.rafId=requestAnimationFrame(self.renderLoop);
+      return;
+    }
+    // FPS throttle
+    const interval=1000/self.targetRenderFPS;
+    if(now-self.lastRenderTime<interval){
+      self.rafId=requestAnimationFrame(self.renderLoop);
+      return;
+    }
+    self.lastRenderTime=now;
+
+    // Resize canvas to match video
+    if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){
+      canvas.width=video.videoWidth;
+      canvas.height=video.videoHeight;
+      if(self.threeCamera&&self.threeRenderer){
+        const aspect=canvas.width/canvas.height;
+        self.threeCamera.left=-aspect; self.threeCamera.right=aspect;
+        self.threeCamera.top=1; self.threeCamera.bottom=-1;
+        self.threeCamera.updateProjectionMatrix();
+        self.threeRenderer.setSize(canvas.width,canvas.height,false);
+      }
     }
 
-    // Color filter (apply to full composite)
-    if (colorFilter) {
-      // Apply CSS-like filter by copying to temp canvas
-      const tmp = document.createElement('canvas');
-      tmp.width = canvas.width; tmp.height = canvas.height;
-      const tctx = tmp.getContext('2d');
-      tctx.filter = `saturate(1.3) contrast(1.15) hue-rotate(-8deg) brightness(1.05)`;
-      tctx.drawImage(canvas, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(tmp, 0, 0);
+    const filter=state.currentFilter;
+
+    // Color filter: CSS filter on ctx
+    if(filter&&filter.type==='color'){
+      ctx.filter='saturate(1.3) contrast(1.15) hue-rotate(-8deg) brightness(1.05)';
+      ctx.drawImage(video,0,0,canvas.width,canvas.height);
+      ctx.filter='none';
+      self.rafId=requestAnimationFrame(self.renderLoop);
+      return;
     }
 
-    requestAnimationFrame(() => this.renderLoop());
+    // Draw video base
+    ctx.drawImage(video,0,0,canvas.width,canvas.height);
+
+    // 3D filter
+    if(filter&&self.threeRenderer&&state.faceGroup){
+      // Throttled face detection
+      const detectInterval=1000/self.targetDetectFPS;
+      if(state.faceLandmarker&&now-self.lastDetectTime>=detectInterval){
+        self.lastDetectTime=now;
+        const t0=performance.now();
+        try{
+          const result=state.faceLandmarker.detectForVideo(video,now);
+          if(result?.faceLandmarks?.[0]){
+            self.faceDetected=true;
+            FilterEngine.updateFaceGroup(result.faceLandmarks[0],canvas.width,canvas.height);
+          }else{
+            self.faceDetected=false;
+            FilterEngine.updateFaceGroup(null);
+          }
+        }catch(e){/* skip */}
+        // Adaptive throttle: if detection is slow, skip more frames
+        const dur=performance.now()-t0;
+        if(dur>120)self.targetDetectFPS=Math.max(3,self.targetDetectFPS*0.85);
+        else if(dur<40)self.targetDetectFPS=Math.min(15,self.targetDetectFPS*1.05);
+      }
+
+      // Animate
+      if(state.faceGroup.userData.anim)state.faceGroup.userData.anim();
+
+      // Render three.js to offscreen canvas, then composite
+      self.threeRenderer.render(self.threeScene,self.threeCamera);
+      ctx.drawImage(self.threeRenderer.domElement,0,0,canvas.width,canvas.height);
+    }
+
+    self.rafId=requestAnimationFrame(self.renderLoop);
   },
 };
 
-// ============ RECORDING ============
-const Recorder = {
-  async toggle() {
-    if (state.recording) await this.stop();
-    else await this.start();
-  },
-  async start() {
-    if (!state.videoStream) {
-      UI.toast('ابتدا دوربین را روشن کنید', 'error');
-      return;
-    }
-    const canvas = document.getElementById('comp-canvas');
-    const video = document.getElementById('cam-video');
-    const mimeType = this.supportedMimeType();
-    if (!mimeType) {
-      UI.toast('ضبط ویدئو در این مرورگر پشتیبانی نمی‌شود', 'error');
-      return;
-    }
-    try {
-      const stream = canvas.captureStream(30);
-      // Add audio track if available
-      if (video.srcObject instanceof MediaStream) {
-        for (const track of video.srcObject.getAudioTracks()) {
-          stream.addTrack(track);
-        }
+// ============ RECORDER ============
+const Recorder={
+  async toggle(){if(state.recording)await this.stop();else await this.start();},
+  async start(){
+    if(!state.videoStream){UI.toast('ابتدا دوربین را روشن کنید','error');return;}
+    const mimeType=this.supportedMimeType();
+    if(!mimeType){UI.toast('ضبط ویدئو در این مرورگر پشتیبانی نمی‌شود','error');return;}
+    try{
+      // If no filter is active, capture from video element; else from canvas
+      let source;
+      if(state.currentFilter&&state.currentFilter.type!=='none'){
+        source=document.getElementById('comp-canvas');
+      }else{
+        source=document.getElementById('cam-video');
       }
-      const recorder = new MediaRecorder(stream, {
-        mimeType,
-        videoBitsPerSecond: 2500000,
-        audioBitsPerSecond: 128000,
-      });
-      state.recordedChunks = [];
-      recorder.ondataavailable = e => { if (e.data.size > 0) state.recordedChunks.push(e.data); };
-      recorder.onstop = async () => {
-        const blob = new Blob(state.recordedChunks, {type: mimeType});
-        state.recordedBlob = blob;
-        await this.saveRecording(blob, mimeType);
+      const stream=source.captureStream?source.captureStream(30):source.mozCaptureStream(30);
+      // Add mic audio if enabled
+      if(localStorage.getItem('nexora_mic')!=='false'&&state.videoStream){
+        try{
+          const micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+          micStream.getAudioTracks().forEach(t=>stream.addTrack(t));
+        }catch(e){/* mic optional */}
+      }
+      const recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:2500000,audioBitsPerSecond:128000});
+      state.recordedChunks=[];
+      recorder.ondataavailable=e=>{if(e.data.size>0)state.recordedChunks.push(e.data);};
+      recorder.onstop=async()=>{
+        const blob=new Blob(state.recordedChunks,{type:mimeType});
+        await this.saveRecording(blob,mimeType);
+        state.recording=false;
+        document.getElementById('rec-btn').classList.remove('recording');
+        UI.hide('rec-indicator');
       };
       recorder.start(100);
-      state.recorder = recorder;
-      state.recording = true;
-      state.recordingStartTime = Date.now();
+      state.recorder=recorder;
+      state.recording=true;
+      state.recordingStartTime=Date.now();
       document.getElementById('rec-btn').classList.add('recording');
       UI.show('rec-indicator');
       this.tick();
-      UI.toast('ضبط آغاز شد', 'success');
-    } catch(e) {
-      UI.toast('خطا در شروع ضبط: ' + e.message, 'error');
+      UI.toast('ضبط آغاز شد','success');
+    }catch(e){
+      UI.toast('خطا در شروع ضبط: '+e.message,'error');
       console.error(e);
     }
   },
-  async stop() {
-    if (!state.recorder) return;
-    return new Promise(resolve => {
-      state.recorder.onstop = async () => {
-        const mimeType = this.supportedMimeType();
-        const blob = new Blob(state.recordedChunks, {type: mimeType});
-        await this.saveRecording(blob, mimeType);
-        resolve();
+  async stop(){
+    if(!state.recorder)return;
+    return new Promise(res=>{
+      const origStop=state.recorder.onstop;
+      state.recorder.onstop=async()=>{
+        await origStop?.();
+        res();
       };
-      state.recorder.stop();
-      state.recording = false;
-      document.getElementById('rec-btn').classList.remove('recording');
-      UI.hide('rec-indicator');
-      UI.toast('در حال ذخیره ویدئو...');
+      try{state.recorder.stop();}catch(e){res();}
     });
   },
-  tick() {
-    if (!state.recording) return;
-    const sec = (Date.now() - state.recordingStartTime) / 1000;
-    document.getElementById('rec-time').textContent = UI.fmtTime(sec);
-    requestAnimationFrame(() => this.tick());
+  tick(){
+    if(!state.recording)return;
+    const sec=(Date.now()-state.recordingStartTime)/1000;
+    document.getElementById('rec-time').textContent=UI.fmtTime(sec);
+    requestAnimationFrame(()=>this.tick());
   },
-  supportedMimeType() {
-    const types = [
-      'video/mp4;codecs=h264',
-      'video/webm;codecs=h264',
-      'video/webm;codecs=vp9',
-      'video/webm;codecs=vp8',
-      'video/webm',
-      'video/mp4',
-    ];
-    for (const t of types) {
-      if (MediaRecorder.isTypeSupported(t)) return t;
-    }
+  supportedMimeType(){
+    const types=['video/mp4;codecs=h264','video/webm;codecs=h264','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'];
+    for(const t of types)if(MediaRecorder.isTypeSupported(t))return t;
     return '';
   },
-  async saveRecording(blob, mimeType) {
-    // Determine extension
-    const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
-    const id = 'vid_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-    const name = `NEXORA_${new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')}.${ext}`;
-    const video = {
-      id, userId: state.currentUser.username, name,
-      mimeType, size: blob.size,
-      createdAt: Date.now(),
-      blob,
-    };
-    await db.put('videos', video);
-    state.videos = await db.allByIndex('videos', 'userId', state.currentUser.username);
-    UI.toast('ویدئو ذخیره شد ✓', 'success');
-    document.getElementById('stat-videos').textContent = state.videos.length;
+  async saveRecording(blob,mimeType){
+    const ext=mimeType.includes('mp4')?'mp4':'webm';
+    const id='vid_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+    const name=`NEXORA_${new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')}.${ext}`;
+    await db.put('videos',{id,userId:state.currentUser.username,name,mimeType,size:blob.size,createdAt:Date.now(),blob});
+    state.videos=await db.allByIndex('videos','userId',state.currentUser.username);
+    UI.toast('ویدئو ذخیره شد ✓','success');
+    document.getElementById('stat-videos').textContent=state.videos.length;
   },
 };
 
 // ============ STUDIO ============
-const Studio = {
-  open(blob) {
-    state.studio.sourceBlob = blob;
-    if (state.studio.sourceUrl) URL.revokeObjectURL(state.studio.sourceUrl);
-    state.studio.sourceUrl = URL.createObjectURL(blob);
-    const v = document.getElementById('studio-video');
-    v.src = state.studio.sourceUrl;
-    v.load();
+const Studio={
+  open(blob){
+    state.studio.sourceBlob=blob;
+    if(state.studio.sourceUrl)URL.revokeObjectURL(state.studio.sourceUrl);
+    state.studio.sourceUrl=URL.createObjectURL(blob);
+    const v=document.getElementById('studio-video');
+    v.src=state.studio.sourceUrl; v.load();
     UI.show('studio-editor');
-    UI.hide('studio-presets');
     this.buildPresets();
     this.applyPreview();
   },
-  buildPresets() {
-    const presets = [
-      {id:'none', name:'اصلی', filter:''},
-      {id:'warm', name:'گرم', filter:'sepia(.3) saturate(1.4) brightness(1.05) contrast(1.05)'},
-      {id:'cool', name:'سرد', filter:'hue-rotate(180deg) saturate(1.1) brightness(.95)'},
-      {id:'cinematic', name:'سینمایی', filter:'contrast(1.3) saturate(1.2) brightness(.95)'},
-      {id:'vintage', name:'قدیمی', filter:'sepia(.7) contrast(1.2) brightness(.9)'},
-      {id:'bw', name:'سیاه‌وسفید', filter:'grayscale(1) contrast(1.2)'},
-      {id:'vibrant', name:'شاد', filter:'saturate(1.8) contrast(1.1)'},
-      {id:'night', name:'شب', filter:'brightness(.7) hue-rotate(220deg) saturate(1.3)'},
+  buildPresets(){
+    const presets=[
+      {id:'none',name:'اصلی'},{id:'warm',name:'گرم'},{id:'cool',name:'سرد'},
+      {id:'cinematic',name:'سینمایی'},{id:'vintage',name:'قدیمی'},{id:'bw',name:'سیاه‌وسفید'},
+      {id:'vibrant',name:'شاد'},{id:'night',name:'شب'},
     ];
-    const el = document.getElementById('studio-presets');
-    el.innerHTML = '';
-    for (const p of presets) {
-      const chip = document.createElement('div');
-      chip.className = 'preset-chip' + (p.id === state.studio.preset ? ' active' : '');
-      chip.textContent = p.name;
-      chip.dataset.preset = p.id;
-      chip.onclick = () => {
-        state.studio.preset = p.id;
-        el.querySelectorAll('.preset-chip').forEach(c => c.classList.toggle('active', c.dataset.preset === p.id));
+    const el=document.getElementById('studio-presets');
+    el.innerHTML='';
+    presets.forEach(p=>{
+      const chip=document.createElement('div');
+      chip.className='preset-chip'+(p.id===state.studio.preset?' active':'');
+      chip.textContent=p.name; chip.dataset.preset=p.id;
+      chip.onclick=()=>{
+        state.studio.preset=p.id;
+        el.querySelectorAll('.preset-chip').forEach(c=>c.classList.toggle('active',c.dataset.preset===p.id));
         this.applyPreview();
       };
       el.appendChild(chip);
-    }
+    });
   },
-  applyPreview() {
-    const v = document.getElementById('studio-video');
-    const s = state.studio.settings;
-    const p = document.getElementById('studio-presets').querySelector('.preset-chip.active');
-    const presetFilters = {
-      none:'', warm:'sepia(.3) saturate(1.4) brightness(1.05) contrast(1.05)',
+  filterString(){
+    const s=state.studio.settings;
+    const presetFilters={
+      none:'',warm:'sepia(.3) saturate(1.4) brightness(1.05) contrast(1.05)',
       cool:'hue-rotate(180deg) saturate(1.1) brightness(.95)',
       cinematic:'contrast(1.3) saturate(1.2) brightness(.95)',
       vintage:'sepia(.7) contrast(1.2) brightness(.9)',
@@ -1814,117 +1148,67 @@ const Studio = {
       vibrant:'saturate(1.8) contrast(1.1)',
       night:'brightness(.7) hue-rotate(220deg) saturate(1.3)',
     };
-    const base = presetFilters[state.studio.preset] || '';
-    const manual = `brightness(${s.brightness}%) contrast(${s.contrast}%) saturate(${s.saturate}%)`;
-    v.style.filter = [base, manual].filter(Boolean).join(' ');
+    return [presetFilters[state.studio.preset]||'',`brightness(${s.brightness}%) contrast(${s.contrast}%) saturate(${s.saturate}%)`].filter(Boolean).join(' ');
   },
-  async export() {
-    const v = document.getElementById('studio-video');
-    if (!v.videoWidth) { UI.toast('ویدئو آماده نیست', 'error'); return; }
-    const mimeType = Recorder.supportedMimeType();
-    if (!mimeType) { UI.toast('خروجی پشتیبانی نمی‌شود', 'error'); return; }
-
-    const canvas = document.createElement('canvas');
-    canvas.width = v.videoWidth;
-    canvas.height = v.videoHeight;
-    const ctx = canvas.getContext('2d');
-
-    // Build filter string
-    const s = state.studio.settings;
-    const presetFilters = {
-      none:'', warm:'sepia(.3) saturate(1.4) brightness(1.05) contrast(1.05)',
-      cool:'hue-rotate(180deg) saturate(1.1) brightness(.95)',
-      cinematic:'contrast(1.3) saturate(1.2) brightness(.95)',
-      vintage:'sepia(.7) contrast(1.2) brightness(.9)',
-      bw:'grayscale(1) contrast(1.2)',
-      vibrant:'saturate(1.8) contrast(1.1)',
-      night:'brightness(.7) hue-rotate(220deg) saturate(1.3)',
-    };
-    const base = presetFilters[state.studio.preset] || '';
-    const filterStr = [base, `brightness(${s.brightness}%) contrast(${s.contrast}%) saturate(${s.saturate}%)`].filter(Boolean).join(' ');
-    ctx.filter = filterStr;
-
-    // Reset video
-    v.currentTime = 0;
-    v.muted = true;
-    await new Promise(r => v.addEventListener('seeked', r, {once:true}));
+  applyPreview(){
+    const v=document.getElementById('studio-video');
+    if(v)v.style.filter=this.filterString();
+  },
+  async export(){
+    const v=document.getElementById('studio-video');
+    if(!v.videoWidth){UI.toast('ویدئو آماده نیست','error');return;}
+    const mimeType=Recorder.supportedMimeType();
+    if(!mimeType){UI.toast('خروجی پشتیبانی نمی‌شود','error');return;}
+    const canvas=document.createElement('canvas');
+    canvas.width=v.videoWidth; canvas.height=v.videoHeight;
+    const ctx=canvas.getContext('2d');
+    ctx.filter=this.filterString();
+    v.currentTime=0; v.muted=true;
+    await new Promise(r=>{const h=()=>{v.removeEventListener('seeked',h);r();};v.addEventListener('seeked',h);});
     await v.play();
-
-    const stream = canvas.captureStream(30);
-    const recorder = new MediaRecorder(stream, {mimeType, videoBitsPerSecond: 2500000});
-    const chunks = [];
-    recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-    recorder.onstop = async () => {
-      const blob = new Blob(chunks, {type: mimeType});
-      const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
-      const id = 'studio_' + Date.now();
-      const name = `STUDIO_${new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')}.${ext}`;
-      await db.put('videos', {
-        id, userId: state.currentUser.username, name, mimeType,
-        size: blob.size, createdAt: Date.now(), blob,
-      });
-      state.videos = await db.allByIndex('videos', 'userId', state.currentUser.username);
-      UI.toast('ویدئوی ویرایش‌شده ذخیره شد ✓', 'success');
-      v.pause();
-      this.close();
-      App.refreshVideos();
+    const stream=canvas.captureStream(30);
+    const recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:2500000});
+    const chunks=[];
+    recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
+    recorder.onstop=async()=>{
+      const blob=new Blob(chunks,{type:mimeType});
+      const ext=mimeType.includes('mp4')?'mp4':'webm';
+      const id='studio_'+Date.now();
+      const name=`STUDIO_${new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')}.${ext}`;
+      await db.put('videos',{id,userId:state.currentUser.username,name,mimeType,size:blob.size,createdAt:Date.now(),blob});
+      state.videos=await db.allByIndex('videos','userId',state.currentUser.username);
+      UI.toast('ویدئوی ویرایش‌شده ذخیره شد ✓','success');
+      v.pause(); this.close(); App.refreshVideos();
     };
     recorder.start(100);
-
-    const renderFrame = () => {
-      if (v.paused || v.ended) {
-        recorder.stop();
-        return;
+    const renderFrame=()=>{
+      if(v.paused||v.ended){recorder.stop();return;}
+      ctx.drawImage(v,0,0,canvas.width,canvas.height);
+      if(state.studio.effects.vignette){
+        const grad=ctx.createRadialGradient(canvas.width/2,canvas.height/2,canvas.height*0.2,canvas.width/2,canvas.height/2,canvas.height*0.7);
+        grad.addColorStop(0,'rgba(0,0,0,0)');grad.addColorStop(1,'rgba(0,0,0,0.6)');
+        ctx.fillStyle=grad;ctx.fillRect(0,0,canvas.width,canvas.height);
       }
-      ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
-      // Apply effects
-      if (state.studio.effects.vignette) {
-        const grad = ctx.createRadialGradient(
-          canvas.width/2, canvas.height/2, canvas.height*0.2,
-          canvas.width/2, canvas.height/2, canvas.height*0.7
-        );
-        grad.addColorStop(0, 'rgba(0,0,0,0)');
-        grad.addColorStop(1, 'rgba(0,0,0,0.6)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-      if (state.studio.effects.grain) {
-        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imgData.data;
-        for (let i = 0; i < data.length; i += 4) {
-          const n = (Math.random() - 0.5) * 40;
-          data[i] = Math.min(255, Math.max(0, data[i] + n));
-          data[i+1] = Math.min(255, Math.max(0, data[i+1] + n));
-          data[i+2] = Math.min(255, Math.max(0, data[i+2] + n));
-        }
-        ctx.putImageData(imgData, 0, 0);
-      }
-      if (state.studio.effects.glow) {
-        ctx.globalCompositeOperation = 'screen';
-        ctx.fillStyle = 'rgba(255,220,150,0.15)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.globalCompositeOperation = 'source-over';
+      if(state.studio.effects.glow){
+        ctx.globalCompositeOperation='screen';ctx.fillStyle='rgba(255,220,150,0.15)';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.globalCompositeOperation='source-over';
       }
       requestAnimationFrame(renderFrame);
     };
     renderFrame();
   },
-  close() {
-    const v = document.getElementById('studio-video');
-    v.pause();
-    v.src = '';
-    if (state.studio.sourceUrl) {
-      URL.revokeObjectURL(state.studio.sourceUrl);
-      state.studio.sourceUrl = null;
-    }
-    state.studio.sourceBlob = null;
+  close(){
+    const v=document.getElementById('studio-video');
+    if(v){v.pause();v.src='';}
+    if(state.studio.sourceUrl){URL.revokeObjectURL(state.studio.sourceUrl);state.studio.sourceUrl=null;}
+    state.studio.sourceBlob=null;
     UI.hide('studio-editor');
   },
 };
 
-// ============ APP CONTROLLER ============
-const App = {
-  init() {
+// ============ APP ============
+const App={
+  init(){
     this.bindAuth();
     this.bindNav();
     this.bindCameraControls();
@@ -1933,270 +1217,214 @@ const App = {
     this.bindSettings();
     this.bindAdmin();
     this.bindVideos();
+    this.bindPageVisibility();
     this.startAuthFlow();
   },
 
-  async startAuthFlow() {
+  async startAuthFlow(){
     await db.open();
-    // Load filters
     await this.loadFilters();
-    // Load settings
     this.loadSettings();
-    // Check session
-    const session = await Auth.getSession();
-    const hasUser = await Auth.hasAnyUser();
-    if (session) {
-      state.currentUser = session;
+    const session=await Auth.getSession();
+    const hasUser=await Auth.hasAnyUser();
+    if(session){
+      state.currentUser=session;
       this.enterApp();
-    } else {
-      if (hasUser) {
-        UI.show('login-form'); UI.hide('register-form');
-      } else {
-        UI.show('register-form'); UI.hide('login-form');
-      }
+    }else{
+      if(hasUser){UI.show('login-form');UI.hide('register-form');}
+      else{UI.show('register-form');UI.hide('login-form');}
     }
   },
 
-  async loadFilters() {
-    // Merge built-in + custom filters from DB
-    const stored = await db.all('filters');
-    const map = {};
-    stored.forEach(f => map[f.id] = f);
-    // Remove built-in filters stored in DB (they're hardcoded)
-    state.filters = BUILT_IN_FILTERS.map(f => {
-      if (map[f.id]) {
-        // Override enabled from DB
-        return {...f, enabled: map[f.id].enabled};
+  async loadFilters(){
+    const stored=await db.all('filters');
+    const map={}; stored.forEach(f=>map[f.id]=f);
+    state.filters=BUILT_IN_FILTERS.map(f=>({...f,enabled:map[f.id]?map[f.id].enabled:f.enabled}));
+    stored.filter(f=>f.isCustom).forEach(f=>state.filters.push(f));
+  },
+
+  loadSettings(){
+    const q=localStorage.getItem('nexora_quality')||'720';
+    const qs=document.getElementById('quality-select');
+    if(qs)qs.value=q;
+    const mic=localStorage.getItem('nexora_mic')!=='false';
+    document.querySelector('[data-setting="mic"]').classList.toggle('on',mic);
+    const fd=localStorage.getItem('nexora_facedetect')!=='false';
+    document.querySelector('[data-setting="facedetect"]').classList.toggle('on',fd);
+  },
+
+  bindPageVisibility(){
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden&&state.videoStream&&!state.recording){
+        // Pause camera to save battery
+        CameraModule.stop();
       }
-      return f;
     });
-    // Add custom filters
-    stored.filter(f => f.isCustom).forEach(f => state.filters.push(f));
   },
 
-  loadSettings() {
-    const q = localStorage.getItem('nexora_quality') || '720';
-    const qs = document.getElementById('quality-select');
-    if (qs) qs.value = q;
-    const mic = localStorage.getItem('nexora_mic') !== 'false';
-    document.querySelector('[data-setting="mic"]').classList.toggle('on', mic);
-    const fd = localStorage.getItem('nexora_facedetect') !== 'false';
-    document.querySelector('[data-setting="facedetect"]').classList.toggle('on', fd);
-  },
-
-  // ---- AUTH BINDINGS ----
-  bindAuth() {
-    // Avatar upload
-    const avatarInput = document.getElementById('reg-avatar-input');
-    document.getElementById('reg-avatar-preview').onclick = () => avatarInput.click();
-    avatarInput.onchange = e => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          // Resize to 128x128
-          const c = document.createElement('canvas');
-          c.width = 128; c.height = 128;
-          const cx = c.getContext('2d');
-          const s = Math.min(img.width, img.height);
-          cx.drawImage(img, (img.width-s)/2, (img.height-s)/2, s, s, 0, 0, 128, 128);
-          document.getElementById('reg-avatar-preview').innerHTML = `<img src="${c.toDataURL('image/jpeg', 0.8)}">`;
+  bindAuth(){
+    const avatarInput=document.getElementById('reg-avatar-input');
+    document.getElementById('reg-avatar-preview').onclick=()=>avatarInput.click();
+    avatarInput.onchange=e=>{
+      const f=e.target.files[0]; if(!f)return;
+      const reader=new FileReader();
+      reader.onload=ev=>{
+        const img=new Image();
+        img.onload=()=>{
+          const c=document.createElement('canvas');c.width=128;c.height=128;
+          const cx=c.getContext('2d');
+          const s=Math.min(img.width,img.height);
+          cx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,128,128);
+          document.getElementById('reg-avatar-preview').innerHTML=`<img src="${c.toDataURL('image/jpeg',0.8)}">`;
         };
-        img.src = ev.target.result;
+        img.src=ev.target.result;
       };
       reader.readAsDataURL(f);
     };
 
-    // Register
-    document.getElementById('reg-submit').onclick = async () => {
-      const username = document.getElementById('reg-username').value.trim();
-      const display = document.getElementById('reg-display').value.trim();
-      const pw = document.getElementById('reg-password').value;
-      const pw2 = document.getElementById('reg-password2').value;
-      const msg = document.getElementById('auth-msg');
+    document.getElementById('reg-submit').onclick=async()=>{
+      const u=document.getElementById('reg-username').value.trim();
+      const d=document.getElementById('reg-display').value.trim();
+      const p=document.getElementById('reg-password').value;
+      const p2=document.getElementById('reg-password2').value;
+      const msg=document.getElementById('auth-msg');
       msg.classList.add('hidden');
-      if (!username || !display || !pw) {
-        msg.textContent = 'لطفاً تمام فیلدهای ضروری را پر کنید';
-        msg.className = 'auth-msg error';
-        return;
-      }
-      if (pw.length < 6) {
-        msg.textContent = 'رمز عبور حداقل ۶ کاراکتر باشد';
-        msg.className = 'auth-msg error';
-        return;
-      }
-      if (pw !== pw2) {
-        msg.textContent = 'رمزهای عبور یکسان نیستند';
-        msg.className = 'auth-msg error';
-        return;
-      }
-      const existing = await db.get('users', username);
-      if (existing) {
-        msg.textContent = 'این نام کاربری قبلاً ثبت شده است';
-        msg.className = 'auth-msg error';
-        return;
-      }
-      const hasAny = await Auth.hasAnyUser();
-      const avatarImg = document.querySelector('#reg-avatar-preview img');
-      const avatarData = avatarImg ? avatarImg.src : null;
-      const user = await Auth.createUser(username, display, pw, avatarData, !hasAny);
-      state.currentUser = user;
-      await Auth.saveSession(username);
-      UI.toast(hasAny ? 'حساب ساخته شد' : 'حساب SUPER ADMIN ساخته شد ✓', 'success');
+      if(!u||!d||!p){msg.textContent='لطفاً تمام فیلدهای ضروری را پر کنید';msg.className='auth-msg error';return;}
+      if(p.length<6){msg.textContent='رمز عبور حداقل ۶ کاراکتر باشد';msg.className='auth-msg error';return;}
+      if(p!==p2){msg.textContent='رمزهای عبور یکسان نیستند';msg.className='auth-msg error';return;}
+      const ex=await db.get('users',u);
+      if(ex){msg.textContent='این نام کاربری قبلاً ثبت شده است';msg.className='auth-msg error';return;}
+      const hasAny=await Auth.hasAnyUser();
+      const avImg=document.querySelector('#reg-avatar-preview img');
+      const user=await Auth.createUser(u,d,p,avImg?avImg.src:null,!hasAny);
+      state.currentUser=user; Auth.saveSession(u);
+      UI.toast(hasAny?'حساب ساخته شد':'حساب SUPER ADMIN ساخته شد ✓','success');
       this.enterApp();
     };
 
-    // Login
-    document.getElementById('login-submit').onclick = async () => {
-      const username = document.getElementById('login-username').value.trim();
-      const pw = document.getElementById('login-password').value;
-      const msg = document.getElementById('auth-msg');
+    document.getElementById('login-submit').onclick=async()=>{
+      const u=document.getElementById('login-username').value.trim();
+      const p=document.getElementById('login-password').value;
+      const msg=document.getElementById('auth-msg');
       msg.classList.add('hidden');
-      if (!username || !pw) {
-        msg.textContent = 'لطفاً نام کاربری و رمز را وارد کنید';
-        msg.className = 'auth-msg error';
-        return;
-      }
-      const user = await Auth.verifyUser(username, pw);
-      if (!user) {
-        msg.textContent = 'نام کاربری یا رمز عبور اشتباه است';
-        msg.className = 'auth-msg error';
-        return;
-      }
-      state.currentUser = user;
-      await Auth.saveSession(username);
+      if(!u||!p){msg.textContent='لطفاً نام کاربری و رمز را وارد کنید';msg.className='auth-msg error';return;}
+      const user=await Auth.verifyUser(u,p);
+      if(!user){msg.textContent='نام کاربری یا رمز عبور اشتباه است';msg.className='auth-msg error';return;}
+      state.currentUser=user; Auth.saveSession(u);
       this.enterApp();
     };
 
-    document.getElementById('show-login').onclick = () => {
-      UI.show('login-form'); UI.hide('register-form');
-    };
-    document.getElementById('show-register').onclick = () => {
-      UI.show('register-form'); UI.hide('login-form');
-    };
+    document.getElementById('show-login').onclick=()=>{UI.show('login-form');UI.hide('register-form');};
+    document.getElementById('show-register').onclick=()=>{UI.show('register-form');UI.hide('login-form');};
   },
 
-  async enterApp() {
+  async enterApp(){
     UI.hide('auth-screen');
     UI.show('app');
     this.updateHeader();
-    // Load videos
-    state.videos = await db.allByIndex('videos', 'userId', state.currentUser.username);
-    document.getElementById('stat-videos').textContent = state.videos.length;
-    document.getElementById('stat-filters').textContent = state.filters.filter(f => f.enabled).length;
-    // Admin nav visibility
-    const isSuper = state.currentUser.role === 'super_admin';
-    document.getElementById('admin-nav').classList.toggle('hidden', !isSuper);
-    // Build filter strip
+    state.videos=await db.allByIndex('videos','userId',state.currentUser.username);
+    document.getElementById('stat-videos').textContent=state.videos.length;
+    document.getElementById('stat-filters').textContent=state.filters.filter(f=>f.enabled).length;
+    const isSuper=state.currentUser.role==='super_admin';
+    document.getElementById('admin-nav').classList.toggle('hidden',!isSuper);
     this.buildFilterStrip();
-    // Show admin section if super
-    if (isSuper) this.refreshAdmin();
-    // Go home
+    if(isSuper)this.refreshAdmin();
     this.goTo('home');
   },
 
-  updateHeader() {
-    document.getElementById('header-avatar').innerHTML = UI.avatarHTML(state.currentUser);
-  },
+  updateHeader(){document.getElementById('header-avatar').innerHTML=UI.avatarHTML(state.currentUser);},
 
-  goTo(tab) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    const sec = document.getElementById(tab + '-section');
-    if (sec) sec.classList.add('active');
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
-    // Stop camera when leaving camera tab
-    if (tab !== 'camera' && state.videoStream) {
+  goTo(tab){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    const sec=document.getElementById(tab+'-section');
+    if(sec)sec.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));
+
+    // Stop camera when leaving the camera tab
+    if(tab!=='camera'&&state.videoStream){
       CameraModule.stop();
     }
-    // Load camera when entering
-    if (tab === 'camera') {
-      setTimeout(() => CameraModule.start(), 100);
+    // Start camera when entering
+    if(tab==='camera'){
+      setTimeout(()=>CameraModule.start(),100);
     }
-    if (tab === 'videos') this.refreshVideos();
-    if (tab === 'profile') this.refreshProfile();
-    if (tab === 'settings') this.refreshStorageInfo();
-    if (tab === 'admin') this.refreshAdmin();
-    // Update home stats
-    if (tab === 'home') {
-      document.getElementById('stat-videos').textContent = state.videos.length;
-      document.getElementById('stat-filters').textContent = state.filters.filter(f => f.enabled).length;
+    if(tab==='videos')this.refreshVideos();
+    if(tab==='profile')this.refreshProfile();
+    if(tab==='settings')this.refreshStorageInfo();
+    if(tab==='admin')this.refreshAdmin();
+    if(tab==='home'){
+      document.getElementById('stat-videos').textContent=state.videos.length;
+      document.getElementById('stat-filters').textContent=state.filters.filter(f=>f.enabled).length;
     }
   },
 
-  bindNav() {
-    document.querySelectorAll('.nav-item').forEach(n => {
-      n.onclick = () => this.goTo(n.dataset.tab);
+  bindNav(){
+    document.querySelectorAll('.nav-item').forEach(n=>{
+      n.onclick=()=>this.goTo(n.dataset.tab);
     });
   },
 
-  buildFilterStrip() {
-    const strip = document.getElementById('filter-strip');
-    strip.innerHTML = '';
-    const enabledFilters = state.filters.filter(f => f.enabled);
-    // Add "None" option
-    const none = document.createElement('div');
-    none.className = 'filter-chip';
-    none.innerHTML = `<span class="filter-chip-icon">🚫</span><span>بدون فیلتر</span>`;
-    none.onclick = () => {
-      state.currentFilter = null;
-      strip.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  buildFilterStrip(){
+    const strip=document.getElementById('filter-strip');
+    strip.innerHTML='';
+    const enabled=state.filters.filter(f=>f.enabled);
+
+    // No-filter chip
+    const none=document.createElement('div');
+    none.className='filter-chip active';
+    none.innerHTML='<span>🚫</span><span>بدون فیلتر</span>';
+    none.onclick=()=>{
+      strip.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
       none.classList.add('active');
+      CameraModule.applyFilter(null);
     };
     strip.appendChild(none);
-    enabledFilters.forEach(f => {
-      const chip = document.createElement('div');
-      chip.className = 'filter-chip';
-      chip.innerHTML = `<span class="filter-chip-icon">${f.icon || '✨'}</span><span>${f.name}</span>`;
-      chip.onclick = () => {
-        state.currentFilter = f;
-        strip.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+
+    enabled.forEach(f=>{
+      const chip=document.createElement('div');
+      chip.className='filter-chip';
+      chip.innerHTML=`<span>${f.icon||'✨'}</span><span>${f.name}</span>`;
+      chip.onclick=()=>{
+        strip.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
         chip.classList.add('active');
-        FilterEngine.buildFilter(f);
+        CameraModule.applyFilter(f);
       };
       strip.appendChild(chip);
     });
   },
 
-  bindCameraControls() {
-    // Intensity slider
-    document.getElementById('intensity-slider').oninput = e => {
-      state.currentFilterIntensity = e.target.value / 100;
-      document.getElementById('intensity-value').textContent = e.target.value + '%';
+  bindCameraControls(){
+    document.getElementById('intensity-slider').oninput=e=>{
+      state.currentFilterIntensity=e.target.value/100;
+      document.getElementById('intensity-value').textContent=e.target.value+'%';
+      FilterEngine.setIntensity(state.currentFilterIntensity);
     };
-    // Record button
-    document.getElementById('rec-btn').onclick = () => Recorder.toggle();
-    // Switch camera
-    document.getElementById('btn-switch-cam').onclick = async () => {
-      state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
-      await CameraModule.start();
-    };
-    // Settings
-    document.getElementById('btn-cam-settings').onclick = () => {
-      this.goTo('settings');
+    document.getElementById('rec-btn').onclick=()=>Recorder.toggle();
+    document.getElementById('btn-switch-cam').onclick=()=>CameraModule.switchCamera();
+    document.getElementById('btn-cam-settings').onclick=()=>this.goTo('settings');
+    document.getElementById('camera-retry-btn').onclick=()=>{
+      document.getElementById('camera-error').classList.add('hidden');
+      CameraModule.start();
     };
   },
 
-  bindVideos() {
-    document.getElementById('refresh-videos').onclick = () => this.refreshVideos();
-  },
+  bindVideos(){document.getElementById('refresh-videos').onclick=()=>this.refreshVideos();},
 
-  async refreshVideos() {
-    state.videos = await db.allByIndex('videos', 'userId', state.currentUser.username);
-    state.videos.sort((a, b) => b.createdAt - a.createdAt);
-    const container = document.getElementById('videos-container');
-    if (state.videos.length === 0) {
-      container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🎞️</div><div class="empty-state-text">هنوز ویدئویی ندارید</div></div>`;
+  async refreshVideos(){
+    state.videos=await db.allByIndex('videos','userId',state.currentUser.username);
+    state.videos.sort((a,b)=>b.createdAt-a.createdAt);
+    const container=document.getElementById('videos-container');
+    if(state.videos.length===0){
+      container.innerHTML='<div class="empty-state"><div class="empty-state-icon">🎞️</div><div class="empty-state-text">هنوز ویدئویی ندارید</div></div>';
       return;
     }
-    container.innerHTML = `<div class="videos-grid"></div>`;
-    const grid = container.querySelector('.videos-grid');
-    for (const v of state.videos) {
-      const url = URL.createObjectURL(v.blob);
-      const card = document.createElement('div');
-      card.className = 'video-card';
-      card.innerHTML = `
+    container.innerHTML='<div class="videos-grid"></div>';
+    const grid=container.querySelector('.videos-grid');
+    for(const v of state.videos){
+      const url=URL.createObjectURL(v.blob);
+      const card=document.createElement('div');
+      card.className='video-card';
+      card.innerHTML=`
         <div class="video-thumb">
           <video src="${url}" muted playsinline preload="metadata"></video>
           <div class="video-actions">
@@ -2207,357 +1435,297 @@ const App = {
         </div>
         <div class="video-meta">
           <div class="video-name">${v.name}</div>
-          <div class="video-info">
-            <span>${UI.fmtSize(v.size)}</span>
-            <span>${UI.fmtDate(v.createdAt)}</span>
-          </div>
+          <div class="video-info"><span>${UI.fmtSize(v.size)}</span><span>${UI.fmtDate(v.createdAt)}</span></div>
         </div>`;
-      card.querySelectorAll('[data-act]').forEach(btn => {
-        btn.onclick = async e => {
+      card.querySelectorAll('[data-act]').forEach(btn=>{
+        btn.onclick=async e=>{
           e.stopPropagation();
-          const act = btn.dataset.act;
-          if (act === 'delete') {
-            if (confirm('این ویدئو حذف شود؟')) {
-              await db.del('videos', v.id);
+          const act=btn.dataset.act;
+          if(act==='delete'){
+            if(confirm('این ویدئو حذف شود؟')){
+              await db.del('videos',v.id);
               URL.revokeObjectURL(url);
               this.refreshVideos();
               UI.toast('حذف شد');
             }
-          } else if (act === 'download') {
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = v.name;
-            a.click();
-          } else if (act === 'share') {
-            const file = new File([v.blob], v.name, {type: v.mimeType});
-            if (navigator.canShare && navigator.canShare({files:[file]})) {
-              try {
-                await navigator.share({files:[file], title: v.name});
-              } catch(e) { UI.toast('اشتراک‌گذاری لغو شد'); }
-            } else {
-              UI.toast('اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود', 'error');
-            }
+          }else if(act==='download'){
+            const a=document.createElement('a'); a.href=url; a.download=v.name; a.click();
+          }else if(act==='share'){
+            const file=new File([v.blob],v.name,{type:v.mimeType});
+            if(navigator.canShare&&navigator.canShare({files:[file]})){
+              try{await navigator.share({files:[file],title:v.name});}catch(e){}
+            }else{UI.toast('اشتراک‌گذاری پشتیبانی نمی‌شود','error');}
           }
         };
       });
-      card.onclick = () => this.openVideoPlayer(v);
+      card.onclick=()=>this.openVideoPlayer(v);
       grid.appendChild(card);
     }
   },
 
-  openVideoPlayer(v) {
-    const url = URL.createObjectURL(v.blob);
-    document.getElementById('modal-title').textContent = v.name;
-    document.getElementById('modal-body').innerHTML = `
+  openVideoPlayer(v){
+    const url=URL.createObjectURL(v.blob);
+    document.getElementById('modal-title').textContent=v.name;
+    document.getElementById('modal-body').innerHTML=`
       <video src="${url}" controls autoplay playsinline style="width:100%;border-radius:12px;background:#000"></video>
       <div style="margin-top:12px;display:flex;gap:8px">
         <button class="btn btn-primary" id="modal-dl">دانلود</button>
         <button class="btn btn-secondary" id="modal-share">اشتراک</button>
-      </div>
-    `;
+      </div>`;
     UI.show('modal');
-    document.getElementById('modal-dl').onclick = () => {
-      const a = document.createElement('a');
-      a.href = url; a.download = v.name; a.click();
-    };
-    document.getElementById('modal-share').onclick = async () => {
-      const file = new File([v.blob], v.name, {type: v.mimeType});
-      if (navigator.canShare && navigator.canShare({files:[file]})) {
-        try { await navigator.share({files:[file], title: v.name}); } catch(e) {}
-      } else { UI.toast('اشتراک پشتیبانی نمی‌شود', 'error'); }
+    document.getElementById('modal-dl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download=v.name;a.click();};
+    document.getElementById('modal-share').onclick=async()=>{
+      const file=new File([v.blob],v.name,{type:v.mimeType});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:v.name});}catch(e){}}
+      else{UI.toast('اشتراک پشتیبانی نمی‌شود','error');}
     };
   },
 
-  closeModal() {
+  closeModal(){
     UI.hide('modal');
-    const body = document.getElementById('modal-body');
-    const video = body.querySelector('video');
-    if (video) video.pause();
-    body.innerHTML = '';
+    const body=document.getElementById('modal-body');
+    const video=body.querySelector('video');
+    if(video)video.pause();
+    body.innerHTML='';
   },
 
-  bindStudio() {
-    const fileInput = document.getElementById('studio-file');
-    document.getElementById('studio-pick-btn').onclick = () => fileInput.click();
-    fileInput.onchange = e => {
-      const f = e.target.files[0];
-      if (f) Studio.open(f);
-    };
-    document.getElementById('studio-pick-saved').onclick = async () => {
-      state.videos = await db.allByIndex('videos', 'userId', state.currentUser.username);
-      if (state.videos.length === 0) { UI.toast('ویدئویی ذخیره نشده', 'error'); return; }
-      document.getElementById('modal-title').textContent = 'انتخاب ویدئو';
-      document.getElementById('modal-body').innerHTML = state.videos.map(v =>
-        `<button class="btn btn-secondary" style="margin-bottom:8px" data-vid="${v.id}">${v.name}</button>`
-      ).join('');
+  bindStudio(){
+    const fi=document.getElementById('studio-file');
+    document.getElementById('studio-pick-btn').onclick=()=>fi.click();
+    fi.onchange=e=>{const f=e.target.files[0];if(f)Studio.open(f);};
+    document.getElementById('studio-pick-saved').onclick=async()=>{
+      state.videos=await db.allByIndex('videos','userId',state.currentUser.username);
+      if(state.videos.length===0){UI.toast('ویدئویی ذخیره نشده','error');return;}
+      document.getElementById('modal-title').textContent='انتخاب ویدئو';
+      document.getElementById('modal-body').innerHTML=state.videos.map(v=>`<button class="btn btn-secondary" style="margin-bottom:8px" data-vid="${v.id}">${v.name}</button>`).join('');
       UI.show('modal');
-      document.querySelectorAll('[data-vid]').forEach(b => {
-        b.onclick = () => {
-          const v = state.videos.find(x => x.id === b.dataset.vid);
-          this.closeModal();
-          Studio.open(v.blob);
-        };
+      document.querySelectorAll('[data-vid]').forEach(b=>{
+        b.onclick=()=>{const v=state.videos.find(x=>x.id===b.dataset.vid);this.closeModal();Studio.open(v.blob);};
       });
     };
-    // Sliders
-    ['brightness', 'contrast', 'saturate'].forEach(k => {
-      const el = document.getElementById('st-' + k);
-      el.oninput = e => {
-        state.studio.settings[k] = +e.target.value;
-        document.getElementById('st-' + k + '-val').textContent = e.target.value;
+    ['brightness','contrast','saturate'].forEach(k=>{
+      const el=document.getElementById('st-'+k);
+      el.oninput=e=>{
+        state.studio.settings[k]=+e.target.value;
+        document.getElementById('st-'+k+'-val').textContent=e.target.value;
         Studio.applyPreview();
       };
     });
-    // Effects toggles
-    document.querySelectorAll('[data-effect]').forEach(t => {
-      t.onclick = () => {
-        const e = t.dataset.effect;
-        state.studio.effects[e] = !state.studio.effects[e];
-        t.classList.toggle('on', state.studio.effects[e]);
+    document.querySelectorAll('[data-effect]').forEach(t=>{
+      t.onclick=()=>{
+        const e=t.dataset.effect;
+        state.studio.effects[e]=!state.studio.effects[e];
+        t.classList.toggle('on',state.studio.effects[e]);
       };
     });
-    document.getElementById('studio-export-btn').onclick = () => Studio.export();
-    document.getElementById('studio-cancel-btn').onclick = () => Studio.close();
+    document.getElementById('studio-export-btn').onclick=()=>Studio.export();
+    document.getElementById('studio-cancel-btn').onclick=()=>Studio.close();
   },
 
-  refreshProfile() {
-    if (!state.currentUser) return;
-    document.getElementById('profile-avatar').innerHTML = UI.avatarHTML(state.currentUser);
-    document.getElementById('profile-name').textContent = state.currentUser.displayName;
-    document.getElementById('profile-username').textContent = '@' + state.currentUser.username;
-    const isSuper = state.currentUser.role === 'super_admin';
-    document.getElementById('profile-badge').textContent = isSuper ? '👑 SUPER ADMIN' : (state.currentUser.isPremium ? '⭐ ویژه' : 'کاربر');
-    document.getElementById('profile-created').textContent = UI.fmtDate(state.currentUser.createdAt);
-    document.getElementById('profile-video-count').textContent = state.videos.length;
+  refreshProfile(){
+    if(!state.currentUser)return;
+    document.getElementById('profile-avatar').innerHTML=UI.avatarHTML(state.currentUser);
+    document.getElementById('profile-name').textContent=state.currentUser.displayName;
+    document.getElementById('profile-username').textContent='@'+state.currentUser.username;
+    const isSuper=state.currentUser.role==='super_admin';
+    document.getElementById('profile-badge').textContent=isSuper?'👑 SUPER ADMIN':(state.currentUser.isPremium?'⭐ ویژه':'کاربر');
+    document.getElementById('profile-created').textContent=UI.fmtDate(state.currentUser.createdAt);
+    document.getElementById('profile-video-count').textContent=state.videos.length;
   },
 
-  bindProfile() {
-    document.getElementById('logout-btn').onclick = () => {
-      Auth.clearSession();
+  bindProfile(){
+    document.getElementById('logout-btn').onclick=()=>{
       CameraModule.stop();
-      state.currentUser = null;
+      Auth.clearSession();
+      state.currentUser=null;
       location.reload();
     };
-    document.getElementById('change-password-btn').onclick = () => {
-      document.getElementById('modal-title').textContent = 'تغییر رمز عبور';
-      document.getElementById('modal-body').innerHTML = `
+    document.getElementById('change-password-btn').onclick=()=>{
+      document.getElementById('modal-title').textContent='تغییر رمز عبور';
+      document.getElementById('modal-body').innerHTML=`
         <div class="field"><label>رمز فعلی</label><input type="password" id="cp-old"></div>
         <div class="field"><label>رمز جدید</label><input type="password" id="cp-new"></div>
         <div class="field"><label>تکرار رمز جدید</label><input type="password" id="cp-new2"></div>
         <button class="btn btn-primary" id="cp-save">تغییر رمز</button>`;
       UI.show('modal');
-      document.getElementById('cp-save').onclick = async () => {
-        const oldPw = document.getElementById('cp-old').value;
-        const newPw = document.getElementById('cp-new').value;
-        const newPw2 = document.getElementById('cp-new2').value;
-        const u = await Auth.verifyUser(state.currentUser.username, oldPw);
-        if (!u) { UI.toast('رمز فعلی اشتباه است', 'error'); return; }
-        if (newPw.length < 6) { UI.toast('رمز جدید حداقل ۶ کاراکتر', 'error'); return; }
-        if (newPw !== newPw2) { UI.toast('رمزهای جدید یکسان نیستند', 'error'); return; }
-        await Auth.changePassword(state.currentUser.username, newPw);
-        UI.toast('رمز تغییر کرد ✓', 'success');
+      document.getElementById('cp-save').onclick=async()=>{
+        const o=document.getElementById('cp-old').value, n=document.getElementById('cp-new').value, n2=document.getElementById('cp-new2').value;
+        const u=await Auth.verifyUser(state.currentUser.username,o);
+        if(!u){UI.toast('رمز فعلی اشتباه است','error');return;}
+        if(n.length<6){UI.toast('رمز جدید حداقل ۶ کاراکتر','error');return;}
+        if(n!==n2){UI.toast('رمزهای جدید یکسان نیستند','error');return;}
+        await Auth.changePassword(state.currentUser.username,n);
+        UI.toast('رمز تغییر کرد ✓','success');
         this.closeModal();
       };
     };
-    document.getElementById('edit-profile-btn').onclick = () => {
-      document.getElementById('modal-title').textContent = 'ویرایش پروفایل';
-      document.getElementById('modal-body').innerHTML = `
+    document.getElementById('edit-profile-btn').onclick=()=>{
+      document.getElementById('modal-title').textContent='ویرایش پروفایل';
+      document.getElementById('modal-body').innerHTML=`
         <div class="field"><label>نام نمایشی</label><input type="text" id="ep-display" value="${state.currentUser.displayName}"></div>
         <div class="field"><label>تصویر پروفایل جدید</label><input type="file" id="ep-avatar" accept="image/*"></div>
         <button class="btn btn-primary" id="ep-save">ذخیره</button>`;
       UI.show('modal');
-      document.getElementById('ep-save').onclick = async () => {
-        const display = document.getElementById('ep-display').value.trim();
-        if (!display) { UI.toast('نام نمایشی لازم است', 'error'); return; }
-        state.currentUser.displayName = display;
-        const fileInput = document.getElementById('ep-avatar');
-        if (fileInput.files[0]) {
-          const f = fileInput.files[0];
-          const dataUrl = await new Promise(r => {
-            const fr = new FileReader(); fr.onload = e => r(e.target.result); fr.readAsDataURL(f);
-          });
-          // Resize
-          const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = dataUrl; });
-          const c = document.createElement('canvas'); c.width = 128; c.height = 128;
-          const cx = c.getContext('2d');
-          const s = Math.min(img.width, img.height);
-          cx.drawImage(img, (img.width-s)/2, (img.height-s)/2, s, s, 0, 0, 128, 128);
-          state.currentUser.avatar = c.toDataURL('image/jpeg', 0.8);
+      document.getElementById('ep-save').onclick=async()=>{
+        const d=document.getElementById('ep-display').value.trim();
+        if(!d){UI.toast('نام نمایشی لازم است','error');return;}
+        state.currentUser.displayName=d;
+        const f=document.getElementById('ep-avatar').files[0];
+        if(f){
+          const dataUrl=await new Promise(r=>{const fr=new FileReader();fr.onload=e=>r(e.target.result);fr.readAsDataURL(f);});
+          const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=dataUrl;});
+          const c=document.createElement('canvas');c.width=128;c.height=128;
+          const cx=c.getContext('2d');
+          const s=Math.min(img.width,img.height);
+          cx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,128,128);
+          state.currentUser.avatar=c.toDataURL('image/jpeg',0.8);
         }
-        await db.put('users', state.currentUser);
-        this.updateHeader();
-        this.refreshProfile();
-        UI.toast('پروفایل به‌روز شد ✓', 'success');
+        await db.put('users',state.currentUser);
+        this.updateHeader(); this.refreshProfile();
+        UI.toast('پروفایل به‌روز شد ✓','success');
         this.closeModal();
       };
     };
   },
 
-  bindSettings() {
-    document.getElementById('quality-select').onchange = e => {
-      localStorage.setItem('nexora_quality', e.target.value);
+  bindSettings(){
+    document.getElementById('quality-select').onchange=e=>{
+      localStorage.setItem('nexora_quality',e.target.value);
       UI.toast('کیفیت ذخیره شد');
     };
-    document.querySelector('[data-setting="mic"]').onclick = function() {
+    document.querySelector('[data-setting="mic"]').onclick=function(){
       this.classList.toggle('on');
-      localStorage.setItem('nexora_mic', this.classList.contains('on') ? 'true' : 'false');
+      localStorage.setItem('nexora_mic',this.classList.contains('on')?'true':'false');
     };
-    document.querySelector('[data-setting="facedetect"]').onclick = function() {
+    document.querySelector('[data-setting="facedetect"]').onclick=function(){
       this.classList.toggle('on');
-      localStorage.setItem('nexora_facedetect', this.classList.contains('on') ? 'true' : 'false');
+      localStorage.setItem('nexora_facedetect',this.classList.contains('on')?'true':'false');
     };
-    document.getElementById('clear-temp-btn').onclick = async () => {
-      // Clear temp object URLs (not stored videos)
-      if (state.studio.sourceUrl) { URL.revokeObjectURL(state.studio.sourceUrl); state.studio.sourceUrl = null; }
-      UI.toast('فایل‌های موقت پاک شدند ✓', 'success');
+    document.getElementById('clear-temp-btn').onclick=()=>{
+      if(state.studio.sourceUrl){URL.revokeObjectURL(state.studio.sourceUrl);state.studio.sourceUrl=null;}
+      UI.toast('فایل‌های موقت پاک شدند ✓','success');
     };
   },
 
-  async refreshStorageInfo() {
-    try {
-      if (navigator.storage && navigator.storage.estimate) {
-        const est = await navigator.storage.estimate();
-        document.getElementById('storage-usage').textContent =
-          `استفاده‌شده: ${UI.fmtSize(est.usage || 0)} از ${UI.fmtSize(est.quota || 0)}`;
-      } else {
-        document.getElementById('storage-usage').textContent = 'اطلاعات ذخیره‌سازی در دسترس نیست';
+  async refreshStorageInfo(){
+    try{
+      if(navigator.storage&&navigator.storage.estimate){
+        const est=await navigator.storage.estimate();
+        document.getElementById('storage-usage').textContent=`استفاده: ${UI.fmtSize(est.usage||0)} از ${UI.fmtSize(est.quota||0)}`;
       }
-    } catch(e) {
-      document.getElementById('storage-usage').textContent = 'خطا در محاسبه';
-    }
+    }catch(e){document.getElementById('storage-usage').textContent='خطا در محاسبه';}
   },
 
-  bindAdmin() {
-    document.getElementById('admin-add-filter-btn').onclick = () => {
-      document.getElementById('modal-title').textContent = 'افزودن فیلتر جدید';
-      document.getElementById('modal-body').innerHTML = `
-        <div class="field"><label>نام فیلتر</label><input type="text" id="af-name" placeholder="نام فیلتر"></div>
+  bindAdmin(){
+    document.getElementById('admin-add-filter-btn').onclick=()=>{
+      document.getElementById('modal-title').textContent='افزودن فیلتر جدید';
+      document.getElementById('modal-body').innerHTML=`
+        <div class="field"><label>نام فیلتر</label><input type="text" id="af-name"></div>
         <div class="field"><label>نوع</label>
           <select id="af-type">
-            <option value="robot">رباتیک</option>
-            <option value="space">فضایی</option>
-            <option value="fantasy">فانتزی</option>
-            <option value="glow">نور سینمایی</option>
-            <option value="eyes">چشم ویژه</option>
-            <option value="animated">متحرک</option>
+            <option value="robot">رباتیک</option><option value="space">فضایی</option>
+            <option value="fantasy">فانتزی</option><option value="glow">نور</option>
+            <option value="eyes">چشم</option><option value="animated">متحرک</option>
             <option value="color">رنگی</option>
           </select>
         </div>
         <button class="btn btn-primary" id="af-save">افزودن</button>`;
       UI.show('modal');
-      document.getElementById('af-save').onclick = async () => {
-        const name = document.getElementById('af-name').value.trim();
-        const type = document.getElementById('af-type').value;
-        if (!name) { UI.toast('نام لازم است', 'error'); return; }
-        const id = 'custom_' + Date.now();
-        const f = {id, name, type, enabled: true, builtIn: false, isCustom: true, icon: '✨'};
-        await db.put('filters', f);
-        await this.loadFilters();
-        this.buildFilterStrip();
-        this.refreshAdmin();
-        UI.toast('فیلتر اضافه شد ✓', 'success');
+      document.getElementById('af-save').onclick=async()=>{
+        const name=document.getElementById('af-name').value.trim();
+        const type=document.getElementById('af-type').value;
+        if(!name){UI.toast('نام لازم است','error');return;}
+        const id='custom_'+Date.now();
+        await db.put('filters',{id,name,type,enabled:true,builtIn:false,isCustom:true,icon:'✨'});
+        await this.loadFilters(); this.buildFilterStrip(); this.refreshAdmin();
+        UI.toast('فیلتر اضافه شد ✓','success');
         this.closeModal();
       };
     };
-    document.getElementById('admin-save-settings').onclick = async () => {
-      const name = document.getElementById('admin-app-name').value.trim();
-      const freeRes = document.getElementById('admin-free-res').value;
-      await db.put('settings', {key: 'appName', value: name});
-      await db.put('settings', {key: 'freeRes', value: freeRes});
-      document.querySelector('.header-logo').textContent = name.split(' ')[0];
-      UI.toast('تنظیمات ذخیره شد ✓', 'success');
+    document.getElementById('admin-save-settings').onclick=async()=>{
+      const name=document.getElementById('admin-app-name').value.trim();
+      const freeRes=document.getElementById('admin-free-res').value;
+      await db.put('settings',{key:'appName',value:name});
+      await db.put('settings',{key:'freeRes',value:freeRes});
+      document.querySelector('.header-logo').textContent=name.split(' ')[0];
+      UI.toast('تنظیمات ذخیره شد ✓','success');
     };
   },
 
-  async refreshAdmin() {
-    // Counts
-    const users = await db.all('users');
-    const allVideos = await db.all('videos');
-    const filters = await db.all('filters');
-    document.getElementById('admin-users-count').textContent = users.length;
-    document.getElementById('admin-videos-count').textContent = allVideos.length;
-    document.getElementById('admin-filters-count').textContent = state.filters.length;
-
-    // Storage
-    try {
-      if (navigator.storage && navigator.storage.estimate) {
-        const est = await navigator.storage.estimate();
-        document.getElementById('admin-storage').textContent = (est.usage / 1048576).toFixed(1);
+  async refreshAdmin(){
+    const users=await db.all('users');
+    const allVideos=await db.all('videos');
+    document.getElementById('admin-users-count').textContent=users.length;
+    document.getElementById('admin-videos-count').textContent=allVideos.length;
+    document.getElementById('admin-filters-count').textContent=state.filters.length;
+    try{
+      if(navigator.storage&&navigator.storage.estimate){
+        const est=await navigator.storage.estimate();
+        document.getElementById('admin-storage').textContent=(est.usage/1048576).toFixed(1);
       }
-    } catch(e) {}
+    }catch(e){}
 
-    // Users list
-    const usersList = document.getElementById('admin-users-list');
-    usersList.innerHTML = '';
-    for (const u of users) {
-      const row = document.createElement('div');
-      row.className = 'user-row';
-      row.innerHTML = `
+    const ul=document.getElementById('admin-users-list');
+    ul.innerHTML='';
+    for(const u of users){
+      const row=document.createElement('div');
+      row.className='user-row';
+      row.innerHTML=`
         <div class="user-row-avatar">${UI.avatarHTML(u)}</div>
         <div class="user-row-info">
           <div class="user-row-name">${u.displayName} <span style="color:var(--text2);font-weight:400">@${u.username}</span></div>
           <div class="user-row-meta">${UI.fmtDate(u.createdAt)}</div>
         </div>
-        <span class="tag ${u.role === 'super_admin' ? 'super' : (u.isPremium ? 'premium' : 'user')}">
-          ${u.role === 'super_admin' ? 'SUPER' : (u.isPremium ? 'ویژه' : 'کاربر')}
-        </span>
-        ${u.role !== 'super_admin' ? `<button class="cam-mini-btn" data-premium="${u.username}" style="width:32px;height:32px;font-size:12px" title="تغییر وضعیت ویژه">⭐</button>` : ''}
-      `;
-      usersList.appendChild(row);
+        <span class="tag ${u.role==='super_admin'?'super':(u.isPremium?'premium':'user')}">${u.role==='super_admin'?'SUPER':(u.isPremium?'ویژه':'کاربر')}</span>
+        ${u.role!=='super_admin'?`<button class="cam-mini-btn" data-premium="${u.username}" style="width:32px;height:32px;font-size:12px">⭐</button>`:''}`;
+      ul.appendChild(row);
     }
-    usersList.querySelectorAll('[data-premium]').forEach(b => {
-      b.onclick = async () => {
-        const u = await db.get('users', b.dataset.premium);
-        u.isPremium = !u.isPremium;
-        await db.put('users', u);
-        UI.toast(`وضعیت ویژه ${u.username}: ${u.isPremium ? 'فعال' : 'غیرفعال'}`, 'success');
+    ul.querySelectorAll('[data-premium]').forEach(b=>{
+      b.onclick=async()=>{
+        const u=await db.get('users',b.dataset.premium);
+        u.isPremium=!u.isPremium;
+        await db.put('users',u);
+        UI.toast(`وضعیت ویژه ${u.username}: ${u.isPremium?'فعال':'غیرفعال'}`,'success');
         this.refreshAdmin();
       };
     });
 
-    // Filters list
-    const filtersList = document.getElementById('admin-filters-list');
-    filtersList.innerHTML = '';
-    for (const f of state.filters) {
-      const row = document.createElement('div');
-      row.className = 'user-row';
-      row.innerHTML = `
-        <div class="user-row-avatar" style="background:var(--surface2)">${f.icon || '✨'}</div>
+    const fl=document.getElementById('admin-filters-list');
+    fl.innerHTML='';
+    for(const f of state.filters){
+      const row=document.createElement('div');
+      row.className='user-row';
+      row.innerHTML=`
+        <div class="user-row-avatar" style="background:var(--surface2)">${f.icon||'✨'}</div>
         <div class="user-row-info">
           <div class="user-row-name">${f.name}</div>
-          <div class="user-row-meta">${f.type}${f.isCustom ? ' • سفارشی' : ''}</div>
+          <div class="user-row-meta">${f.type}${f.isCustom?' • سفارشی':''}</div>
         </div>
-        <div class="toggle ${f.enabled ? 'on' : ''}" data-filter="${f.id}" style="flex-shrink:0"></div>
-        ${f.isCustom ? `<button class="cam-mini-btn" data-delfilter="${f.id}" style="width:32px;height:32px;font-size:12px">🗑️</button>` : ''}
-      `;
-      filtersList.appendChild(row);
+        <div class="toggle ${f.enabled?'on':''}" data-filter="${f.id}" style="flex-shrink:0"></div>
+        ${f.isCustom?`<button class="cam-mini-btn" data-delfilter="${f.id}" style="width:32px;height:32px;font-size:12px">🗑️</button>`:''}`;
+      fl.appendChild(row);
     }
-    filtersList.querySelectorAll('[data-filter]').forEach(t => {
-      t.onclick = async () => {
-        const id = t.dataset.filter;
-        const isBuiltIn = id in BUILT_IN_FILTERS.reduce((a,b)=>(a[b.id]=1,a),{});
-        if (isBuiltIn) {
-          // Update DB record for built-in override
-          const cur = state.filters.find(f => f.id === id);
-          cur.enabled = !cur.enabled;
-          await db.put('filters', {id, enabled: cur.enabled});
-        } else {
-          const cur = await db.get('filters', id);
-          cur.enabled = !cur.enabled;
-          await db.put('filters', cur);
+    fl.querySelectorAll('[data-filter]').forEach(t=>{
+      t.onclick=async()=>{
+        const id=t.dataset.filter;
+        const isBuiltIn=BUILT_IN_FILTERS.some(f=>f.id===id);
+        if(isBuiltIn){
+          const cur=state.filters.find(f=>f.id===id);
+          cur.enabled=!cur.enabled;
+          await db.put('filters',{id,enabled:cur.enabled});
+        }else{
+          const cur=await db.get('filters',id);
+          cur.enabled=!cur.enabled;
+          await db.put('filters',cur);
         }
-        await this.loadFilters();
-        this.buildFilterStrip();
-        this.refreshAdmin();
+        await this.loadFilters(); this.buildFilterStrip(); this.refreshAdmin();
       };
     });
-    filtersList.querySelectorAll('[data-delfilter]').forEach(b => {
-      b.onclick = async () => {
-        if (confirm('این فیلتر حذف شود؟')) {
-          await db.del('filters', b.dataset.delfilter);
-          await this.loadFilters();
-          this.buildFilterStrip();
-          this.refreshAdmin();
+    fl.querySelectorAll('[data-delfilter]').forEach(b=>{
+      b.onclick=async()=>{
+        if(confirm('این فیلتر حذف شود؟')){
+          await db.del('filters',b.dataset.delfilter);
+          await this.loadFilters(); this.buildFilterStrip(); this.refreshAdmin();
           UI.toast('فیلتر حذف شد');
         }
       };
@@ -2565,16 +1733,12 @@ const App = {
   },
 };
 
-// Expose globally for inline onclick
-window.App = App;
-
-// Boot
+window.App=App;
 App.init();
 
-// Cleanup
-window.addEventListener('beforeunload', () => {
+window.addEventListener('beforeunload',()=>{
   CameraModule.stop();
-  if (state.studio.sourceUrl) URL.revokeObjectURL(state.studio.sourceUrl);
+  if(state.studio.sourceUrl)URL.revokeObjectURL(state.studio.sourceUrl);
 });
 </script>
 </body>
