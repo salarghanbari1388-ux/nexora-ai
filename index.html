@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -7,9 +7,11 @@
 <meta name="theme-color" content="#000000">
 <title>NEXORA: PARALLEL EXISTENCE</title>
 <style>
-/* ═══════════ GAME STYLES ═══════════ */
+/* ═══════════ RESET ═══════════ */
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:system-ui,-apple-system,sans-serif;touch-action:none;overscroll-behavior:none;color:#fff}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;touch-action:none;overscroll-behavior:none;color:#fff}
+
+/* ═══════════ GAME ═══════════ */
 #game-wrapper{position:fixed;inset:0}
 #game{position:fixed;inset:0}
 canvas{display:block;width:100%;height:100%}
@@ -48,7 +50,7 @@ canvas{display:block;width:100%;height:100%}
 .panel button.secondary{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;box-shadow:none}
 .level-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0;text-align:left}
 .level-card{background:rgba(74,240,255,.08);border:1px solid rgba(74,240,255,.3);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .2s;display:flex;justify-content:space-between;align-items:center}
-.level-card:hover{background:rgba(74,240,255,.16);transform:translateX(4px)}
+.level-card:hover{background:rgba(74,240,255,.16);transform:translateX(-4px)}
 .level-card.locked{opacity:.4;cursor:not-allowed;border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.03)}
 .level-card.secret{border-color:rgba(255,233,74,.4);background:rgba(255,233,74,.08)}
 .level-card .lname{font-weight:800;letter-spacing:1px;font-size:13px}
@@ -61,89 +63,174 @@ canvas{display:block;width:100%;height:100%}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
 #loading{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;color:#4af0ff;font-size:12px;letter-spacing:4px;z-index:200;transition:opacity .6s}
 #loading.hidden{opacity:0;pointer-events:none}
-#admin-open-btn{position:fixed;top:12px;right:12px;z-index:30;background:rgba(255,215,106,.15);border:1px solid rgba(255,215,106,.5);color:#ffd76a;font-size:10px;padding:6px 10px;border-radius:20px;letter-spacing:1px;font-weight:700;cursor:pointer;font-family:inherit}
+#admin-open-btn{position:fixed;top:12px;right:12px;z-index:30;background:linear-gradient(135deg,rgba(155,89,182,.25),rgba(255,215,106,.18));border:1px solid rgba(255,215,106,.55);color:#ffd76a;font-size:10px;padding:7px 12px;border-radius:20px;letter-spacing:1px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(155,89,182,.35);transition:all .25s}
+#admin-open-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,215,106,.4)}
 
-/* ═══════════ ADMIN STYLES (scoped) ═══════════ */
-#admin-wrapper{position:fixed;inset:0;display:none;background:radial-gradient(ellipse at top,#1a1408 0%,#050505 60%);color:#e8e8e8;overflow:hidden;z-index:500}
+/* ═══════════ ADMIN — BLACK/SILVER/GOLD/PURPLE ═══════════ */
+#admin-wrapper{position:fixed;inset:0;display:none;background:#08080c;color:#e8e8f0;overflow:hidden;z-index:500;direction:rtl;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
 #admin-wrapper.show{display:block}
-#admin-wrapper #auth-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at top,#1a1408 0%,#050505 70%);z-index:100;padding:20px}
+#admin-wrapper::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 0%,rgba(155,89,182,.14),transparent 55%),radial-gradient(ellipse at 80% 100%,rgba(255,215,106,.10),transparent 55%);z-index:0}
+#admin-wrapper > *{position:relative;z-index:1}
+
+/* --- AUTH --- */
+#admin-wrapper #auth-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
 #admin-wrapper #auth-screen.hidden{display:none}
-#admin-wrapper .auth-card{background:linear-gradient(135deg,rgba(30,22,10,.98),rgba(10,8,4,.98));border:1px solid rgba(255,215,106,.4);border-radius:20px;padding:40px 28px;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 80px rgba(255,215,106,.15)}
-#admin-wrapper .auth-card h1{font-size:26px;letter-spacing:5px;color:#ffd76a;margin-bottom:4px;text-shadow:0 0 20px rgba(255,215,106,.5);font-weight:900}
-#admin-wrapper .auth-card .sub{font-size:10px;letter-spacing:3px;color:#8a7a4a;margin-bottom:28px;font-weight:700}
-#admin-wrapper .auth-card p{font-size:12px;color:#a89870;margin-bottom:20px;line-height:1.6}
-#admin-wrapper .auth-card input{width:100%;padding:14px 16px;background:rgba(0,0,0,.5);border:1px solid rgba(255,215,106,.3);border-radius:10px;color:#ffd76a;font-size:14px;margin-bottom:12px;outline:none;font-family:inherit;letter-spacing:2px}
-#admin-wrapper .auth-card input:focus{border-color:#ffd76a;box-shadow:0 0 12px rgba(255,215,106,.3)}
-#admin-wrapper .auth-card input::placeholder{color:#5a4a2a;letter-spacing:1px}
-#admin-wrapper .auth-card button{width:100%;padding:14px;background:linear-gradient(135deg,#ffd76a,#b8860b);border:none;border-radius:10px;color:#1a1200;font-weight:900;font-size:13px;letter-spacing:3px;cursor:pointer;margin-top:8px;box-shadow:0 6px 20px rgba(255,215,106,.35);font-family:inherit}
-#admin-wrapper .auth-card .error{color:#ff4444;font-size:11px;margin-top:12px;min-height:16px}
-#admin-wrapper .auth-card .back{display:block;margin-top:16px;color:#8a7a4a;font-size:11px;text-decoration:none;letter-spacing:1px;cursor:pointer}
+#admin-wrapper .auth-card{background:linear-gradient(160deg,rgba(18,16,26,.98),rgba(8,8,12,.98));border:1px solid rgba(255,215,106,.35);border-radius:22px;padding:38px 28px;max-width:440px;width:100%;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(155,89,182,.18),inset 0 1px 0 rgba(255,255,255,.04);animation:authIn .5s cubic-bezier(.16,1,.3,1)}
+@keyframes authIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#admin-wrapper .auth-card .logo-mark{width:64px;height:64px;margin:0 auto 18px;border-radius:18px;background:linear-gradient(135deg,#9b59b6,#6a4c93 50%,#ffd76a);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 28px rgba(155,89,182,.5),0 0 0 1px rgba(255,255,255,.08) inset;animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#admin-wrapper .auth-card h1{font-size:24px;letter-spacing:3px;color:#ffd76a;margin-bottom:4px;font-weight:900;text-shadow:0 0 24px rgba(255,215,106,.5)}
+#admin-wrapper .auth-card .sub{font-size:10px;letter-spacing:4px;color:#8a8a95;margin-bottom:26px;font-weight:700}
+#admin-wrapper .auth-card p{font-size:12.5px;color:#9a9aa8;margin-bottom:22px;line-height:1.7}
+#admin-wrapper .auth-card input{width:100%;padding:13px 16px;background:rgba(0,0,0,.55);border:1px solid rgba(192,192,200,.22);border-radius:10px;color:#ffd76a;font-size:13.5px;margin-bottom:12px;outline:none;font-family:inherit;letter-spacing:1px;transition:all .2s}
+#admin-wrapper .auth-card input:focus{border-color:#ffd76a;box-shadow:0 0 0 3px rgba(255,215,106,.12)}
+#admin-wrapper .auth-card input::placeholder{color:#5a5a68;letter-spacing:0}
+#admin-wrapper .auth-card button{width:100%;padding:14px;background:linear-gradient(135deg,#9b59b6,#6a4c93 40%,#ffd76a);background-size:200% 100%;border:none;border-radius:10px;color:#fff;font-weight:900;font-size:13px;letter-spacing:2.5px;cursor:pointer;margin-top:8px;box-shadow:0 8px 24px rgba(155,89,182,.4);font-family:inherit;transition:all .25s}
+#admin-wrapper .auth-card button:hover{background-position:100% 0;box-shadow:0 10px 30px rgba(255,215,106,.45);transform:translateY(-1px)}
+#admin-wrapper .auth-card .error{color:#ff6b6b;font-size:11.5px;margin-top:14px;min-height:16px;font-weight:600}
+#admin-wrapper .auth-card .back{display:inline-block;margin-top:18px;color:#8a8a95;font-size:11px;text-decoration:none;letter-spacing:1px;cursor:pointer;transition:color .2s}
+#admin-wrapper .auth-card .back:hover{color:#ffd76a}
+
+/* --- MAIN LAYOUT --- */
 #admin-wrapper #main-screen{display:none;min-height:100vh;flex-direction:row}
 #admin-wrapper #main-screen.show{display:flex}
-@media (max-width:800px){#admin-wrapper #main-screen.show{flex-direction:column}}
-#admin-wrapper #sidebar{width:240px;background:linear-gradient(180deg,rgba(20,15,5,.98),rgba(8,6,2,.98));border-right:1px solid rgba(255,215,106,.2);padding:20px 0;display:flex;flex-direction:column;flex-shrink:0}
-@media (max-width:800px){#admin-wrapper #sidebar{width:100%;flex-direction:row;padding:12px;overflow-x:auto;border-right:none;border-bottom:1px solid rgba(255,215,106,.2);position:sticky;top:0;z-index:50}}
-#admin-wrapper #sidebar .brand{padding:0 20px 20px;font-size:15px;font-weight:900;letter-spacing:3px;color:#ffd76a;text-shadow:0 0 10px rgba(255,215,106,.4)}
-@media (max-width:800px){#admin-wrapper #sidebar .brand{padding:0 12px 0 0;font-size:13px;white-space:nowrap}}
-#admin-wrapper #sidebar .brand .sub{font-size:8px;letter-spacing:2px;color:#8a7a4a;margin-top:3px;font-weight:700}
-#admin-wrapper .nav-item{padding:12px 20px;cursor:pointer;font-size:12px;letter-spacing:1.5px;color:#a89870;border-left:3px solid transparent;transition:all .2s;display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
-#admin-wrapper .nav-item:hover{background:rgba(255,215,106,.06);color:#ffd76a}
-#admin-wrapper .nav-item.active{background:rgba(255,215,106,.12);color:#ffd76a;border-left-color:#ffd76a}
-@media (max-width:800px){#admin-wrapper .nav-item{padding:10px 14px;border-left:none;border-bottom:3px solid transparent;font-size:11px;flex-shrink:0}#admin-wrapper .nav-item.active{border-left:none;border-bottom-color:#ffd76a}}
-#admin-wrapper .nav-item .icon{font-size:14px}
-#admin-wrapper .logout{margin-top:auto;padding:12px 20px;cursor:pointer;font-size:11px;color:#ff6666;letter-spacing:1.5px;font-weight:700;border-top:1px solid rgba(255,215,106,.1);white-space:nowrap}
-@media (max-width:800px){#admin-wrapper .logout{margin-top:0;margin-left:auto;border-top:none;padding:10px 14px}}
-#admin-wrapper #content{flex:1;padding:24px;overflow-y:auto;max-width:1400px;margin:0 auto;width:100%}
-@media (max-width:800px){#admin-wrapper #content{padding:16px}}
-#admin-wrapper .tab{display:none}
+@media (max-width:900px){#admin-wrapper #main-screen.show{flex-direction:column}}
+
+/* --- SIDEBAR --- */
+#admin-wrapper #sidebar{width:250px;background:linear-gradient(180deg,#0d0c12 0%,#08080c 100%);border-left:1px solid rgba(255,215,106,.14);padding:22px 0;display:flex;flex-direction:column;flex-shrink:0;position:relative}
+#admin-wrapper #sidebar::after{content:'';position:absolute;top:0;left:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(155,89,182,.4),rgba(255,215,106,.3),transparent);pointer-events:none}
+@media (max-width:900px){#admin-wrapper #sidebar{width:100%;flex-direction:row;padding:10px 8px;overflow-x:auto;border-left:none;border-bottom:1px solid rgba(255,215,106,.18);position:sticky;top:0;z-index:50;gap:4px;scrollbar-width:none}#admin-wrapper #sidebar::-webkit-scrollbar{display:none}#admin-wrapper #sidebar::after{display:none}}
+#admin-wrapper #sidebar .brand{padding:0 22px 22px;font-size:15px;font-weight:900;letter-spacing:2px;color:#ffd76a;display:flex;align-items:center;gap:10px;text-shadow:0 0 14px rgba(255,215,106,.4)}
+@media (max-width:900px){#admin-wrapper #sidebar .brand{padding:0 8px 0 0;font-size:12px;white-space:nowrap}}
+#admin-wrapper #sidebar .brand .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#9b59b6,#6a4c93 55%,#ffd76a);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 4px 14px rgba(155,89,182,.45);flex-shrink:0}
+#admin-wrapper #sidebar .brand .txt{display:flex;flex-direction:column;line-height:1.1}
+#admin-wrapper #sidebar .brand .sub{font-size:8px;letter-spacing:2px;color:#7a7a85;margin-top:3px;font-weight:700}
+#admin-wrapper .nav-item{padding:12px 22px;cursor:pointer;font-size:12px;letter-spacing:1px;color:#9a9aa8;border-right:3px solid transparent;transition:all .22s;display:flex;align-items:center;gap:11px;font-weight:700;white-space:nowrap;position:relative}
+#admin-wrapper .nav-item:hover{background:rgba(155,89,182,.08);color:#ffd76a}
+#admin-wrapper .nav-item.active{background:linear-gradient(90deg,rgba(155,89,182,.15),rgba(255,215,106,.08));color:#ffd76a;border-right-color:#ffd76a}
+#admin-wrapper .nav-item.active::before{content:'';position:absolute;right:0;top:8px;bottom:8px;width:3px;background:linear-gradient(180deg,#ffd76a,#9b59b6);border-radius:2px;box-shadow:0 0 10px rgba(255,215,106,.6)}
+@media (max-width:900px){#admin-wrapper .nav-item{padding:9px 12px;border-right:none;border-bottom:2px solid transparent;font-size:11px;flex-shrink:0;gap:6px;border-radius:8px}#admin-wrapper .nav-item.active{border-right:none;border-bottom-color:#ffd76a;border-radius:8px}#admin-wrapper .nav-item.active::before{display:none}}
+#admin-wrapper .nav-item .icon{font-size:15px;flex-shrink:0}
+#admin-wrapper .logout{margin-top:auto;padding:14px 22px;cursor:pointer;font-size:11px;color:#ff6b6b;letter-spacing:1px;font-weight:700;border-top:1px solid rgba(255,215,106,.1);transition:all .2s;display:flex;align-items:center;gap:8px}
+#admin-wrapper .logout:hover{background:rgba(255,107,107,.08);color:#ff8888}
+@media (max-width:900px){#admin-wrapper .logout{margin-top:0;margin-right:auto;border-top:none;padding:9px 12px;white-space:nowrap;border-radius:8px;flex-shrink:0}}
+
+/* --- CONTENT --- */
+#admin-wrapper #content{flex:1;padding:26px;overflow-y:auto;max-width:1440px;margin:0 auto;width:100%}
+@media (max-width:900px){#admin-wrapper #content{padding:16px 12px}}
+#admin-wrapper .tab{display:none;animation:tabIn .35s ease-out}
 #admin-wrapper .tab.active{display:block}
-#admin-wrapper .tab h2{font-size:20px;letter-spacing:3px;color:#ffd76a;margin-bottom:20px;text-shadow:0 0 10px rgba(255,215,106,.3);font-weight:900}
-#admin-wrapper .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
-#admin-wrapper .stat-card{background:linear-gradient(135deg,rgba(30,22,10,.8),rgba(15,12,5,.8));border:1px solid rgba(255,215,106,.25);border-radius:14px;padding:18px;position:relative;overflow:hidden}
-#admin-wrapper .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#ffd76a,transparent)}
-#admin-wrapper .stat-card .label{font-size:10px;letter-spacing:2px;color:#8a7a4a;font-weight:700;margin-bottom:8px}
-#admin-wrapper .stat-card .value{font-size:28px;color:#ffd76a;font-weight:900;letter-spacing:1px}
-#admin-wrapper .data-table{width:100%;border-collapse:collapse;background:rgba(0,0,0,.3);border-radius:12px;overflow:hidden;font-size:12px}
-#admin-wrapper .data-table th{background:rgba(255,215,106,.1);padding:12px;text-align:left;font-size:10px;letter-spacing:1.5px;color:#ffd76a;font-weight:800;text-transform:uppercase;border-bottom:1px solid rgba(255,215,106,.3)}
-#admin-wrapper .data-table td{padding:12px;border-bottom:1px solid rgba(255,215,106,.08);color:#c8b880}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#admin-wrapper .tab h2{font-size:19px;letter-spacing:1px;color:#ffd76a;margin-bottom:20px;font-weight:900;display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,215,106,.14)}
+#admin-wrapper .tab h2::before{content:'';width:4px;height:22px;background:linear-gradient(180deg,#ffd76a,#9b59b6);border-radius:2px;box-shadow:0 0 10px rgba(255,215,106,.5)}
+
+/* --- CARDS --- */
+#admin-wrapper .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+#admin-wrapper .stat-card{background:linear-gradient(160deg,rgba(24,20,32,.9),rgba(12,12,18,.9));border:1px solid rgba(255,215,106,.16);border-radius:14px;padding:18px;position:relative;overflow:hidden;transition:all .28s;cursor:default}
+#admin-wrapper .stat-card:hover{transform:translateY(-3px);border-color:rgba(255,215,106,.4);box-shadow:0 10px 28px rgba(155,89,182,.18)}
+#admin-wrapper .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#9b59b6,#ffd76a,transparent);opacity:.8}
+#admin-wrapper .stat-card .label{font-size:10px;letter-spacing:1.5px;color:#8a8a95;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+#admin-wrapper .stat-card .value{font-size:26px;color:#ffd76a;font-weight:900;letter-spacing:.5px;line-height:1;text-shadow:0 0 22px rgba(255,215,106,.3)}
+#admin-wrapper .stat-card .sub{font-size:10px;color:#6a6a78;margin-top:6px}
+
+/* --- TABLE --- */
+#admin-wrapper .data-table{width:100%;border-collapse:collapse;background:rgba(0,0,0,.35);border-radius:12px;overflow:hidden;font-size:12px;border:1px solid rgba(255,215,106,.1)}
+#admin-wrapper .data-table th{background:linear-gradient(180deg,rgba(155,89,182,.18),rgba(155,89,182,.08));padding:12px 10px;text-align:right;font-size:10px;letter-spacing:1.5px;color:#c0a060;font-weight:800;text-transform:uppercase;border-bottom:1px solid rgba(255,215,106,.22);white-space:nowrap}
+#admin-wrapper .data-table td{padding:11px 10px;border-bottom:1px solid rgba(192,192,200,.06);color:#c8c8d0;vertical-align:middle}
 #admin-wrapper .data-table tr:last-child td{border-bottom:none}
-#admin-wrapper .data-table tr:hover td{background:rgba(255,215,106,.04)}
-#admin-wrapper .data-table .actions{display:flex;gap:6px;flex-wrap:wrap}
-@media (max-width:800px){#admin-wrapper .data-table{font-size:11px}#admin-wrapper .data-table th,#admin-wrapper .data-table td{padding:8px 6px}}
-#admin-wrapper .btn{padding:9px 16px;border-radius:8px;border:none;font-size:11px;letter-spacing:1px;font-weight:800;cursor:pointer;transition:all .2s;font-family:inherit}
-#admin-wrapper .btn-primary{background:linear-gradient(135deg,#ffd76a,#b8860b);color:#1a1200}
-#admin-wrapper .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,215,106,.4)}
-#admin-wrapper .btn-danger{background:rgba(255,68,68,.15);border:1px solid rgba(255,68,68,.4);color:#ff6666}
-#admin-wrapper .btn-danger:hover{background:rgba(255,68,68,.25)}
-#admin-wrapper .btn-ghost{background:transparent;border:1px solid rgba(255,215,106,.3);color:#ffd76a}
-#admin-wrapper .btn-ghost:hover{background:rgba(255,215,106,.1)}
+#admin-wrapper .data-table tr:hover td{background:rgba(155,89,182,.06)}
+#admin-wrapper .data-table td.name-cell{color:#ffd76a;font-weight:700}
+#admin-wrapper .data-table .actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:900px){#admin-wrapper .data-table{font-size:11px}#admin-wrapper .data-table th,#admin-wrapper .data-table td{padding:8px 6px}#admin-wrapper .data-table .actions{flex-direction:column;gap:3px;align-items:stretch}#admin-wrapper .data-table .actions button{width:100%}}
+#admin-wrapper .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+
+/* --- BUTTONS --- */
+#admin-wrapper .btn{padding:9px 16px;border-radius:8px;border:none;font-size:11px;letter-spacing:.5px;font-weight:800;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;justify-content:center}
+#admin-wrapper .btn-primary{background:linear-gradient(135deg,#9b59b6,#6a4c93 55%,#ffd76a);background-size:200% 100%;color:#fff;box-shadow:0 5px 16px rgba(155,89,182,.35)}
+#admin-wrapper .btn-primary:hover{background-position:100% 0;box-shadow:0 8px 22px rgba(255,215,106,.4);transform:translateY(-1px)}
+#admin-wrapper .btn-danger{background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.4);color:#ff8888}
+#admin-wrapper .btn-danger:hover{background:rgba(255,107,107,.25);transform:translateY(-1px)}
+#admin-wrapper .btn-ghost{background:rgba(192,192,200,.06);border:1px solid rgba(192,192,200,.28);color:#c8c8d0}
+#admin-wrapper .btn-ghost:hover{background:rgba(255,215,106,.12);border-color:rgba(255,215,106,.5);color:#ffd76a}
 #admin-wrapper .btn-sm{padding:6px 10px;font-size:10px}
-#admin-wrapper .form-group{margin-bottom:16px}
-#admin-wrapper .form-group label{display:block;font-size:10px;letter-spacing:1.5px;color:#8a7a4a;font-weight:700;margin-bottom:6px;text-transform:uppercase}
-#admin-wrapper .form-group input,#admin-wrapper .form-group select,#admin-wrapper .form-group textarea{width:100%;padding:11px 14px;background:rgba(0,0,0,.5);border:1px solid rgba(255,215,106,.25);border-radius:8px;color:#ffd76a;font-size:13px;font-family:inherit;outline:none}
-#admin-wrapper .form-group input:focus,#admin-wrapper .form-group select:focus,#admin-wrapper .form-group textarea:focus{border-color:#ffd76a;box-shadow:0 0 8px rgba(255,215,106,.25)}
-#admin-wrapper .form-group input::placeholder{color:#5a4a2a}
-#admin-wrapper .form-group textarea{resize:vertical;min-height:70px}
+#admin-wrapper .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+
+/* --- FORM --- */
+#admin-wrapper .form-group{margin-bottom:15px}
+#admin-wrapper .form-group label{display:block;font-size:10.5px;letter-spacing:1px;color:#9a9aa8;font-weight:700;margin-bottom:6px}
+#admin-wrapper .form-group input,#admin-wrapper .form-group select,#admin-wrapper .form-group textarea{width:100%;padding:11px 13px;background:rgba(0,0,0,.55);border:1px solid rgba(192,192,200,.22);border-radius:9px;color:#ffd76a;font-size:13px;font-family:inherit;outline:none;transition:all .2s}
+#admin-wrapper .form-group input:focus,#admin-wrapper .form-group select:focus,#admin-wrapper .form-group textarea:focus{border-color:#ffd76a;box-shadow:0 0 0 3px rgba(255,215,106,.1)}
+#admin-wrapper .form-group input::placeholder,#admin-wrapper .form-group textarea::placeholder{color:#5a5a68}
+#admin-wrapper .form-group textarea{resize:vertical;min-height:70px;line-height:1.5}
+#admin-wrapper .form-group select{cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#ffd76a 50%),linear-gradient(135deg,#ffd76a 50%,transparent 50%);background-position:calc(12px) 55%,calc(17px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:32px}
 #admin-wrapper .form-row{display:flex;gap:12px;flex-wrap:wrap}
-#admin-wrapper .form-row .form-group{flex:1;min-width:180px}
-#admin-wrapper .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
-#admin-wrapper .modal.show{display:flex}
-#admin-wrapper .modal-content{background:linear-gradient(135deg,rgba(30,22,10,.98),rgba(10,8,4,.98));border:1px solid rgba(255,215,106,.4);border-radius:16px;padding:24px;max-width:520px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 24px 80px rgba(255,215,106,.2)}
-#admin-wrapper .modal-content h3{font-size:15px;letter-spacing:2px;color:#ffd76a;margin-bottom:20px;font-weight:900}
-#admin-wrapper .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
-#admin-wrapper #admin-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(30,22,10,.98);border:1px solid rgba(255,215,106,.5);color:#ffd76a;padding:12px 24px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1px;z-index:300;opacity:0;transition:all .35s;box-shadow:0 8px 24px rgba(255,215,106,.3)}
+#admin-wrapper .form-row .form-group{flex:1;min-width:160px}
+
+/* --- MODAL --- */
+#admin-wrapper .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+#admin-wrapper .modal.show{display:flex;animation:modalIn .28s ease-out}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+#admin-wrapper .modal-content{background:linear-gradient(160deg,rgba(22,20,30,.99),rgba(8,8,12,.99));border:1px solid rgba(255,215,106,.35);border-radius:18px;padding:22px;max-width:520px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(155,89,182,.2);animation:modalSlide .3s cubic-bezier(.16,1,.3,1)}
+@keyframes modalSlide{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+#admin-wrapper .modal-content h3{font-size:15px;letter-spacing:1.5px;color:#ffd76a;margin-bottom:18px;font-weight:900;padding-bottom:12px;border-bottom:1px solid rgba(255,215,106,.16)}
+#admin-wrapper .modal-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:18px;flex-wrap:wrap}
+
+/* --- TOAST --- */
+#admin-wrapper #admin-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:linear-gradient(135deg,rgba(24,20,32,.98),rgba(12,10,16,.98));border:1px solid rgba(255,215,106,.5);color:#ffd76a;padding:12px 24px;border-radius:32px;font-size:12px;font-weight:700;letter-spacing:.5px;z-index:300;opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);box-shadow:0 12px 32px rgba(155,89,182,.35);white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 #admin-wrapper #admin-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#admin-wrapper #admin-toast.error{border-color:rgba(255,68,68,.5);color:#ff6666}
-#admin-wrapper .settings-section{background:rgba(0,0,0,.25);border:1px solid rgba(255,215,106,.15);border-radius:12px;padding:20px;margin-bottom:16px}
-#admin-wrapper .settings-section h3{font-size:13px;letter-spacing:2px;color:#ffd76a;margin-bottom:16px;font-weight:800}
-#admin-wrapper .ach-item{display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,.3);border:1px solid rgba(255,215,106,.15);border-radius:10px;margin-bottom:8px}
-#admin-wrapper .ach-item .name{font-size:12px;color:#ffd76a;font-weight:800;letter-spacing:1px}
-#admin-wrapper .ach-item .desc{font-size:10px;color:#8a7a4a;margin-top:2px}
-#admin-wrapper .ach-item .xp{font-size:11px;color:#c04aff;font-weight:800}
-#admin-wrapper .empty{padding:32px;text-align:center;color:#8a7a4a;font-size:12px;letter-spacing:1px}
+#admin-wrapper #admin-toast.error{border-color:rgba(255,107,107,.5);color:#ff8888;box-shadow:0 12px 32px rgba(255,107,107,.25)}
+
+/* --- SECTIONS --- */
+#admin-wrapper .settings-section{background:linear-gradient(160deg,rgba(20,18,28,.65),rgba(10,10,14,.65));border:1px solid rgba(255,215,106,.14);border-radius:14px;padding:20px;margin-bottom:16px;transition:border-color .25s}
+#admin-wrapper .settings-section:hover{border-color:rgba(255,215,106,.25)}
+#admin-wrapper .settings-section h3{font-size:12.5px;letter-spacing:1px;color:#ffd76a;margin-bottom:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+#admin-wrapper .settings-section h3::before{content:'';width:3px;height:14px;background:linear-gradient(180deg,#ffd76a,#9b59b6);border-radius:2px}
+
+/* --- ACHIEVEMENTS --- */
+#admin-wrapper .ach-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(0,0,0,.35);border:1px solid rgba(192,192,200,.12);border-radius:10px;margin-bottom:8px;gap:12px;transition:all .2s}
+#admin-wrapper .ach-item:hover{border-color:rgba(255,215,106,.28);background:rgba(155,89,182,.06)}
+#admin-wrapper .ach-item .name{font-size:12px;color:#ffd76a;font-weight:800;letter-spacing:.5px}
+#admin-wrapper .ach-item .desc{font-size:10.5px;color:#8a8a95;margin-top:3px;line-height:1.5}
+#admin-wrapper .ach-item .xp{font-size:11px;color:#c04aff;font-weight:800;white-space:nowrap}
+#admin-wrapper .ach-item .ach-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+/* --- EMPTY STATE --- */
+#admin-wrapper .empty{padding:36px 20px;text-align:center;color:#7a7a85;font-size:12px;letter-spacing:.5px;border:1px dashed rgba(192,192,200,.18);border-radius:12px;background:rgba(0,0,0,.2)}
+#admin-wrapper .empty::before{content:'◇';display:block;font-size:32px;color:rgba(155,89,182,.4);margin-bottom:10px}
+
+/* --- SUBSCRIPTION PLAN CARDS --- */
+#admin-wrapper .plan-card{background:linear-gradient(160deg,rgba(24,20,32,.9),rgba(12,12,18,.9));border:1px solid rgba(192,192,200,.18);border-radius:14px;padding:18px;margin-bottom:12px;position:relative;transition:all .25s}
+#admin-wrapper .plan-card.premium{border-color:rgba(255,215,106,.4);box-shadow:0 8px 24px rgba(155,89,182,.18)}
+#admin-wrapper .plan-card.premium::before{content:'★';position:absolute;top:14px;left:14px;color:#ffd76a;font-size:16px;text-shadow:0 0 10px rgba(255,215,106,.6)}
+#admin-wrapper .plan-card.disabled{opacity:.55}
+#admin-wrapper .plan-card .plan-name{font-size:15px;color:#ffd76a;font-weight:900;letter-spacing:1px;margin-bottom:6px}
+#admin-wrapper .plan-card .plan-price{font-size:12px;color:#9b59b6;font-weight:700;margin-bottom:12px}
+#admin-wrapper .plan-card .plan-features{list-style:none;padding:0;margin:0 0 14px 0;font-size:11.5px;color:#c8c8d0;line-height:1.8}
+#admin-wrapper .plan-card .plan-features li{padding:3px 0;display:flex;align-items:center;gap:8px}
+#admin-wrapper .plan-card .plan-features li::before{content:'✓';color:#4affaa;font-weight:900;flex-shrink:0}
+#admin-wrapper .plan-card .plan-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* --- TOGGLE SWITCH --- */
+#admin-wrapper .switch{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0}
+#admin-wrapper .switch input{opacity:0;width:0;height:0}
+#admin-wrapper .switch .slider{position:absolute;cursor:pointer;inset:0;background:rgba(192,192,200,.2);border-radius:24px;transition:.3s}
+#admin-wrapper .switch .slider::before{content:'';position:absolute;height:18px;width:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#admin-wrapper .switch input:checked + .slider{background:linear-gradient(135deg,#9b59b6,#ffd76a)}
+#admin-wrapper .switch input:checked + .slider::before{transform:translateX(20px)}
+
+/* --- BADGE --- */
+#admin-wrapper .badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+#admin-wrapper .badge.active{background:rgba(74,255,170,.14);color:#4affaa;border:1px solid rgba(74,255,170,.35)}
+#admin-wrapper .badge.inactive{background:rgba(255,107,107,.14);color:#ff8888;border:1px solid rgba(255,107,107,.35)}
+#admin-wrapper .badge.premium{background:rgba(255,215,106,.16);color:#ffd76a;border:1px solid rgba(255,215,106,.4)}
+#admin-wrapper .badge.free{background:rgba(192,192,200,.12);color:#c8c8d0;border:1px solid rgba(192,192,200,.28)}
+#admin-wrapper .badge.diff-easy{background:rgba(74,255,170,.14);color:#4affaa}
+#admin-wrapper .badge.diff-normal{background:rgba(74,240,255,.14);color:#4af0ff}
+#admin-wrapper .badge.diff-hard{background:rgba(255,215,106,.16);color:#ffd76a}
+#admin-wrapper .badge.diff-expert{background:rgba(255,107,107,.16);color:#ff8888}
+#admin-wrapper .badge.diff-secret{background:rgba(192,74,255,.18);color:#c04aff}
 </style>
-</head>
-<body>
+</head><body>
 
 <!-- ═══════════ GAME SCREEN ═══════════ -->
 <div id="game-wrapper">
@@ -165,7 +252,7 @@ canvas{display:block;width:100%;height:100%}
       <div class="stat-pill xp">LV <span id="level-txt">1</span></div>
     </div>
   </div>
-  <button id="admin-open-btn">⚙ ADMIN</button>
+  <button id="admin-open-btn">⚙ مدیریت</button>
   <div id="joystick"><div id="joystick-knob"></div></div>
   <div id="buttons">
     <div class="btn" id="btn-jump">JUMP</div>
@@ -174,177 +261,230 @@ canvas{display:block;width:100%;height:100%}
   </div>
   <div id="toast"></div>
   <div id="flash"></div>
-  <div id="loading">INITIALIZING NEXORA...</div>
+  <div id="loading">در حال راه‌اندازی NEXORA...</div>
   <div id="overlay">
     <div class="panel" id="main-panel">
       <h1>NEXORA</h1>
       <h2>PARALLEL EXISTENCE</h2>
-      <p>You awaken in a fractured reality. Shift between three parallel worlds, collect crystals, and uncover the truth of the multiverse.</p>
-      <button id="continue-btn">CONTINUE</button>
-      <button id="levels-btn" class="secondary">LEVEL SELECT</button>
-      <button id="reset-btn" class="secondary">RESET PROGRESS</button>
+      <p>در جهانی شکسته از واقعیت بیدار می‌شوی. میان سه جهان موازی جابه‌جا شو، کریستال‌ها را جمع کن و راز چندجهانی را کشف کن.</p>
+      <button id="continue-btn">ادامه بازی</button>
+      <button id="levels-btn" class="secondary">انتخاب مرحله</button>
+      <button id="reset-btn" class="secondary">بازنشانی پیشرفت</button>
     </div>
   </div>
 </div>
 
 <!-- ═══════════ ADMIN SCREEN ═══════════ -->
 <div id="admin-wrapper">
+  <!-- ورود / ساخت حساب -->
   <div id="auth-screen">
     <div class="auth-card">
+      <div class="logo-mark">⚡</div>
       <h1>NEXORA</h1>
       <div class="sub">SUPER ADMIN</div>
-      <p id="auth-desc">Loading...</p>
-      <input type="password" id="pass1" placeholder="PASSWORD" autocomplete="off">
-      <input type="password" id="pass2" placeholder="CONFIRM PASSWORD" autocomplete="off" style="display:none">
-      <button id="auth-btn">SET PASSWORD</button>
+      <p id="auth-desc">در حال بارگذاری...</p>
+      <input type="text" id="auth-username" placeholder="نام کاربری مدیر" autocomplete="off" style="display:none">
+      <input type="password" id="pass1" placeholder="رمز عبور" autocomplete="off">
+      <input type="password" id="pass2" placeholder="تأیید رمز عبور" autocomplete="off" style="display:none">
+      <button id="auth-btn">ورود</button>
       <div class="error" id="auth-error"></div>
-      <a class="back" id="auth-back">← BACK TO GAME</a>
+      <a class="back" id="auth-back">← بازگشت به بازی</a>
     </div>
   </div>
 
+  <!-- پنل اصلی -->
   <div id="main-screen">
     <div id="sidebar">
       <div class="brand">
-        NEXORA
-        <div class="sub">SUPER ADMIN</div>
+        <div class="logo">⚡</div>
+        <div class="txt">
+          NEXORA
+          <div class="sub">SUPER ADMIN</div>
+        </div>
       </div>
-      <div class="nav-item active" data-tab="dashboard"><span class="icon">📊</span> DASHBOARD</div>
-      <div class="nav-item" data-tab="games"><span class="icon">🎮</span> GAMES</div>
-      <div class="nav-item" data-tab="levels"><span class="icon">🗺️</span> LEVELS</div>
-      <div class="nav-item" data-tab="users"><span class="icon">👤</span> USERS</div>
-      <div class="nav-item" data-tab="scoring"><span class="icon">🏆</span> SCORING</div>
-      <div class="nav-item" data-tab="subscription"><span class="icon">⭐</span> SUBSCRIPTION</div>
-      <div class="nav-item" data-tab="settings"><span class="icon">⚙️</span> SETTINGS</div>
-      <div class="logout" id="logout-btn">← GAME</div>
+      <div class="nav-item active" data-tab="dashboard"><span class="icon">📊</span> داشبورد</div>
+      <div class="nav-item" data-tab="games"><span class="icon">🎮</span> مدیریت بازی‌ها</div>
+      <div class="nav-item" data-tab="levels"><span class="icon">🗺️</span> مدیریت مراحل</div>
+      <div class="nav-item" data-tab="scores"><span class="icon">🏆</span> امتیازها</div>
+      <div class="nav-item" data-tab="subscriptions"><span class="icon">⭐</span> اشتراک‌ها</div>
+      <div class="nav-item" data-tab="users"><span class="icon">👤</span> کاربران محلی</div>
+      <div class="nav-item" data-tab="settings"><span class="icon">⚙️</span> تنظیمات</div>
+      <div class="logout" id="logout-btn">← خروج</div>
     </div>
     <div id="content">
+      <!-- داشبورد -->
       <div class="tab active" id="tab-dashboard">
-        <h2>DASHBOARD</h2>
+        <h2>داشبورد مدیریت</h2>
         <div class="card-grid" id="dashboard-stats"></div>
         <div class="settings-section">
-          <h3>RECENT ACTIVITY</h3>
+          <h3>فعالیت‌های اخیر</h3>
           <div id="recent-activity"></div>
         </div>
       </div>
+
+      <!-- بازی‌ها -->
       <div class="tab" id="tab-games">
-        <h2>GAMES MANAGEMENT</h2>
-        <button class="btn btn-primary" onclick="openGameModal()">+ ADD GAME</button>
-        <div style="margin-top:16px" id="games-list"></div>
+        <h2>مدیریت بازی‌ها</h2>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="openGameModal()">+ افزودن بازی</button>
+        </div>
+        <div class="table-scroll" id="games-list"></div>
       </div>
+
+      <!-- مراحل -->
       <div class="tab" id="tab-levels">
-        <h2>LEVELS MANAGEMENT</h2>
-        <button class="btn btn-primary" onclick="openLevelModal()">+ ADD LEVEL</button>
-        <div style="margin-top:16px" id="levels-list"></div>
+        <h2>مدیریت مراحل</h2>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="openLevelModal()">+ افزودن مرحله</button>
+        </div>
+        <div class="table-scroll" id="levels-list"></div>
       </div>
-      <div class="tab" id="tab-users">
-        <h2>LOCAL USERS</h2>
-        <div id="users-list"></div>
-      </div>
-      <div class="tab" id="tab-scoring">
-        <h2>SCORING & ACHIEVEMENTS</h2>
+
+      <!-- امتیازها -->
+      <div class="tab" id="tab-scores">
+        <h2>مدیریت امتیازها</h2>
         <div class="settings-section">
-          <h3>XP & REWARD CONFIG</h3>
+          <h3>تنظیمات XP و پاداش</h3>
           <div class="form-row">
             <div class="form-group">
-              <label>XP per Crystal</label>
+              <label>XP هر کریستال</label>
               <input type="number" id="xp-crystal" min="0" max="500">
             </div>
             <div class="form-group">
-              <label>XP per Level Complete</label>
+              <label>XP اتمام هر مرحله</label>
               <input type="number" id="xp-level" min="0" max="1000">
             </div>
             <div class="form-group">
-              <label>Perfect Bonus XP</label>
+              <label>پاداش Perfect (همه کریستال‌ها)</label>
               <input type="number" id="xp-perfect" min="0" max="1000">
             </div>
           </div>
-          <button class="btn btn-primary" onclick="saveScoringConfig()">SAVE</button>
+          <button class="btn btn-primary" onclick="saveScoringConfig()">💾 ذخیره تنظیمات</button>
         </div>
+
         <div class="settings-section">
-          <h3>ACHIEVEMENTS</h3>
+          <h3>رکوردهای محلی</h3>
+          <div id="scores-list"></div>
+        </div>
+
+        <div class="settings-section">
+          <h3>دستاوردها</h3>
           <div id="achievements-list"></div>
         </div>
-      </div>
-      <div class="tab" id="tab-subscription">
-        <h2>SUBSCRIPTION</h2>
+
         <div class="settings-section">
-          <h3>PREMIUM PLAN</h3>
-          <div class="form-group">
-            <label>Plan Name</label>
-            <input type="text" id="sub-name" placeholder="NEXORA PREMIUM">
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Display Price</label>
-              <input type="text" id="sub-price" placeholder="$9.99 / month">
-            </div>
-            <div class="form-group">
-              <label>Status</label>
-              <select id="sub-enabled">
-                <option value="false">DISABLED</option>
-                <option value="true">ENABLED</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Premium Games (comma-separated IDs)</label>
-            <input type="text" id="sub-games" placeholder="1, 3">
-          </div>
-          <p style="font-size:10px;color:#8a7a4a;margin-bottom:16px;letter-spacing:1px">Note: Display-only config. No real payment processing.</p>
-          <button class="btn btn-primary" onclick="saveSubscription()">SAVE</button>
+          <h3>پاک‌سازی</h3>
+          <p style="font-size:11.5px;color:#9a9aa8;line-height:1.7;margin-bottom:14px">با زدن دکمه زیر تمام رکوردها، امتیازها، XP، کریستال‌ها و دستاوردهای محلی پاک می‌شوند. بازی‌ها و مراحل دست‌نخورده باقی می‌مانند.</p>
+          <button class="btn btn-danger" onclick="clearTestRecords()">🗑 پاک‌سازی رکوردهای آزمایشی</button>
         </div>
       </div>
+
+      <!-- اشتراک‌ها -->
+      <div class="tab" id="tab-subscriptions">
+        <h2>مدیریت اشتراک‌ها</h2>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="openPlanModal()">+ افزودن پلن</button>
+        </div>
+        <p style="font-size:11px;color:#9a9aa8;line-height:1.7;margin-bottom:16px;padding:10px 12px;background:rgba(155,89,182,.08);border-radius:8px;border-right:3px solid #9b59b6">توجه: این نسخه بدون سرور است و پرداخت واقعی ندارد. تنظیمات پلن‌ها فقط برای نمایش و مدیریت داخلی است.</p>
+        <div id="plans-list"></div>
+      </div>
+
+      <!-- کاربران -->
+      <div class="tab" id="tab-users">
+        <h2>کاربران محلی</h2>
+        <div id="users-list"></div>
+      </div>
+
+      <!-- تنظیمات -->
       <div class="tab" id="tab-settings">
-        <h2>GENERAL SETTINGS</h2>
+        <h2>تنظیمات عمومی</h2>
+
         <div class="settings-section">
-          <h3>CLUB IDENTITY</h3>
+          <h3>هویت باشگاه</h3>
           <div class="form-group">
-            <label>Club Name</label>
+            <label>نام نمایشی Game Club</label>
             <input type="text" id="set-name" placeholder="NEXORA GAME CLUB">
           </div>
           <div class="form-group">
-            <label>Slogan</label>
-            <input type="text" id="set-slogan" placeholder="Play Beyond Reality">
+            <label>توضیحات صفحه اصلی</label>
+            <textarea id="set-slogan" placeholder="Play Beyond Reality"></textarea>
           </div>
-          <button class="btn btn-primary" onclick="saveGeneralSettings()">SAVE</button>
-        </div>
-        <div class="settings-section">
-          <h3>APPEARANCE</h3>
           <div class="form-group">
-            <label>Theme</label>
+            <label>پیام خوش‌آمدگویی (نمایش در منوی بازی)</label>
+            <textarea id="set-welcome" placeholder="به NEXORA خوش آمدید"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="saveGeneralSettings()">💾 ذخیره</button>
+        </div>
+
+        <div class="settings-section">
+          <h3>بخش‌های قابل نمایش در بازی</h3>
+          <div class="ach-item">
+            <div>
+              <div class="name">انتخاب مرحله</div>
+              <div class="desc">دکمه «انتخاب مرحله» در منوی اصلی نمایش داده شود</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-levels-btn">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="ach-item">
+            <div>
+              <div class="name">سیستم دستاورد</div>
+              <div class="desc">نمایش دستاوردها هنگام باز کردن بازی</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-achievements">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="ach-item">
+            <div>
+              <div class="name">موسیقی پس‌زمینه</div>
+              <div class="desc">پخش موسیقی پس‌زمینه در بازی</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-music">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="ach-item">
+            <div>
+              <div class="name">جلوه‌های صوتی</div>
+              <div class="desc">پخش افکت‌های صوتی (پرش، کریستال، ...)</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-sfx">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn btn-primary" onclick="saveToggleSettings()" style="margin-top:8px">💾 ذخیره تنظیمات</button>
+        </div>
+
+        <div class="settings-section">
+          <h3>ظاهر</h3>
+          <div class="form-group">
+            <label>تم پنل مدیریت</label>
             <select id="set-theme">
-              <option value="dark-gold">Dark Gold (default)</option>
-              <option value="dark-cyan">Dark Cyan</option>
-              <option value="dark-red">Dark Red</option>
+              <option value="purple-gold">بنفش و طلایی (پیش‌فرض)</option>
+              <option value="silver-gold">نقره‌ای و طلایی</option>
+              <option value="cyber">سایبری</option>
             </select>
           </div>
-          <button class="btn btn-primary" onclick="saveTheme()">SAVE</button>
+          <button class="btn btn-primary" onclick="saveTheme()">💾 ذخیره</button>
         </div>
+
         <div class="settings-section">
-          <h3>AUDIO</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Music Enabled</label>
-              <select id="set-music">
-                <option value="true">ON</option>
-                <option value="false">OFF</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>SFX Enabled</label>
-              <select id="set-sfx">
-                <option value="true">ON</option>
-                <option value="false">OFF</option>
-              </select>
-            </div>
-          </div>
-          <button class="btn btn-primary" onclick="saveAudioSettings()">SAVE</button>
+          <h3>بازگردانی</h3>
+          <p style="font-size:11.5px;color:#9a9aa8;line-height:1.7;margin-bottom:14px">تنظیمات پنل مدیریت (به‌جز رمز ورود) به حالت اولیه بازگردانی می‌شود.</p>
+          <button class="btn btn-danger" onclick="restoreDefaults()">↺ بازگردانی تنظیمات به پیش‌فرض</button>
         </div>
+
         <div class="settings-section">
-          <h3>DANGER ZONE</h3>
-          <div class="form-row">
-            <button class="btn btn-danger" onclick="changeAdminPassword()">CHANGE ADMIN PASSWORD</button>
-            <button class="btn btn-danger" onclick="clearAllData()">CLEAR ALL DATA</button>
+          <h3>منطقه خطر</h3>
+          <div class="btn-row">
+            <button class="btn btn-danger" onclick="changeAdminPassword()">🔑 تغییر رمز مدیر</button>
+            <button class="btn btn-danger" onclick="clearAllData()">🗑 پاک‌سازی کامل داده‌ها</button>
           </div>
         </div>
       </div>
@@ -355,9 +495,7 @@ canvas{display:block;width:100%;height:100%}
     <div class="modal-content" id="modal-content"></div>
   </div>
   <div id="admin-toast"></div>
-</div>
-
-<script type="importmap">
+</div><script type="importmap">
 { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
 </script>
 <script type="module">
@@ -368,7 +506,7 @@ import * as THREE from 'three';
 // ═══════════════════════════════════════════════════════════
 const SAVE_KEY = 'nexora_save_v1';
 const PLAYER_KEY = 'nexora_player_v1';
-const ADMIN_KEY = 'nexora_admin_config_v1';
+const ADMIN_KEY = 'nexora_admin_config_v2';
 
 function loadJSON(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
@@ -379,28 +517,42 @@ function saveJSON(key, obj) {
 
 function defaultAdminConfig() {
   return {
+    adminUsername: null,
     passwordHash: null,
     passwordSalt: null,
     settings: {
       clubName: 'NEXORA GAME CLUB',
       slogan: 'Play Beyond Reality',
-      theme: 'dark-gold',
+      welcome: 'به NEXORA خوش آمدید. واقعیت‌ها در انتظار شما هستند.',
+      theme: 'purple-gold',
+      showLevelsBtn: true,
+      showAchievements: true,
       musicEnabled: true,
       sfxEnabled: true
     },
     games: [
-      { id: 1, name: 'PARALLEL EXISTENCE', path: 'index.html', active: true, premium: false, description: 'Three-world puzzle adventure' }
+      { id: 1, name: 'PARALLEL EXISTENCE', path: 'index.html', category: 'ماجراجویی', image: '⚡',
+        active: true, premium: false, hidden: false, description: 'ماجراجویی معمایی سه‌جهانی' }
     ],
     levels: [
-      { id: 1, gameId: 1, name: 'GENESIS', difficulty: 'Easy', reward: 100, active: true },
-      { id: 2, gameId: 1, name: 'FRACTURE', difficulty: 'Normal', reward: 150, active: true },
-      { id: 3, gameId: 1, name: 'RESONANCE', difficulty: 'Hard', reward: 200, active: true },
-      { id: 4, gameId: 1, name: 'VELOCITY', difficulty: 'Hard', reward: 250, active: true },
-      { id: 5, gameId: 1, name: 'SINGULARITY', difficulty: 'Expert', reward: 350, active: true },
-      { id: 6, gameId: 1, name: 'ECHO', difficulty: 'Secret', reward: 500, active: true }
+      { id: 1, gameId: 1, name: 'GENESIS', order: 1, difficulty: 'آسان', reward: 100, active: true, locked: false, description: 'آموزش حرکت، پرش و شناخت جهان‌ها' },
+      { id: 2, gameId: 1, name: 'FRACTURE', order: 2, difficulty: 'متوسط', reward: 150, active: true, locked: false, description: 'معماهای جابه‌جایی بین جهان‌ها' },
+      { id: 3, gameId: 1, name: 'RESONANCE', order: 3, difficulty: 'سخت', reward: 200, active: true, locked: false, description: 'ترکیب تمام مکانیک‌ها' },
+      { id: 4, gameId: 1, name: 'VELOCITY', order: 4, difficulty: 'سخت', reward: 250, active: true, locked: false, description: 'سکوهای متحرک' },
+      { id: 5, gameId: 1, name: 'SINGULARITY', order: 5, difficulty: 'حرفه‌ای', reward: 350, active: true, locked: false, description: 'چالش نهایی' },
+      { id: 6, gameId: 1, name: 'ECHO', order: 6, difficulty: 'مخفی', reward: 500, active: true, locked: true, description: 'اتاق مخفی' }
     ],
-    scoring: { xpPerCrystal: 15, xpPerLevel: 50, xpPerPerfect: 100 },
-    subscription: { name: 'NEXORA PREMIUM', price: '$9.99 / month', enabled: false, premiumGames: [] },
+    scoring: {
+      xpPerCrystal: 15,
+      xpPerLevel: 50,
+      xpPerPerfect: 100
+    },
+    plans: [
+      { id: 1, name: 'رایگان', price: '۰', isPremium: false, enabled: true,
+        features: ['دسترسی به بازی‌های رایگان', 'مراحل پایه', 'بدون پشتیبانی'] },
+      { id: 2, name: 'ویژه', price: '۹.۹۹ دلار / ماه', isPremium: true, enabled: true,
+        features: ['دسترسی به تمام بازی‌ها', 'مراحل ویژه و مخفی', 'پشتیبانی اولویت‌دار', 'بدون تبلیغات'] }
+    ],
     achievements: [
       { id:'first_steps', name:'First Steps', desc:'Complete any level', xp:50, active:true },
       { id:'world_walker', name:'World Walker', desc:'Switch worlds 10 times', xp:40, active:true },
@@ -421,12 +573,14 @@ if (!adminConfig) { adminConfig = defaultAdminConfig(); saveJSON(ADMIN_KEY, admi
 {
   const def = defaultAdminConfig();
   for (const k in def) if (!(k in adminConfig)) adminConfig[k] = def[k];
+  for (const k in def.settings) if (!(k in (adminConfig.settings || {}))) adminConfig.settings[k] = def.settings[k];
+  if (!adminConfig.plans) adminConfig.plans = def.plans;
 }
 
 const defaultPlayer = () => ({
   xp: 0, charLevel: 1, achievements: [], totalCrystals: 0, totalPlaytime: 0,
   bestScores: {}, completedLevels: [], secretUnlocked: false, playCount: 0,
-  worldSwitches: 0, createdAt: Date.now()
+  worldSwitches: 0, createdAt: Date.now(), lastPlayed: Date.now()
 });
 
 let player = loadJSON(PLAYER_KEY, defaultPlayer());
@@ -437,7 +591,7 @@ player.completedLevels = player.completedLevels || [];
 function savePlayer() { saveJSON(PLAYER_KEY, player); }
 
 // ═══════════════════════════════════════════════════════════
-//  GAME CONSTANTS (with admin-config integration)
+//  GAME CONSTANTS
 // ═══════════════════════════════════════════════════════════
 const WORLDS = {
   A: { name:'ORIGIN', fog:0x1a3a5c, fogD:0.012, amb:0x3a5a8c, sun:0xffe0b0, sunI:1.5,
@@ -467,7 +621,6 @@ function computeCharLevel(xp) {
   while (lv < 10 && xp >= xpForLevel(lv + 1)) lv++;
   return lv;
 }
-
 function gainXP(amount) {
   player.xp += amount;
   const newLevel = computeCharLevel(player.xp);
@@ -479,7 +632,6 @@ function gainXP(amount) {
   savePlayer();
   updateXPHUD();
 }
-
 function unlockAchievement(id) {
   if (player.achievements.includes(id)) return;
   const ach = (adminConfig.achievements || []).find(a => a.id === id && a.active !== false);
@@ -501,7 +653,7 @@ const state = {
 };
 
 // ═══════════════════════════════════════════════════════════
-//  THREE.JS SETUP
+//  THREE.JS
 // ═══════════════════════════════════════════════════════════
 const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -585,7 +737,7 @@ const audio = {
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.value = 0.5;
       this.masterGain.connect(this.ctx.destination);
-      this._startAmbient();
+      if (adminConfig.settings.musicEnabled !== false) this._startAmbient();
     } catch {}
   },
   _startAmbient() {
@@ -611,6 +763,7 @@ const audio = {
   },
   tone(freq, dur=0.12, type='sine', vol=0.12, slideTo=null) {
     if (!this.ctx) return;
+    if (adminConfig.settings.sfxEnabled === false) return;
     const o = this.ctx.createOscillator(), g = this.ctx.createGain();
     o.type = type; o.frequency.value = freq;
     if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime + dur);
@@ -746,7 +899,6 @@ class Character {
     nose.position.set(0, eY - 0.022, eZ + 0.012);
     nose.rotation.x = Math.PI / 2.3;
     B.head.add(nose);
-
     const upperLip = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.008, 0.012), lipMat);
     upperLip.position.set(0, eY - 0.048, eZ + 0.004);
     B.head.add(upperLip);
@@ -764,8 +916,7 @@ class Character {
     const hairGroup = new THREE.Group();
     hairGroup.position.y = 0.13;
     B.head.add(hairGroup);
-    const hairCap = new THREE.Mesh(
-      new THREE.SphereGeometry(0.121, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.121, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
     hairCap.position.y = 0.018;
     hairGroup.add(hairCap);
     for (let i = 0; i < 14; i++) {
@@ -782,11 +933,7 @@ class Character {
     neck.castShadow = true;
     B.neck.add(neck);
 
-    const chestPts = [
-      new THREE.Vector2(0.0, 0), new THREE.Vector2(0.15, 0),
-      new THREE.Vector2(0.18, 0.15), new THREE.Vector2(0.165, 0.25),
-      new THREE.Vector2(0.14, 0.32)
-    ];
+    const chestPts = [ new THREE.Vector2(0.0, 0), new THREE.Vector2(0.15, 0), new THREE.Vector2(0.18, 0.15), new THREE.Vector2(0.165, 0.25), new THREE.Vector2(0.14, 0.32) ];
     const chestGeo = new THREE.LatheGeometry(chestPts, 14);
     chestGeo.scale(1, 1, 0.55);
     const chest = new THREE.Mesh(chestGeo, clothMat);
@@ -805,17 +952,12 @@ class Character {
       B.chest.add(trim);
     }
 
-    const waistGeo = new THREE.LatheGeometry([
-      new THREE.Vector2(0.13, 0), new THREE.Vector2(0.145, 0.06), new THREE.Vector2(0.135, 0.12)
-    ], 14);
+    const waistGeo = new THREE.LatheGeometry([ new THREE.Vector2(0.13, 0), new THREE.Vector2(0.145, 0.06), new THREE.Vector2(0.135, 0.12) ], 14);
     waistGeo.scale(1, 1, 0.6);
     const waist = new THREE.Mesh(waistGeo, clothMat);
     B.spine2.add(waist);
 
-    const pelvisGeo = new THREE.LatheGeometry([
-      new THREE.Vector2(0.0, -0.08), new THREE.Vector2(0.13, -0.05),
-      new THREE.Vector2(0.155, 0.05), new THREE.Vector2(0.14, 0.1)
-    ], 14);
+    const pelvisGeo = new THREE.LatheGeometry([ new THREE.Vector2(0.0, -0.08), new THREE.Vector2(0.13, -0.05), new THREE.Vector2(0.155, 0.05), new THREE.Vector2(0.14, 0.1) ], 14);
     pelvisGeo.scale(1, 1, 0.65);
     const pelvisMesh = new THREE.Mesh(pelvisGeo, clothMat);
     B.pelvis.add(pelvisMesh);
@@ -827,28 +969,21 @@ class Character {
     coreGlow.position.set(0, 0.18, 0.09);
     B.chest.add(coreGlow);
 
-    const belt = new THREE.Mesh(
-      new THREE.TorusGeometry(0.14, 0.018, 6, 18),
-      new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.5, metalness: 0.8 })
-    );
+    const belt = new THREE.Mesh( new THREE.TorusGeometry(0.14, 0.018, 6, 18), new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.5, metalness: 0.8 }) );
     belt.position.y = 0.02;
     belt.rotation.x = Math.PI / 2;
     belt.scale.z = 0.65;
     B.pelvis.add(belt);
 
     const buildArm = (side, upperBone, foreBone, handBone) => {
-      const uaGeo = new THREE.LatheGeometry([
-        new THREE.Vector2(0.055, 0), new THREE.Vector2(0.05, -0.15), new THREE.Vector2(0.042, -0.30)
-      ], 10);
+      const uaGeo = new THREE.LatheGeometry([ new THREE.Vector2(0.055, 0), new THREE.Vector2(0.05, -0.15), new THREE.Vector2(0.042, -0.30) ], 10);
       const ua = new THREE.Mesh(uaGeo, clothMat);
       ua.castShadow = true;
       upperBone.add(ua);
       const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), clothMat);
       elbow.position.y = -0.30;
       upperBone.add(elbow);
-      const faGeo = new THREE.LatheGeometry([
-        new THREE.Vector2(0.042, 0), new THREE.Vector2(0.038, -0.14), new THREE.Vector2(0.032, -0.28)
-      ], 10);
+      const faGeo = new THREE.LatheGeometry([ new THREE.Vector2(0.042, 0), new THREE.Vector2(0.038, -0.14), new THREE.Vector2(0.032, -0.28) ], 10);
       const fa = new THREE.Mesh(faGeo, clothMat);
       fa.castShadow = true;
       foreBone.add(fa);
@@ -904,20 +1039,14 @@ class Character {
     buildArm(1, B.upperArmR, B.forearmR, B.handR);
 
     const buildLeg = (thighBone, shinBone, footBone) => {
-      const thighGeo = new THREE.LatheGeometry([
-        new THREE.Vector2(0.075, 0), new THREE.Vector2(0.068, -0.15),
-        new THREE.Vector2(0.06, -0.30), new THREE.Vector2(0.055, -0.42)
-      ], 10);
+      const thighGeo = new THREE.LatheGeometry([ new THREE.Vector2(0.075, 0), new THREE.Vector2(0.068, -0.15), new THREE.Vector2(0.06, -0.30), new THREE.Vector2(0.055, -0.42) ], 10);
       const thigh = new THREE.Mesh(thighGeo, clothMat);
       thigh.castShadow = true;
       thighBone.add(thigh);
       const knee = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), clothMat);
       knee.position.y = -0.42;
       thighBone.add(knee);
-      const shinGeo = new THREE.LatheGeometry([
-        new THREE.Vector2(0.052, 0), new THREE.Vector2(0.045, -0.18),
-        new THREE.Vector2(0.04, -0.36), new THREE.Vector2(0.045, -0.42)
-      ], 10);
+      const shinGeo = new THREE.LatheGeometry([ new THREE.Vector2(0.052, 0), new THREE.Vector2(0.045, -0.18), new THREE.Vector2(0.04, -0.36), new THREE.Vector2(0.045, -0.42) ], 10);
       const shin = new THREE.Mesh(shinGeo, clothMat);
       shin.castShadow = true;
       shinBone.add(shin);
@@ -1286,7 +1415,7 @@ function updateWorldHUD() {
 }
 
 // ═══════════════════════════════════════════════════════════
-//  LEVELS
+//  LEVELS (unchanged from before)
 // ═══════════════════════════════════════════════════════════
 const LEVELS = [
   {
@@ -1844,8 +1973,7 @@ function updateWorldParticles(dt) {
     p.age += dt;
     if (p.age > 1.3) {
       scene.remove(p.pts);
-      p.geo.dispose();
-      p.mat.dispose();
+      p.geo.dispose(); p.mat.dispose();
       worldParticles.splice(i, 1);
       continue;
     }
@@ -1962,6 +2090,7 @@ function completeLevel() {
     unlockAchievement('explorer');
   }
   player.playCount = (player.playCount || 0) + 1;
+  player.lastPlayed = Date.now();
   savePlayer();
 
   const nextIdx = state.level + 1;
@@ -1975,9 +2104,7 @@ function completeLevel() {
     <p>Time: ${elapsed}s &nbsp;·&nbsp; Time Bonus: +${timeBonus}</p>
     <p>Crystals: ${state.crystalsCollected}/${state.totalCrystals} ${perfect ? '★ PERFECT ★' : ''}</p>
     <p style="color:#c04aff;font-weight:700">+${xpGained} XP &nbsp;·&nbsp; Level ${player.charLevel}</p>
-    ${hasNext
-      ? `<button id="next-btn">NEXT: ${LEVELS[nextIdx].name}</button>`
-      : '<button id="next-btn">PLAY AGAIN</button>'}
+    ${hasNext ? `<button id="next-btn">NEXT: ${LEVELS[nextIdx].name}</button>` : '<button id="next-btn">PLAY AGAIN</button>'}
     <button id="menu-btn" class="secondary">LEVEL SELECT</button>
   `;
   document.getElementById('overlay').classList.remove('hidden');
@@ -2034,16 +2161,23 @@ function showLevelSelect() {
   });
   document.getElementById('close-select').onclick = () => {
     document.getElementById('overlay').classList.remove('hidden');
-    document.getElementById('main-panel').innerHTML = `
-      <h1>NEXORA</h1>
-      <h2>PARALLEL EXISTENCE</h2>
-      <p>Choose your path.</p>
-      <button id="continue-btn">CONTINUE</button>
-      <button id="levels-btn" class="secondary">LEVEL SELECT</button>
-      <button id="reset-btn" class="secondary">RESET PROGRESS</button>
-    `;
-    wireMainMenu();
+    refreshMainMenu();
   };
+}
+
+function refreshMainMenu() {
+  const w = adminConfig.settings.welcome || 'به NEXORA خوش آمدید';
+  const showLevels = adminConfig.settings.showLevelsBtn !== false;
+  const panel = document.getElementById('main-panel');
+  panel.innerHTML = `
+    <h1>NEXORA</h1>
+    <h2>PARALLEL EXISTENCE</h2>
+    <p>${w}</p>
+    <button id="continue-btn">ادامه بازی</button>
+    ${showLevels ? '<button id="levels-btn" class="secondary">انتخاب مرحله</button>' : ''}
+    <button id="reset-btn" class="secondary">بازنشانی پیشرفت</button>
+  `;
+  wireMainMenu();
 }
 
 function respawn() {
@@ -2153,15 +2287,18 @@ window.addEventListener('resize', () => {
 });
 
 function wireMainMenu() {
-  document.getElementById('continue-btn').onclick = () => {
+  const contBtn = document.getElementById('continue-btn');
+  if (contBtn) contBtn.onclick = () => {
     audio.init();
     document.getElementById('overlay').classList.add('hidden');
     buildLevel(state.level);
     state.running = true;
     state.startTime = performance.now();
   };
-  document.getElementById('levels-btn').onclick = () => showLevelSelect();
-  document.getElementById('reset-btn').onclick = () => {
+  const lvBtn = document.getElementById('levels-btn');
+  if (lvBtn) lvBtn.onclick = () => showLevelSelect();
+  const resetBtn = document.getElementById('reset-btn');
+  if (resetBtn) resetBtn.onclick = () => {
     if (confirm('Reset all progress? This cannot be undone.')) {
       localStorage.removeItem(SAVE_KEY);
       localStorage.removeItem(PLAYER_KEY);
@@ -2182,11 +2319,12 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ═══════════════════════════════════════════════════════════
-//  ADMIN AUTH
+//  ADMIN — AUTH (USERNAME + PASSWORD)
 // ═══════════════════════════════════════════════════════════
 const authScreen = document.getElementById('auth-screen');
 const mainScreen = document.getElementById('main-screen');
 const authDesc = document.getElementById('auth-desc');
+const authUser = document.getElementById('auth-username');
 const pass1 = document.getElementById('pass1');
 const pass2 = document.getElementById('pass2');
 const authBtn = document.getElementById('auth-btn');
@@ -2213,44 +2351,53 @@ function generateSalt() {
 }
 
 function showAuthSetup() {
-  authDesc.textContent = 'First-time setup. Create your admin password. It will be required to access this panel.';
+  authDesc.textContent = 'اولین اجرا. نام کاربری و رمز عبور مدیر را تعیین کنید.';
+  authUser.style.display = 'block';
+  pass1.placeholder = 'رمز عبور';
   pass2.style.display = 'block';
-  authBtn.textContent = 'SET PASSWORD';
-  pass1.value = ''; pass2.value = ''; authError.textContent = '';
+  authBtn.textContent = 'ساخت حساب مدیر';
+  authUser.value = ''; pass1.value = ''; pass2.value = ''; authError.textContent = '';
   authBtn.onclick = handleSetup;
 }
 
 function showAuthLogin() {
-  authDesc.textContent = 'Enter your admin password to access the panel.';
+  authDesc.textContent = 'برای دسترسی به پنل مدیریت، اطلاعات خود را وارد کنید.';
+  authUser.style.display = 'block';
+  pass1.placeholder = 'رمز عبور';
   pass2.style.display = 'none';
-  authBtn.textContent = 'LOGIN';
-  pass1.value = ''; pass2.value = ''; authError.textContent = '';
+  authBtn.textContent = 'ورود';
+  authUser.value = ''; pass1.value = ''; authError.textContent = '';
   authBtn.onclick = handleLogin;
 }
 
 async function handleSetup() {
+  const u = authUser.value.trim();
   const p1 = pass1.value, p2 = pass2.value;
-  if (p1.length < 4) { authError.textContent = 'Password must be at least 4 characters.'; return; }
-  if (p1 !== p2) { authError.textContent = 'Passwords do not match.'; return; }
+  if (u.length < 3) { authError.textContent = 'نام کاربری باید حداقل ۳ کاراکتر باشد.'; return; }
+  if (p1.length < 4) { authError.textContent = 'رمز عبور باید حداقل ۴ کاراکتر باشد.'; return; }
+  if (p1 !== p2) { authError.textContent = 'رمزها یکسان نیستند.'; return; }
   const salt = generateSalt();
   const hash = await hashPassword(p1, salt);
+  adminConfig.adminUsername = u;
   adminConfig.passwordHash = hash;
   adminConfig.passwordSalt = salt;
   saveJSON(ADMIN_KEY, adminConfig);
   authError.textContent = '';
-  toastAdmin('Password set. Welcome, admin.');
+  toastAdmin('حساب مدیر ساخته شد. خوش آمدید.');
   enterDashboard();
 }
 
 async function handleLogin() {
+  const u = authUser.value.trim();
   const pw = pass1.value;
-  if (!pw) { authError.textContent = 'Password required.'; return; }
+  if (!u || !pw) { authError.textContent = 'نام کاربری و رمز عبور الزامی است.'; return; }
+  if (u !== adminConfig.adminUsername) { authError.textContent = 'نام کاربری یا رمز نادرست است.'; pass1.value = ''; return; }
   const hash = await hashPassword(pw, adminConfig.passwordSalt || '');
   if (hash === adminConfig.passwordHash) {
     authError.textContent = '';
     enterDashboard();
   } else {
-    authError.textContent = 'Incorrect password.';
+    authError.textContent = 'نام کاربری یا رمز نادرست است.';
     pass1.value = '';
   }
 }
@@ -2279,9 +2426,9 @@ function refreshTab(tab) {
   if (tab === 'dashboard') renderDashboard();
   if (tab === 'games') renderGames();
   if (tab === 'levels') renderLevels();
+  if (tab === 'scores') renderScores();
+  if (tab === 'subscriptions') renderSubscriptions();
   if (tab === 'users') renderUsers();
-  if (tab === 'scoring') renderScoring();
-  if (tab === 'subscription') renderSubscription();
   if (tab === 'settings') renderSettings();
 }
 
@@ -2289,9 +2436,9 @@ function refreshAll() {
   renderDashboard();
   renderGames();
   renderLevels();
+  renderScores();
+  renderSubscriptions();
   renderUsers();
-  renderScoring();
-  renderSubscription();
   renderSettings();
 }
 
@@ -2305,64 +2452,75 @@ function toastAdmin(msg, isError = false) {
 }
 
 // ═══════════════════════════════════════════════════════════
-//  ADMIN RENDER
+//  ADMIN — DASHBOARD
 // ═══════════════════════════════════════════════════════════
 function renderDashboard() {
   const p = loadJSON(PLAYER_KEY, null);
   const totalGames = adminConfig.games.length;
   const activeGames = adminConfig.games.filter(g => g.active).length;
+  const premiumGames = adminConfig.games.filter(g => g.premium).length;
   const totalLevels = adminConfig.levels.length;
   const totalPlayCount = p ? (p.playCount || 0) : 0;
   const bestScore = p && p.bestScores ? Math.max(0, ...Object.values(p.bestScores)) : 0;
   const totalAchievements = p && p.achievements ? p.achievements.length : 0;
+  const userCount = p ? 1 : 0;
 
   document.getElementById('dashboard-stats').innerHTML = `
-    <div class="stat-card"><div class="label">TOTAL GAMES</div><div class="value">${totalGames}</div></div>
-    <div class="stat-card"><div class="label">ACTIVE GAMES</div><div class="value">${activeGames}</div></div>
-    <div class="stat-card"><div class="label">TOTAL LEVELS</div><div class="value">${totalLevels}</div></div>
-    <div class="stat-card"><div class="label">PLAY COUNT</div><div class="value">${totalPlayCount}</div></div>
-    <div class="stat-card"><div class="label">BEST SCORE</div><div class="value">${bestScore}</div></div>
-    <div class="stat-card"><div class="label">ACHIEVEMENTS</div><div class="value">${totalAchievements}</div></div>
+    <div class="stat-card"><div class="label">🎮 کل بازی‌ها</div><div class="value">${totalGames}</div></div>
+    <div class="stat-card"><div class="label">✓ بازی‌های فعال</div><div class="value">${activeGames}</div><div class="sub">از ${totalGames} بازی</div></div>
+    <div class="stat-card"><div class="label">⭐ بازی‌های ویژه</div><div class="value">${premiumGames}</div></div>
+    <div class="stat-card"><div class="label">🗺️ کل مراحل</div><div class="value">${totalLevels}</div></div>
+    <div class="stat-card"><div class="label">👤 کاربران محلی</div><div class="value">${userCount}</div></div>
+    <div class="stat-card"><div class="label">▶ اجرای بازی</div><div class="value">${totalPlayCount}</div><div class="sub">در همین دستگاه</div></div>
+    <div class="stat-card"><div class="label">🏆 بهترین امتیاز</div><div class="value">${bestScore}</div></div>
+    <div class="stat-card"><div class="label">🎖 دستاوردها</div><div class="value">${totalAchievements}</div></div>
   `;
 
   const recent = document.getElementById('recent-activity');
   if (!p) {
-    recent.innerHTML = '<div class="empty">No player data yet. Launch the game to create a profile.</div>';
+    recent.innerHTML = '<div class="empty">هنوز داده‌ای وجود ندارد. بازی را اجرا کنید تا پروفایل ساخته شود.</div>';
   } else {
     const rows = [
-      ['Player Level', p.charLevel || 1],
-      ['Total XP', p.xp || 0],
-      ['Crystals Collected', p.totalCrystals || 0],
-      ['World Switches', p.worldSwitches || 0],
-      ['Levels Completed', (p.completedLevels || []).length],
-      ['Secret Level Unlocked', p.secretUnlocked ? 'Yes' : 'No']
+      ['سطح شخصیت', p.charLevel || 1],
+      ['XP کل', p.xp || 0],
+      ['کریستال‌های جمع‌آوری‌شده', p.totalCrystals || 0],
+      ['تغییرات جهان', p.worldSwitches || 0],
+      ['مراحل تکمیل‌شده', (p.completedLevels || []).length],
+      ['مرحله مخفی باز شده', p.secretUnlocked ? 'بله' : 'خیر'],
+      ['آخرین بازی', p.lastPlayed ? new Date(p.lastPlayed).toLocaleString('fa-IR') : '—']
     ];
-    recent.innerHTML = '<table class="data-table"><tbody>' +
-      rows.map(([k, v]) => `<tr><td>${k}</td><td style="color:#ffd76a;font-weight:700">${v}</td></tr>`).join('') +
-      '</tbody></table>';
+    recent.innerHTML = '<div class="table-scroll"><table class="data-table"><tbody>' +
+      rows.map(([k, v]) => `<tr><td>${k}</td><td class="name-cell">${v}</td></tr>`).join('') +
+      '</tbody></table></div>';
   }
 }
 
+// ═══════════════════════════════════════════════════════════
+//  ADMIN — GAMES
+// ═══════════════════════════════════════════════════════════
 function renderGames() {
   const list = document.getElementById('games-list');
   if (adminConfig.games.length === 0) {
-    list.innerHTML = '<div class="empty">No games. Add one.</div>';
+    list.innerHTML = '<div class="empty">هنوز بازی‌ای ثبت نشده است</div>';
     return;
   }
   list.innerHTML = `<table class="data-table"><thead><tr>
-    <th>ID</th><th>NAME</th><th>PATH</th><th>STATUS</th><th>TYPE</th><th>ACTIONS</th>
+    <th>شناسه</th><th>نام</th><th>دسته</th><th>مسیر</th><th>وضعیت</th><th>نوع</th><th>نمایش</th><th>عملیات</th>
   </tr></thead><tbody>${adminConfig.games.map(g => `
     <tr>
       <td>${g.id}</td>
-      <td style="color:#ffd76a;font-weight:700">${g.name}</td>
-      <td>${g.path}</td>
-      <td>${g.active ? '✓ Active' : '✗ Disabled'}</td>
-      <td>${g.premium ? '⭐ Premium' : 'Free'}</td>
+      <td class="name-cell">${g.image || '🎮'} ${g.name}</td>
+      <td>${g.category || '—'}</td>
+      <td style="font-size:10px;opacity:.7">${g.path}</td>
+      <td><span class="badge ${g.active ? 'active' : 'inactive'}">${g.active ? 'فعال' : 'غیرفعال'}</span></td>
+      <td><span class="badge ${g.premium ? 'premium' : 'free'}">${g.premium ? 'ویژه' : 'رایگان'}</span></td>
+      <td><span class="badge ${g.hidden ? 'inactive' : 'active'}">${g.hidden ? 'مخفی' : 'عمومی'}</span></td>
       <td class="actions">
-        <button class="btn btn-ghost btn-sm" onclick="toggleGameActive(${g.id})">${g.active ? 'Disable' : 'Enable'}</button>
-        <button class="btn btn-ghost btn-sm" onclick="toggleGamePremium(${g.id})">${g.premium ? 'Make Free' : 'Make Premium'}</button>
-        <button class="btn btn-ghost btn-sm" onclick="openGameModal(${g.id})">Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteGame(${g.id})">Delete</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleGameActive(${g.id})">${g.active ? 'غیرفعال' : 'فعال'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleGamePremium(${g.id})">${g.premium ? 'رایگان' : 'ویژه'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleGameHidden(${g.id})">${g.hidden ? 'نمایش' : 'پنهان'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="openGameModal(${g.id})">ویرایش</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteGame(${g.id})">حذف</button>
       </td>
     </tr>
   `).join('')}</tbody></table>`;
@@ -2370,25 +2528,33 @@ function renderGames() {
 
 function openGameModal(id) {
   const editing = id != null;
-  const game = editing ? adminConfig.games.find(g => g.id === id) : { name:'', path:'', active:true, premium:false, description:'' };
+  const game = editing ? adminConfig.games.find(g => g.id === id) : { name:'', path:'', category:'', image:'🎮', active:true, premium:false, hidden:false, description:'' };
   document.getElementById('modal-content').innerHTML = `
-    <h3>${editing ? 'EDIT GAME' : 'ADD GAME'}</h3>
-    <div class="form-group"><label>Name</label><input type="text" id="g-name" value="${game.name || ''}" placeholder="MY GAME"></div>
-    <div class="form-group"><label>Path (HTML file)</label><input type="text" id="g-path" value="${game.path || ''}" placeholder="mygame.html"></div>
-    <div class="form-group"><label>Description</label><textarea id="g-desc" placeholder="Short description">${game.description || ''}</textarea></div>
+    <h3>${editing ? '✏️ ویرایش بازی' : '➕ افزودن بازی جدید'}</h3>
     <div class="form-row">
-      <div class="form-group"><label>Active</label><select id="g-active">
-        <option value="true" ${game.active ? 'selected' : ''}>YES</option>
-        <option value="false" ${!game.active ? 'selected' : ''}>NO</option>
+      <div class="form-group" style="flex:2"><label>نام بازی</label><input type="text" id="g-name" value="${game.name || ''}" placeholder="نام بازی"></div>
+      <div class="form-group" style="flex:1"><label>آیکون</label><input type="text" id="g-image" value="${game.image || '🎮'}" maxlength="4" placeholder="🎮"></div>
+    </div>
+    <div class="form-group"><label>مسیر فایل (HTML)</label><input type="text" id="g-path" value="${game.path || ''}" placeholder="index.html"></div>
+    <div class="form-group"><label>دسته‌بندی</label><input type="text" id="g-category" value="${game.category || ''}" placeholder="ماجراجویی، معمایی، ..."></div>
+    <div class="form-group"><label>توضیحات</label><textarea id="g-desc" placeholder="توضیحات کوتاه بازی">${game.description || ''}</textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>وضعیت</label><select id="g-active">
+        <option value="true" ${game.active ? 'selected' : ''}>فعال</option>
+        <option value="false" ${!game.active ? 'selected' : ''}>غیرفعال</option>
       </select></div>
-      <div class="form-group"><label>Premium</label><select id="g-premium">
-        <option value="false" ${!game.premium ? 'selected' : ''}>FREE</option>
-        <option value="true" ${game.premium ? 'selected' : ''}>PREMIUM</option>
+      <div class="form-group"><label>نوع</label><select id="g-premium">
+        <option value="false" ${!game.premium ? 'selected' : ''}>رایگان</option>
+        <option value="true" ${game.premium ? 'selected' : ''}>ویژه</option>
+      </select></div>
+      <div class="form-group"><label>نمایش</label><select id="g-hidden">
+        <option value="false" ${!game.hidden ? 'selected' : ''}>عمومی</option>
+        <option value="true" ${game.hidden ? 'selected' : ''}>مخفی</option>
       </select></div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeModal()">CANCEL</button>
-      <button class="btn btn-primary" onclick="saveGame(${editing ? id : 'null'})">SAVE</button>
+      <button class="btn btn-ghost" onclick="closeModal()">لغو</button>
+      <button class="btn btn-primary" onclick="saveGame(${editing ? id : 'null'})">💾 ذخیره</button>
     </div>
   `;
   document.getElementById('modal').classList.add('show');
@@ -2397,67 +2563,83 @@ function openGameModal(id) {
 function saveGame(id) {
   const name = document.getElementById('g-name').value.trim();
   const path = document.getElementById('g-path').value.trim();
+  const category = document.getElementById('g-category').value.trim();
+  const image = document.getElementById('g-image').value.trim() || '🎮';
   const description = document.getElementById('g-desc').value.trim();
   const active = document.getElementById('g-active').value === 'true';
   const premium = document.getElementById('g-premium').value === 'true';
-  if (!name || !path) { toastAdmin('Name and Path required', true); return; }
+  const hidden = document.getElementById('g-hidden').value === 'true';
+  if (!name || !path) { toastAdmin('نام و مسیر الزامی هستند', true); return; }
   if (id == null) {
     const newId = Math.max(0, ...adminConfig.games.map(g => g.id)) + 1;
-    adminConfig.games.push({ id: newId, name, path, active, premium, description });
+    adminConfig.games.push({ id: newId, name, path, category, image, active, premium, hidden, description });
   } else {
     const g = adminConfig.games.find(g => g.id === id);
-    Object.assign(g, { name, path, active, premium, description });
+    Object.assign(g, { name, path, category, image, active, premium, hidden, description });
   }
   saveJSON(ADMIN_KEY, adminConfig);
   closeModal();
   renderGames();
-  toastAdmin('Game saved');
+  toastAdmin('بازی ذخیره شد');
 }
-
 function toggleGameActive(id) {
   const g = adminConfig.games.find(g => g.id === id);
   g.active = !g.active;
   saveJSON(ADMIN_KEY, adminConfig);
   renderGames();
-  toastAdmin('Status updated');
+  toastAdmin('وضعیت تغییر یافت');
 }
 function toggleGamePremium(id) {
   const g = adminConfig.games.find(g => g.id === id);
   g.premium = !g.premium;
   saveJSON(ADMIN_KEY, adminConfig);
   renderGames();
-  toastAdmin('Type updated');
+  toastAdmin('نوع تغییر یافت');
+}
+function toggleGameHidden(id) {
+  const g = adminConfig.games.find(g => g.id === id);
+  g.hidden = !g.hidden;
+  saveJSON(ADMIN_KEY, adminConfig);
+  renderGames();
+  toastAdmin('نمایش تغییر یافت');
 }
 function deleteGame(id) {
-  if (!confirm('Delete this game?')) return;
+  if (!confirm('این بازی حذف شود؟')) return;
   adminConfig.games = adminConfig.games.filter(g => g.id !== id);
   saveJSON(ADMIN_KEY, adminConfig);
   renderGames();
-  toastAdmin('Game deleted');
+  toastAdmin('بازی حذف شد');
 }
 
+// ═══════════════════════════════════════════════════════════
+//  ADMIN — LEVELS
+// ═══════════════════════════════════════════════════════════
 function renderLevels() {
   const list = document.getElementById('levels-list');
   if (adminConfig.levels.length === 0) {
-    list.innerHTML = '<div class="empty">No levels. Add one.</div>';
+    list.innerHTML = '<div class="empty">هنوز مرحله‌ای ثبت نشده است</div>';
     return;
   }
+  const sorted = [...adminConfig.levels].sort((a, b) => (a.order || 0) - (b.order || 0));
   list.innerHTML = `<table class="data-table"><thead><tr>
-    <th>ID</th><th>NAME</th><th>GAME</th><th>DIFFICULTY</th><th>REWARD</th><th>STATUS</th><th>ACTIONS</th>
-  </tr></thead><tbody>${adminConfig.levels.map(l => {
+    <th>ترتیب</th><th>نام</th><th>بازی</th><th>سختی</th><th>پاداش</th><th>وضعیت</th><th>قفل</th><th>عملیات</th>
+  </tr></thead><tbody>${sorted.map(l => {
     const game = adminConfig.games.find(g => g.id === l.gameId);
+    const diffClass = { 'آسان':'easy', 'متوسط':'normal', 'سخت':'hard', 'حرفه‌ای':'expert', 'مخفی':'secret' }[l.difficulty] || 'normal';
     return `
     <tr>
-      <td>${l.id}</td>
-      <td style="color:#ffd76a;font-weight:700">${l.name}</td>
+      <td>${l.order || 0}</td>
+      <td class="name-cell">${l.name}</td>
       <td>${game ? game.name : '?'}</td>
-      <td>${l.difficulty}</td>
+      <td><span class="badge diff-${diffClass}">${l.difficulty}</span></td>
       <td>${l.reward}</td>
-      <td>${l.active ? '✓' : '✗'}</td>
+      <td><span class="badge ${l.active ? 'active' : 'inactive'}">${l.active ? 'فعال' : 'غیرفعال'}</span></td>
+      <td><span class="badge ${l.locked ? 'inactive' : 'active'}">${l.locked ? 'قفل' : 'باز'}</span></td>
       <td class="actions">
-        <button class="btn btn-ghost btn-sm" onclick="toggleLevelActive(${l.id})">${l.active ? 'Disable' : 'Enable'}</button>
-        <button class="btn btn-ghost btn-sm" onclick="openLevelModal(${l.id})">Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteLevel(${l.id})">Delete</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleLevelActive(${l.id})">${l.active ? 'غیرفعال' : 'فعال'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleLevelLocked(${l.id})">${l.locked ? 'باز' : 'قفل'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="openLevelModal(${l.id})">ویرایش</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteLevel(${l.id})">حذف</button>
       </td>
     </tr>`;
   }).join('')}</tbody></table>`;
@@ -2465,25 +2647,37 @@ function renderLevels() {
 
 function openLevelModal(id) {
   const editing = id != null;
-  const level = editing ? adminConfig.levels.find(l => l.id === id) : { name:'', gameId: adminConfig.games[0]?.id || 1, difficulty:'Normal', reward:100, active:true };
+  const level = editing ? adminConfig.levels.find(l => l.id === id)
+    : { name:'', gameId: adminConfig.games[0]?.id || 1, order: adminConfig.levels.length + 1,
+        difficulty:'متوسط', reward:100, active:true, locked:false, description:'' };
   const gameOpts = adminConfig.games.map(g => `<option value="${g.id}" ${g.id === level.gameId ? 'selected' : ''}>${g.name}</option>`).join('');
   document.getElementById('modal-content').innerHTML = `
-    <h3>${editing ? 'EDIT LEVEL' : 'ADD LEVEL'}</h3>
-    <div class="form-group"><label>Name</label><input type="text" id="l-name" value="${level.name || ''}" placeholder="LEVEL NAME"></div>
-    <div class="form-group"><label>Game</label><select id="l-game">${gameOpts}</select></div>
+    <h3>${editing ? '✏️ ویرایش مرحله' : '➕ افزودن مرحله جدید'}</h3>
     <div class="form-row">
-      <div class="form-group"><label>Difficulty</label><select id="l-diff">
-        ${['Easy','Normal','Hard','Expert','Secret'].map(d => `<option value="${d}" ${d === level.difficulty ? 'selected' : ''}>${d}</option>`).join('')}
-      </select></div>
-      <div class="form-group"><label>Reward</label><input type="number" id="l-reward" value="${level.reward || 100}" min="0"></div>
+      <div class="form-group" style="flex:2"><label>نام مرحله</label><input type="text" id="l-name" value="${level.name || ''}" placeholder="نام مرحله"></div>
+      <div class="form-group" style="flex:1"><label>ترتیب</label><input type="number" id="l-order" value="${level.order || 1}" min="1"></div>
     </div>
-    <div class="form-group"><label>Active</label><select id="l-active">
-      <option value="true" ${level.active ? 'selected' : ''}>YES</option>
-      <option value="false" ${!level.active ? 'selected' : ''}>NO</option>
-    </select></div>
+    <div class="form-group"><label>بازی</label><select id="l-game">${gameOpts}</select></div>
+    <div class="form-row">
+      <div class="form-group"><label>سختی</label><select id="l-diff">
+        ${['آسان','متوسط','سخت','حرفه‌ای','مخفی'].map(d => `<option value="${d}" ${d === level.difficulty ? 'selected' : ''}>${d}</option>`).join('')}
+      </select></div>
+      <div class="form-group"><label>پاداش</label><input type="number" id="l-reward" value="${level.reward || 100}" min="0"></div>
+    </div>
+    <div class="form-group"><label>توضیحات</label><textarea id="l-desc" placeholder="توضیحات مرحله">${level.description || ''}</textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>وضعیت</label><select id="l-active">
+        <option value="true" ${level.active ? 'selected' : ''}>فعال</option>
+        <option value="false" ${!level.active ? 'selected' : ''}>غیرفعال</option>
+      </select></div>
+      <div class="form-group"><label>قفل</label><select id="l-locked">
+        <option value="false" ${!level.locked ? 'selected' : ''}>باز</option>
+        <option value="true" ${level.locked ? 'selected' : ''}>قفل</option>
+      </select></div>
+    </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeModal()">CANCEL</button>
-      <button class="btn btn-primary" onclick="saveLevel(${editing ? id : 'null'})">SAVE</button>
+      <button class="btn btn-ghost" onclick="closeModal()">لغو</button>
+      <button class="btn btn-primary" onclick="saveLevel(${editing ? id : 'null'})">💾 ذخیره</button>
     </div>
   `;
   document.getElementById('modal').classList.add('show');
@@ -2491,71 +2685,68 @@ function openLevelModal(id) {
 
 function saveLevel(id) {
   const name = document.getElementById('l-name').value.trim();
+  const order = parseInt(document.getElementById('l-order').value) || 1;
   const gameId = parseInt(document.getElementById('l-game').value);
   const difficulty = document.getElementById('l-diff').value;
   const reward = parseInt(document.getElementById('l-reward').value) || 0;
+  const description = document.getElementById('l-desc').value.trim();
   const active = document.getElementById('l-active').value === 'true';
-  if (!name) { toastAdmin('Name required', true); return; }
+  const locked = document.getElementById('l-locked').value === 'true';
+  if (!name) { toastAdmin('نام الزامی است', true); return; }
   if (id == null) {
     const newId = Math.max(0, ...adminConfig.levels.map(l => l.id)) + 1;
-    adminConfig.levels.push({ id: newId, gameId, name, difficulty, reward, active });
+    adminConfig.levels.push({ id: newId, gameId, name, order, difficulty, reward, active, locked, description });
   } else {
     const l = adminConfig.levels.find(l => l.id === id);
-    Object.assign(l, { gameId, name, difficulty, reward, active });
+    Object.assign(l, { gameId, name, order, difficulty, reward, active, locked, description });
   }
   saveJSON(ADMIN_KEY, adminConfig);
   closeModal();
   renderLevels();
-  toastAdmin('Level saved');
+  toastAdmin('مرحله ذخیره شد');
 }
-
 function toggleLevelActive(id) {
   const l = adminConfig.levels.find(l => l.id === id);
   l.active = !l.active;
   saveJSON(ADMIN_KEY, adminConfig);
   renderLevels();
 }
+function toggleLevelLocked(id) {
+  const l = adminConfig.levels.find(l => l.id === id);
+  l.locked = !l.locked;
+  saveJSON(ADMIN_KEY, adminConfig);
+  renderLevels();
+  toastAdmin(l.locked ? 'مرحله قفل شد' : 'مرحله باز شد');
+}
 function deleteLevel(id) {
-  if (!confirm('Delete this level?')) return;
+  if (!confirm('این مرحله حذف شود؟')) return;
   adminConfig.levels = adminConfig.levels.filter(l => l.id !== id);
   saveJSON(ADMIN_KEY, adminConfig);
   renderLevels();
-  toastAdmin('Level deleted');
+  toastAdmin('مرحله حذف شد');
 }
 
-function renderUsers() {
-  const p = loadJSON(PLAYER_KEY, null);
-  const list = document.getElementById('users-list');
-  if (!p) {
-    list.innerHTML = '<div class="empty">No local user profiles found. Play the game to create one.</div>';
-    return;
-  }
-  const achievements = (p.achievements || []).map(id => {
-    const a = (adminConfig.achievements || []).find(x => x.id === id);
-    return a ? a.name : id;
-  });
-  list.innerHTML = `
-    <table class="data-table">
-      <thead><tr><th>PROPERTY</th><th>VALUE</th></tr></thead>
-      <tbody>
-        <tr><td>Character Level</td><td style="color:#ffd76a;font-weight:700">${p.charLevel || 1}</td></tr>
-        <tr><td>Total XP</td><td style="color:#c04aff;font-weight:700">${p.xp || 0}</td></tr>
-        <tr><td>Total Crystals</td><td style="color:#ffe94a;font-weight:700">${p.totalCrystals || 0}</td></tr>
-        <tr><td>World Switches</td><td>${p.worldSwitches || 0}</td></tr>
-        <tr><td>Levels Completed</td><td>${(p.completedLevels || []).length} / ${adminConfig.levels.length}</td></tr>
-        <tr><td>Secret Unlocked</td><td>${p.secretUnlocked ? '✓ Yes' : '✗ No'}</td></tr>
-        <tr><td>Play Count</td><td>${p.playCount || 0}</td></tr>
-        <tr><td>Achievements</td><td>${achievements.length ? achievements.join(', ') : '—'}</td></tr>
-        <tr><td>Best Scores</td><td>${Object.entries(p.bestScores || {}).map(([k,v]) => `L${parseInt(k)+1}: ${v}`).join(' · ') || '—'}</td></tr>
-      </tbody>
-    </table>
-  `;
-}
-
-function renderScoring() {
+// ═══════════════════════════════════════════════════════════
+//  ADMIN — SCORES
+// ═══════════════════════════════════════════════════════════
+function renderScores() {
   document.getElementById('xp-crystal').value = adminConfig.scoring.xpPerCrystal;
   document.getElementById('xp-level').value = adminConfig.scoring.xpPerLevel;
   document.getElementById('xp-perfect').value = adminConfig.scoring.xpPerPerfect;
+
+  const p = loadJSON(PLAYER_KEY, null);
+  const scoresList = document.getElementById('scores-list');
+  if (!p || !p.bestScores || Object.keys(p.bestScores).length === 0) {
+    scoresList.innerHTML = '<div class="empty">هنوز رکوردی ثبت نشده است</div>';
+  } else {
+    const rows = Object.entries(p.bestScores).sort((a, b) => b[1] - a[1]);
+    scoresList.innerHTML = '<div class="table-scroll"><table class="data-table"><thead><tr><th>مرحله</th><th>بهترین امتیاز</th></tr></thead><tbody>' +
+      rows.map(([idx, score]) => {
+        const lvl = LEVELS[parseInt(idx)];
+        return `<tr><td class="name-cell">${lvl ? lvl.name : 'Level ' + (parseInt(idx) + 1)}</td><td>${score}</td></tr>`;
+      }).join('') + '</tbody></table></div>';
+  }
+
   const aList = document.getElementById('achievements-list');
   aList.innerHTML = adminConfig.achievements.map(a => `
     <div class="ach-item">
@@ -2563,9 +2754,9 @@ function renderScoring() {
         <div class="name">${a.name}</div>
         <div class="desc">${a.desc}</div>
       </div>
-      <div style="display:flex;align-items:center;gap:10px">
+      <div class="ach-actions">
         <span class="xp">+${a.xp} XP</span>
-        <button class="btn btn-ghost btn-sm" onclick="toggleAch('${a.id}')">${a.active ? 'On' : 'Off'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleAch('${a.id}')">${a.active ? '✓ فعال' : '✗ غیرفعال'}</button>
       </div>
     </div>
   `).join('');
@@ -2576,72 +2767,214 @@ function saveScoringConfig() {
   adminConfig.scoring.xpPerLevel = parseInt(document.getElementById('xp-level').value) || 0;
   adminConfig.scoring.xpPerPerfect = parseInt(document.getElementById('xp-perfect').value) || 0;
   saveJSON(ADMIN_KEY, adminConfig);
-  toastAdmin('Scoring config saved');
+  toastAdmin('تنظیمات XP ذخیره شد');
 }
 function toggleAch(id) {
   const a = adminConfig.achievements.find(x => x.id === id);
   a.active = !a.active;
   saveJSON(ADMIN_KEY, adminConfig);
-  renderScoring();
-  toastAdmin('Achievement toggled');
+  renderScores();
+  toastAdmin('وضعیت دستاورد تغییر یافت');
+}
+function clearTestRecords() {
+  if (!confirm('تمام رکوردها، امتیازها، XP، کریستال‌ها و دستاوردهای محلی پاک شوند؟')) return;
+  if (!confirm('این عملیات قابل بازگشت نیست. مطمئن هستید؟')) return;
+  const fresh = defaultPlayer();
+  saveJSON(PLAYER_KEY, fresh);
+  player = fresh;
+  toastAdmin('رکوردها پاک شدند');
+  renderScores();
 }
 
-function renderSubscription() {
-  document.getElementById('sub-name').value = adminConfig.subscription.name;
-  document.getElementById('sub-price').value = adminConfig.subscription.price;
-  document.getElementById('sub-enabled').value = String(adminConfig.subscription.enabled);
-  document.getElementById('sub-games').value = (adminConfig.subscription.premiumGames || []).join(', ');
+// ═══════════════════════════════════════════════════════════
+//  ADMIN — SUBSCRIPTIONS
+// ═══════════════════════════════════════════════════════════
+function renderSubscriptions() {
+  const list = document.getElementById('plans-list');
+  if (!adminConfig.plans || adminConfig.plans.length === 0) {
+    list.innerHTML = '<div class="empty">هنوز پلنی تعریف نشده است</div>';
+    return;
+  }
+  list.innerHTML = adminConfig.plans.map(p => `
+    <div class="plan-card ${p.isPremium ? 'premium' : ''} ${!p.enabled ? 'disabled' : ''}">
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-price">${p.price}</div>
+      <ul class="plan-features">
+        ${(p.features || []).map(f => `<li>${f}</li>`).join('')}
+      </ul>
+      <div class="plan-actions">
+        <button class="btn btn-ghost btn-sm" onclick="togglePlanEnabled(${p.id})">${p.enabled ? 'غیرفعال کردن' : 'فعال کردن'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="openPlanModal(${p.id})">ویرایش</button>
+        <button class="btn btn-danger btn-sm" onclick="deletePlan(${p.id})">حذف</button>
+      </div>
+    </div>
+  `).join('');
 }
-function saveSubscription() {
-  adminConfig.subscription.name = document.getElementById('sub-name').value.trim();
-  adminConfig.subscription.price = document.getElementById('sub-price').value.trim();
-  adminConfig.subscription.enabled = document.getElementById('sub-enabled').value === 'true';
-  const gamesStr = document.getElementById('sub-games').value;
-  adminConfig.subscription.premiumGames = gamesStr.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n));
+
+function openPlanModal(id) {
+  const editing = id != null;
+  const plan = editing ? adminConfig.plans.find(p => p.id === id)
+    : { name:'', price:'', isPremium:false, enabled:true, features:[] };
+  document.getElementById('modal-content').innerHTML = `
+    <h3>${editing ? '✏️ ویرایش پلن' : '➕ افزودن پلن جدید'}</h3>
+    <div class="form-group"><label>نام پلن</label><input type="text" id="p-name" value="${plan.name || ''}" placeholder="نام پلن"></div>
+    <div class="form-row">
+      <div class="form-group"><label>قیمت نمایشی</label><input type="text" id="p-price" value="${plan.price || ''}" placeholder="مثلاً ۹.۹۹ دلار / ماه"></div>
+      <div class="form-group"><label>نوع</label><select id="p-premium">
+        <option value="false" ${!plan.isPremium ? 'selected' : ''}>رایگان</option>
+        <option value="true" ${plan.isPremium ? 'selected' : ''}>ویژه</option>
+      </select></div>
+    </div>
+    <div class="form-group"><label>امکانات (هر خط یک مورد)</label><textarea id="p-features" placeholder="دسترسی به بازی‌های رایگان&#10;پشتیبانی عادی">${(plan.features || []).join('\n')}</textarea></div>
+    <div class="form-group"><label>وضعیت</label><select id="p-enabled">
+      <option value="true" ${plan.enabled ? 'selected' : ''}>فعال</option>
+      <option value="false" ${!plan.enabled ? 'selected' : ''}>غیرفعال</option>
+    </select></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">لغو</button>
+      <button class="btn btn-primary" onclick="savePlan(${editing ? id : 'null'})">💾 ذخیره</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('show');
+}
+
+function savePlan(id) {
+  const name = document.getElementById('p-name').value.trim();
+  const price = document.getElementById('p-price').value.trim();
+  const isPremium = document.getElementById('p-premium').value === 'true';
+  const features = document.getElementById('p-features').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const enabled = document.getElementById('p-enabled').value === 'true';
+  if (!name) { toastAdmin('نام پلن الزامی است', true); return; }
+  if (id == null) {
+    const newId = Math.max(0, ...adminConfig.plans.map(p => p.id)) + 1;
+    adminConfig.plans.push({ id: newId, name, price, isPremium, enabled, features });
+  } else {
+    const p = adminConfig.plans.find(p => p.id === id);
+    Object.assign(p, { name, price, isPremium, enabled, features });
+  }
   saveJSON(ADMIN_KEY, adminConfig);
-  toastAdmin('Subscription saved');
+  closeModal();
+  renderSubscriptions();
+  toastAdmin('پلن ذخیره شد');
+}
+function togglePlanEnabled(id) {
+  const p = adminConfig.plans.find(p => p.id === id);
+  p.enabled = !p.enabled;
+  saveJSON(ADMIN_KEY, adminConfig);
+  renderSubscriptions();
+  toastAdmin('وضعیت پلن تغییر یافت');
+}
+function deletePlan(id) {
+  if (!confirm('این پلن حذف شود؟')) return;
+  adminConfig.plans = adminConfig.plans.filter(p => p.id !== id);
+  saveJSON(ADMIN_KEY, adminConfig);
+  renderSubscriptions();
+  toastAdmin('پلن حذف شد');
 }
 
+// ═══════════════════════════════════════════════════════════
+//  ADMIN — USERS
+// ═══════════════════════════════════════════════════════════
+function renderUsers() {
+  const p = loadJSON(PLAYER_KEY, null);
+  const list = document.getElementById('users-list');
+  if (!p) {
+    list.innerHTML = '<div class="empty">هنوز کاربری ثبت نشده است. بازی را اجرا کنید.</div>';
+    return;
+  }
+  const achievements = (p.achievements || []).map(id => {
+    const a = (adminConfig.achievements || []).find(x => x.id === id);
+    return a ? a.name : id;
+  });
+  list.innerHTML = '<div class="table-scroll"><table class="data-table"><thead><tr><th>ویژگی</th><th>مقدار</th></tr></thead><tbody>' + `
+    <tr><td>سطح شخصیت</td><td class="name-cell">${p.charLevel || 1}</td></tr>
+    <tr><td>XP کل</td><td class="name-cell">${p.xp || 0}</td></tr>
+    <tr><td>کریستال‌ها</td><td class="name-cell">${p.totalCrystals || 0}</td></tr>
+    <tr><td>تغییرات جهان</td><td>${p.worldSwitches || 0}</td></tr>
+    <tr><td>مراحل تکمیل‌شده</td><td>${(p.completedLevels || []).length} از ${adminConfig.levels.length}</td></tr>
+    <tr><td>مرحله مخفی</td><td>${p.secretUnlocked ? '✓ باز' : '✗ قفل'}</td></tr>
+    <tr><td>تعداد اجرا</td><td>${p.playCount || 0}</td></tr>
+    <tr><td>دستاوردها</td><td>${achievements.length ? achievements.join('، ') : '—'}</td></tr>
+    <tr><td>بهترین امتیازها</td><td>${Object.entries(p.bestScores || {}).map(([k,v]) => {
+      const lvl = LEVELS[parseInt(k)];
+      return `${lvl ? lvl.name : 'L' + (parseInt(k)+1)}: ${v}`;
+    }).join(' · ') || '—'}</td></tr>
+    <tr><td>تاریخ عضویت</td><td>${new Date(p.createdAt).toLocaleString('fa-IR')}</td></tr>
+    <tr><td>آخرین بازی</td><td>${p.lastPlayed ? new Date(p.lastPlayed).toLocaleString('fa-IR') : '—'}</td></tr>
+  ` + '</tbody></table></div>';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ADMIN — SETTINGS
+// ═══════════════════════════════════════════════════════════
 function renderSettings() {
   document.getElementById('set-name').value = adminConfig.settings.clubName;
   document.getElementById('set-slogan').value = adminConfig.settings.slogan;
+  document.getElementById('set-welcome').value = adminConfig.settings.welcome;
   document.getElementById('set-theme').value = adminConfig.settings.theme;
-  document.getElementById('set-music').value = String(adminConfig.settings.musicEnabled);
-  document.getElementById('set-sfx').value = String(adminConfig.settings.sfxEnabled);
+  document.getElementById('toggle-levels-btn').checked = adminConfig.settings.showLevelsBtn !== false;
+  document.getElementById('toggle-achievements').checked = adminConfig.settings.showAchievements !== false;
+  document.getElementById('toggle-music').checked = adminConfig.settings.musicEnabled !== false;
+  document.getElementById('toggle-sfx').checked = adminConfig.settings.sfxEnabled !== false;
 }
+
 function saveGeneralSettings() {
   adminConfig.settings.clubName = document.getElementById('set-name').value.trim() || 'NEXORA GAME CLUB';
   adminConfig.settings.slogan = document.getElementById('set-slogan').value.trim() || 'Play Beyond Reality';
+  adminConfig.settings.welcome = document.getElementById('set-welcome').value.trim() || 'به NEXORA خوش آمدید';
   saveJSON(ADMIN_KEY, adminConfig);
-  toastAdmin('Settings saved');
+  refreshMainMenu();
+  toastAdmin('تنظیمات عمومی ذخیره شد');
 }
+
+function saveToggleSettings() {
+  adminConfig.settings.showLevelsBtn = document.getElementById('toggle-levels-btn').checked;
+  adminConfig.settings.showAchievements = document.getElementById('toggle-achievements').checked;
+  adminConfig.settings.musicEnabled = document.getElementById('toggle-music').checked;
+  adminConfig.settings.sfxEnabled = document.getElementById('toggle-sfx').checked;
+  saveJSON(ADMIN_KEY, adminConfig);
+  refreshMainMenu();
+  toastAdmin('تنظیمات بخش‌ها ذخیره شد');
+}
+
 function saveTheme() {
   adminConfig.settings.theme = document.getElementById('set-theme').value;
   saveJSON(ADMIN_KEY, adminConfig);
-  toastAdmin('Theme saved');
+  toastAdmin('تم ذخیره شد');
 }
-function saveAudioSettings() {
-  adminConfig.settings.musicEnabled = document.getElementById('set-music').value === 'true';
-  adminConfig.settings.sfxEnabled = document.getElementById('set-sfx').value === 'true';
+
+function restoreDefaults() {
+  if (!confirm('تنظیمات به حالت اولیه بازگردانی شود؟')) return;
+  const def = defaultAdminConfig();
+  adminConfig.settings = def.settings;
+  adminConfig.games = def.games;
+  adminConfig.levels = def.levels;
+  adminConfig.scoring = def.scoring;
+  adminConfig.plans = def.plans;
+  adminConfig.achievements = def.achievements;
   saveJSON(ADMIN_KEY, adminConfig);
-  toastAdmin('Audio settings saved');
+  refreshAll();
+  refreshMainMenu();
+  toastAdmin('تنظیمات به پیش‌فرض بازگشت');
 }
 
 async function changeAdminPassword() {
-  const newPw = prompt('Enter NEW admin password (min 4 chars):');
+  const newUser = prompt('نام کاربری جدید (خالی = بدون تغییر):');
+  const newPw = prompt('رمز عبور جدید (حداقل ۴ کاراکتر):');
   if (!newPw) return;
-  if (newPw.length < 4) { toastAdmin('Password too short', true); return; }
+  if (newPw.length < 4) { toastAdmin('رمز کوتاه است', true); return; }
+  if (newUser && newUser.trim().length >= 3) adminConfig.adminUsername = newUser.trim();
   const salt = generateSalt();
   const hash = await hashPassword(newPw, salt);
   adminConfig.passwordHash = hash;
   adminConfig.passwordSalt = salt;
   saveJSON(ADMIN_KEY, adminConfig);
-  toastAdmin('Password changed');
+  toastAdmin('اطلاعات ورود تغییر یافت');
 }
 
 function clearAllData() {
-  if (!confirm('This will DELETE ALL data (game progress + admin config). Continue?')) return;
-  if (!confirm('Are you absolutely sure? This cannot be undone.')) return;
+  if (!confirm('تمام داده‌ها (پیشرفت بازی + تنظیمات پنل) پاک شوند؟')) return;
+  if (!confirm('این عملیات قابل بازگشت نیست. مطمئن هستید؟')) return;
   localStorage.removeItem(ADMIN_KEY);
   localStorage.removeItem(PLAYER_KEY);
   localStorage.removeItem(SAVE_KEY);
@@ -2655,15 +2988,14 @@ document.getElementById('modal').addEventListener('click', (e) => {
   if (e.target.id === 'modal') closeModal();
 });
 
-// Expose admin functions to global scope for inline onclick handlers
+// Expose admin functions globally
 Object.assign(window, {
-  openGameModal, saveGame, toggleGameActive, toggleGamePremium, deleteGame,
-  openLevelModal, saveLevel, toggleLevelActive, deleteLevel,
-  saveScoringConfig, toggleAch,
-  saveSubscription,
-  saveGeneralSettings, saveTheme, saveAudioSettings,
-  changeAdminPassword, clearAllData,
-  closeModal
+  openGameModal, saveGame, toggleGameActive, toggleGamePremium, toggleGameHidden, deleteGame,
+  openLevelModal, saveLevel, toggleLevelActive, toggleLevelLocked, deleteLevel,
+  saveScoringConfig, toggleAch, clearTestRecords,
+  openPlanModal, savePlan, togglePlanEnabled, deletePlan,
+  saveGeneralSettings, saveToggleSettings, saveTheme, restoreDefaults,
+  changeAdminPassword, clearAllData, closeModal
 });
 
 document.addEventListener('keydown', (e) => {
@@ -2681,7 +3013,7 @@ function showAdmin() {
   document.getElementById('admin-wrapper').classList.add('show');
   authScreen.classList.remove('hidden');
   mainScreen.classList.remove('show');
-  if (!adminConfig.passwordHash) showAuthSetup();
+  if (!adminConfig.adminUsername || !adminConfig.passwordHash) showAuthSetup();
   else showAuthLogin();
 }
 
@@ -2690,11 +3022,10 @@ function closeAdmin() {
   document.getElementById('game-wrapper').style.display = 'block';
   document.getElementById('admin-wrapper').classList.remove('show');
   const fresh = loadJSON(PLAYER_KEY, null);
-  if (!fresh || !fresh.createdAt) {
-    location.reload();
-    return;
+  if (fresh && fresh.createdAt) {
+    Object.assign(player, fresh);
   }
-  Object.assign(player, fresh);
+  refreshMainMenu();
   document.getElementById('overlay').classList.remove('hidden');
 }
 
