@@ -1,212 +1,835 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=no">
-<title>NEXORA OPEN WORLD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA STORY | Management Core</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#080b12;font-family:Arial}
-canvas{display:block}
-#hud{
-position:absolute;top:15px;left:15px;right:15px;
-display:flex;justify-content:space-between;
-color:white;pointer-events:none
-}
-.panel{
-background:#101827dd;padding:12px 16px;
-border:1px solid #64748b;border-radius:12px;
-font-size:13px
-}
-#mission{
-position:absolute;top:95px;left:15px;
-background:#111827dd;color:white;
-padding:12px;border-radius:10px;font-size:13px
-}
-#controls{
-position:absolute;bottom:25px;left:0;right:0;
-display:flex;justify-content:space-between;
-padding:0 22px;align-items:end
-}
-.group{display:grid;grid-template-columns:repeat(3,55px);gap:7px}
-button{
-width:55px;height:55px;border:1px solid #94a3b8;
-border-radius:14px;background:#17243bdb;
-color:white;font-size:21px;touch-action:none
-}
-.action{background:#8b5cf6aa}
-#status{color:#a5f3fc}
+  :root{
+    --bg:#070709; --surface:#101116; --surface2:#171922; --border:#262936;
+    --gold:#d4af37; --gold2:#f3d37a; --text:#eceef4; --muted:#8b90a0;
+    --danger:#ff4d5e; --ok:#2ecc71; --warn:#f39c12;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; font-family:Tahoma, system-ui, sans-serif;}
+  body{background:var(--bg); color:var(--text); min-height:100vh;}
+  button, input, select, textarea{font-family:inherit;}
+  .hidden{display:none !important;}
+
+  /* Header & Secret Logo */
+  header{
+    height:64px; background:linear-gradient(180deg,#11121a,#0b0c10);
+    border-bottom:1px solid var(--border); display:flex; align-items:center;
+    justify-content:space-between; padding:0 20px; position:sticky; top:0; z-index:50;
+  }
+  .logo{
+    font-weight:900; letter-spacing:3px; font-size:20px; color:var(--gold2);
+    cursor:pointer; user-select:none; padding:8px 12px; border:1px solid rgba(212,175,55,.3);
+    border-radius:8px; background:rgba(212,175,55,.05); transition:.2s;
+  }
+  .logo:active{transform:scale(.96);}
+  .header-status{font-size:12px; color:var(--muted); display:flex; gap:12px; align-items:center;}
+
+  /* Login Modal */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(0,0,0,.82); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center; z-index:200; padding:16px;
+  }
+  .modal{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    width:100%; max-width:460px; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,.7);
+  }
+  .modal.lg{max-width:720px;}
+  .modal h3{color:var(--gold2); margin-bottom:14px; font-size:18px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .field input, .field select, .field textarea{
+    width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text);
+    padding:10px 12px; border-radius:8px; outline:none;
+  }
+  .field input:focus, .field select:focus{border-color:var(--gold);}
+  .btn{
+    background:linear-gradient(135deg,var(--gold),#a67c1e); color:#090909; border:none;
+    padding:10px 16px; border-radius:8px; font-weight:bold; cursor:pointer;
+  }
+  .btn.sec{background:var(--surface2); color:var(--text); border:1px solid var(--border);}
+  .btn.dng{background:rgba(255,77,94,.15); color:var(--danger); border:1px solid rgba(255,77,94,.4);}
+  .btn.ok{background:rgba(46,204,113,.15); color:var(--ok); border:1px solid rgba(46,204,113,.4);}
+  .btn.sm{padding:6px 10px; font-size:12px;}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+
+  /* Main Layout */
+  .app-shell{display:grid; grid-template-columns:250px 1fr; min-height:calc(100vh - 64px);}
+  aside{
+    background:#0b0c10; border-left:1px solid var(--border); padding:16px 12px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .nav-item{
+    padding:11px 14px; border-radius:8px; color:var(--muted); cursor:pointer;
+    display:flex; align-items:center; gap:10px; font-size:14px; border:1px solid transparent;
+  }
+  .nav-item:hover{background:var(--surface2); color:var(--text);}
+  .nav-item.active{background:rgba(212,175,55,.1); color:var(--gold2); border-color:rgba(212,175,55,.3);}
+  main{padding:24px; overflow-x:auto;}
+
+  /* Cards & Grid */
+  .grid-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:22px;}
+  .stat-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px;
+  }
+  .stat-card span{display:block; font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .stat-card strong{font-size:24px; color:var(--gold2);}
+  .panel{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:18px; margin-bottom:20px;
+  }
+  .panel-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap;}
+  .panel-head h2{font-size:16px; color:var(--gold2);}
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  th,td{padding:10px 8px; border-bottom:1px solid var(--border); text-align:right;}
+  th{color:var(--muted); font-weight:normal; font-size:12px;}
+  .badge{padding:3px 8px; border-radius:99px; font-size:11px; display:inline-block;}
+  .b-ok{background:rgba(46,204,113,.15); color:var(--ok);}
+  .b-warn{background:rgba(243,156,18,.15); color:var(--warn);}
+  .b-dng{background:rgba(255,77,94,.15); color:var(--danger);}
+  .b-muted{background:var(--surface2); color:var(--muted);}
+
+  /* Toast */
+  .toast{
+    position:fixed; bottom:20px; left:20px; background:#1b1e29; border:1px solid var(--gold);
+    color:var(--gold2); padding:12px 18px; border-radius:10px; z-index:999;
+    box-shadow:0 10px 30px rgba(0,0,0,.6); font-size:13px;
+  }
+
+  @media (max-width:800px){
+    .app-shell{grid-template-columns:1fr;}
+    aside{flex-direction:row; overflow-x:auto; padding:8px;}
+    .nav-item{white-space:nowrap;}
+  }
 </style>
 </head>
 <body>
 
-<div id="hud">
- <div class="panel">NEXORA <b>OPEN WORLD</b><br>
-  <span id="status">پیاده</span></div>
- <div class="panel">سرعت: <span id="speed">0</span><br>منطقه آزاد</div>
+<header>
+  <div class="logo" id="nexoraLogo">NEXORA</div>
+  <div class="header-status">
+    <span id="actorLabel">GUEST MODE</span>
+    <button class="btn sm sec hidden" id="btnChangePass">تغییر رمز مدیر</button>
+    <button class="btn sm dng hidden" id="btnLogout">خروج و قفل پنل</button>
+  </div>
+</header>
+
+<!-- Secret Login Modal -->
+<div class="modal-backdrop hidden" id="loginModal">
+  <div class="modal">
+    <h3>NEXORA SUPER ADMIN — احراز هویت</h3>
+    <div class="field">
+      <label>نام کاربری (مدیر اصلی: admin یا نام کارمند)</label>
+      <input id="loginUser" placeholder="admin" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>رمز عبور</label>
+      <input id="loginPass" type="password" placeholder="••••••••">
+    </div>
+    <div class="row" style="justify-content:space-between; margin-top:16px;">
+      <button class="btn sec sm" onclick="closeModal('loginModal')">انصراف</button>
+      <button class="btn" id="btnDoLogin">ورود امن</button>
+    </div>
+  </div>
 </div>
 
-<div id="mission">مأموریت: شهر را کشف کن</div>
-
-<div id="controls">
- <div class="group">
-  <button id="left">◀</button>
-  <button id="up">▲</button>
-  <button id="right">▶</button>
-  <button id="down">▼</button>
- </div>
- <div class="group">
-  <button class="action" id="enter">🚘</button>
-  <button class="action" id="jump">⬆</button>
-  <button class="action" id="action">✦</button>
- </div>
+<!-- Re-Auth / Confirm Modal -->
+<div class="modal-backdrop hidden" id="confirmModal">
+  <div class="modal">
+    <h3 id="confirmTitle">تأیید عملیات حساس</h3>
+    <p id="confirmDesc" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></p>
+    <div class="field">
+      <label>برای تأیید، رمز مدیر اصلی را وارد کنید:</label>
+      <input id="confirmPass" type="password">
+    </div>
+    <div class="row" style="justify-content:flex-end;">
+      <button class="btn sec sm" onclick="closeModal('confirmModal')">لغو</button>
+      <button class="btn dng sm" id="btnConfirmExecute">تأیید و اجرا</button>
+    </div>
+  </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Generic Dynamic Modal -->
+<div class="modal-backdrop hidden" id="dynamicModal">
+  <div class="modal lg">
+    <h3 id="dynTitle"></h3>
+    <div id="dynBody"></div>
+    <div class="row" style="justify-content:flex-end; margin-top:16px;" id="dynActions"></div>
+  </div>
+</div>
+
+<!-- App Shell -->
+<div class="app-shell hidden" id="appShell">
+  <aside id="sidebar"></aside>
+  <main id="mainView"></main>
+</div>
+
 <script>
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x87a9c5);
-scene.fog=new THREE.Fog(0x87a9c5,35,180);
+/* =========================================================
+   NEXORA SUPER ADMIN — CORE ENGINE (LocalStorage Prototype)
+   ========================================================= */
+const STORAGE_KEY = 'nexora_super_admin_db_v1';
+const SESSION_KEY = 'nexora_super_admin_session_v1';
 
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.shadowMap.enabled=true;
-document.body.appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0xffffff,0x46515c,2));
-const sun=new THREE.DirectionalLight(0xffffff,2);
-sun.position.set(30,60,20);
-scene.add(sun);
-
-const mat=(c)=>new THREE.MeshStandardMaterial({color:c});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(0x52635a));
-ground.rotation.x=-Math.PI/2;
-scene.add(ground);
-
-// Roads
-function box(x,y,z,w,h,d,color){
-const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
-m.position.set(x,y,z);scene.add(m);return m;
-}
-box(0,.03,0,400,.08,13,0x242b34);
-box(0,.04,0,13,.08,400,0x242b34);
-
-// Road markings
-for(let i=-180;i<180;i+=12){
-box(i,.09,0,5,.02,.15,0xf3d66a);
-box(0,.09,i,.15,.02,5,0xf3d66a);
+// SHA-256 helper
+async function sha256(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 
-// City buildings
-const colors=[0x9ca3af,0x64748b,0x475569,0xb1a99b,0x687b87];
-for(let x=-100;x<=100;x+=22){
-for(let z=-100;z<=100;z+=22){
-if(Math.abs(x)<15||Math.abs(z)<15)continue;
-let w=9+Math.random()*5;
-let h=9+Math.random()*35;
-let d=9+Math.random()*5;
-let b=box(x,h/2,z,w,h,d,colors[Math.floor(Math.random()*colors.length)]);
+// Default Seed Database
+async function createSeedDB(){
+  const defaultAdminHash = await sha256('1528313211528');
+  const empHash = await sha256('123456');
+  return {
+    config: {
+      adminPasswordHash: defaultAdminHash,
+      cardNumber: '6037-9977-1234-5678',
+      cardOwner: 'NEXORA STORY MANAGEMENT',
+      paymentDesc: 'پس از واریز، تصویر رسید را در اپلیکیشن بارگذاری کنید.',
+      announcements: ['به NEXORA STORY خوش آمدید'],
+      tools: { stories: true, templates: true, ai_assistant: false },
+      freeFeatures: ['قالب‌های پایه', 'خروجی استاندارد'],
+      proFeatures: ['قالب‌های VIP', 'حذف واترمارک', 'تحلیل پیشرفته']
+    },
+    users: [
+      {id:'u1', name:'علی رضایی', phone:'09120001122', status:'active', subId:'s1', subExpiry:'2026-12-31', createdAt:'2026-10-01'},
+      {id:'u2', name:'سارا محمدی', phone:'09350003344', status:'active', subId:'s2', subExpiry:'2026-08-15', createdAt:'2026-12-20'},
+      {id:'u3', name:'رضا کریمی', phone:'09190005566', status:'blocked', subId:'s1', subExpiry:'2026-01-01', createdAt:'2026-12-24'}
+    ],
+    subscriptions: [
+      {id:'s1', title:'پایه رایگان', price:0, durationDays:30, level:'free', active:true, features:['قالب پایه'], limits:'3 قالب در ماه'},
+      {id:'s2', title:'ویژه PRO', price:490000, durationDays:90, level:'pro', active:true, features:['همه قالب‌ها','بدون واترمارک'], limits:'نامحدود'},
+      {id:'s3', title:'VIP لیمیتد', price:990000, durationDays:365, level:'vip', active:true, features:['دسترسی کامل + پشتیبانی'], limits:'نامحدود + اولویت'}
+    ],
+    payments: [
+      {id:'p1', userId:'u2', userName:'سارا محمدی', planId:'s2', planTitle:'ویژه PRO', amount:490000, receipt:'https://via.placeholder.com/300x400/171922/d4af37?text=Receipt+IMG', status:'pending', reason:'', createdAt:'2026-12-25', reviewedBy:''}
+    ],
+    employees: [
+      {id:'e1', username:'support1', passHash:empHash, role:'support', status:'active', createdAt:'2026-12-01'},
+      {id:'e2', username:'paycheck', passHash:empHash, role:'payment', status:'pending', createdAt:'2026-12-22'}
+    ],
+    templates: [
+      {id:'t1', title:'استوری طلایی لوکس', category:'لاکچری', isVip:true, active:true},
+      {id:'t2', title:'استوری مینیمال روزمره', category:'روزمره', isVip:false, active:true}
+    ],
+    logs: [
+      {id:'l1', time:new Date().toISOString(), actor:'system', role:'system', action:'INIT_DB', details:'پایگاه داده اولیه ایجاد شد'}
+    ]
+  };
 }
+
+let DB = null;
+let SESSION = null;
+let activeTab = 'dashboard';
+let currentFilter = '';
+
+// Load DB
+async function loadDB(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw){
+    DB = await createSeedDB();
+    saveDB();
+  } else {
+    DB = JSON.parse(raw);
+  }
+  const sess = sessionStorage.getItem(SESSION_KEY);
+  SESSION = sess ? JSON.parse(sess) : null;
+}
+function saveDB(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }
+function saveSession(){ sessionStorage.setItem(SESSION_KEY, JSON.stringify(SESSION)); }
+
+// Logging
+function addLog(action, details){
+  DB.logs.unshift({
+    id:'l'+Date.now(),
+    time:new Date().toISOString(),
+    actor: SESSION ? SESSION.username : 'anonymous',
+    role: SESSION ? SESSION.role : 'none',
+    action, details
+  });
+  if(DB.logs.length > 300) DB.logs.pop();
+  saveDB();
 }
 
-// Player
-const player=new THREE.Group();
-scene.add(player);
-
-const body=new THREE.Mesh(new THREE.BoxGeometry(.8,1.2,.45),mat(0x273c75));
-body.position.y=1.1;player.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.32,16,16),mat(0xe0b18b));
-head.position.y=1.95;player.add(head);
-
-const car=new THREE.Group();
-scene.add(car);
-const chassis=new THREE.Mesh(new THREE.BoxGeometry(2, .65,4),mat(0x8b5cf6));
-chassis.position.y=.8;car.add(chassis);
-const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.5,.7,1.8),mat(0x273449));
-cabin.position.set(0,1.4,-.2);car.add(cabin);
-
-for(let x of [-1,1])for(let z of [-1.3,1.3]){
-let wheel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.25,16),mat(0x151515));
-wheel.rotation.z=Math.PI/2;wheel.position.set(x,.4,z);car.add(wheel);
+// Toast
+function toast(msg){
+  const d = document.createElement('div');
+  d.className = 'toast'; d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(), 2800);
 }
-car.position.set(4,0,4);
-player.position.set(0,0,0);
 
-let driving=false,speed=0,rotation=0;
-let keys={};
-let mission=0;
+// Modals
+function openModal(id){ document.getElementById(id).classList.remove('hidden'); }
+function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
 
-function hold(id,key){
-const el=document.getElementById(id);
-el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});
-['pointerup','pointerleave','pointercancel'].forEach(ev=>
-el.addEventListener(ev,()=>keys[key]=false));
-}
-hold('up','up');hold('down','down');
-hold('left','left');hold('right','right');
-
-document.getElementById('enter').onclick=()=>{
-driving=!driving;
-document.getElementById('status').textContent=driving?'داخل ماشین':'پیاده';
-player.visible=!driving;
-};
-document.getElementById('jump').onclick=()=>{
-if(!driving){player.position.y=2;setTimeout(()=>player.position.y=0,450);}
-};
-document.getElementById('action').onclick=()=>{
-mission++;
-document.getElementById('mission').textContent=
-mission%2?'مأموریت: به خیابان بعدی برو':'مأموریت: شهر را کشف کن';
-};
-
-window.addEventListener('keydown',e=>{
-keys[({ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'})[e.key]||e.key.toLowerCase()]=true;
+/* =========================================================
+   SECRET LOGIN: 28 CONSECUTIVE CLICKS ON LOGO
+   ========================================================= */
+let logoClicks = 0, lastLogoClick = 0;
+document.getElementById('nexoraLogo').addEventListener('click', ()=>{
+  const now = Date.now();
+  if(now - lastLogoClick > 2500) logoClicks = 0;
+  lastLogoClick = now;
+  logoClicks++;
+  if(logoClicks >= 28){
+    logoClicks = 0;
+    if(SESSION) return toast('شما در حال حاضر وارد شده‌اید.');
+    openModal('loginModal');
+  }
 });
-window.addEventListener('keyup',e=>{
-keys[({ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'})[e.key]||e.key.toLowerCase()]=false;
+
+// Login execution
+document.getElementById('btnDoLogin').addEventListener('click', async ()=>{
+  const u = document.getElementById('loginUser').value.trim() || 'admin';
+  const p = document.getElementById('loginPass').value;
+  const h = await sha256(p);
+
+  // Check super admin
+  if(u === 'admin'){
+    if(h === DB.config.adminPasswordHash){
+      SESSION = {username:'admin', role:'super'};
+      saveSession();
+      addLog('LOGIN_SUCCESS', 'ورود مدیر اصلی');
+      enterPanel();
+      closeModal('loginModal');
+      document.getElementById('loginPass').value = '';
+      return;
+    }
+  }
+  // Check employee
+  const emp = DB.employees.find(e=>e.username === u && e.status === 'active');
+  if(emp && emp.passHash === h){
+    SESSION = {username:emp.username, role:emp.role, empId:emp.id};
+    saveSession();
+    addLog('LOGIN_SUCCESS', `ورود کارمند با نقش ${emp.role}`);
+    enterPanel();
+    closeModal('loginModal');
+    document.getElementById('loginPass').value = '';
+    return;
+  }
+  addLog('LOGIN_FAILED', `تلاش ناموفق برای ورود با نام ${u}`);
+  toast('نام کاربری یا رمز عبور نادرست است.');
 });
 
-function animate(){
-requestAnimationFrame(animate);
-let obj=driving?car:player;
-
-if(keys.left)rotation+=.035;
-if(keys.right)rotation-=.035;
-
-let movement=0;
-if(keys.up)movement=.13;
-if(keys.down)movement=-.1;
-
-if(driving){
-speed+=(movement-speed)*.08;
-car.rotation.y=rotation;
-car.translateZ(-speed*1.5);
-}else{
-speed=0;
-player.rotation.y=rotation;
-player.translateZ(-movement);
+function enterPanel(){
+  document.getElementById('appShell').classList.remove('hidden');
+  document.getElementById('actorLabel').textContent = `${SESSION.username} (${SESSION.role})`;
+  document.getElementById('btnLogout').classList.remove('hidden');
+  if(SESSION.role === 'super') document.getElementById('btnChangePass').classList.remove('hidden');
+  renderSidebar();
+  renderView();
 }
-document.getElementById('speed').textContent=Math.round(Math.abs(speed)*100);
 
-let target=obj.position.clone();
-camera.position.lerp(new THREE.Vector3(
-target.x+Math.sin(rotation)*9,
-target.y+6,
-target.z+Math.cos(rotation)*9
-),.08);
-camera.lookAt(target.x,target.y+1,target.z);
-
-renderer.render(scene,camera);
-}
-animate();
-
-addEventListener('resize',()=>{
-camera.aspect=innerWidth/innerHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(innerWidth,innerHeight);
+document.getElementById('btnLogout').addEventListener('click', ()=>{
+  addLog('LOGOUT', 'خروج از پنل مدیریت');
+  SESSION = null;
+  sessionStorage.removeItem(SESSION_KEY);
+  document.getElementById('appShell').classList.add('hidden');
+  document.getElementById('btnLogout').classList.add('hidden');
+  document.getElementById('btnChangePass').classList.add('hidden');
+  document.getElementById('actorLabel').textContent = 'GUEST MODE';
+  toast('پنل قفل شد.');
 });
+
+// Change Admin Pass
+document.getElementById('btnChangePass').addEventListener('click', ()=>{
+  openDynamicModal('تغییر رمز مدیر اصلی', `
+    <div class="field"><label>رمز جدید</label><input id="newAdminPass" type="password"></div>
+    <div class="field"><label>تکرار رمز جدید</label><input id="newAdminPass2" type="password"></div>
+  `, [
+    {label:'ذخیره رمز جدید', cls:'btn', onClick: async ()=>{
+      const a = document.getElementById('newAdminPass').value;
+      const b = document.getElementById('newAdminPass2').value;
+      if(!a || a.length < 6) return toast('رمز باید حداقل ۶ کاراکتر باشد');
+      if(a !== b) return toast('تکرار رمز مطابقت ندارد');
+      DB.config.adminPasswordHash = await sha256(a);
+      saveDB();
+      addLog('ADMIN_PASS_CHANGED', 'تغییر رمز مدیر اصلی');
+      closeModal('dynamicModal');
+      toast('رمز مدیر با موفقیت تغییر کرد.');
+    }}
+  ]);
+});
+
+/* =========================================================
+   RE-AUTH CONFIRMATION FOR SENSITIVE OPS
+   ========================================================= */
+let pendingSensitiveAction = null;
+function requireAdminReAuth(desc, actionFn){
+  pendingSensitiveAction = actionFn;
+  document.getElementById('confirmDesc').textContent = desc;
+  document.getElementById('confirmPass').value = '';
+  openModal('confirmModal');
+}
+document.getElementById('btnConfirmExecute').addEventListener('click', async ()=>{
+  const p = document.getElementById('confirmPass').value;
+  const h = await sha256(p);
+  if(h !== DB.config.adminPasswordHash) return toast('رمز مدیر اصلی نادرست است.');
+  closeModal('confirmModal');
+  if(pendingSensitiveAction) pendingSensitiveAction();
+  pendingSensitiveAction = null;
+});
+
+/* =========================================================
+   RBAC & NAVIGATION
+   ========================================================= */
+const NAV_ITEMS = [
+  {id:'dashboard', label:'داشبورد مدیریتی', roles:['super','support','payment','users','content']},
+  {id:'subscriptions', label:'مدیریت اشتراک‌ها', roles:['super','users','payment']},
+  {id:'payments', label:'پرداخت و رسیدها', roles:['super','payment']},
+  {id:'users', label:'مدیریت کاربران', roles:['super','users','support']},
+  {id:'employees', label:'مدیریت کارمندان', roles:['super']},
+  {id:'content', label:'محتوا و قالب‌ها', roles:['super','content']},
+  {id:'logs', label:'گزارش و امنیت', roles:['super','support']}
+];
+
+function renderSidebar(){
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = '';
+  NAV_ITEMS.filter(n=>n.roles.includes(SESSION.role)).forEach(n=>{
+    const d = document.createElement('div');
+    d.className = 'nav-item' + (activeTab === n.id ? ' active' : '');
+    d.textContent = n.label;
+    d.onclick = ()=>{ activeTab = n.id; renderSidebar(); renderView(); };
+    sb.appendChild(d);
+  });
+}
+
+/* =========================================================
+   VIEW ROUTER
+   ========================================================= */
+function renderView(){
+  const m = document.getElementById('mainView');
+  m.innerHTML = '';
+  if(activeTab === 'dashboard') renderDashboard(m);
+  if(activeTab === 'subscriptions') renderSubscriptions(m);
+  if(activeTab === 'payments') renderPayments(m);
+  if(activeTab === 'users') renderUsers(m);
+  if(activeTab === 'employees') renderEmployees(m);
+  if(activeTab === 'content') renderContent(m);
+  if(activeTab === 'logs') renderLogs(m);
+}
+
+/* =========================================================
+   2. DASHBOARD
+   ========================================================= */
+function renderDashboard(m){
+  const totalUsers = DB.users.length;
+  const activeUsers = DB.users.filter(u=>u.status==='active').length;
+  const newUsers = DB.users.filter(u=>u.createdAt >= '2026-12-01').length;
+  const activeSubs = DB.users.filter(u=>u.subExpiry >= '2026-12-26').length;
+  const expiredSubs = DB.users.length - activeSubs;
+  const pendingPayments = DB.payments.filter(p=>p.status==='pending').length;
+  const employeesCount = DB.employees.length;
+  const revenue = DB.payments.filter(p=>p.status==='approved').reduce((s,p)=>s+p.amount,0);
+
+  m.innerHTML = `
+    <h1 style="margin-bottom:16px; font-size:20px; color:var(--gold2);">داشبورد NEXORA STORY</h1>
+    <div class="grid-stats">
+      <div class="stat-card"><span>کل کاربران</span><strong>${totalUsers}</strong></div>
+      <div class="stat-card"><span>کاربران فعال</span><strong>${activeUsers}</strong></div>
+      <div class="stat-card"><span>کاربران جدید</span><strong>${newUsers}</strong></div>
+      <div class="stat-card"><span>اشتراک فعال</span><strong>${activeSubs}</strong></div>
+      <div class="stat-card"><span>اشتراک منقضی</span><strong>${expiredSubs}</strong></div>
+      <div class="stat-card"><span>رسید در انتظار</span><strong>${pendingPayments}</strong></div>
+      <div class="stat-card"><span>تعداد کارمندان</span><strong>${employeesCount}</strong></div>
+      <div class="stat-card"><span>درآمد ثبت‌شده (تومان)</span><strong>${revenue.toLocaleString()}</strong></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>گزارش فعالیت‌های اخیر</h2></div>
+      <table>
+        <thead><tr><th>زمان</th><th>فاعل</th><th>نقش</th><th>عملیات</th><th>جزئیات</th></tr></thead>
+        <tbody>
+          ${DB.logs.slice(0,8).map(l=>`<tr><td>${l.time.slice(0,19).replace('T',' ')}</td><td>${l.actor}</td><td>${l.role}</td><td>${l.action}</td><td>${l.details}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* =========================================================
+   3. SUBSCRIPTIONS
+   ========================================================= */
+function renderSubscriptions(m){
+  m.innerHTML = `
+    <div class="panel">
+      <div class="panel-head">
+        <h2>مدیریت اشتراک‌ها</h2>
+        <button class="btn sm" onclick="openSubForm()">+ اشتراک جدید</button>
+      </div>
+      <table>
+        <thead><tr><th>عنوان</th><th>سطح</th><th>قیمت</th><th>مدت (روز)</th><th>امکانات</th><th>محدودیت</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody>
+          ${DB.subscriptions.map(s=>`
+            <tr>
+              <td>${s.title}</td>
+              <td><span class="badge b-muted">${s.level}</span></td>
+              <td>${s.price.toLocaleString()}</td>
+              <td>${s.durationDays}</td>
+              <td>${s.features.join('، ')}</td>
+              <td>${s.limits}</td>
+              <td><span class="badge ${s.active?'b-ok':'b-dng'}">${s.active?'فعال':'غیرفعال'}</span></td>
+              <td class="row">
+                <button class="btn sm sec" onclick="openSubForm('${s.id}')">ویرایش</button>
+                <button class="btn sm sec" onclick="toggleSub('${s.id}')">${s.active?'غیرفعال':'فعال'}</button>
+                <button class="btn sm dng" onclick="deleteSub('${s.id}')">حذف</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+function openSubForm(id){
+  const s = DB.subscriptions.find(x=>x.id===id) || {title:'',price:0,durationDays:30,level:'free',active:true,features:[],limits:''};
+  openDynamicModal(id?'ویرایش اشتراک':'اشتراک جدید', `
+    <div class="field"><label>عنوان</label><input id="subTitle" value="${s.title}"></div>
+    <div class="row">
+      <div class="field" style="flex:1"><label>قیمت (تومان)</label><input id="subPrice" type="number" value="${s.price}"></div>
+      <div class="field" style="flex:1"><label>مدت (روز)</label><input id="subDays" type="number" value="${s.durationDays}"></div>
+      <div class="field" style="flex:1"><label>سطح</label>
+        <select id="subLevel"><option value="free" ${s.level==='free'?'selected':''}>رایگان</option><option value="pro" ${s.level==='pro'?'selected':''}>PRO</option><option value="vip" ${s.level==='vip'?'selected':''}>VIP</option></select>
+      </div>
+    </div>
+    <div class="field"><label>امکانات (با کاما جدا کنید)</label><input id="subFeatures" value="${s.features.join(',')}"></div>
+    <div class="field"><label>محدودیت‌ها</label><input id="subLimits" value="${s.limits}"></div>
+  `, [
+    {label:'ذخیره', cls:'btn', onClick: ()=>{
+      const obj = {
+        id: id || 's'+Date.now(),
+        title: document.getElementById('subTitle').value,
+        price: +document.getElementById('subPrice').value,
+        durationDays: +document.getElementById('subDays').value,
+        level: document.getElementById('subLevel').value,
+        active: s.active ?? true,
+        features: document.getElementById('subFeatures').value.split(',').map(x=>x.trim()).filter(Boolean),
+        limits: document.getElementById('subLimits').value
+      };
+      if(id){
+        const idx = DB.subscriptions.findIndex(x=>x.id===id);
+        DB.subscriptions[idx] = obj;
+        addLog('SUB_EDIT', `ویرایش اشتراک ${obj.title}`);
+      } else {
+        DB.subscriptions.push(obj);
+        addLog('SUB_CREATE', `ایجاد اشتراک ${obj.title}`);
+      }
+      saveDB(); closeModal('dynamicModal'); renderView(); toast('ذخیره شد.');
+    }}
+  ]);
+}
+function toggleSub(id){
+  const s = DB.subscriptions.find(x=>x.id===id);
+  s.active = !s.active; saveDB();
+  addLog('SUB_TOGGLE', `${s.title} -> ${s.active?'فعال':'غیرفعال'}`);
+  renderView();
+}
+function deleteSub(id){
+  // Safe delete: detach users without breaking
+  requireAdminReAuth('آیا از حذف این اشتراک مطمئن هستید؟ اطلاعات کاربران حفظ خواهد شد.', ()=>{
+    DB.users.forEach(u=>{ if(u.subId===id) u.subId = 'none'; });
+    DB.subscriptions = DB.subscriptions.filter(x=>x.id!==id);
+    saveDB(); addLog('SUB_DELETE', `حذف امن اشتراک ${id}`); renderView(); toast('اشتراک حذف شد (کاربران حفظ شدند).');
+  });
+}
+
+/* =========================================================
+   4. PAYMENTS & RECEIPTS
+   ========================================================= */
+function renderPayments(m){
+  m.innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>تنظیمات کارت مقصد</h2><button class="btn sm sec" onclick="openCardSettings()">ویرایش کارت</button></div>
+      <p style="font-size:13px; color:var(--muted); line-height:2;">
+        شماره کارت: <strong style="color:var(--gold2)">${DB.config.cardNumber}</strong> | 
+        صاحب حساب: <strong>${DB.config.cardOwner}</strong><br>
+        توضیحات: ${DB.config.paymentDesc}
+      </p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>رسیدهای پرداخت</h2></div>
+      <table>
+        <thead><tr><th>کاربر</th><th>پلن</th><th>مبلغ</th><th>وضعیت</th><th>رسید</th><th>عملیات</th></tr></thead>
+        <tbody>
+          ${DB.payments.map(p=>`
+            <tr>
+              <td>${p.userName}</td><td>${p.planTitle}</td><td>${p.amount.toLocaleString()}</td>
+              <td><span class="badge ${p.status==='approved'?'b-ok':p.status==='rejected'?'b-dng':'b-warn'}">${p.status==='pending'?'در انتظار':p.status==='approved'?'تأییدشده':'ردشده'}</span></td>
+              <td><button class="btn sm sec" onclick="viewReceipt('${p.id}')">مشاهده تصویر</button></td>
+              <td class="row">
+                ${p.status==='pending' && (SESSION.role==='super'||SESSION.role==='payment') ? `
+                  <button class="btn sm ok" onclick="approvePayment('${p.id}')">تأیید</button>
+                  <button class="btn sm dng" onclick="rejectPayment('${p.id}')">رد</button>
+                ` : '<span style="font-size:11px;color:var(--muted)">بررسی‌شده</span>'}
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+function openCardSettings(){
+  openDynamicModal('تنظیمات پرداخت', `
+    <div class="field"><label>شماره کارت</label><input id="cfgCard" value="${DB.config.cardNumber}"></div>
+    <div class="field"><label>نام صاحب حساب</label><input id="cfgOwner" value="${DB.config.cardOwner}"></div>
+    <div class="field"><label>توضیحات</label><textarea id="cfgDesc">${DB.config.paymentDesc}</textarea></div>
+  `, [{label:'ذخیره', cls:'btn', onClick:()=>{
+    DB.config.cardNumber = document.getElementById('cfgCard').value;
+    DB.config.cardOwner = document.getElementById('cfgOwner').value;
+    DB.config.paymentDesc = document.getElementById('cfgDesc').value;
+    saveDB(); addLog('PAYMENT_CARD_UPDATED','تغییر مشخصات کارت'); closeModal('dynamicModal'); renderView();
+  }}]);
+}
+function viewReceipt(id){
+  const p = DB.payments.find(x=>x.id===id);
+  openDynamicModal('تصویر رسید — '+p.userName, `<img src="${p.receipt}" style="max-width:100%; border-radius:8px;">`, []);
+}
+function approvePayment(id){
+  requireAdminReAuth('تأیید پرداخت و فعال‌سازی اشتراک کاربر. ادامه می‌دهید؟', ()=>{
+    const p = DB.payments.find(x=>x.id===id);
+    p.status = 'approved'; p.reviewedBy = SESSION.username;
+    const u = DB.users.find(x=>x.id===p.userId);
+    const plan = DB.subscriptions.find(s=>s.id===p.planId);
+    if(u && plan){
+      u.subId = plan.id;
+      const d = new Date(); d.setDate(d.getDate()+plan.durationDays);
+      u.subExpiry = d.toISOString().slice(0,10);
+    }
+    saveDB(); addLog('PAYMENT_APPROVED', `تأیید پرداخت ${p.id} برای ${p.userName}`);
+    renderView(); toast('پرداخت تأیید و اشتراک فعال شد.');
+  });
+}
+function rejectPayment(id){
+  const reason = prompt('دلیل رد رسید را وارد کنید:');
+  if(!reason) return;
+  const p = DB.payments.find(x=>x.id===id);
+  p.status = 'rejected'; p.reason = reason; p.reviewedBy = SESSION.username;
+  saveDB(); addLog('PAYMENT_REJECTED', `رد پرداخت ${p.id}: ${reason}`);
+  renderView(); toast('رسید رد شد.');
+}
+
+/* =========================================================
+   5. USERS MANAGEMENT
+   ========================================================= */
+function renderUsers(m){
+  const list = DB.users.filter(u=>u.name.includes(currentFilter) || u.phone.includes(currentFilter));
+  m.innerHTML = `
+    <div class="panel">
+      <div class="panel-head">
+        <h2>مدیریت کاربران</h2>
+        <input placeholder="جستجوی نام یا شماره..." value="${currentFilter}" oninput="currentFilter=this.value; renderView()" style="background:var(--bg);border:1px solid var(--border);color:#fff;padding:8px 12px;border-radius:8px;">
+      </div>
+      <table>
+        <thead><tr><th>نام</th><th>موبایل</th><th>وضعیت</th><th>اشتراک</th><th>انقضا</th><th>عملیات</th></tr></thead>
+        <tbody>
+          ${list.map(u=>{
+            const sub = DB.subscriptions.find(s=>s.id===u.subId);
+            return `<tr>
+              <td>${u.name}</td><td>${u.phone}</td>
+              <td><span class="badge ${u.status==='active'?'b-ok':'b-dng'}">${u.status==='active'?'فعال':'مسدود'}</span></td>
+              <td>${sub?sub.title:'—'}</td><td>${u.subExpiry}</td>
+              <td class="row">
+                <button class="btn sm sec" onclick="toggleUserBlock('${u.id}')">${u.status==='active'?'مسدودسازی':'رفع مسدودی'}</button>
+                <button class="btn sm dng" onclick="deleteUser('${u.id}')">حذف</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+function toggleUserBlock(id){
+  const u = DB.users.find(x=>x.id===id);
+  u.status = u.status==='active' ? 'blocked' : 'active';
+  saveDB(); addLog('USER_STATUS', `${u.name} -> ${u.status}`); renderView();
+}
+function deleteUser(id){
+  requireAdminReAuth('حذف حساب کاربر غیرقابل بازگشت است. تأیید می‌کنید؟', ()=>{
+    DB.users = DB.users.filter(x=>x.id!==id);
+    saveDB(); addLog('USER_DELETE', `حذف کاربر ${id}`); renderView(); toast('کاربر حذف شد.');
+  });
+}
+
+/* =========================================================
+   6. EMPLOYEES MANAGEMENT
+   ========================================================= */
+const ROLE_LABELS = {super:'مدیر اصلی', support:'مدیر پشتیبانی', payment:'مسئول پرداخت', users:'مدیر کاربران', content:'ناظر محتوا'};
+function renderEmployees(m){
+  m.innerHTML = `
+    <div class="panel">
+      <div class="panel-head">
+        <h2>مدیریت کارمندان</h2>
+        <button class="btn sm" onclick="openEmpForm()">+ کارمند جدید</button>
+      </div>
+      <table>
+        <thead><tr><th>نام کاربری</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody>
+          ${DB.employees.map(e=>`
+            <tr>
+              <td>${e.username}</td>
+              <td>${ROLE_LABELS[e.role]||e.role}</td>
+              <td><span class="badge ${e.status==='active'?'b-ok':e.status==='pending'?'b-warn':'b-dng'}">${e.status}</span></td>
+              <td class="row">
+                ${e.status==='pending'?`<button class="btn sm ok" onclick="approveEmp('${e.id}')">تأیید دسترسی</button>`:''}
+                <button class="btn sm sec" onclick="toggleEmp('${e.id}')">${e.status==='active'?'غیرفعال':'فعال'}</button>
+                <button class="btn sm dng" onclick="deleteEmp('${e.id}')">حذف</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+function openEmpForm(){
+  openDynamicModal('ایجاد کارمند جدید', `
+    <div class="field"><label>نام کاربری</label><input id="empUser"></div>
+    <div class="field"><label>رمز عبور</label><input id="empPass" type="password"></div>
+    <div class="field"><label>نقش</label>
+      <select id="empRole">
+        <option value="support">مدیر پشتیبانی</option>
+        <option value="payment">مسئول بررسی پرداخت</option>
+        <option value="users">مدیر کاربران</option>
+        <option value="content">ناظر محتوا</option>
+      </select>
+    </div>
+  `, [{label:'ایجاد', cls:'btn', onClick: async ()=>{
+    const u = document.getElementById('empUser').value.trim();
+    const p = document.getElementById('empPass').value;
+    const r = document.getElementById('empRole').value;
+    if(!u || p.length<4) return toast('اطلاعات ناقص است');
+    DB.employees.push({id:'e'+Date.now(), username:u, passHash:await sha256(p), role:r, status:'pending', createdAt:new Date().toISOString().slice(0,10)});
+    saveDB(); addLog('EMP_CREATE', `ایجاد کارمند ${u} (${r})`); closeModal('dynamicModal'); renderView(); toast('کارمند ایجاد شد و در انتظار تأیید است.');
+  }}]);
+}
+function approveEmp(id){
+  const e = DB.employees.find(x=>x.id===id); e.status='active'; saveDB();
+  addLog('EMP_APPROVED', `تأیید دسترسی ${e.username}`); renderView(); toast('دسترسی کارمند تأیید شد.');
+}
+function toggleEmp(id){
+  const e = DB.employees.find(x=>x.id===id); e.status = e.status==='active'?'disabled':'active'; saveDB(); renderView();
+}
+function deleteEmp(id){
+  requireAdminReAuth('حذف حساب کارمند؟', ()=>{
+    DB.employees = DB.employees.filter(x=>x.id!==id); saveDB(); addLog('EMP_DELETE', `حذف کارمند ${id}`); renderView();
+  });
+}
+
+/* =========================================================
+   7. CONTENT & SITE FEATURES
+   ========================================================= */
+function renderContent(m){
+  m.innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>اطلاعیه و ابزارها</h2></div>
+      <div class="row" style="margin-bottom:12px;">
+        ${Object.keys(DB.config.tools).map(k=>`
+          <button class="btn sm ${DB.config.tools[k]?'ok':'sec'}" onclick="toggleTool('${k}')">ابزار ${k}: ${DB.config.tools[k]?'فعال':'غیرفعال'}</button>
+        `).join('')}
+      </div>
+      <div class="field"><label>اطلاعیه صفحه اصلی</label><input id="annInput" value="${DB.config.announcements[0]||''}"></div>
+      <button class="btn sm" onclick="saveAnnouncement()">انتشار اطلاعیه</button>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>قالب‌های آماده</h2><button class="btn sm" onclick="addTemplate()">+ قالب جدید</button></div>
+      <table>
+        <thead><tr><th>عنوان</th><th>دسته</th><th>VIP؟</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody>
+          ${DB.templates.map(t=>`
+            <tr>
+              <td>${t.title}</td><td>${t.category}</td>
+              <td><span class="badge ${t.isVip?'b-warn':'b-muted'}">${t.isVip?'ویژه':'رایگان'}</span></td>
+              <td>${t.active?'فعال':'غیرفعال'}</td>
+              <td class="row">
+                <button class="btn sm sec" onclick="toggleTemplateVip('${t.id}')">تغییر ویژه/رایگان</button>
+                <button class="btn sm dng" onclick="deleteTemplate('${t.id}')">حذف</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+function toggleTool(k){ DB.config.tools[k] = !DB.config.tools[k]; saveDB(); addLog('TOOL_TOGGLE', k); renderView(); }
+function saveAnnouncement(){
+  DB.config.announcements = [document.getElementById('annInput').value];
+  saveDB(); addLog('ANNOUNCEMENT', 'به‌روزرسانی اطلاعیه'); toast('اطلاعیه منتشر شد.');
+}
+function addTemplate(){
+  const title = prompt('عنوان قالب:'); if(!title) return;
+  const cat = prompt('دسته‌بندی:') || 'عمومی';
+  DB.templates.push({id:'t'+Date.now(), title, category:cat, isVip:false, active:true});
+  saveDB(); addLog('TEMPLATE_ADD', title); renderView();
+}
+function toggleTemplateVip(id){
+  const t = DB.templates.find(x=>x.id===id); t.isVip = !t.isVip; saveDB(); renderView();
+}
+function deleteTemplate(id){
+  DB.templates = DB.templates.filter(x=>x.id!==id); saveDB(); addLog('TEMPLATE_DELETE', id); renderView();
+}
+
+/* =========================================================
+   8. LOGS & SECURITY
+   ========================================================= */
+function renderLogs(m){
+  m.innerHTML = `
+    <div class="panel">
+      <div class="panel-head">
+        <h2>گزارش‌های امنیتی و فعالیت‌ها</h2>
+        <button class="btn sm dng" onclick="logoutAll()">خروج از تمام نشست‌ها</button>
+      </div>
+      <table>
+        <thead><tr><th>زمان</th><th>کاربر</th><th>نقش</th><th>عملیات</th><th>جزئیات</th></tr></thead>
+        <tbody>
+          ${DB.logs.map(l=>`<tr><td>${l.time.slice(0,19).replace('T',' ')}</td><td>${l.actor}</td><td>${l.role}</td><td>${l.action}</td><td>${l.details}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+function logoutAll(){
+  sessionStorage.clear();
+  toast('تمام نشست‌های مدیریتی باطل شدند. صفحه را رفرش کنید.');
+  setTimeout(()=>location.reload(), 1200);
+}
+
+/* =========================================================
+   DYNAMIC MODAL HELPER
+   ========================================================= */
+function openDynamicModal(title, html, actions){
+  document.getElementById('dynTitle').textContent = title;
+  document.getElementById('dynBody').innerHTML = html;
+  const actWrap = document.getElementById('dynActions');
+  actWrap.innerHTML = '';
+  const cancel = document.createElement('button');
+  cancel.className = 'btn sec sm'; cancel.textContent = 'بستن';
+  cancel.onclick = ()=>closeModal('dynamicModal');
+  actWrap.appendChild(cancel);
+  (actions||[]).forEach(a=>{
+    const b = document.createElement('button');
+    b.className = a.cls || 'btn sm'; b.textContent = a.label;
+    b.onclick = a.onClick;
+    actWrap.appendChild(b);
+  });
+  openModal('dynamicModal');
+}
+
+/* INIT */
+(async function init(){
+  await loadDB();
+  if(SESSION){ enterPanel(); }
+  // Optional: uncomment below if you want login modal open directly in dev
+  // openModal('loginModal');
+})();
 </script>
 </body>
 </html>
