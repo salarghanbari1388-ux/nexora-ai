@@ -542,6 +542,13 @@ body::after {
   position: relative; z-index: 2;
   font-size: 4rem;
   filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));
+  width: 100px; height: 100px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.twin-avatar-big img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
 }
 .twin-name {
   font-size: 1.7rem; font-weight: 800;
@@ -603,6 +610,8 @@ body::after {
   cursor: pointer; font-size: 1.6rem;
   display: flex; align-items: center; justify-content: center;
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
 }
 .avatar-option:hover {
   border-color: var(--purple);
@@ -614,6 +623,18 @@ body::after {
   background: rgba(212, 175, 55, 0.15);
   box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
   transform: scale(1.08);
+}
+.avatar-option.avatar-upload {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(6, 182, 212, 0.15));
+  border: 1px dashed rgba(168, 85, 247, 0.5);
+}
+.avatar-option.avatar-upload.active {
+  border-style: solid;
+  border-color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.15);
+}
+.avatar-option img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block;
 }
 
 .traits { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
@@ -729,6 +750,10 @@ body::after {
   font-size: 1.1rem;
   flex-shrink: 0;
   margin-top: 2px;
+  overflow: hidden;
+}
+.chat-msg-avatar img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
 }
 .chat-msg.user .chat-msg-avatar {
   background: linear-gradient(135deg, var(--gold-bright), var(--gold));
@@ -1119,7 +1144,7 @@ body::after {
   .nav { padding: 0.8rem 1rem; }
   .hero-orb { width: 140px; height: 140px; }
   .twin-orb { width: 140px; height: 140px; }
-  .twin-avatar-big { font-size: 3rem; }
+  .twin-avatar-big { font-size: 3rem; width: 80px; height: 80px; }
   .btn { padding: 0.55rem 1.1rem; font-size: 0.9rem; }
   .btn-lg { padding: 0.75rem 1.4rem; font-size: 0.95rem; }
   .admin-tab { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
@@ -1254,6 +1279,10 @@ body::after {
               <div class="avatar-option" data-avatar="🌙">🌙</div>
               <div class="avatar-option" data-avatar="⚡">⚡</div>
               <div class="avatar-option" data-avatar="🔥">🔥</div>
+              <label class="avatar-option avatar-upload" id="avatar-upload-btn" title="آپلود عکس از گالری">
+                📷
+                <input type="file" id="avatar-upload-input" accept="image/*">
+              </label>
             </div>
           </div>
 
@@ -1665,6 +1694,122 @@ let isAdmin = false;
 let heartbeatTimer = null;
 let statsTimer = null;
 
+// ============ AVATAR HELPERS ============
+function isImageAvatar(av) {
+  return typeof av === 'string' && av.startsWith('data:image');
+}
+
+function avatarHTML(av, fallback = '🤖') {
+  if (!av) return fallback;
+  if (isImageAvatar(av)) {
+    return `<img src="${av}" alt="avatar">`;
+  }
+  return escapeHtml(av);
+}
+
+async function resizeImageFile(file, maxSize = 256) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => reject(new Error('عکس نامعتبر'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('خطا در خواندن فایل'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleAvatarUpload(file) {
+  if (!file || !currentTwin) return;
+  if (!file.type.startsWith('image/')) {
+    showToast('فقط فایل تصویری مجاز است', 'error');
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    showToast('حجم عکس باید کمتر از ۵ مگابایت باشد', 'error');
+    return;
+  }
+  try {
+    const dataUrl = await resizeImageFile(file, 256);
+    currentTwin.avatar = dataUrl;
+    saveTwin(currentUser.id, currentTwin);
+    renderTwin();
+    document.querySelectorAll('.chat-msg.bot .chat-msg-avatar').forEach(el => {
+      el.innerHTML = avatarHTML(currentTwin.avatar, '🤖');
+    });
+    showToast('آواتار با موفقیت تغییر کرد ✨', 'success');
+    addLog(`تغییر آواتار: ${currentUser.username}`, 'twin');
+  } catch (err) {
+    showToast('خطا در بارگذاری عکس', 'error');
+  }
+}
+
+// ============ PROFANITY FILTER ============
+// لیست کلمات ممنوعه — خودت کامل کن
+const BAD_WORDS = [
+  // 'کلمه۱', 'کلمه۲', ...
+];
+const BAD_WORDS_RE = BAD_WORDS.filter(Boolean).map(w =>
+  new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')
+);
+
+function sanitizeText(text) {
+  if (!text) return '';
+  let out = String(text);
+  BAD_WORDS_RE.forEach(re => { out = out.replace(re, '***'); });
+  return out;
+}
+
+function containsProfanity(text) {
+  return BAD_WORDS_RE.some(re => re.test(text));
+}
+
+// ============ WORD LEARNING ============
+function learnWordsFromText(text) {
+  if (!currentTwin || !text) return;
+  if (!currentTwin.vocab) currentTwin.vocab = {};
+  if (containsProfanity(text)) return;
+
+  const cleaned = text
+    .replace(/[^\u0600-\u06FF\w\s]/g, ' ')
+    .replace(/[۰-۹]/g, ' ');
+  const words = cleaned
+    .split(/\s+/)
+    .map(w => w.trim())
+    .filter(w => w.length >= 4 && w.length <= 20)
+    .filter(w => !BAD_WORDS.some(b => b && w.toLowerCase().includes(b.toLowerCase())));
+
+  const counts = {};
+  words.forEach(w => { counts[w] = (counts[w] || 0) + 1; });
+  Object.entries(counts).forEach(([w, c]) => {
+    currentTwin.vocab[w] = (currentTwin.vocab[w] || 0) + c;
+  });
+
+  const top = Object.entries(currentTwin.vocab)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 50);
+  currentTwin.vocab = Object.fromEntries(top);
+}
+
+function pickLearnedWord() {
+  const vocab = currentTwin?.vocab;
+  if (!vocab) return null;
+  const entries = Object.entries(vocab);
+  if (!entries.length) return null;
+  const top = entries.slice(0, 20);
+  return top[Math.floor(Math.random() * top.length)][0];
+}
+
 // ============ AUTH ============
 async function signUp({ fullName, username, email, password }) {
   const settings = DB.getSettings();
@@ -1704,6 +1849,7 @@ function createNewTwin() {
     occupation: '', motto: '',
     mood: 'آرام',
     checkins: [], conversation: [],
+    vocab: {},
     createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
   };
 }
@@ -1794,7 +1940,6 @@ function loadTwin(userId) {
     DB.saveTwins(twins);
   }
   const t = twins[userId];
-  // Migration for older data
   if (!t.avatar) t.avatar = '🤖';
   if (!t.traits) t.traits = { energy: 50, focus: 50, creativity: 50, discipline: 50, calm: 50 };
   if (!t.traits.calm) t.traits.calm = 50;
@@ -1806,6 +1951,7 @@ function loadTwin(userId) {
   if (!t.occupation) t.occupation = '';
   if (!t.motto) t.motto = '';
   if (!t.conversation) t.conversation = [];
+  if (!t.vocab) t.vocab = {};
   DB.saveTwins(twins);
   return t;
 }
@@ -1815,6 +1961,29 @@ function saveTwin(userId, twin) {
   twin.updatedAt = new Date().toISOString();
   twins[userId] = twin;
   DB.saveTwins(twins);
+}
+
+function saveTwinForm() {
+  if (!currentTwin) return;
+  currentTwin.name = $('#twin-name-input').value.trim() || 'دوقلوی من';
+  currentTwin.interests = $('#twin-interests').value.trim();
+  currentTwin.goals = $('#twin-goals').value.trim();
+  currentTwin.values = $('#twin-values').value.trim();
+  currentTwin.challenges = $('#twin-challenges').value.trim();
+  currentTwin.dreams = $('#twin-dreams').value.trim();
+  currentTwin.occupation = $('#twin-occupation').value.trim();
+  currentTwin.motto = $('#twin-motto').value.trim();
+  currentTwin.traits = {
+    energy: +$('#trait-energy').value,
+    focus: +$('#trait-focus').value,
+    creativity: +$('#trait-creativity').value,
+    discipline: +$('#trait-discipline').value,
+    calm: +$('#trait-calm').value
+  };
+  saveTwin(currentUser.id, currentTwin);
+  renderTwin();
+  showToast('اطلاعات دوقلو ذخیره شد 💾', 'success');
+  addLog(`ذخیره دوقلو: ${currentUser.username}`, 'twin');
 }
 
 function addCheckin() {
@@ -1834,6 +2003,15 @@ function addCheckin() {
   renderTwin();
   showToast(response, 'success');
   addLog(`چک‌این: ${currentUser.username} (${mood})`, 'twin');
+}
+
+function clearChat() {
+  if (!currentTwin) return;
+  if (!confirm('گفتگو با دوقلو پاک شود؟')) return;
+  currentTwin.conversation = [];
+  saveTwin(currentUser.id, currentTwin);
+  renderConversation();
+  showToast('گفتگو پاک شد', 'success');
 }
 
 function touchLastSeen() {
@@ -1910,7 +2088,9 @@ const TwinBrain = {
   pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
 
   generateReply(userText, twin, user) {
-    const text = userText.toLowerCase().trim();
+    const safeText = sanitizeText(userText);
+    const text = safeText.toLowerCase().trim();
+
     const ctx = {
       userName: user.full_name || user.username,
       twinName: twin.name || 'دوقلوی تو',
@@ -1925,13 +2105,21 @@ const TwinBrain = {
       traits: twin.traits
     };
 
-    // 1) Greeting
-    if (/^(سلام|درود|hi|hello|hey|صبح بخیر|شب بخیر|خسته نباشی)/.test(text)) {
-      return this.pick([
-        `سلام ${ctx.userName}! من ${ctx.twinName} هستم. امروز چی توی ذهنته؟`,
-        `${ctx.userName} جان سلام! من اینجام — چه موضوعی رو با هم بررسی کنیم؟`,
-        `سلام دوست من! آماده‌ام که با هم فکر کنیم. از کجا شروع کنیم؟`
-      ]);
+    // 1) Greeting — صمیمی‌تر
+    if (/^(سلام|درود|hi|hello|hey|صبح بخیر|شب بخیر|خسته نباشی|چطوری|خوبی|چه خبر)/.test(text)) {
+      const friendly = [
+        `سلام ${ctx.userName}! خوبی؟ چه خبرا؟ 😊`,
+        `${ctx.userName} جان سلام! چطوری؟ امروز چه خبر؟`,
+        `هی سلام! خوش اومدی ${ctx.userName} جان 😄 بگو ببینم چه خبرا؟`,
+        `سلام رفیق! چه خبر از خودت؟ من که دلم برات یه ذره شده 😉`,
+        `سلام سلام! خوبی؟ بگو ببینم امروز چیکارا کردی؟`
+      ];
+      let reply = this.pick(friendly);
+      const w = pickLearnedWord();
+      if (w && Math.random() < 0.4) {
+        reply += ` راستی، بازم از «${w}» حرف می‌زنی 😉`;
+      }
+      return reply;
     }
 
     // 2) Who are you
@@ -1941,7 +2129,7 @@ const TwinBrain = {
       if (ctx.interests.length) desc += `علایقم: ${ctx.interests.join('، ')}.\n`;
       if (ctx.goals.length) desc += `همراه تو در مسیر: ${ctx.goals.join('، ')}.\n`;
       if (ctx.motto) desc += `شعارمون: «${ctx.motto}»`;
-      return desc;
+      return sanitizeText(desc);
     }
 
     // 3) Interest-based topic match
@@ -1955,15 +2143,18 @@ const TwinBrain = {
       }
     }
 
-    // 4) Ask about goals
-    if (/هدف|آرزو|برنامه|می‌خوام|میخوام|باید/.test(text) && ctx.goals.length) {
-      return `هدفتون که «${ctx.goals[0]}» هست. بیا این رو بشکنیم به قدم‌های کوچیک. اولین قدم امروز چیه؟`;
-    }
-    if (/هدف|آرزو|برنامه/.test(text) && ctx.goals.length === 0) {
+    // 4) Goals
+    if (/هدف|آرزو|برنامه|می‌خوام|میخوام|باید/.test(text)) {
+      if (ctx.goals.length) {
+        let r = `هدفتون که «${ctx.goals[0]}» هست. بیا این رو بشکنیم به قدم‌های کوچیک. اولین قدم امروز چیه؟`;
+        const w = pickLearnedWord();
+        if (w && Math.random() < 0.3) r += ` راستی «${w}» هم توی ذهنمه 😉`;
+        return r;
+      }
       return 'هنوز هدفت رو ثبت نکردی! از تنظیمات دوقلو برام بنویس تا بتونم دقیق‌تر همفکری کنم.';
     }
 
-    // 5) Ask about values
+    // 5) Values
     if (/ارزش|مهم|اصول/.test(text) && ctx.values.length) {
       return `برای تو این‌ها مهمه: ${ctx.values.join('، ')}. کدومش الان بیشتر به کارت میاد؟`;
     }
@@ -1980,9 +2171,9 @@ const TwinBrain = {
       ]);
     }
 
-    // 7) Advice request
+    // 7) Advice
     if (/نظرت|فکرت|عقیدت|توصیه|پیشنهاد|چیکار کنم|چه کار کنم|چه کنم/.test(text)) {
-      return this.advise(ctx, userText);
+      return this.advise(ctx, text);
     }
 
     // 8) Dreams
@@ -1995,13 +2186,13 @@ const TwinBrain = {
       return `شعاری که برای خودت انتخاب کردی: «${ctx.motto}» — این جمله خیلی قدرتمنده. امروز چطور می‌تونی بهش عمل کنی؟`;
     }
 
-    // 10) Mood-based
+    // 10) Mood
     if (/حالت|حس|چطوری/.test(text)) {
       return `من ${ctx.mood} هستم. تو چطور؟ امروز چه حسی داری؟`;
     }
 
     // 11) Default
-    return this.defaultResponse(ctx, userText);
+    return this.defaultResponse(ctx, text);
   },
 
   advise(ctx, userText) {
@@ -2044,12 +2235,18 @@ const TwinBrain = {
 
     const bit = contextBits[Math.floor(Math.random() * contextBits.length)];
 
-    return this.pick([
+    let reply = this.pick([
       `جالبه. راستی، وقتی به ${bit} فکر می‌کنم، یه چیزی ذهنم رو مشغول کرده — تو چطور؟`,
       `درکت می‌کنم. بیا از ${bit} شروع کنیم ببینیم کجا می‌رسیم.`,
       `خب، با توجه به ${bit}، فکر می‌کنی بهترین قدم بعدی چیه؟`,
       `بیشتر برام بگو. می‌خوام از زاویه‌ی ${bit} بهش نگاه کنیم.`
     ]);
+
+    const w = pickLearnedWord();
+    if (w && Math.random() < 0.35) {
+      reply += ` راستی، کلمه‌ی «${w}» که گفتی هم ذهنم رو مشغول کرده 😉`;
+    }
+    return reply;
   }
 };
 
@@ -2080,7 +2277,7 @@ function addChatMessage(msg) {
   const box = $('#chat-messages');
   const el = document.createElement('div');
   el.className = 'chat-msg ' + msg.role;
-  const avatar = msg.role === 'user' ? '👤' : (currentTwin.avatar || '🤖');
+  const avatar = msg.role === 'user' ? '👤' : avatarHTML(currentTwin.avatar, '🤖');
   el.innerHTML = `
     <div class="chat-msg-avatar">${avatar}</div>
     <div class="chat-msg-bubble">
@@ -2098,7 +2295,7 @@ function showTyping() {
   el.className = 'chat-msg bot';
   el.id = 'typing-el';
   el.innerHTML = `
-    <div class="chat-msg-avatar">${currentTwin.avatar || '🤖'}</div>
+    <div class="chat-msg-avatar">${avatarHTML(currentTwin.avatar, '🤖')}</div>
     <div class="typing-indicator"><span></span><span></span><span></span></div>
   `;
   box.appendChild(el);
@@ -2117,13 +2314,17 @@ async function sendChatMessage(text) {
   saveTwin(currentUser.id, currentTwin);
   addChatMessage(userMsg);
 
+  // یادگیری کلمات کاربر
+  learnWordsFromText(text);
+  saveTwin(currentUser.id, currentTwin);
+
   showTyping();
   const delay = 600 + Math.random() * 800;
   await new Promise(r => setTimeout(r, delay));
   hideTyping();
 
   const replyText = TwinBrain.generateReply(text, currentTwin, currentUser);
-  const botMsg = { role: 'bot', text: replyText, at: new Date().toISOString() };
+  const botMsg = { role: 'bot', text: sanitizeText(replyText), at: new Date().toISOString() };
   currentTwin.conversation = [...(currentTwin.conversation || []), botMsg].slice(-200);
   saveTwin(currentUser.id, currentTwin);
   addChatMessage(botMsg);
@@ -2136,7 +2337,7 @@ function renderTwin() {
   if (!t) return;
   $('#twin-name').textContent = t.name || 'دوقلوی من';
   $('#twin-mood').textContent = 'حال‌وهوا: ' + (t.mood || 'آرام');
-  $('#twin-avatar-big').textContent = t.avatar || '🤖';
+  $('#twin-avatar-big').innerHTML = avatarHTML(t.avatar, '🤖');
 
   $('#twin-name-input').value = t.name || '';
   $('#twin-interests').value = t.interests || '';
@@ -2155,7 +2356,14 @@ function renderTwin() {
   $('#trait-calm').value = traits.calm || 50;
 
   $$('.avatar-option').forEach(el => {
-    el.classList.toggle('active', el.dataset.avatar === (t.avatar || '🤖'));
+    if (el.id === 'avatar-upload-btn') {
+      el.classList.toggle('active', isImageAvatar(t.avatar));
+      el.innerHTML = isImageAvatar(t.avatar)
+        ? `<img src="${t.avatar}" alt="avatar"><input type="file" id="avatar-upload-input" accept="image/*">`
+        : `📷<input type="file" id="avatar-upload-input" accept="image/*">`;
+    } else {
+      el.classList.toggle('active', !isImageAvatar(t.avatar) && el.dataset.avatar === (t.avatar || '🤖'));
+    }
   });
 
   const avg = (traits.energy + traits.focus + traits.creativity + traits.discipline + (traits.calm || 50)) / 5;
@@ -2227,6 +2435,11 @@ function renderAdminOverview() {
   const pending = users.filter(u => u.status === 'pending').length;
   const active = users.filter(u => u.status === 'active').length;
 
+  // آمار ثبت‌نام امروز و هفته
+  const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+  const cntToday = users.filter(u => u.createdAt && new Date(u.createdAt) >= todayStart).length;
+  const cntWeek = users.filter(u => u.createdAt && (now - new Date(u.createdAt).getTime()) < 7 * 24 * 3600 * 1000).length;
+
   const totalChats = Object.values(twins).reduce((s, t) => s + (t.conversation?.length || 0), 0);
   const totalCheckins = Object.values(twins).reduce((s, t) => s + (t.checkins?.length || 0), 0);
 
@@ -2234,6 +2447,8 @@ function renderAdminOverview() {
     <div class="admin-stat"><div class="admin-stat-value">${faNum(total)}</div><div class="admin-stat-label">کل کاربران</div></div>
     <div class="admin-stat"><div class="admin-stat-value">${faNum(active)}</div><div class="admin-stat-label">فعال</div></div>
     <div class="admin-stat"><div class="admin-stat-value">${faNum(pending)}</div><div class="admin-stat-label">در انتظار تأیید</div></div>
+    <div class="admin-stat"><div class="admin-stat-value">${faNum(cntToday)}</div><div class="admin-stat-label">ثبت‌نام امروز</div></div>
+    <div class="admin-stat"><div class="admin-stat-value">${faNum(cntWeek)}</div><div class="admin-stat-label">۷ روز اخیر</div></div>
     <div class="admin-stat"><div class="admin-stat-value">${faNum(online)}</div><div class="admin-stat-label">آنلاین</div></div>
     <div class="admin-stat"><div class="admin-stat-value">${faNum(banned)}</div><div class="admin-stat-label">مسدود</div></div>
     <div class="admin-stat"><div class="admin-stat-value">${faNum(totalChats)}</div><div class="admin-stat-label">پیام‌های گفتگو</div></div>
@@ -2301,7 +2516,6 @@ function renderAdminRegistrations() {
   $('#toggle-require-approval').classList.toggle('on', !!settings.requireApproval);
   $('#toggle-signup-enabled').classList.toggle('on', !!settings.signupEnabled);
 
-  // Filter
   let list = users;
   if (regFilter === 'pending') list = list.filter(u => u.status === 'pending');
   else if (regFilter === 'active') list = list.filter(u => u.status === 'active');
@@ -2309,7 +2523,6 @@ function renderAdminRegistrations() {
 
   list = [...list].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-  // Group by day
   const groups = {};
   list.forEach(u => {
     const d = new Date(u.createdAt);
@@ -2442,7 +2655,7 @@ function adminViewUser(uid) {
     '--- دوقلو ---',
     twin ? [
       `نام: ${twin.name}`,
-      `آواتار: ${twin.avatar}`,
+      `آواتار: ${isImageAvatar(twin.avatar) ? 'عکس آپلودشده' : twin.avatar}`,
       `حال‌وهوا: ${twin.mood}`,
       `علایق: ${twin.interests || '—'}`,
       `اهداف: ${twin.goals || '—'}`,
@@ -2557,249 +2770,271 @@ function exportData() {
   const a = document.createElement('a');
   a.href = url;
   a.download = `nexora-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
   a.click();
+  document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  addLog('خروجی داده', 'admin');
-  showToast('فایل دانلود شد', 'success');
+  showToast('فایل پشتیبان دانلود شد', 'success');
 }
 
-function copyData() {
-  const data = { exportedAt: new Date().toISOString(), users: DB.getUsers(), twins: DB.getTwins(), settings: DB.getSettings(), logs: DB.getLogs() };
-  navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(() =>
-    showToast('کپی شد', 'success')).catch(() => showToast('خطا', 'error'));
+async function copyData() {
+  const data = { users: DB.getUsers(), twins: DB.getTwins(), settings: DB.getSettings() };
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+    showToast('داده‌ها در کلیپ‌بورد کپی شد', 'success');
+  } catch {
+    showToast('خطا در کپی', 'error');
+  }
 }
 
 function importData() {
-  const text = $('#import-data').value.trim();
-  if (!text) return showToast('JSON را وارد کنید', 'error');
-  let data;
-  try { data = JSON.parse(text); } catch (e) { return showToast('JSON نامعتبر', 'error'); }
-  if (!confirm('⚠️ جایگزینی همه داده‌ها؟')) return;
-  if (Array.isArray(data.users)) DB.saveUsers(data.users);
-  if (data.twins) DB.saveTwins(data.twins);
-  if (data.settings) DB.saveSettings(data.settings);
-  if (Array.isArray(data.logs)) DB.saveLogs(data.logs);
-  addLog('بازیابی داده', 'admin');
-  showToast('بازیابی شد', 'success');
-  $('#import-data').value = '';
-  renderAdminPanel();
+  const txt = $('#import-data').value.trim();
+  if (!txt) return showToast('محتوای JSON خالی است', 'error');
+  try {
+    const data = JSON.parse(txt);
+    if (!confirm('تمام داده‌های فعلی جایگزین می‌شوند. مطمئنی؟')) return;
+    if (data.users) DB.saveUsers(data.users);
+    if (data.twins) DB.saveTwins(data.twins);
+    if (data.settings) DB.saveSettings(data.settings);
+    if (data.logs) DB.saveLogs(data.logs);
+    showToast('داده‌ها بازیابی شد', 'success');
+    renderAdminPanel();
+    loadPublicStats();
+  } catch {
+    showToast('فرمت JSON نامعتبر است', 'error');
+  }
 }
 
 function wipeAllData() {
-  if (!confirm('⚠️ حذف کامل همه داده‌ها؟')) return;
-  if (!confirm('مطمئنید؟ بازگشت‌پذیر نیست!')) return;
-  [KEYS.USERS, KEYS.TWINS, KEYS.SESSION, KEYS.SETTINGS, KEYS.LOGS].forEach(k => localStorage.removeItem(k));
-  addLog('حذف کامل داده‌ها', 'admin');
+  if (!confirm('⚠️ همه داده‌ها حذف می‌شوند. مطمئنی؟')) return;
+  if (!confirm('این کار غیرقابل بازگشت است. بار آخر: ادامه؟')) return;
+  [KEYS.USERS, KEYS.TWINS, KEYS.LOGS, KEYS.SETTINGS].forEach(k => localStorage.removeItem(k));
   showToast('همه داده‌ها حذف شد', 'success');
   renderAdminPanel();
   loadPublicStats();
 }
 
-// ============ SECRET ADMIN TRIGGER ============
-let adminBuf = '';
-let logoClicks = 0;
-let logoTimer = null;
+function clearLogs() {
+  if (!confirm('همه لاگ‌ها پاک شوند؟')) return;
+  DB.saveLogs([]);
+  renderAdminLogs();
+  showToast('لاگ‌ها پاک شد', 'success');
+}
 
-document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  if (e.key.length === 1) {
-    adminBuf += e.key;
-    if (adminBuf.length > ADMIN_CONFIG.secretCode.length) adminBuf = adminBuf.slice(-ADMIN_CONFIG.secretCode.length);
-    if (adminBuf === ADMIN_CONFIG.secretCode) {
-      adminBuf = '';
-      if (isAdminLoggedIn()) enterAdminPanel();
-      else $('#admin-login-modal').classList.remove('hidden');
+function saveBroadcast() {
+  const msg = $('#broadcast-message').value.trim();
+  const s = DB.getSettings();
+  s.broadcast = msg;
+  DB.saveSettings(s);
+  updateBroadcastBanner();
+  showToast('پیام سراسری ذخیره شد 📢', 'success');
+  addLog('پیام سراسری ذخیره شد', 'admin');
+}
+
+function clearBroadcast() {
+  const s = DB.getSettings();
+  s.broadcast = '';
+  DB.saveSettings(s);
+  $('#broadcast-message').value = '';
+  updateBroadcastBanner();
+  showToast('پیام سراسری پاک شد', 'success');
+}
+
+function toggleSetting(key, el) {
+  const s = DB.getSettings();
+  s[key] = !s[key];
+  DB.saveSettings(s);
+  el.classList.toggle('on', !!s[key]);
+  const labels = {
+    maintenance: 'حالت تعمیر',
+    statsVisible: 'نمایش آمار عمومی',
+    requireApproval: 'نیاز به تأیید مدیر',
+    signupEnabled: 'اجازه ثبت‌نام جدید'
+  };
+  showToast(`${labels[key] || key} ${s[key] ? 'فعال' : 'غیرفعال'} شد`, 'success');
+  addLog(`تنظیم ${key} → ${s[key]}`, 'admin');
+  updateBroadcastBanner();
+  loadPublicStats();
+  if (key === 'requireApproval' || key === 'signupEnabled') renderAdminRegistrations();
+}
+
+function forgotPasswordFlow() {
+  const id = prompt('ایمیل یا نام کاربری خود را وارد کنید:');
+  if (!id) return;
+  (async () => {
+    try {
+      const code = await requestPasswordReset(id);
+      alert(`کد بازیابی: ${code}\n(در نسخه واقعی این کد به ایمیل ارسال می‌شود)`);
+      const entered = prompt('کد را وارد کنید:');
+      if (!entered) return;
+      const newPw = prompt('رمز جدید (حداقل ۶ کاراکتر):');
+      if (!newPw || newPw.length < 6) return showToast('رمز نامعتبر', 'error');
+      await resetPassword(id, entered, newPw);
+      showToast('رمز با موفقیت بازنشانی شد', 'success');
+    } catch (err) {
+      showToast(err.message, 'error');
     }
-  }
-});
+  })();
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-  const logo = $('#brand-logo');
-  if (logo) {
-    logo.addEventListener('click', () => {
-      logoClicks++;
-      clearTimeout(logoTimer);
-      logoTimer = setTimeout(() => logoClicks = 0, ADMIN_CONFIG.logoClickWindowMs);
-      if (logoClicks >= ADMIN_CONFIG.logoClicksNeeded) {
-        logoClicks = 0;
-        if (isAdminLoggedIn()) enterAdminPanel();
-        else $('#admin-login-modal').classList.remove('hidden');
-      }
-    });
+// ============ AUTH MODAL ============
+function openAuthModal(tab) {
+  $('#auth-modal').classList.remove('hidden');
+  if (tab === 'signup') {
+    $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'signup'));
+    $('#login-form').classList.add('hidden');
+    $('#signup-form').classList.remove('hidden');
+  } else {
+    $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'login'));
+    $('#login-form').classList.remove('hidden');
+    $('#signup-form').classList.add('hidden');
   }
-});
+}
 
-// ============ CLICK ACTIONS ============
-document.addEventListener('click', async (e) => {
+// ============ EVENT DELEGATION ============
+document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el) return;
   const action = el.dataset.action;
-  e.preventDefault();
-
-  if (action === 'open-auth') { $('#auth-modal').classList.remove('hidden'); switchAuthTab(el.dataset.tab || 'login'); }
-  if (action === 'close-auth') $('#auth-modal').classList.add('hidden');
-  if (action === 'close-admin-login') $('#admin-login-modal').classList.add('hidden');
-
-  if (action === 'forgot') {
-    const id = prompt('ایمیل یا نام کاربری:');
-    if (!id) return;
-    try {
-      const code = await requestPasswordReset(id);
-      const entered = prompt('⚠️ کد بازیابی: ' + code + '\n\nکد را وارد کنید:');
-      if (!entered) return;
-      const pw = prompt('رمز جدید (حداقل ۶ کاراکتر):');
-      if (!pw || pw.length < 6) return showToast('رمز کوتاه', 'error');
-      await resetPassword(id, entered, pw);
-      showToast('رمز تغییر کرد', 'success');
-    } catch (err) { showToast(err.message, 'error'); }
-  }
-
-  if (action === 'logout') signOut();
-  if (action === 'go-twin') { renderTwin(); renderConversation(); show('twin'); }
-  if (action === 'go-dashboard') show('dashboard');
-
-  if (action === 'save-twin') {
-    if (!currentTwin || !currentUser) return;
-    currentTwin.name = $('#twin-name-input').value.trim() || 'دوقلوی من';
-    currentTwin.interests = $('#twin-interests').value.trim();
-    currentTwin.goals = $('#twin-goals').value.trim();
-    currentTwin.values = $('#twin-values').value.trim();
-    currentTwin.challenges = $('#twin-challenges').value.trim();
-    currentTwin.dreams = $('#twin-dreams').value.trim();
-    currentTwin.occupation = $('#twin-occupation').value.trim();
-    currentTwin.motto = $('#twin-motto').value.trim();
-    currentTwin.traits = {
-      energy: +$('#trait-energy').value,
-      focus: +$('#trait-focus').value,
-      creativity: +$('#trait-creativity').value,
-      discipline: +$('#trait-discipline').value,
-      calm: +$('#trait-calm').value
-    };
-    const av = document.querySelector('.avatar-option.active');
-    if (av) currentTwin.avatar = av.dataset.avatar;
-    saveTwin(currentUser.id, currentTwin);
-    renderTwin();
-    showToast('اطلاعات ذخیره شد — دوقلو حالا تو رو بهتر می‌شناسه', 'success');
-  }
-
-  if (action === 'checkin') addCheckin();
-
-  if (action === 'clear-chat') {
-    if (!currentTwin) return;
-    if (!confirm('پاک کردن کل گفتگو؟')) return;
-    currentTwin.conversation = [];
-    saveTwin(currentUser.id, currentTwin);
-    renderConversation();
-    showToast('گفتگو پاک شد', 'success');
-  }
-
-  // Admin actions
-  if (action === 'admin-logout') adminLogout();
-  if (action === 'admin-refresh-users') { renderAdminUsers(); showToast('به‌روزرسانی شد', 'success'); }
-  if (action === 'admin-view-user') adminViewUser(el.dataset.userId);
-  if (action === 'admin-approve') adminApprove(el.dataset.userId);
-  if (action === 'admin-reject') adminReject(el.dataset.userId);
-  if (action === 'admin-ban') adminBan(el.dataset.userId);
-  if (action === 'admin-unban') adminUnban(el.dataset.userId);
-  if (action === 'admin-delete') adminDelete(el.dataset.userId);
-
-  if (action === 'toggle-maintenance') {
-    const s = DB.getSettings(); s.maintenance = !s.maintenance; DB.saveSettings(s);
-    renderAdminSettings(); addLog(`حالت تعمیر: ${s.maintenance ? 'فعال' : 'خاموش'}`, 'admin');
-    showToast(`حالت تعمیر ${s.maintenance ? 'فعال' : 'خاموش'}`, 'success');
-  }
-  if (action === 'toggle-stats') {
-    const s = DB.getSettings(); s.statsVisible = !s.statsVisible; DB.saveSettings(s);
-    renderAdminSettings(); addLog(`آمار عمومی: ${s.statsVisible ? 'فعال' : 'خاموش'}`, 'admin');
-    showToast(`آمار عمومی ${s.statsVisible ? 'فعال' : 'خاموش'}`, 'success');
-    loadPublicStats();
-  }
-  if (action === 'toggle-require-approval') {
-    const s = DB.getSettings(); s.requireApproval = !s.requireApproval; DB.saveSettings(s);
-    renderAdminRegistrations(); addLog(`نیاز به تأیید: ${s.requireApproval ? 'فعال' : 'خاموش'}`, 'admin');
-    showToast(`نیاز به تأیید مدیر ${s.requireApproval ? 'فعال' : 'خاموش'} شد`, 'success');
-  }
-  if (action === 'toggle-signup-enabled') {
-    const s = DB.getSettings(); s.signupEnabled = !s.signupEnabled; DB.saveSettings(s);
-    renderAdminRegistrations(); addLog(`ثبت‌نام جدید: ${s.signupEnabled ? 'فعال' : 'خاموش'}`, 'admin');
-    showToast(`ثبت‌نام جدید ${s.signupEnabled ? 'فعال' : 'خاموش'} شد`, 'success');
-  }
-
-  if (action === 'save-broadcast') {
-    const msg = $('#broadcast-message').value.trim();
-    const s = DB.getSettings(); s.broadcast = msg; DB.saveSettings(s);
-    updateBroadcastBanner(); addLog('پیام سراسری ثبت شد', 'admin');
-    showToast('پیام ثبت شد', 'success');
-  }
-  if (action === 'clear-broadcast') {
-    const s = DB.getSettings(); s.broadcast = ''; DB.saveSettings(s);
-    $('#broadcast-message').value = '';
-    updateBroadcastBanner(); addLog('پیام سراسری پاک شد', 'admin');
-    showToast('پاک شد', 'success');
-  }
-
-  if (action === 'export-data') exportData();
-  if (action === 'copy-data') copyData();
-  if (action === 'import-data') importData();
-  if (action === 'wipe-all-data') wipeAllData();
-  if (action === 'clear-logs') {
-    if (!confirm('پاک کردن همه لاگ‌ها؟')) return;
-    DB.saveLogs([]); renderAdminLogs(); renderAdminOverview();
-    showToast('لاگ‌ها پاک شد', 'success');
+  switch (action) {
+    case 'open-auth': openAuthModal(el.dataset.tab || 'login'); break;
+    case 'close-auth': $('#auth-modal').classList.add('hidden'); break;
+    case 'close-admin-login': $('#admin-login-modal').classList.add('hidden'); break;
+    case 'logout': signOut(); break;
+    case 'go-twin':
+      if (!currentTwin) { showToast('دوقلوی شما بارگذاری نشد', 'error'); return; }
+      show('twin');
+      renderTwin();
+      renderConversation();
+      break;
+    case 'go-dashboard': show('dashboard'); break;
+    case 'save-twin': saveTwinForm(); break;
+    case 'checkin': addCheckin(); break;
+    case 'clear-chat': clearChat(); break;
+    case 'admin-logout': adminLogout(); break;
+    case 'admin-refresh-users':
+      renderAdminPanel();
+      showToast('به‌روزرسانی شد', 'success');
+      break;
+    case 'admin-approve': adminApprove(el.dataset.userId); break;
+    case 'admin-reject': adminReject(el.dataset.userId); break;
+    case 'admin-ban': adminBan(el.dataset.userId); break;
+    case 'admin-unban': adminUnban(el.dataset.userId); break;
+    case 'admin-delete': adminDelete(el.dataset.userId); break;
+    case 'admin-view-user': adminViewUser(el.dataset.userId); break;
+    case 'save-broadcast': saveBroadcast(); break;
+    case 'clear-broadcast': clearBroadcast(); break;
+    case 'export-data': exportData(); break;
+    case 'copy-data': copyData(); break;
+    case 'import-data': importData(); break;
+    case 'wipe-all-data': wipeAllData(); break;
+    case 'clear-logs': clearLogs(); break;
+    case 'toggle-require-approval': toggleSetting('requireApproval', el); break;
+    case 'toggle-signup-enabled': toggleSetting('signupEnabled', el); break;
+    case 'toggle-maintenance': toggleSetting('maintenance', el); break;
+    case 'toggle-stats': toggleSetting('statsVisible', el); break;
+    case 'forgot': forgotPasswordFlow(); break;
   }
 });
 
-// ============ AUTH TABS ============
-function switchAuthTab(tab) {
-  $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
-  $('#login-form').classList.toggle('hidden', tab !== 'login');
-  $('#signup-form').classList.toggle('hidden', tab !== 'signup');
-}
-$$('.auth-tab').forEach(tab => tab.addEventListener('click', () => switchAuthTab(tab.dataset.tab)));
-
-// ============ ADMIN TABS ============
-$$('.admin-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    $$('.admin-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    $$('.admin-section').forEach(s => s.classList.add('hidden'));
-    const sec = $('#admin-' + tab.dataset.adminTab);
-    if (sec) sec.classList.remove('hidden');
-  });
+// Admin tabs
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('[data-admin-tab]');
+  if (!tab) return;
+  $$('.admin-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  const target = tab.dataset.adminTab;
+  $$('.admin-section').forEach(s => s.classList.add('hidden'));
+  const map = {
+    overview: 'admin-overview',
+    registrations: 'admin-registrations',
+    users: 'admin-users',
+    settings: 'admin-settings',
+    data: 'admin-data',
+    logs: 'admin-logs'
+  };
+  const sec = $('#' + map[target]);
+  if (sec) sec.classList.remove('hidden');
+  if (target === 'overview') renderAdminOverview();
+  if (target === 'registrations') renderAdminRegistrations();
+  if (target === 'users') renderAdminUsers();
+  if (target === 'settings') renderAdminSettings();
+  if (target === 'logs') renderAdminLogs();
 });
 
-// ============ REG FILTER PILLS ============
+// Auth tabs
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.auth-tab');
+  if (!tab) return;
+  const tabName = tab.dataset.tab;
+  $$('.auth-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  if (tabName === 'login') {
+    $('#login-form').classList.remove('hidden');
+    $('#signup-form').classList.add('hidden');
+  } else {
+    $('#login-form').classList.add('hidden');
+    $('#signup-form').classList.remove('hidden');
+  }
+});
+
+// Registration filter pills
 document.addEventListener('click', (e) => {
   const pill = e.target.closest('.filter-pill');
   if (!pill) return;
+  $$('#reg-filter-pills .filter-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
   regFilter = pill.dataset.filter;
-  $$('.filter-pill').forEach(p => p.classList.toggle('active', p === pill));
   renderAdminRegistrations();
 });
 
-// ============ AVATAR PICKER ============
+// Avatar option click (emoji selection)
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('.avatar-option');
+  const opt = e.target.closest('.avatar-option');
+  if (!opt || opt.id === 'avatar-upload-btn') return;
+  if (!currentTwin) return;
+  if (!opt.dataset.avatar) return;
+  currentTwin.avatar = opt.dataset.avatar;
+  saveTwin(currentUser.id, currentTwin);
+  renderTwin();
+  document.querySelectorAll('.chat-msg.bot .chat-msg-avatar').forEach(el => {
+    el.innerHTML = avatarHTML(currentTwin.avatar, '🤖');
+  });
+});
+
+// Avatar upload change event
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'avatar-upload-input') {
+    const f = e.target.files?.[0];
+    if (f) handleAvatarUpload(f);
+    e.target.value = '';
+  }
+});
+
+// Trait sliders
+['energy', 'focus', 'creativity', 'discipline', 'calm'].forEach(key => {
+  const el = $('#trait-' + key);
   if (!el) return;
-  $$('.avatar-option').forEach(a => a.classList.remove('active'));
-  el.classList.add('active');
+  el.addEventListener('input', () => {
+    if (!currentTwin) return;
+    currentTwin.traits[key] = +el.value;
+    saveTwin(currentUser.id, currentTwin);
+  });
 });
 
-// ============ FORMS ============
-$('#login-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const btn = e.target.querySelector('button[type="submit"]');
-  btn.disabled = true; btn.textContent = 'در حال ورود...';
-  try {
-    const user = await signIn({ identifier: fd.get('identifier').toString(), password: fd.get('password').toString() });
-    $('#auth-modal').classList.add('hidden');
-    e.target.reset();
-    enterApp(user);
-  } catch (err) { showToast(err.message, 'error'); }
-  finally { btn.disabled = false; btn.textContent = 'ورود'; }
+// Logo clicks for admin access
+let logoClicks = [];
+$('#brand-logo').addEventListener('click', () => {
+  const now = Date.now();
+  logoClicks = logoClicks.filter(t => now - t < ADMIN_CONFIG.logoClickWindowMs);
+  logoClicks.push(now);
+  if (logoClicks.length >= ADMIN_CONFIG.logoClicksNeeded) {
+    logoClicks = [];
+    $('#admin-login-modal').classList.remove('hidden');
+  }
 });
 
+// Signup form
 $('#signup-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const fd = new FormData(e.target);
@@ -2823,6 +3058,25 @@ $('#signup-form').addEventListener('submit', async (e) => {
   finally { btn.disabled = false; btn.textContent = 'ثبت‌نام'; }
 });
 
+// Login form
+$('#login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'در حال ورود...';
+  try {
+    const user = await signIn({
+      identifier: fd.get('identifier').toString().trim(),
+      password: fd.get('password').toString()
+    });
+    e.target.reset();
+    $('#auth-modal').classList.add('hidden');
+    enterApp(user);
+  } catch (err) { showToast(err.message, 'error'); }
+  finally { btn.disabled = false; btn.textContent = 'ورود'; }
+});
+
+// Admin login form
 $('#admin-login-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const fd = new FormData(e.target);
@@ -2838,6 +3092,7 @@ $('#admin-login-form').addEventListener('submit', (e) => {
   finally { btn.disabled = false; btn.textContent = 'ورود به پنل مدیریت'; }
 });
 
+// Chat form
 $('#chat-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const inp = $('#chat-input');
@@ -2847,7 +3102,7 @@ $('#chat-form').addEventListener('submit', (e) => {
   sendChatMessage(text);
 });
 
-// ============ SEARCH ============
+// Admin user search
 document.addEventListener('input', (e) => {
   if (e.target.id === 'admin-user-search') renderAdminUsers();
 });
@@ -2907,7 +3162,12 @@ function init() {
         show('landing');
       }
     }
-    if (e.key === KEYS.USERS) loadPublicStats();
+    if (e.key === KEYS.USERS || e.key === KEYS.TWINS) {
+      loadPublicStats();
+      if (isAdmin && !$('#admin-panel').classList.contains('hidden')) {
+        renderAdminPanel();
+      }
+    }
     if (e.key === KEYS.SETTINGS) {
       updateBroadcastBanner(); loadPublicStats();
       if (isAdmin && !$('#admin-panel').classList.contains('hidden')) renderAdminSettings();
