@@ -1259,7 +1259,6 @@ body::after {
       </div>
 
       <div class="twin-layout">
-        <!-- Settings panel -->
         <div class="twin-settings">
           <h3>✨ هویت</h3>
           <div class="field-twin">
@@ -1336,7 +1335,6 @@ body::after {
           <div class="twin-history" id="twin-history"></div>
         </div>
 
-        <!-- Chat panel -->
         <div class="twin-chat">
           <div class="chat-header">
             <h3><span class="status-dot"></span> گفتگو با دوقلو</h3>
@@ -1377,11 +1375,10 @@ body::after {
         <button class="admin-tab" data-admin-tab="logs">📋 لاگ</button>
       </div>
 
-      <!-- Overview -->
       <section class="admin-section" id="admin-overview">
         <div class="admin-stats-grid" id="admin-stats-grid"></div>
         <div class="admin-card">
-          <h3>📊 کاربران جدید (۷ روز اخیر)</h3>
+          <h3>📊 کاربران جدید (۵ نفر آخر)</h3>
           <div id="admin-recent-users"></div>
         </div>
         <div class="admin-card">
@@ -1390,7 +1387,6 @@ body::after {
         </div>
       </section>
 
-      <!-- Registrations -->
       <section class="admin-section hidden" id="admin-registrations">
         <div class="admin-stats-grid" id="reg-stats-grid"></div>
 
@@ -1424,7 +1420,6 @@ body::after {
         </div>
       </section>
 
-      <!-- All Users -->
       <section class="admin-section hidden" id="admin-users">
         <div class="admin-card">
           <h3>👥 مدیریت کاربران</h3>
@@ -1451,7 +1446,6 @@ body::after {
         </div>
       </section>
 
-      <!-- Settings -->
       <section class="admin-section hidden" id="admin-settings">
         <div class="admin-card">
           <h3>⚙️ تنظیمات کلی سیستم</h3>
@@ -1485,7 +1479,6 @@ body::after {
         </div>
       </section>
 
-      <!-- Data -->
       <section class="admin-section hidden" id="admin-data">
         <div class="admin-card">
           <h3>💾 خروجی داده‌ها</h3>
@@ -1520,7 +1513,6 @@ body::after {
         </div>
       </section>
 
-      <!-- Logs -->
       <section class="admin-section hidden" id="admin-logs">
         <div class="admin-card">
           <h3>📋 لاگ فعالیت‌های سیستم</h3>
@@ -1599,7 +1591,7 @@ body::after {
 
 <script>
 // ============================================================
-// NEXORA — Full App Logic
+// NEXORA — Full App Logic (Unified)
 // ============================================================
 
 const ADMIN_CONFIG = {
@@ -1693,20 +1685,17 @@ let currentTwin = null;
 let isAdmin = false;
 let heartbeatTimer = null;
 let statsTimer = null;
+let regFilter = 'all';
 
 // ============ AVATAR HELPERS ============
 function isImageAvatar(av) {
   return typeof av === 'string' && av.startsWith('data:image');
 }
-
 function avatarHTML(av, fallback = '🤖') {
   if (!av) return fallback;
-  if (isImageAvatar(av)) {
-    return `<img src="${av}" alt="avatar">`;
-  }
+  if (isImageAvatar(av)) return `<img src="${av}" alt="avatar">`;
   return escapeHtml(av);
 }
-
 async function resizeImageFile(file, maxSize = 256) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -1728,17 +1717,10 @@ async function resizeImageFile(file, maxSize = 256) {
     reader.readAsDataURL(file);
   });
 }
-
 async function handleAvatarUpload(file) {
   if (!file || !currentTwin) return;
-  if (!file.type.startsWith('image/')) {
-    showToast('فقط فایل تصویری مجاز است', 'error');
-    return;
-  }
-  if (file.size > 5 * 1024 * 1024) {
-    showToast('حجم عکس باید کمتر از ۵ مگابایت باشد', 'error');
-    return;
-  }
+  if (!file.type.startsWith('image/')) { showToast('فقط فایل تصویری مجاز است', 'error'); return; }
+  if (file.size > 5 * 1024 * 1024) { showToast('حجم عکس باید کمتر از ۵ مگابایت باشد', 'error'); return; }
   try {
     const dataUrl = await resizeImageFile(file, 256);
     currentTwin.avatar = dataUrl;
@@ -1755,59 +1737,103 @@ async function handleAvatarUpload(file) {
 }
 
 // ============ PROFANITY FILTER ============
-// لیست کلمات ممنوعه — خودت کامل کن
 const BAD_WORDS = [
   // 'کلمه۱', 'کلمه۲', ...
 ];
 const BAD_WORDS_RE = BAD_WORDS.filter(Boolean).map(w =>
   new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')
 );
-
 function sanitizeText(text) {
   if (!text) return '';
   let out = String(text);
   BAD_WORDS_RE.forEach(re => { out = out.replace(re, '***'); });
   return out;
 }
-
 function containsProfanity(text) {
   return BAD_WORDS_RE.some(re => re.test(text));
 }
 
-// ============ WORD LEARNING ============
+// ============ IMPROVED FAST LEARNING ============
+const STOP_WORDS = new Set([
+  'که','از','به','در','با','برای','این','آن','را','می','شود','شده','بود','هست','نیست',
+  'یک','دو','سه','من','تو','او','ما','شما','آنها','خود','هم','اما','ولی','اگر','تا',
+  'چه','چی','کجا','چرا','چطور','چگونه','کی','کدام','همه','هیچ','بعد','قبل','الان','حالا',
+  'دیروز','امروز','فردا','بله','نه','آره','باشه','خب','خوب','بد','بزرگ','کوچک','خیلی',
+  'بیشتر','کمتر','دارم','داری','دارد','داریم','دارید','دارند','کنم','کنی','کند','کنیم',
+  'کنید','کنند','رفتم','آمد','میخوام','میخواهم','چون','پس','دیگه','دیگر','واسه','واسه',
+  'هستم','هستی','هستیم','هستید','هستند','بودم','بودی','بودیم','بودید','بودند','باشم',
+  'باشی','باشد','باشیم','باشید','باشند','شدم','شدی','شدیم','شدید','شدند','میکنم',
+  'میکنی','میکند','میکنیم','میکنید','میکنند','برام','برات','براش','برامون','براتون',
+  'براشون','اینکه','اونکه','اینجا','اونجا','همین','همون','دیگه','واقعا','یعنی'
+]);
+
 function learnWordsFromText(text) {
   if (!currentTwin || !text) return;
   if (!currentTwin.vocab) currentTwin.vocab = {};
+  if (!currentTwin.phrases) currentTwin.phrases = {};
+  if (!Array.isArray(currentTwin.recentTopics)) currentTwin.recentTopics = [];
   if (containsProfanity(text)) return;
 
-  const cleaned = text
-    .replace(/[^\u0600-\u06FF\w\s]/g, ' ')
-    .replace(/[۰-۹]/g, ' ');
+  // استخراج کلمات ۳ کاراکتر به بالا (سریع‌تر از قبل)
+  const cleaned = String(text).replace(/[^\u0600-\u06FF\u200c\w\s]/g, ' ').trim();
   const words = cleaned
     .split(/\s+/)
-    .map(w => w.trim())
-    .filter(w => w.length >= 4 && w.length <= 20)
-    .filter(w => !BAD_WORDS.some(b => b && w.toLowerCase().includes(b.toLowerCase())));
+    .map(w => w.trim().toLowerCase())
+    .filter(w => w.length >= 3 && w.length <= 25)
+    .filter(w => !STOP_WORDS.has(w))
+    .filter(w => !BAD_WORDS.some(b => b && w.includes(b.toLowerCase())));
 
-  const counts = {};
-  words.forEach(w => { counts[w] = (counts[w] || 0) + 1; });
-  Object.entries(counts).forEach(([w, c]) => {
-    currentTwin.vocab[w] = (currentTwin.vocab[w] || 0) + c;
+  // شمارش کلمات
+  words.forEach(w => { currentTwin.vocab[w] = (currentTwin.vocab[w] || 0) + 1; });
+
+  // یادگیری عبارات (bigrams)
+  for (let i = 0; i < words.length - 1; i++) {
+    const bg = words[i] + ' ' + words[i + 1];
+    if (bg.length >= 6 && bg.length <= 40) {
+      currentTwin.phrases[bg] = (currentTwin.phrases[bg] || 0) + 1;
+    }
+  }
+
+  // موضوعات اخیر
+  words.slice(0, 6).forEach(w => {
+    currentTwin.recentTopics = currentTwin.recentTopics.filter(t => t !== w);
+    currentTwin.recentTopics.unshift(w);
   });
+  currentTwin.recentTopics = currentTwin.recentTopics.slice(0, 25);
 
-  const top = Object.entries(currentTwin.vocab)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 50);
-  currentTwin.vocab = Object.fromEntries(top);
+  // پاکسازی: نگه‌داشتن ۲۰۰ کلمه برتر و ۱۰۰ عبارت برتر
+  const topWords = Object.entries(currentTwin.vocab).sort((a, b) => b[1] - a[1]).slice(0, 200);
+  currentTwin.vocab = Object.fromEntries(topWords);
+  const topPhrases = Object.entries(currentTwin.phrases).sort((a, b) => b[1] - a[1]).slice(0, 100);
+  currentTwin.phrases = Object.fromEntries(topPhrases);
 }
 
-function pickLearnedWord() {
+function pickLearnedWord(weighted = true) {
   const vocab = currentTwin?.vocab;
   if (!vocab) return null;
   const entries = Object.entries(vocab);
   if (!entries.length) return null;
-  const top = entries.slice(0, 20);
+  if (!weighted) return entries[Math.floor(Math.random() * entries.length)][0];
+  const top = entries.slice(0, 30);
+  const total = top.reduce((s, [, c]) => s + c, 0);
+  let r = Math.random() * total;
+  for (const [word, count] of top) { r -= count; if (r <= 0) return word; }
+  return top[0][0];
+}
+
+function pickLearnedPhrase() {
+  const phrases = currentTwin?.phrases;
+  if (!phrases) return null;
+  const entries = Object.entries(phrases);
+  if (!entries.length) return null;
+  const top = entries.slice(0, 15);
   return top[Math.floor(Math.random() * top.length)][0];
+}
+
+function getRecentTopic() {
+  const r = currentTwin?.recentTopics || [];
+  if (!r.length) return null;
+  return r[Math.floor(Math.random() * Math.min(r.length, 8))];
 }
 
 // ============ AUTH ============
@@ -1849,7 +1875,7 @@ function createNewTwin() {
     occupation: '', motto: '',
     mood: 'آرام',
     checkins: [], conversation: [],
-    vocab: {},
+    vocab: {}, phrases: {}, recentTopics: [],
     createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
   };
 }
@@ -1903,6 +1929,7 @@ function adminLogout() {
   show('landing');
   showToast('از پنل مدیریت خارج شدید', 'success');
   addLog('خروج مدیر', 'admin');
+  loadPublicStats();
 }
 function isAdminLoggedIn() { return !!DB.getAdminSession(); }
 
@@ -1935,23 +1962,19 @@ async function resetPassword(id, code, newPw) {
 // ============ TWIN ============
 function loadTwin(userId) {
   const twins = DB.getTwins();
-  if (!twins[userId]) {
-    twins[userId] = createNewTwin();
-    DB.saveTwins(twins);
-  }
+  if (!twins[userId]) { twins[userId] = createNewTwin(); DB.saveTwins(twins); }
   const t = twins[userId];
   if (!t.avatar) t.avatar = '🤖';
   if (!t.traits) t.traits = { energy: 50, focus: 50, creativity: 50, discipline: 50, calm: 50 };
-  if (!t.traits.calm) t.traits.calm = 50;
-  if (!t.interests) t.interests = '';
-  if (!t.goals) t.goals = '';
-  if (!t.values) t.values = '';
-  if (!t.challenges) t.challenges = '';
-  if (!t.dreams) t.dreams = '';
-  if (!t.occupation) t.occupation = '';
-  if (!t.motto) t.motto = '';
-  if (!t.conversation) t.conversation = [];
+  if (typeof t.traits.calm !== 'number') t.traits.calm = 50;
+  ['interests','goals','values','challenges','dreams','occupation','motto','mood'].forEach(k => {
+    if (typeof t[k] !== 'string') t[k] = (k === 'mood' ? 'آرام' : '');
+  });
+  if (!Array.isArray(t.conversation)) t.conversation = [];
+  if (!Array.isArray(t.checkins)) t.checkins = [];
   if (!t.vocab) t.vocab = {};
+  if (!t.phrases) t.phrases = {};
+  if (!Array.isArray(t.recentTopics)) t.recentTopics = [];
   DB.saveTwins(twins);
   return t;
 }
@@ -2063,11 +2086,22 @@ function updateBroadcastBanner() {
   });
 }
 
-// ============ TWIN BRAIN (Chat) ============
+// ============ SUPER-CHARGED TWIN BRAIN ============
 const TwinBrain = {
   parseList(s) {
     if (!s) return [];
     return s.split(/[,،\n]/).map(x => x.trim()).filter(Boolean);
+  },
+  pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
+
+  detectSentiment(text) {
+    const pos = /خوب|عالی|راضی|خوشحال|شاد|موفق|بهترین|دوست دارم|عاشق|افتخار|قدرت|عالیه|مرسی|ممنون|باحال|قشنگ|زیبا/.test(text);
+    const neg = /بد|ناراحت|غمگین|خسته|دلسرد|نگران|ترس|مشکل|سختی|افسرده|ناامید|شکست|تنهام|بی‌حوصله|کلافه|عصبانی/.test(text);
+    const q = /\?|؟|چطور|چگونه|چرا|چی|کی|کجا|آیا/.test(text);
+    if (pos && !neg) return 'positive';
+    if (neg && !pos) return 'negative';
+    if (q) return 'question';
+    return 'neutral';
   },
 
   describeTraits(t) {
@@ -2085,11 +2119,17 @@ const TwinBrain = {
     return parts.length ? parts.join('، ') : 'متعادل';
   },
 
-  pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
+  isKnownWord(text) {
+    const vocab = currentTwin?.vocab || {};
+    const words = text.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+    return words.filter(w => vocab[w]);
+  },
 
   generateReply(userText, twin, user) {
     const safeText = sanitizeText(userText);
     const text = safeText.toLowerCase().trim();
+    const sentiment = this.detectSentiment(text);
+    const knownWords = this.isKnownWord(text);
 
     const ctx = {
       userName: user.full_name || user.username,
@@ -2102,96 +2142,143 @@ const TwinBrain = {
       occupation: (twin.occupation || '').trim(),
       motto: (twin.motto || '').trim(),
       mood: twin.mood || 'آرام',
-      traits: twin.traits
+      traits: twin.traits,
+      sentiment, knownWords,
+      learnedWord: pickLearnedWord(),
+      learnedPhrase: pickLearnedPhrase(),
+      recentTopic: getRecentTopic(),
+      convoLength: (twin.conversation || []).length
     };
 
-    // 1) Greeting — صمیمی‌تر
-    if (/^(سلام|درود|hi|hello|hey|صبح بخیر|شب بخیر|خسته نباشی|چطوری|خوبی|چه خبر)/.test(text)) {
+    // ۱) سلام
+    if (/^(سلام|درود|hi|hello|hey|صبح بخیر|شب بخیر|عصر بخیر|خسته نباشی|چطوری|خوبی|چه خبر|چخبر)/.test(text)) {
       const friendly = [
         `سلام ${ctx.userName}! خوبی؟ چه خبرا؟ 😊`,
         `${ctx.userName} جان سلام! چطوری؟ امروز چه خبر؟`,
-        `هی سلام! خوش اومدی ${ctx.userName} جان 😄 بگو ببینم چه خبرا؟`,
-        `سلام رفیق! چه خبر از خودت؟ من که دلم برات یه ذره شده 😉`,
-        `سلام سلام! خوبی؟ بگو ببینم امروز چیکارا کردی؟`
+        `هی سلام! خوش اومدی ${ctx.userName} جان 😄`,
+        `سلام رفیق! چه خبر از خودت؟ دلم برات یه ذره شده 😉`,
+        `سلام سلام! امروز چیکارا کردی؟`,
+        `سلام ${ctx.userName}! حالت چطوره؟ من که امروز پرانرژیم ⚡`
       ];
       let reply = this.pick(friendly);
-      const w = pickLearnedWord();
-      if (w && Math.random() < 0.4) {
-        reply += ` راستی، بازم از «${w}» حرف می‌زنی 😉`;
+      if (ctx.knownWords.length && Math.random() < 0.5) {
+        reply += ` راستی، بازم از «${ctx.knownWords[0]}» حرف می‌زنی 😉`;
       }
       return reply;
     }
 
-    // 2) Who are you
+    // ۲) معرفی
     if (/کی هستی|تو کی|معرفی|خودت/.test(text)) {
-      let desc = `من ${ctx.twinName} هستم — دوقلوی دیجیتال تو.\n`;
-      desc += `شخصیتم: ${this.describeTraits(ctx.traits)}.\n`;
-      if (ctx.interests.length) desc += `علایقم: ${ctx.interests.join('، ')}.\n`;
-      if (ctx.goals.length) desc += `همراه تو در مسیر: ${ctx.goals.join('، ')}.\n`;
-      if (ctx.motto) desc += `شعارمون: «${ctx.motto}»`;
-      return sanitizeText(desc);
+      let d = `من ${ctx.twinName} هستم — دوقلوی دیجیتال تو.\n`;
+      d += `🎭 شخصیتم: ${this.describeTraits(ctx.traits)}.\n`;
+      if (ctx.interests.length) d += `💫 علایقم: ${ctx.interests.join('، ')}.\n`;
+      if (ctx.goals.length) d += `🎯 همراه تو در مسیر: ${ctx.goals.join('، ')}.\n`;
+      if (ctx.motto) d += `✨ شعاری که با هم ساختیم: «${ctx.motto}»\n`;
+      if (ctx.occupation) d += `💼 شغلت: ${ctx.occupation}`;
+      return d;
     }
 
-    // 3) Interest-based topic match
+    // ۳) حالت منفی
+    if (sentiment === 'negative') {
+      const variants = [
+        `می‌فهمم چه حسی داری ${ctx.userName} جان. گاهی همه چیز سخت می‌شه. بیا با هم ببینیم چی آزارت می‌ده.`,
+        `این حس سختیه ولی موقتیه. کدوم بخشش بیشتر از همه اذیتت می‌کنه؟`,
+        `بیا اول یه نفس عمیق بکشیم. الان چه چیزی بیشتر از همه ذهنت رو مشغول کرده؟`,
+        `کنارتم. حرف بزن — شنیدن حرفت شاید سبکت کنه.`,
+        `خیلی وقت‌ها همین که دردمون رو به زبون میاریم نصفش کم می‌شه. بگو ببینم چی شده؟`
+      ];
+      let r = this.pick(variants);
+      if (ctx.challenges.length && Math.random() < 0.4) {
+        r += `\n\nراستی، یادمه با چالش «${ctx.challenges[0]}» هم درگیری. شاید همین الان هم تأثیر داره؟`;
+      }
+      return r;
+    }
+
+    // ۴) حالت مثبت
+    if (sentiment === 'positive') {
+      const variants = [
+        `چه عالی! 😄 این انرژی مثبتت رو دوست دارم!`,
+        `آفرین ${ctx.userName}! همین حس خوب رو نگه دار ✨`,
+        `چه خبر خوبی! خوشحالم که حالت خوبه 🎉`,
+        `این انرژی رو باید جشن گرفت! 🥳`
+      ];
+      return this.pick(variants);
+    }
+
+    // ۵) تطبیق علایق
     for (const interest of ctx.interests) {
       if (interest && text.includes(interest.toLowerCase())) {
-        return this.pick([
+        const r = [
           `آره، ${interest} یکی از علایق اصلی‌مونه! چی توی ذهنته درباره‌ش؟`,
-          `${interest}؟ چه جالب! منم دقیقاً به همین علاقه دارم. یه فکر جدید: بیا امروز یه قدم کوچیک برداریم.`,
-          `درباره‌ی ${interest} — چه حسی بهت میده وقتی این کار رو می‌کنی؟`
-        ]);
+          `${interest}؟ چه جالب! منم دقیقاً به همین علاقه دارم. بیا یه قدم کوچیک امروز برداریم.`,
+          `درباره‌ی ${interest} — چه حسی بهت میده وقتی این کار رو می‌کنی؟`,
+          `${interest} واقعاً دنیای قشنگیه. جدیدترین تجربه‌ات باهاش چی بوده؟`
+        ];
+        let reply = this.pick(r);
+        if (ctx.learnedPhrase && Math.random() < 0.3) {
+          reply += ` راستی، «${ctx.learnedPhrase}» هم توی ذهنمه 😉`;
+        }
+        return reply;
       }
     }
 
-    // 4) Goals
+    // ۶) اهداف
     if (/هدف|آرزو|برنامه|می‌خوام|میخوام|باید/.test(text)) {
       if (ctx.goals.length) {
-        let r = `هدفتون که «${ctx.goals[0]}» هست. بیا این رو بشکنیم به قدم‌های کوچیک. اولین قدم امروز چیه؟`;
-        const w = pickLearnedWord();
-        if (w && Math.random() < 0.3) r += ` راستی «${w}» هم توی ذهنمه 😉`;
+        let r = `هدف اصلی‌ت که «${ctx.goals[0]}» هست. بیا این رو به قدم‌های کوچیک بشکنیم. اولین قدم امروز چیه؟`;
+        if (ctx.learnedWord && Math.random() < 0.4) {
+          r += `\nراستی، «${ctx.learnedWord}» هم می‌تونه به این هدف کمک کنه 😉`;
+        }
         return r;
       }
       return 'هنوز هدفت رو ثبت نکردی! از تنظیمات دوقلو برام بنویس تا بتونم دقیق‌تر همفکری کنم.';
     }
 
-    // 5) Values
-    if (/ارزش|مهم|اصول/.test(text) && ctx.values.length) {
-      return `برای تو این‌ها مهمه: ${ctx.values.join('، ')}. کدومش الان بیشتر به کارت میاد؟`;
-    }
-
-    // 6) Challenge
-    if (/سختی|مشکل|چالش|نگرانی|ترس|خسته|درمونده|دلسرد/.test(text)) {
+    // ۷) چالش‌ها
+    if (/سختی|مشکل|چالش|نگرانی|ترس|خسته|درمونده|دلسرد|کلاف/.test(text)) {
       if (ctx.challenges.length) {
-        return `با توجه به چالشی که قبلاً گفتی («${ctx.challenges[0]}»)، به نظرم یه راه اینه: اول ببین این مشکل واقعاً چقدر بزرگه. بعد یه قدم خیلی کوچیک بردار. چه حسی بهت میده؟`;
+        return `با توجه به چالشی که گفتی («${ctx.challenges[0]}»)، این راهکار رو ببین: اول ببین واقعاً چقدر بزرگه، بعد یه قدم خیلی کوچیک بردار. چه حسی بهت می‌ده؟`;
       }
       return this.pick([
-        'می‌فهمم چه حسی داری. بیا با هم ببینیم چطور می‌تونیم از این حالت بیایم بیرون.',
-        'این حس سختیه، ولی موقتیه. کدوم بخشش بیشتر آزارت میده؟',
-        'بیا اول نفس عمیق بکشیم. الان چه چیزی بیشتر از همه ذهنت رو مشغول کرده؟'
+        'بیا اول ببینیم این مشکل چقدر بزرگه. از ۱ تا ۱۰ چند؟',
+        'کدوم بخشش از همه دست خودته و کدوم دست دیگران؟',
+        'اگه دوستت همین مشکل رو داشت، بهش چی می‌گفتی؟'
       ]);
     }
 
-    // 7) Advice
-    if (/نظرت|فکرت|عقیدت|توصیه|پیشنهاد|چیکار کنم|چه کار کنم|چه کنم/.test(text)) {
+    // ۸) مشورت
+    if (/نظرت|فکرت|عقیدت|توصیه|پیشنهاد|چیکار کنم|چه کار کنم|چه کنم|به نظرت/.test(text)) {
       return this.advise(ctx, text);
     }
 
-    // 8) Dreams
-    if (/رویا|آرزوی|دوست دارم|آرزو/.test(text) && ctx.dreams.length) {
-      return `رویاهات رو یادم هست: ${ctx.dreams.join('، ')}. بیا امروز تصور کنیم یکی‌شون واقعی شده — چه حسی داری؟`;
+    // ۹) رویاها
+    if (/رویا|آرزوی|دوست دارم|آرزو/.test(text)) {
+      if (ctx.dreams.length) {
+        return `رویاهات رو یادم هست: ${ctx.dreams.join('، ')}. بیا امروز تصور کنیم یکی‌شون واقعی شده — چه حسی داری؟`;
+      }
+      return 'هنوز رویاهات رو برام نگفتی! از تنظیمات دوقلو بنویس تا بتونم کمکت کنم.';
     }
 
-    // 9) Motto
+    // ۱۰) شعار
     if (/شعار|باور|معتقد/.test(text) && ctx.motto) {
-      return `شعاری که برای خودت انتخاب کردی: «${ctx.motto}» — این جمله خیلی قدرتمنده. امروز چطور می‌تونی بهش عمل کنی؟`;
+      return `شعاری که انتخاب کردی: «${ctx.motto}» — این جمله خیلی قدرتمنده. امروز چطور می‌تونی بهش عمل کنی؟`;
     }
 
-    // 10) Mood
-    if (/حالت|حس|چطوری/.test(text)) {
+    // ۱۱) سؤال درباره حالت
+    if (/حالت|حس|چطوری|خوبی/.test(text)) {
       return `من ${ctx.mood} هستم. تو چطور؟ امروز چه حسی داری؟`;
     }
 
-    // 11) Default
+    // ۱۲) درخواست‌های خاص
+    if (/بگو|بگو ببینم|برام بگو/.test(text)) {
+      return this.pick([
+        `باشه! ${ctx.learnedWord ? `راستی، «${ctx.learnedWord}» چیزی بود که گفتی.` : ''} نظرت چیه؟`,
+        `چشم! ${ctx.goals.length ? `یادمه هدفت «${ctx.goals[0]}» بود.` : ''} بیا با هم فکر کنیم.`,
+        `حتماً! ${ctx.recentTopic ? `درباره‌ی «${ctx.recentTopic}» که گفتی،` : ''} چه چیزی برات مهمه؟`
+      ]);
+    }
+
+    // ۱۳) پیش‌فرض هوشمند
     return this.defaultResponse(ctx, text);
   },
 
@@ -2203,50 +2290,60 @@ const TwinBrain = {
     if (ctx.traits.creativity >= 70) factors.push('خلاقیت بالا');
     if (ctx.traits.calm >= 70) factors.push('آرامش ذهنی');
     if (ctx.occupation) factors.push(`شغلت (${ctx.occupation})`);
+    if (ctx.recentTopic) factors.push(`موضوع اخیرت («${ctx.recentTopic}»)`);
 
     if (factors.length === 0) {
       return 'برای اینکه بتونم نظر دقیق‌تری بدم، اول باید بیشتر بشناسمت. از تنظیمات دوقلو، علایق، اهداف و ارزش‌هات رو وارد کن.';
     }
 
-    const chosen = factors[Math.floor(Math.random() * factors.length)];
+    const chosen = this.pick(factors);
     const suggestions = [
       `از دید من، با توجه به ${chosen}، بهتره اول یه قدم کوچیک برداری و ببینی چه حسی داری.`,
       `با توجه به ${chosen}، شاید بهتر باشه اول نگرانی‌هات رو روی کاغذ بیاری، بعد تصمیم بگیری.`,
       `با ${chosen} که داری، من پیشنهاد می‌کنم یه نفر رو پیدا کنی که بهش اعتماد داری و باهاش مشورت کنی.`,
-      `توجه به ${chosen}، به نظرم بهترین کار اینه که تصمیم رو به دو بخش کوچیک تقسیم کنی.`
+      `توجه به ${chosen}، به نظرم بهترین کار اینه که تصمیم رو به دو بخش کوچیک تقسیم کنی.`,
+      `اگه بخوام ${chosen} رو در نظر بگیرم، فکر می‌کنم وقتشه ببینی چه چیزی تو رو متوقف کرده.`
     ];
-    return this.pick(suggestions) + '\n\nچه حسی بهت میده این ایده؟';
+    let r = this.pick(suggestions) + '\n\nچه حسی بهت می‌ده این ایده؟';
+    if (ctx.learnedWord && Math.random() < 0.35) {
+      r += `\n\nراستی، «${ctx.learnedWord}» که گفتی هم توی ذهنمه 😉`;
+    }
+    return r;
   },
 
-  defaultResponse(ctx, userText) {
-    const hasContext = ctx.interests.length || ctx.goals.length || ctx.values.length;
-
+  defaultResponse(ctx, text) {
+    const hasContext = ctx.interests.length || ctx.goals.length || ctx.values.length || ctx.occupation;
     if (!hasContext) {
       return this.pick([
-        'برای اینکه بتونم عمیق‌تر همفکری کنم، اول باید بیشتر بشناسمت. از تنظیمات سمت راست، علایق، اهداف و ارزش‌هات رو وارد کن.',
-        'هنوز اطلاعات کافی از تو ندارم. علایق و اهدافت رو برام بنویس تا گفتگو پربارتر بشه.'
+        'برای اینکه بتونم عمیق‌تر همفکری کنم، اول باید بیشتر بشناسمت. از تنظیمات سمت چپ، علایق، اهداف و ارزش‌هات رو وارد کن.',
+        'هنوز اطلاعات کافی از تو ندارم. علایق و اهدافت رو برام بنویس تا گفتگو پربارتر بشه.',
+        'بیا یه شروع تازه: سه تا از علایقت رو برام بنویس!'
       ]);
     }
 
-    const contextBits = [];
-    if (ctx.interests.length) contextBits.push(`علایقت (${ctx.interests[0]})`);
-    if (ctx.goals.length) contextBits.push(`هدفت (${ctx.goals[0]})`);
-    if (ctx.motto) contextBits.push(`شعارت`);
+    const bits = [];
+    if (ctx.interests.length) bits.push(`علایقت (${ctx.interests[0]})`);
+    if (ctx.goals.length) bits.push(`هدفت (${ctx.goals[0]})`);
+    if (ctx.motto) bits.push('شعارت');
+    if (ctx.occupation) bits.push(`شغلت (${ctx.occupation})`);
+    if (ctx.recentTopic) bits.push(`موضوع اخیرت («${ctx.recentTopic}»)`);
 
-    const bit = contextBits[Math.floor(Math.random() * contextBits.length)];
-
-    let reply = this.pick([
-      `جالبه. راستی، وقتی به ${bit} فکر می‌کنم، یه چیزی ذهنم رو مشغول کرده — تو چطور؟`,
+    const bit = this.pick(bits);
+    const templates = [
+      `جالبه. وقتی به ${bit} فکر می‌کنم، یه چیزی ذهنم رو مشغول کرده — تو چطور؟`,
       `درکت می‌کنم. بیا از ${bit} شروع کنیم ببینیم کجا می‌رسیم.`,
       `خب، با توجه به ${bit}، فکر می‌کنی بهترین قدم بعدی چیه؟`,
-      `بیشتر برام بگو. می‌خوام از زاویه‌ی ${bit} بهش نگاه کنیم.`
-    ]);
+      `بیشتر برام بگو. می‌خوام از زاویه‌ی ${bit} بهش نگاه کنیم.`,
+      `${bit} واقعاً می‌تونه کلید ماجرا باشه. بگو ببینم، الان چه حسی نسبت بهش داری؟`
+    ];
+    let r = this.pick(templates);
 
-    const w = pickLearnedWord();
-    if (w && Math.random() < 0.35) {
-      reply += ` راستی، کلمه‌ی «${w}» که گفتی هم ذهنم رو مشغول کرده 😉`;
+    if (ctx.learnedWord && Math.random() < 0.45) {
+      r += `\n\nراستی، کلمه‌ی «${ctx.learnedWord}» که گفتی هنوز توی ذهنمه 😉`;
+    } else if (ctx.knownWords.length && Math.random() < 0.5) {
+      r += `\n\n«${ctx.knownWords[0]}» رو قبلاً هم گفته بودی — انگار برات مهمه.`;
     }
-    return reply;
+    return r;
   }
 };
 
@@ -2301,7 +2398,6 @@ function showTyping() {
   box.appendChild(el);
   box.scrollTop = box.scrollHeight;
 }
-
 function hideTyping() {
   const el = $('#typing-el');
   if (el) el.remove();
@@ -2314,7 +2410,7 @@ async function sendChatMessage(text) {
   saveTwin(currentUser.id, currentTwin);
   addChatMessage(userMsg);
 
-  // یادگیری کلمات کاربر
+  // یادگیری سریع کلمات و عبارات
   learnWordsFromText(text);
   saveTwin(currentUser.id, currentTwin);
 
@@ -2399,6 +2495,7 @@ function enterApp(user) {
   show('dashboard');
   startHeartbeat();
   updateBroadcastBanner();
+  loadPublicStats();
   showToast('خوش آمدید!', 'success');
 }
 
@@ -2409,12 +2506,10 @@ function enterAdminPanel() {
   renderAdminPanel();
   updateAdminTimestamp();
 }
-
 function updateAdminTimestamp() {
   const el = $('#admin-last-refresh');
   if (el) el.textContent = 'آخرین به‌روزرسانی: ' + new Date().toLocaleTimeString('fa-IR');
 }
-
 function renderAdminPanel() {
   renderAdminOverview();
   renderAdminRegistrations();
@@ -2422,6 +2517,10 @@ function renderAdminPanel() {
   renderAdminSettings();
   renderAdminLogs();
   updateAdminTimestamp();
+}
+
+function statusFa(s) {
+  return { active: 'فعال', pending: 'در انتظار', banned: 'مسدود' }[s] || s;
 }
 
 function renderAdminOverview() {
@@ -2435,7 +2534,6 @@ function renderAdminOverview() {
   const pending = users.filter(u => u.status === 'pending').length;
   const active = users.filter(u => u.status === 'active').length;
 
-  // آمار ثبت‌نام امروز و هفته
   const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
   const cntToday = users.filter(u => u.createdAt && new Date(u.createdAt) >= todayStart).length;
   const cntWeek = users.filter(u => u.createdAt && (now - new Date(u.createdAt).getTime()) < 7 * 24 * 3600 * 1000).length;
@@ -2489,11 +2587,6 @@ function renderAdminOverview() {
   }
 }
 
-function statusFa(s) {
-  return { active: 'فعال', pending: 'در انتظار', banned: 'مسدود' }[s] || s;
-}
-
-let regFilter = 'all';
 function renderAdminRegistrations() {
   const users = DB.getUsers();
   const now = Date.now();
@@ -2626,556 +2719,410 @@ function renderAdminSettings() {
   const s = DB.getSettings();
   const tm = $('#toggle-maintenance'); if (tm) tm.classList.toggle('on', !!s.maintenance);
   const ts = $('#toggle-stats'); if (ts) ts.classList.toggle('on', !!s.statsVisible);
-  const b = $('#broadcast-message'); if (b) b.value = s.broadcast || '';
+  const bm = $('#broadcast-message'); if (bm) bm.value = s.broadcast || '';
 }
 
 function renderAdminLogs() {
   const logs = DB.getLogs();
   const el = $('#admin-logs-content');
   if (!el) return;
-  if (logs.length === 0) { el.textContent = 'لاگی نیست'; return; }
-  el.textContent = [...logs].reverse().map(l => {
-    const icon = { admin: '🔐', user: '👤', twin: '🌌', chat: '💬', info: 'ℹ️' }[l.type] || 'ℹ️';
-    return `${icon} [${fmtDate(l.at)}] ${l.message}`;
+  if (logs.length === 0) { el.textContent = 'هنوز لاگی ثبت نشده'; return; }
+  el.innerHTML = [...logs].reverse().map(l => {
+    const time = new Date(l.at).toLocaleString('fa-IR');
+    return `[${time}] (${l.type}) ${escapeHtml(l.message)}`;
   }).join('\n');
 }
 
-function adminViewUser(uid) {
-  const user = DB.getUsers().find(u => u.id === uid);
-  if (!user) return;
-  const twin = DB.getTwins()[uid];
-  const info = [
-    `نام کاربری: ${user.username}`,
-    `نام: ${user.full_name || '—'}`,
-    `ایمیل: ${user.email}`,
-    `وضعیت: ${statusFa(user.status)}`,
-    `عضویت: ${fmtDate(user.createdAt)}`,
-    `آخرین فعالیت: ${fmtDate(user.lastSeen)}`,
-    '',
-    '--- دوقلو ---',
-    twin ? [
-      `نام: ${twin.name}`,
-      `آواتار: ${isImageAvatar(twin.avatar) ? 'عکس آپلودشده' : twin.avatar}`,
-      `حال‌وهوا: ${twin.mood}`,
-      `علایق: ${twin.interests || '—'}`,
-      `اهداف: ${twin.goals || '—'}`,
-      `ارزش‌ها: ${twin.values || '—'}`,
-      `چالش‌ها: ${twin.challenges || '—'}`,
-      `رویاها: ${twin.dreams || '—'}`,
-      `شغل: ${twin.occupation || '—'}`,
-      `شعار: ${twin.motto || '—'}`,
-      `پیام‌های گفتگو: ${twin.conversation?.length || 0}`,
-      `چک‌این‌ها: ${twin.checkins?.length || 0}`
-    ].join('\n') : 'بدون دوقلو'
-  ].join('\n');
-  const action = prompt(info + '\n\nبرای بازنشانی رمز "reset" تایپ کنید:', '');
-  if (action === 'reset') {
-    const newPw = prompt('رمز جدید (حداقل ۶ کاراکتر):');
-    if (!newPw || newPw.length < 6) return showToast('رمز نامعتبر', 'error');
-    (async () => {
-      const users = DB.getUsers();
-      const u = users.find(x => x.id === uid);
-      const salt = genSalt();
-      u.passwordHash = await hashPassword(newPw, salt);
-      u.salt = salt;
-      DB.saveUsers(users);
-      addLog(`بازنشانی رمز توسط مدیر: ${u.username}`, 'admin');
-      showToast('رمز بازنشانی شد', 'success');
-    })();
-  }
-}
-
-function adminApprove(uid) {
+// ============ ADMIN ACTIONS ============
+function adminApproveUser(userId) {
   const users = DB.getUsers();
-  const u = users.find(x => x.id === uid);
-  if (!u) return;
+  const u = users.find(x => x.id === userId); if (!u) return;
   u.status = 'active';
   DB.saveUsers(users);
   addLog(`تأیید کاربر: ${u.username}`, 'admin');
-  showToast(`کاربر "${u.username}" تأیید شد`, 'success');
-  renderAdminRegistrations();
-  renderAdminUsers();
-  renderAdminOverview();
+  renderAdminPanel();
   loadPublicStats();
+  showToast(`کاربر ${u.username} تأیید شد ✓`, 'success');
 }
-
-function adminReject(uid) {
-  const users = DB.getUsers();
-  const u = users.find(x => x.id === uid);
-  if (!u) return;
-  if (!confirm(`رد ثبت‌نام "${u.username}" و حذف او؟`)) return;
-  DB.saveUsers(users.filter(x => x.id !== uid));
-  const twins = DB.getTwins();
-  delete twins[uid];
-  DB.saveTwins(twins);
-  addLog(`رد ثبت‌نام: ${u.username}`, 'admin');
-  showToast('ثبت‌نام رد و کاربر حذف شد', 'success');
-  renderAdminRegistrations();
-  renderAdminUsers();
-  renderAdminOverview();
-  loadPublicStats();
+function adminRejectUser(userId) {
+  if (!confirm('این کاربر رد و حذف شود؟')) return;
+  adminDeleteUser(userId);
 }
-
-function adminBan(uid) {
+function adminBanUser(userId) {
   const users = DB.getUsers();
-  const u = users.find(x => x.id === uid);
-  if (!u) return;
-  if (!confirm(`مسدود کردن "${u.username}"؟`)) return;
+  const u = users.find(x => x.id === userId); if (!u) return;
   u.status = 'banned';
   DB.saveUsers(users);
-  addLog(`مسدود: ${u.username}`, 'admin');
-  showToast('مسدود شد', 'success');
-  renderAdminRegistrations();
-  renderAdminUsers();
-  renderAdminOverview();
+  addLog(`مسدودسازی: ${u.username}`, 'admin');
+  renderAdminPanel();
   loadPublicStats();
+  showToast(`کاربر ${u.username} مسدود شد`, 'success');
 }
-
-function adminUnban(uid) {
+function adminUnbanUser(userId) {
   const users = DB.getUsers();
-  const u = users.find(x => x.id === uid);
-  if (!u) return;
+  const u = users.find(x => x.id === userId); if (!u) return;
   u.status = 'active';
   DB.saveUsers(users);
   addLog(`رفع مسدودی: ${u.username}`, 'admin');
-  showToast('رفع مسدودی شد', 'success');
-  renderAdminRegistrations();
-  renderAdminUsers();
-  renderAdminOverview();
+  renderAdminPanel();
   loadPublicStats();
+  showToast(`مسدودی ${u.username} برداشته شد`, 'success');
 }
-
-function adminDelete(uid) {
+function adminDeleteUser(userId) {
   const users = DB.getUsers();
-  const u = users.find(x => x.id === uid);
-  if (!u) return;
-  if (!confirm(`⚠️ حذف کامل "${u.username}" و دوقلوی او؟`)) return;
-  DB.saveUsers(users.filter(x => x.id !== uid));
-  const twins = DB.getTwins();
-  delete twins[uid];
-  DB.saveTwins(twins);
+  const u = users.find(x => x.id === userId); if (!u) return;
+  if (!confirm(`حذف کامل کاربر ${u.username}؟ برگشت‌پذیر نیست.`)) return;
+  DB.saveUsers(users.filter(x => x.id !== userId));
+  const twins = DB.getTwins(); delete twins[userId]; DB.saveTwins(twins);
   addLog(`حذف کاربر: ${u.username}`, 'admin');
-  showToast('حذف شد', 'success');
-  renderAdminRegistrations();
-  renderAdminUsers();
-  renderAdminOverview();
+  renderAdminPanel();
   loadPublicStats();
+  showToast('کاربر حذف شد', 'success');
+}
+function adminViewUser(userId) {
+  const users = DB.getUsers();
+  const u = users.find(x => x.id === userId); if (!u) return;
+  const twin = DB.getTwins()[userId];
+  alert(
+    `👤 نام کاربری: ${u.username}\n` +
+    `📝 نام: ${u.full_name || '—'}\n` +
+    `📧 ایمیل: ${u.email}\n` +
+    `📊 وضعیت: ${statusFa(u.status)}\n` +
+    `📅 عضویت: ${fmtDate(u.createdAt)}\n` +
+    `🕐 آخرین بازدید: ${fmtDate(u.lastSeen)}\n\n` +
+    `🌌 دوقلو:\n` +
+    `  نام: ${twin?.name || '—'}\n` +
+    `  حال‌وهوا: ${twin?.mood || '—'}\n` +
+    `  پیام‌ها: ${twin?.conversation?.length || 0}\n` +
+    `  چک‌این‌ها: ${twin?.checkins?.length || 0}\n` +
+    `  کلمات آموخته: ${Object.keys(twin?.vocab || {}).length}\n` +
+    `  عبارات آموخته: ${Object.keys(twin?.phrases || {}).length}\n` +
+    `  علایق: ${twin?.interests || '—'}\n` +
+    `  اهداف: ${twin?.goals || '—'}`
+  );
 }
 
+function toggleSetting(key) {
+  const s = DB.getSettings();
+  s[key] = !s[key];
+  DB.saveSettings(s);
+  addLog(`تنظیم ${key}: ${s[key] ? 'فعال' : 'غیرفعال'}`, 'admin');
+  renderAdminSettings();
+  renderAdminRegistrations();
+  if (key === 'statsVisible') loadPublicStats();
+  updateBroadcastBanner();
+  showToast(`${key} ${s[key] ? 'فعال شد' : 'غیرفعال شد'}`, 'success');
+}
+function saveBroadcast() {
+  const msg = $('#broadcast-message').value.trim();
+  const s = DB.getSettings(); s.broadcast = msg; DB.saveSettings(s);
+  updateBroadcastBanner();
+  addLog('به‌روزرسانی پیام سراسری', 'admin');
+  showToast('پیام سراسری ذخیره شد 📢', 'success');
+}
+function clearBroadcast() {
+  const s = DB.getSettings(); s.broadcast = ''; DB.saveSettings(s);
+  $('#broadcast-message').value = '';
+  updateBroadcastBanner();
+  showToast('پیام پاک شد', 'success');
+}
 function exportData() {
-  const data = { exportedAt: new Date().toISOString(), users: DB.getUsers(), twins: DB.getTwins(), settings: DB.getSettings(), logs: DB.getLogs() };
-  const json = JSON.stringify(data, null, 2);
-  const blob = new Blob([json], { type: 'application/json' });
+  const data = {
+    exportedAt: new Date().toISOString(),
+    users: DB.getUsers(), twins: DB.getTwins(),
+    settings: DB.getSettings(), logs: DB.getLogs()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `nexora-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.download = `nexora-backup-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
-  showToast('فایل پشتیبان دانلود شد', 'success');
+  showToast('فایل دانلود شد 💾', 'success');
+  addLog('خروجی داده‌ها', 'admin');
 }
-
 async function copyData() {
   const data = { users: DB.getUsers(), twins: DB.getTwins(), settings: DB.getSettings() };
   try {
     await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
     showToast('داده‌ها در کلیپ‌بورد کپی شد', 'success');
-  } catch {
-    showToast('خطا در کپی', 'error');
-  }
+  } catch { showToast('خطا در کپی', 'error'); }
 }
-
 function importData() {
-  const txt = $('#import-data').value.trim();
-  if (!txt) return showToast('محتوای JSON خالی است', 'error');
+  const text = $('#import-data').value.trim();
+  if (!text) { showToast('محتوا را وارد کنید', 'error'); return; }
+  if (!confirm('تمام داده‌های فعلی جایگزین می‌شوند. مطمئنید؟')) return;
   try {
-    const data = JSON.parse(txt);
-    if (!confirm('تمام داده‌های فعلی جایگزین می‌شوند. مطمئنی؟')) return;
+    const data = JSON.parse(text);
     if (data.users) DB.saveUsers(data.users);
     if (data.twins) DB.saveTwins(data.twins);
     if (data.settings) DB.saveSettings(data.settings);
-    if (data.logs) DB.saveLogs(data.logs);
-    showToast('داده‌ها بازیابی شد', 'success');
+    addLog('بازیابی داده', 'admin');
     renderAdminPanel();
     loadPublicStats();
-  } catch {
-    showToast('فرمت JSON نامعتبر است', 'error');
-  }
+    showToast('داده‌ها با موفقیت بازیابی شدند ✓', 'success');
+  } catch { showToast('فایل JSON نامعتبر است', 'error'); }
 }
-
 function wipeAllData() {
-  if (!confirm('⚠️ همه داده‌ها حذف می‌شوند. مطمئنی؟')) return;
-  if (!confirm('این کار غیرقابل بازگشت است. بار آخر: ادامه؟')) return;
-  [KEYS.USERS, KEYS.TWINS, KEYS.LOGS, KEYS.SETTINGS].forEach(k => localStorage.removeItem(k));
-  showToast('همه داده‌ها حذف شد', 'success');
+  if (!confirm('⚠️ هشدار: تمام کاربران و دوقلوها حذف می‌شوند. ادامه؟')) return;
+  if (!confirm('مطمئن هستید؟ این عمل برگشت‌پذیر نیست!')) return;
+  [KEYS.USERS, KEYS.TWINS, KEYS.SETTINGS, KEYS.LOGS, KEYS.SESSION].forEach(k => localStorage.removeItem(k));
+  DB.saveAdminSession({ at: new Date().toISOString() });
+  addLog('حذف کامل داده‌ها', 'admin');
   renderAdminPanel();
   loadPublicStats();
+  showToast('همه داده‌ها حذف شدند', 'success');
 }
-
 function clearLogs() {
-  if (!confirm('همه لاگ‌ها پاک شوند؟')) return;
   DB.saveLogs([]);
   renderAdminLogs();
-  showToast('لاگ‌ها پاک شد', 'success');
+  showToast('لاگ‌ها پاک شدند', 'success');
 }
 
-function saveBroadcast() {
-  const msg = $('#broadcast-message').value.trim();
-  const s = DB.getSettings();
-  s.broadcast = msg;
-  DB.saveSettings(s);
-  updateBroadcastBanner();
-  showToast('پیام سراسری ذخیره شد 📢', 'success');
-  addLog('پیام سراسری ذخیره شد', 'admin');
+// ============ AUTH UI ============
+function switchAuthTab(tabName) {
+  $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+  $('#login-form').classList.toggle('hidden', tabName !== 'login');
+  $('#signup-form').classList.toggle('hidden', tabName !== 'signup');
 }
-
-function clearBroadcast() {
-  const s = DB.getSettings();
-  s.broadcast = '';
-  DB.saveSettings(s);
-  $('#broadcast-message').value = '';
-  updateBroadcastBanner();
-  showToast('پیام سراسری پاک شد', 'success');
-}
-
-function toggleSetting(key, el) {
-  const s = DB.getSettings();
-  s[key] = !s[key];
-  DB.saveSettings(s);
-  el.classList.toggle('on', !!s[key]);
-  const labels = {
-    maintenance: 'حالت تعمیر',
-    statsVisible: 'نمایش آمار عمومی',
-    requireApproval: 'نیاز به تأیید مدیر',
-    signupEnabled: 'اجازه ثبت‌نام جدید'
-  };
-  showToast(`${labels[key] || key} ${s[key] ? 'فعال' : 'غیرفعال'} شد`, 'success');
-  addLog(`تنظیم ${key} → ${s[key]}`, 'admin');
-  updateBroadcastBanner();
-  loadPublicStats();
-  if (key === 'requireApproval' || key === 'signupEnabled') renderAdminRegistrations();
-}
-
-function forgotPasswordFlow() {
-  const id = prompt('ایمیل یا نام کاربری خود را وارد کنید:');
-  if (!id) return;
-  (async () => {
-    try {
-      const code = await requestPasswordReset(id);
-      alert(`کد بازیابی: ${code}\n(در نسخه واقعی این کد به ایمیل ارسال می‌شود)`);
-      const entered = prompt('کد را وارد کنید:');
-      if (!entered) return;
-      const newPw = prompt('رمز جدید (حداقل ۶ کاراکتر):');
-      if (!newPw || newPw.length < 6) return showToast('رمز نامعتبر', 'error');
-      await resetPassword(id, entered, newPw);
-      showToast('رمز با موفقیت بازنشانی شد', 'success');
-    } catch (err) {
-      showToast(err.message, 'error');
-    }
-  })();
-}
-
-// ============ AUTH MODAL ============
-function openAuthModal(tab) {
-  $('#auth-modal').classList.remove('hidden');
-  if (tab === 'signup') {
-    $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'signup'));
-    $('#login-form').classList.add('hidden');
-    $('#signup-form').classList.remove('hidden');
-  } else {
-    $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'login'));
-    $('#login-form').classList.remove('hidden');
-    $('#signup-form').classList.add('hidden');
-  }
-}
-
-// ============ EVENT DELEGATION ============
-document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-action]');
-  if (!el) return;
-  const action = el.dataset.action;
-  switch (action) {
-    case 'open-auth': openAuthModal(el.dataset.tab || 'login'); break;
-    case 'close-auth': $('#auth-modal').classList.add('hidden'); break;
-    case 'close-admin-login': $('#admin-login-modal').classList.add('hidden'); break;
-    case 'logout': signOut(); break;
-    case 'go-twin':
-      if (!currentTwin) { showToast('دوقلوی شما بارگذاری نشد', 'error'); return; }
-      show('twin');
-      renderTwin();
-      renderConversation();
-      break;
-    case 'go-dashboard': show('dashboard'); break;
-    case 'save-twin': saveTwinForm(); break;
-    case 'checkin': addCheckin(); break;
-    case 'clear-chat': clearChat(); break;
-    case 'admin-logout': adminLogout(); break;
-    case 'admin-refresh-users':
-      renderAdminPanel();
-      showToast('به‌روزرسانی شد', 'success');
-      break;
-    case 'admin-approve': adminApprove(el.dataset.userId); break;
-    case 'admin-reject': adminReject(el.dataset.userId); break;
-    case 'admin-ban': adminBan(el.dataset.userId); break;
-    case 'admin-unban': adminUnban(el.dataset.userId); break;
-    case 'admin-delete': adminDelete(el.dataset.userId); break;
-    case 'admin-view-user': adminViewUser(el.dataset.userId); break;
-    case 'save-broadcast': saveBroadcast(); break;
-    case 'clear-broadcast': clearBroadcast(); break;
-    case 'export-data': exportData(); break;
-    case 'copy-data': copyData(); break;
-    case 'import-data': importData(); break;
-    case 'wipe-all-data': wipeAllData(); break;
-    case 'clear-logs': clearLogs(); break;
-    case 'toggle-require-approval': toggleSetting('requireApproval', el); break;
-    case 'toggle-signup-enabled': toggleSetting('signupEnabled', el); break;
-    case 'toggle-maintenance': toggleSetting('maintenance', el); break;
-    case 'toggle-stats': toggleSetting('statsVisible', el); break;
-    case 'forgot': forgotPasswordFlow(); break;
-  }
-});
-
-// Admin tabs
-document.addEventListener('click', (e) => {
-  const tab = e.target.closest('[data-admin-tab]');
-  if (!tab) return;
-  $$('.admin-tab').forEach(t => t.classList.remove('active'));
-  tab.classList.add('active');
-  const target = tab.dataset.adminTab;
-  $$('.admin-section').forEach(s => s.classList.add('hidden'));
-  const map = {
-    overview: 'admin-overview',
-    registrations: 'admin-registrations',
-    users: 'admin-users',
-    settings: 'admin-settings',
-    data: 'admin-data',
-    logs: 'admin-logs'
-  };
-  const sec = $('#' + map[target]);
-  if (sec) sec.classList.remove('hidden');
-  if (target === 'overview') renderAdminOverview();
-  if (target === 'registrations') renderAdminRegistrations();
-  if (target === 'users') renderAdminUsers();
-  if (target === 'settings') renderAdminSettings();
-  if (target === 'logs') renderAdminLogs();
-});
-
-// Auth tabs
-document.addEventListener('click', (e) => {
-  const tab = e.target.closest('.auth-tab');
-  if (!tab) return;
-  const tabName = tab.dataset.tab;
-  $$('.auth-tab').forEach(t => t.classList.remove('active'));
-  tab.classList.add('active');
-  if (tabName === 'login') {
-    $('#login-form').classList.remove('hidden');
-    $('#signup-form').classList.add('hidden');
-  } else {
-    $('#login-form').classList.add('hidden');
-    $('#signup-form').classList.remove('hidden');
-  }
-});
-
-// Registration filter pills
-document.addEventListener('click', (e) => {
-  const pill = e.target.closest('.filter-pill');
-  if (!pill) return;
-  $$('#reg-filter-pills .filter-pill').forEach(p => p.classList.remove('active'));
-  pill.classList.add('active');
-  regFilter = pill.dataset.filter;
-  renderAdminRegistrations();
-});
-
-// Avatar option click (emoji selection)
-document.addEventListener('click', (e) => {
-  const opt = e.target.closest('.avatar-option');
-  if (!opt || opt.id === 'avatar-upload-btn') return;
-  if (!currentTwin) return;
-  if (!opt.dataset.avatar) return;
-  currentTwin.avatar = opt.dataset.avatar;
-  saveTwin(currentUser.id, currentTwin);
-  renderTwin();
-  document.querySelectorAll('.chat-msg.bot .chat-msg-avatar').forEach(el => {
-    el.innerHTML = avatarHTML(currentTwin.avatar, '🤖');
-  });
-});
-
-// Avatar upload change event
-document.addEventListener('change', (e) => {
-  if (e.target.id === 'avatar-upload-input') {
-    const f = e.target.files?.[0];
-    if (f) handleAvatarUpload(f);
-    e.target.value = '';
-  }
-});
-
-// Trait sliders
-['energy', 'focus', 'creativity', 'discipline', 'calm'].forEach(key => {
-  const el = $('#trait-' + key);
-  if (!el) return;
-  el.addEventListener('input', () => {
-    if (!currentTwin) return;
-    currentTwin.traits[key] = +el.value;
-    saveTwin(currentUser.id, currentTwin);
-  });
-});
-
-// Logo clicks for admin access
-let logoClicks = [];
-$('#brand-logo').addEventListener('click', () => {
-  const now = Date.now();
-  logoClicks = logoClicks.filter(t => now - t < ADMIN_CONFIG.logoClickWindowMs);
-  logoClicks.push(now);
-  if (logoClicks.length >= ADMIN_CONFIG.logoClicksNeeded) {
-    logoClicks = [];
-    $('#admin-login-modal').classList.remove('hidden');
-  }
-});
-
-// Signup form
-$('#signup-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const btn = e.target.querySelector('button[type="submit"]');
-  btn.disabled = true; btn.textContent = 'در حال ثبت‌نام...';
+async function handleForgotPassword() {
+  const identifier = prompt('ایمیل یا نام کاربری خود را وارد کنید:');
+  if (!identifier) return;
   try {
-    const user = await signUp({
-      fullName: fd.get('full_name').toString().trim(),
-      username: fd.get('username').toString().trim(),
-      email: fd.get('email').toString().trim(),
-      password: fd.get('password').toString()
-    });
-    e.target.reset();
-    $('#auth-modal').classList.add('hidden');
-    if (user.status === 'pending') {
-      showToast('ثبت‌نام انجام شد! حساب شما در انتظار تأیید مدیر است.', 'success', 6000);
-    } else {
-      enterApp(user);
-    }
+    const code = await requestPasswordReset(identifier);
+    const newPw = prompt(`کد بازیابی: ${code}\n\nرمز عبور جدید (حداقل ۶ کاراکتر):`);
+    if (!newPw || newPw.length < 6) { showToast('رمز باید حداقل ۶ کاراکتر باشد', 'error'); return; }
+    await resetPassword(identifier, code, newPw);
+    showToast('رمز با موفقیت تغییر کرد. حالا وارد شوید', 'success');
   } catch (err) { showToast(err.message, 'error'); }
-  finally { btn.disabled = false; btn.textContent = 'ثبت‌نام'; }
-});
+}
 
-// Login form
-$('#login-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const btn = e.target.querySelector('button[type="submit"]');
-  btn.disabled = true; btn.textContent = 'در حال ورود...';
-  try {
-    const user = await signIn({
-      identifier: fd.get('identifier').toString().trim(),
-      password: fd.get('password').toString()
-    });
-    e.target.reset();
-    $('#auth-modal').classList.add('hidden');
-    enterApp(user);
-  } catch (err) { showToast(err.message, 'error'); }
-  finally { btn.disabled = false; btn.textContent = 'ورود'; }
-});
-
-// Admin login form
-$('#admin-login-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const btn = e.target.querySelector('button[type="submit"]');
-  btn.disabled = true; btn.textContent = 'در حال ورود...';
-  try {
-    adminLogin(fd.get('username').toString(), fd.get('password').toString());
-    $('#admin-login-modal').classList.add('hidden');
-    e.target.reset();
-    enterAdminPanel();
-    showToast('به پنل مدیریت خوش آمدید', 'success');
-  } catch (err) { showToast(err.message, 'error'); }
-  finally { btn.disabled = false; btn.textContent = 'ورود به پنل مدیریت'; }
-});
-
-// Chat form
-$('#chat-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const inp = $('#chat-input');
-  const text = inp.value.trim();
-  if (!text) return;
-  inp.value = '';
-  sendChatMessage(text);
-});
-
-// Admin user search
-document.addEventListener('input', (e) => {
-  if (e.target.id === 'admin-user-search') renderAdminUsers();
-});
-
-// ============ PARTICLES ============
+// ============ PARTICLES & MOUSE ============
 function initParticles() {
-  const box = $('#particles');
-  const count = window.innerWidth < 768 ? 20 : 40;
-  for (let i = 0; i < count; i++) {
+  const c = $('#particles'); if (!c) return;
+  for (let i = 0; i < 25; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
-    const size = Math.random() * 4 + 1;
+    const size = 2 + Math.random() * 4;
     p.style.width = size + 'px';
     p.style.height = size + 'px';
     p.style.left = Math.random() * 100 + '%';
-    p.style.animationDuration = (Math.random() * 15 + 15) + 's';
+    p.style.animationDuration = (12 + Math.random() * 20) + 's';
     p.style.animationDelay = (Math.random() * 20) + 's';
-    p.style.color = ['#d4af37', '#a855f7', '#06b6d4', '#ec4899'][Math.floor(Math.random() * 4)];
-    box.appendChild(p);
+    const hue = Math.floor(Math.random() * 360);
+    p.style.background = `linear-gradient(135deg, hsl(${hue},80%,60%), hsl(${(hue+60)%360},80%,60%))`;
+    p.style.color = `hsl(${hue},80%,60%)`;
+    c.appendChild(p);
   }
 }
-
-// Mouse following glow
-document.addEventListener('mousemove', (e) => {
-  document.documentElement.style.setProperty('--mx', e.clientX + 'px');
-  document.documentElement.style.setProperty('--my', e.clientY + 'px');
-});
-
-// ============ INIT ============
-function init() {
-  initParticles();
-  loadPublicStats();
-  statsTimer = setInterval(loadPublicStats, 30000);
-  updateBroadcastBanner();
-
-  if (isAdminLoggedIn()) { enterAdminPanel(); return; }
-
-  const user = getCurrentSessionUser();
-  if (user) {
-    if (user.status === 'banned' || user.status === 'pending') {
-      DB.saveSession(null);
-      show('landing');
-    } else {
-      enterApp(user);
-    }
-  } else {
-    show('landing');
-  }
-
-  window.addEventListener('storage', (e) => {
-    if (e.key === KEYS.SESSION) {
-      const u = getCurrentSessionUser();
-      if (u && u.status === 'active' && (!currentUser || currentUser.id !== u.id)) enterApp(u);
-      else if (!u && currentUser) {
-        currentUser = null; currentTwin = null;
-        clearInterval(heartbeatTimer);
-        show('landing');
-      }
-    }
-    if (e.key === KEYS.USERS || e.key === KEYS.TWINS) {
-      loadPublicStats();
-      if (isAdmin && !$('#admin-panel').classList.contains('hidden')) {
-        renderAdminPanel();
-      }
-    }
-    if (e.key === KEYS.SETTINGS) {
-      updateBroadcastBanner(); loadPublicStats();
-      if (isAdmin && !$('#admin-panel').classList.contains('hidden')) renderAdminSettings();
-    }
+function initMouseEffect() {
+  document.addEventListener('mousemove', (e) => {
+    document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+    document.documentElement.style.setProperty('--my', e.clientY + 'px');
   });
 }
 
-init();
+// ============ EVENT BINDING ============
+let _eventsBound = false;
+function bindEvents() {
+  if (_eventsBound) return;
+  _eventsBound = true;
+
+  document.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
+    const userId = actionEl.dataset.userId;
+
+    switch (action) {
+      case 'open-auth': {
+        $('#auth-modal').classList.remove('hidden');
+        switchAuthTab(actionEl.dataset.tab || 'login');
+        break;
+      }
+      case 'close-auth': $('#auth-modal').classList.add('hidden'); break;
+      case 'close-admin-login': $('#admin-login-modal').classList.add('hidden'); break;
+      case 'forgot': handleForgotPassword(); break;
+      case 'logout': signOut(); break;
+      case 'admin-logout': adminLogout(); break;
+      case 'go-twin': renderTwin(); renderConversation(); show('twin'); break;
+      case 'go-dashboard': show('dashboard'); break;
+      case 'save-twin': saveTwinForm(); break;
+      case 'checkin': addCheckin(); break;
+      case 'clear-chat': clearChat(); break;
+      case 'admin-refresh-users': renderAdminUsers(); showToast('به‌روزرسانی شد', 'success'); break;
+      case 'admin-approve': adminApproveUser(userId); break;
+      case 'admin-reject': adminRejectUser(userId); break;
+      case 'admin-ban': adminBanUser(userId); break;
+      case 'admin-unban': adminUnbanUser(userId); break;
+      case 'admin-delete': adminDeleteUser(userId); break;
+      case 'admin-view-user': adminViewUser(userId); break;
+      case 'toggle-require-approval': toggleSetting('requireApproval'); break;
+      case 'toggle-signup-enabled': toggleSetting('signupEnabled'); break;
+      case 'toggle-maintenance': toggleSetting('maintenance'); break;
+      case 'toggle-stats': toggleSetting('statsVisible'); break;
+      case 'save-broadcast': saveBroadcast(); break;
+      case 'clear-broadcast': clearBroadcast(); break;
+      case 'export-data': exportData(); break;
+      case 'copy-data': copyData(); break;
+      case 'import-data': importData(); break;
+      case 'wipe-all-data': wipeAllData(); break;
+      case 'clear-logs': clearLogs(); break;
+    }
+  });
+
+  $$('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => switchAuthTab(tab.dataset.tab));
+  });
+
+  $('#login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try {
+      const user = await signIn({ identifier: fd.get('identifier'), password: fd.get('password') });
+      $('#auth-modal').classList.add('hidden');
+      e.target.reset();
+      enterApp(user);
+    } catch (err) { showToast(err.message, 'error'); }
+  });
+
+  $('#signup-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try {
+      const user = await signUp({
+        fullName: fd.get('full_name'), username: fd.get('username'),
+        email: fd.get('email'), password: fd.get('password')
+      });
+      $('#auth-modal').classList.add('hidden');
+      e.target.reset();
+      loadPublicStats();
+      if (user.status === 'pending') {
+        showToast('ثبت‌نام انجام شد. حساب در انتظار تأیید مدیر است', 'success', 5000);
+      } else { enterApp(user); }
+    } catch (err) { showToast(err.message, 'error'); }
+  });
+
+  $('#admin-login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try {
+      adminLogin(fd.get('username'), fd.get('password'));
+      $('#admin-login-modal').classList.add('hidden');
+      e.target.reset();
+      enterAdminPanel();
+    } catch (err) { showToast(err.message, 'error'); }
+  });
+
+  $$('.admin-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      $$('.admin-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      $$('.admin-section').forEach(s => s.classList.add('hidden'));
+      const target = $('#admin-' + tab.dataset.adminTab);
+      if (target) target.classList.remove('hidden');
+    });
+  });
+
+  $$('#reg-filter-pills .filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      $$('#reg-filter-pills .filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      regFilter = pill.dataset.filter;
+      renderAdminRegistrations();
+    });
+  });
+
+  $('#chat-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = $('#chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    await sendChatMessage(text);
+  });
+
+  let logoClicks = [];
+  const logo = $('#brand-logo');
+  if (logo) {
+    logo.addEventListener('click', () => {
+      const now = Date.now();
+      logoClicks = logoClicks.filter(t => now - t < ADMIN_CONFIG.logoClickWindowMs);
+      logoClicks.push(now);
+      if (logoClicks.length >= ADMIN_CONFIG.logoClicksNeeded) {
+        logoClicks = [];
+        if (isAdminLoggedIn()) enterAdminPanel();
+        else $('#admin-login-modal').classList.remove('hidden');
+      }
+    });
+  }
+
+  $$('.avatar-option').forEach(opt => {
+    opt.addEventListener('click', (e) => {
+      if (opt.id === 'avatar-upload-btn') return;
+      if (e.target.closest('input[type=file]')) return;
+      if (!currentTwin) return;
+      currentTwin.avatar = opt.dataset.avatar;
+      saveTwin(currentUser.id, currentTwin);
+      renderTwin();
+      showToast('آواتار تغییر کرد', 'success');
+    });
+  });
+
+  document.addEventListener('change', async (e) => {
+    if (e.target.id === 'avatar-upload-input') {
+      const file = e.target.files[0];
+      if (file) await handleAvatarUpload(file);
+    }
+  });
+
+  ['energy', 'focus', 'creativity', 'discipline', 'calm'].forEach(trait => {
+    const el = $('#trait-' + trait);
+    if (el) {
+      el.addEventListener('input', () => {
+        if (!currentTwin) return;
+        currentTwin.traits[trait] = +el.value;
+      });
+    }
+  });
+
+  const searchInput = $('#admin-user-search');
+  if (searchInput) searchInput.addEventListener('input', renderAdminUsers);
+}
+
+// ============ INIT ============
+let _initialized = false;
+function init() {
+  if (_initialized) return;
+  _initialized = true;
+
+  initParticles();
+  initMouseEffect();
+  bindEvents();
+  loadPublicStats();
+  updateBroadcastBanner();
+
+  statsTimer = setInterval(() => {
+    if (!$('#landing').classList.contains('hidden')) loadPublicStats();
+  }, 20000);
+
+  const user = getCurrentSessionUser();
+  if (user) {
+    if (user.status === 'active') {
+      enterApp(user);
+    } else if (user.status === 'pending') {
+      showToast('حساب شما در انتظار تأیید مدیر است', 'info');
+      show('landing');
+    } else if (user.status === 'banned') {
+      DB.saveSession(null);
+      showToast('حساب شما مسدود شده است', 'error');
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+if (document.readyState !== 'loading') init();
 </script>
 </body>
 </html>
