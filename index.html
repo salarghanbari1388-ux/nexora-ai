@@ -3,9 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA — دوقلوی دیجیتال شما</title>
+<title>NEXORA v2 — دوقلوی دیجیتال شما</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* ═══════════════════════════════════════════════════════════════
+   NEXORA v2 — Core Styles
+   ═══════════════════════════════════════════════════════════════ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 :root {
   --bg-0: #050508;
@@ -41,7 +48,8 @@ html, body {
 
 body::before {
   content: '';
-  position: fixed; inset: 0;
+  position: fixed;
+  inset: 0;
   background:
     radial-gradient(ellipse 90% 60% at 50% -10%, rgba(168, 85, 247, 0.25), transparent 60%),
     radial-gradient(ellipse 70% 50% at 90% 40%, rgba(212, 175, 55, 0.14), transparent 55%),
@@ -70,7 +78,8 @@ body::after {
 }
 
 #particles {
-  position: fixed; inset: 0;
+  position: fixed;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
@@ -91,51 +100,87 @@ body::after {
   100% { transform: translateY(-100px) translateX(40px) rotate(360deg); opacity: 0; }
 }
 
-#app { min-height: 100vh; position: relative; z-index: 1; }
-.view { min-height: 100vh; animation: fadeIn 0.5s ease; }
-.hidden { display: none !important; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+#app {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+.view {
+  min-height: 100vh;
+  animation: fadeIn 0.5s ease;
+}
+.hidden {
+  display: none !important;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
 
-/* ===== NAV ===== */
+/* ═══ NAV ═══ */
 .nav {
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 1rem 1.5rem;
-  position: sticky; top: 0; z-index: 50;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   background: rgba(5, 5, 8, 0.55);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .brand {
-  font-weight: 900; font-size: 1.5rem; letter-spacing: 0.14em;
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: 0.14em;
   background: var(--iris);
   background-size: 300% 300%;
-  -webkit-background-clip: text; background-clip: text;
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: irisShift 6s ease infinite;
-  cursor: pointer; user-select: none;
-  padding: 4px 8px; border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 8px;
+  border-radius: 8px;
   transition: transform 0.2s;
 }
 .brand:hover { transform: scale(1.04); }
 @keyframes irisShift {
-  0%,100% { background-position: 0% 50%; }
-  50%     { background-position: 100% 50%; }
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
 }
-.nav-actions { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
+.nav-actions {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
 
-/* ===== BUTTONS ===== */
+/* ═══ BUTTONS ═══ */
 .btn {
-  font-family: inherit; font-size: 0.95rem; font-weight: 600;
-  padding: 0.65rem 1.4rem; border-radius: 12px;
-  border: 1px solid transparent; cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  display: inline-flex; align-items: center; justify-content: center;
-  gap: 0.4rem; white-space: nowrap;
-  position: relative; overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
 }
 .btn::before {
-  content: ''; position: absolute; inset: 0;
+  content: '';
+  position: absolute;
+  inset: 0;
   background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
   transform: translateX(-100%);
   transition: transform 0.6s;
@@ -167,9 +212,13 @@ body::after {
   color: #001a20;
   box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
 }
-.btn-cyan:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(6, 182, 212, 0.55); }
+.btn-cyan:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.55);
+}
 .btn-ghost {
-  background: rgba(255,255,255,0.04); color: var(--text);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
   border: 1px solid rgba(255,255,255,0.1);
   backdrop-filter: blur(10px);
 }
@@ -179,19 +228,29 @@ body::after {
   color: var(--purple-bright);
 }
 .btn-outline {
-  background: transparent; color: var(--gold-bright);
+  background: transparent;
+  color: var(--gold-bright);
   border: 1px solid var(--gold);
 }
-.btn-outline:hover { background: rgba(212, 175, 55, 0.12); transform: translateY(-2px); }
+.btn-outline:hover {
+  background: rgba(212, 175, 55, 0.12);
+  transform: translateY(-2px);
+}
 .btn-danger {
   background: linear-gradient(135deg, #f87171, #ef4444);
   color: white;
   box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
 }
-.btn-danger:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(239, 68, 68, 0.55); }
-.btn-lg { padding: 0.95rem 2.2rem; font-size: 1.05rem; }
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.55);
+}
+.btn-lg {
+  padding: 0.95rem 2.2rem;
+  font-size: 1.05rem;
+}
 
-/* ===== GLASS CARD ===== */
+/* ═══ GLASS CARD ═══ */
 .glass {
   background: rgba(16, 16, 32, 0.5);
   backdrop-filter: blur(20px) saturate(180%);
@@ -203,7 +262,8 @@ body::after {
 }
 .glass::before {
   content: '';
-  position: absolute; inset: 0;
+  position: absolute;
+  inset: 0;
   border-radius: inherit;
   padding: 1px;
   background: var(--iris);
@@ -222,17 +282,24 @@ body::after {
   box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2), 0 0 0 1px rgba(255,255,255,0.06);
 }
 
-/* ===== HERO ===== */
-.hero { text-align: center; padding: 5rem 1.5rem 4rem; position: relative; }
+/* ═══ HERO ═══ */
+.hero {
+  text-align: center;
+  padding: 5rem 1.5rem 4rem;
+  position: relative;
+}
 
 .hero-orb {
-  width: 200px; height: 200px; margin: 0 auto 2.5rem;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 2.5rem;
   position: relative;
   animation: orbFloat 4s ease-in-out infinite;
 }
 .hero-orb::before {
   content: '';
-  position: absolute; inset: 0;
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: conic-gradient(from 0deg, var(--gold-bright), var(--purple), var(--cyan), var(--pink), var(--gold-bright));
   animation: orbSpin 8s linear infinite;
@@ -240,7 +307,8 @@ body::after {
 }
 .hero-orb::after {
   content: '';
-  position: absolute; inset: 14px;
+  position: absolute;
+  inset: 14px;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), transparent 55%), var(--bg-0);
   box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.5), 0 0 80px rgba(168, 85, 247, 0.6);
@@ -248,33 +316,45 @@ body::after {
 }
 @keyframes orbSpin { to { transform: rotate(360deg); } }
 @keyframes orbFloat {
-  0%,100% { transform: translateY(0); }
-  50%     { transform: translateY(-10px); }
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
 }
 @keyframes orbPulse {
-  0%,100% { box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.5), 0 0 80px rgba(168, 85, 247, 0.6); }
-  50%     { box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.6), 0 0 120px rgba(212, 175, 55, 0.5); }
+  0%, 100% { box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.5), 0 0 80px rgba(168, 85, 247, 0.6); }
+  50%      { box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.6), 0 0 120px rgba(212, 175, 55, 0.5); }
 }
 
 .hero-title {
-  font-size: clamp(2rem, 5.5vw, 3.5rem); font-weight: 900; line-height: 1.25;
+  font-size: clamp(2rem, 5.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.25;
   margin-bottom: 1.5rem;
   background: linear-gradient(135deg, #fff 5%, var(--gold-bright) 30%, var(--purple-bright) 55%, var(--cyan-bright) 80%, var(--pink-bright));
   background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text;
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: irisShift 8s ease infinite;
 }
 .hero-sub {
-  max-width: 640px; margin: 0 auto 2.5rem;
-  color: var(--text-muted); font-size: 1.15rem; line-height: 1.85;
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  line-height: 1.85;
 }
-.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
 
-/* ===== SECTION TITLE ===== */
+/* ═══ SECTION TITLE ═══ */
 .section-title {
   text-align: center;
-  font-size: 1.8rem; font-weight: 800;
+  font-size: 1.8rem;
+  font-weight: 800;
   margin-bottom: 2.5rem;
   position: relative;
   display: inline-block;
@@ -283,7 +363,8 @@ body::after {
 .section-title::after {
   content: '';
   display: block;
-  width: 80px; height: 3px;
+  width: 80px;
+  height: 3px;
   margin: 0.8rem auto 0;
   background: var(--iris);
   background-size: 200% 100%;
@@ -291,9 +372,18 @@ body::after {
   animation: irisShift 4s ease infinite;
 }
 
-/* ===== STATS / FEATURES ===== */
-.stats-section, .features-section { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem; }
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.2rem; }
+/* ═══ STATS / FEATURES ═══ */
+.stats-section,
+.features-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.2rem;
+}
 .stat-card {
   background: rgba(16, 16, 32, 0.5);
   backdrop-filter: blur(20px) saturate(180%);
@@ -308,7 +398,8 @@ body::after {
 }
 .stat-card::before {
   content: '';
-  position: absolute; inset: 0;
+  position: absolute;
+  inset: 0;
   background: var(--iris);
   background-size: 200% 200%;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -321,21 +412,38 @@ body::after {
   border-radius: inherit;
   pointer-events: none;
 }
-.stat-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3); }
+.stat-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3);
+}
 .stat-card:hover::before { opacity: 1; }
-.stat-icon { font-size: 2rem; margin-bottom: 0.6rem; filter: drop-shadow(0 0 10px currentColor); }
+.stat-icon {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+  filter: drop-shadow(0 0 10px currentColor);
+}
 .stat-value {
-  font-size: 2.6rem; font-weight: 900;
+  font-size: 2.6rem;
+  font-weight: 900;
   background: var(--iris);
   background-size: 200% 200%;
-  -webkit-background-clip: text; background-clip: text;
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: irisShift 4s ease infinite;
   line-height: 1.1;
 }
-.stat-label { margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
+.stat-label {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
 
-.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
 .feature-card {
   background: rgba(16, 16, 32, 0.5);
   backdrop-filter: blur(20px) saturate(180%);
@@ -345,29 +453,57 @@ body::after {
   padding: 1.8rem;
   transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.feature-card:hover { transform: translateY(-5px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 15px 50px rgba(168, 85, 247, 0.25); }
-.feature-icon { font-size: 2.2rem; margin-bottom: 1rem; filter: drop-shadow(0 0 8px currentColor); }
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 15px 50px rgba(168, 85, 247, 0.25);
+}
+.feature-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 8px currentColor);
+}
 .feature-card h3 {
-  margin-bottom: 0.7rem; font-size: 1.15rem;
+  margin-bottom: 0.7rem;
+  font-size: 1.15rem;
   background: var(--iris);
   background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text;
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: irisShift 6s ease infinite;
 }
-.feature-card p { color: var(--text-muted); line-height: 1.75; font-size: 0.95rem; }
-
-.footer {
-  text-align: center; padding: 2.5rem 1rem;
-  color: var(--text-muted); font-size: 0.85rem;
-  border-top: 1px solid var(--border-soft); margin-top: 2rem;
+.feature-card p {
+  color: var(--text-muted);
+  line-height: 1.75;
+  font-size: 0.95rem;
 }
 
-/* ===== MODAL ===== */
-.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.footer {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-soft);
+  margin-top: 2rem;
+}
+
+/* ═══ MODAL ═══ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
 .modal-backdrop {
-  position: absolute; inset: 0; background: rgba(0,0,0,0.8);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .modal-card {
   position: relative;
@@ -376,8 +512,11 @@ body::after {
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 24px;
-  padding: 2rem; width: 100%; max-width: 440px;
-  max-height: 90vh; overflow-y: auto;
+  padding: 2rem;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
   box-shadow: 0 30px 90px rgba(0,0,0,0.8), 0 0 60px rgba(168, 85, 247, 0.2);
   animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -386,22 +525,48 @@ body::after {
   to   { opacity: 1; transform: none; }
 }
 .modal-close {
-  position: absolute; top: 0.9rem; left: 0.9rem;
-  background: rgba(255,255,255,0.05); border: none; color: var(--text-muted);
-  font-size: 1.3rem; cursor: pointer; width: 36px; height: 36px;
-  border-radius: 50%; transition: all 0.2s;
-  display: flex; align-items: center; justify-content: center;
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  background: rgba(255,255,255,0.05);
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.modal-close:hover { background: rgba(255,255,255,0.12); color: var(--text); transform: rotate(90deg); }
+.modal-close:hover {
+  background: rgba(255,255,255,0.12);
+  color: var(--text);
+  transform: rotate(90deg);
+}
 
 .auth-tabs {
-  display: flex; gap: 0.4rem; margin-bottom: 1.5rem;
-  background: rgba(255,255,255,0.04); padding: 0.4rem; border-radius: 14px;
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.04);
+  padding: 0.4rem;
+  border-radius: 14px;
 }
 .auth-tab {
-  flex: 1; padding: 0.75rem; border: none; background: transparent;
-  color: var(--text-muted); font-family: inherit; font-weight: 600;
-  border-radius: 10px; cursor: pointer; transition: all 0.25s; font-size: 0.95rem;
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-size: 0.95rem;
 }
 .auth-tab.active {
   background: var(--iris);
@@ -411,16 +576,28 @@ body::after {
   box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
 }
 
-.auth-form { display: flex; flex-direction: column; gap: 1rem; }
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
 .auth-form label {
-  display: flex; flex-direction: column; gap: 0.4rem;
-  color: var(--text-muted); font-size: 0.9rem; font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 .auth-form input,
 .auth-form textarea {
-  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 10px; padding: 0.8rem 1rem;
-  color: var(--text); font-family: inherit; font-size: 1rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
   transition: all 0.25s;
 }
 .auth-form input:focus,
@@ -431,38 +608,69 @@ body::after {
   box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
 }
 .link-btn {
-  background: transparent; border: none; color: var(--cyan-bright);
-  cursor: pointer; font-family: inherit; font-size: 0.9rem;
-  text-align: center; padding: 0.3rem;
+  background: transparent;
+  border: none;
+  color: var(--cyan-bright);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 0.3rem;
 }
 .link-btn:hover { text-decoration: underline; }
 
-/* ===== TOAST ===== */
+/* ═══ TOAST ═══ */
 .toast {
-  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
   background: rgba(16, 16, 32, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--purple);
   color: var(--text);
-  padding: 1rem 1.8rem; border-radius: 14px;
+  padding: 1rem 1.8rem;
+  border-radius: 14px;
   box-shadow: 0 10px 50px rgba(0,0,0,0.7), 0 0 30px rgba(168, 85, 247, 0.3);
   z-index: 300;
   animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-  font-weight: 500; max-width: 90vw; text-align: center;
+  font-weight: 500;
+  max-width: 90vw;
+  text-align: center;
 }
 @keyframes toastIn {
   from { opacity: 0; transform: translate(-50%, 30px) scale(0.9); }
   to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
-.toast.error { border-color: var(--danger); box-shadow: 0 10px 50px rgba(0,0,0,0.7), 0 0 30px rgba(239, 68, 68, 0.4); }
-.toast.success { border-color: var(--success); box-shadow: 0 10px 50px rgba(0,0,0,0.7), 0 0 30px rgba(34, 197, 94, 0.4); }
+.toast.error {
+  border-color: var(--danger);
+  box-shadow: 0 10px 50px rgba(0,0,0,0.7), 0 0 30px rgba(239, 68, 68, 0.4);
+}
+.toast.success {
+  border-color: var(--success);
+  box-shadow: 0 10px 50px rgba(0,0,0,0.7), 0 0 30px rgba(34, 197, 94, 0.4);
+}
 
-/* ===== DASHBOARD ===== */
-.dashboard { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
-.dashboard h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 0.5rem; }
-.muted { color: var(--text-muted); margin-bottom: 2.5rem; }
-.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+/* ═══ DASHBOARD ═══ */
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+.dashboard h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+.muted {
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
 .dash-card {
   background: rgba(16, 16, 32, 0.5);
   backdrop-filter: blur(20px) saturate(180%);
@@ -472,26 +680,45 @@ body::after {
   padding: 2rem;
   transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.dash-card:hover { transform: translateY(-4px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2); }
+.dash-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2);
+}
 .dash-card h3 {
-  margin-bottom: 1rem; font-size: 1.25rem;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
   background: var(--iris);
   background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text;
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: irisShift 5s ease infinite;
 }
-.dash-card p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.75; }
+.dash-card p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.75;
+}
 
-.account-info { color: var(--silver); font-size: 0.95rem; line-height: 2; }
-.account-info strong { color: var(--gold-bright); font-weight: 600; }
+.account-info {
+  color: var(--silver);
+  font-size: 0.95rem;
+  line-height: 2;
+}
+.account-info strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
 
 .user-chip {
   padding: 0.4rem 0.9rem;
   background: rgba(212, 175, 55, 0.12);
   border: 1px solid rgba(212, 175, 55, 0.3);
   border-radius: 999px;
-  font-size: 0.85rem; color: var(--gold-bright); font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--gold-bright);
+  font-weight: 500;
   backdrop-filter: blur(10px);
 }
 .admin-chip {
@@ -499,13 +726,16 @@ body::after {
   background: var(--iris);
   background-size: 200% 100%;
   border-radius: 999px;
-  font-size: 0.85rem; color: white; font-weight: 700;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 700;
   animation: irisShift 4s ease infinite;
 }
 
-/* ===== TWIN PAGE ===== */
+/* ═══ TWIN PAGE ═══ */
 .twin-page {
-  max-width: 1400px; margin: 0 auto;
+  max-width: 1400px;
+  margin: 0 auto;
   padding: 2rem 1.5rem 3rem;
 }
 
@@ -515,15 +745,19 @@ body::after {
   padding: 2rem 1rem;
 }
 .twin-orb {
-  width: 180px; height: 180px;
+  width: 180px;
+  height: 180px;
   margin: 0 auto 1.5rem;
   position: relative;
   animation: orbFloat 4s ease-in-out infinite;
-  display: flex; align-items: center; justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .twin-orb::before {
   content: '';
-  position: absolute; inset: 0;
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: conic-gradient(from 0deg, var(--gold-bright), var(--purple), var(--cyan), var(--pink), var(--gold-bright));
   animation: orbSpin 6s linear infinite;
@@ -532,29 +766,39 @@ body::after {
 }
 .twin-orb::after {
   content: '';
-  position: absolute; inset: 12px;
+  position: absolute;
+  inset: 12px;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 55%), var(--bg-1);
   box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.5), 0 0 60px rgba(168, 85, 247, 0.5);
   animation: orbPulse 3s ease-in-out infinite;
 }
 .twin-avatar-big {
-  position: relative; z-index: 2;
+  position: relative;
+  z-index: 2;
   font-size: 4rem;
   filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));
-  width: 100px; height: 100px;
-  display: flex; align-items: center; justify-content: center;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   overflow: hidden;
 }
 .twin-avatar-big img {
-  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 .twin-name {
-  font-size: 1.7rem; font-weight: 800;
+  font-size: 1.7rem;
+  font-weight: 800;
   background: var(--iris);
   background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text;
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: irisShift 5s ease infinite;
   margin-bottom: 0.6rem;
@@ -565,7 +809,8 @@ body::after {
   background: rgba(168, 85, 247, 0.12);
   border: 1px solid rgba(168, 85, 247, 0.3);
   border-radius: 999px;
-  font-size: 0.9rem; color: var(--purple-bright);
+  font-size: 0.9rem;
+  color: var(--purple-bright);
   backdrop-filter: blur(10px);
 }
 
@@ -579,7 +824,6 @@ body::after {
   .twin-layout { grid-template-columns: 1fr; }
 }
 
-/* Settings Panel */
 .twin-settings {
   background: rgba(16, 16, 32, 0.5);
   backdrop-filter: blur(20px) saturate(180%);
@@ -596,19 +840,29 @@ body::after {
   margin: 1.2rem 0 0.8rem 0;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid rgba(255,255,255,0.06);
-  display: flex; align-items: center; gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .twin-settings h3:first-child { margin-top: 0; }
 
 .avatar-picker {
-  display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
 }
 .avatar-option {
-  width: 46px; height: 46px; border-radius: 14px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
   background: rgba(255,255,255,0.04);
   border: 2px solid transparent;
-  cursor: pointer; font-size: 1.6rem;
-  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   position: relative;
   overflow: hidden;
@@ -634,30 +888,53 @@ body::after {
   background: rgba(212, 175, 55, 0.15);
 }
 .avatar-option img {
-  width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
 }
 
-.traits { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+.traits {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
 .traits label {
-  display: flex; flex-direction: column; gap: 0.5rem;
-  color: var(--text-muted); font-size: 0.85rem; font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 .traits input[type="range"] {
-  width: 100%; -webkit-appearance: none; appearance: none;
-  height: 6px; border-radius: 3px;
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
   background: linear-gradient(to left, var(--gold-bright), var(--purple-bright), var(--cyan-bright));
-  outline: none; cursor: pointer;
+  outline: none;
+  cursor: pointer;
 }
 .traits input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none;
-  width: 22px; height: 22px; border-radius: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, #fff, var(--gold-bright));
   box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), 0 0 12px rgba(212, 175, 55, 0.6);
-  cursor: pointer; transition: transform 0.15s;
+  cursor: pointer;
+  transition: transform 0.15s;
 }
 .traits input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
 .traits input[type="range"]::-moz-range-thumb {
-  width: 22px; height: 22px; border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, #fff, var(--gold-bright));
   border: none;
   box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), 0 0 12px rgba(212, 175, 55, 0.6);
@@ -665,9 +942,13 @@ body::after {
 }
 
 .field-twin {
-  display: flex; flex-direction: column; gap: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
   margin-bottom: 1rem;
-  color: var(--text-muted); font-size: 0.85rem; font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 .field-twin input,
 .field-twin textarea {
@@ -676,7 +957,8 @@ body::after {
   border-radius: 10px;
   padding: 0.7rem 0.9rem;
   color: var(--text);
-  font-family: inherit; font-size: 0.9rem;
+  font-family: inherit;
+  font-size: 0.9rem;
   transition: all 0.25s;
   resize: vertical;
 }
@@ -688,9 +970,10 @@ body::after {
   box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12);
 }
 .field-twin input::placeholder,
-.field-twin textarea::placeholder { color: rgba(136, 136, 160, 0.5); }
+.field-twin textarea::placeholder {
+  color: rgba(136, 136, 160, 0.5);
+}
 
-/* Chat Panel */
 .twin-chat {
   background: rgba(16, 16, 32, 0.5);
   backdrop-filter: blur(20px) saturate(180%);
@@ -698,22 +981,28 @@ body::after {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 22px;
   padding: 1.5rem;
-  display: flex; flex-direction: column;
+  display: flex;
+  flex-direction: column;
   height: 82vh;
   min-height: 500px;
 }
 .chat-header {
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 1rem;
   padding-bottom: 0.8rem;
   border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 .chat-header h3 {
   font-size: 1.05rem;
-  display: flex; align-items: center; gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .chat-header .status-dot {
-  width: 8px; height: 8px;
+  width: 8px;
+  height: 8px;
   background: var(--success);
   border-radius: 50%;
   box-shadow: 0 0 8px var(--success);
@@ -725,14 +1014,20 @@ body::after {
   flex: 1;
   overflow-y: auto;
   padding: 0.5rem 0.25rem;
-  display: flex; flex-direction: column; gap: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
   scroll-behavior: smooth;
 }
 .chat-messages::-webkit-scrollbar { width: 6px; }
-.chat-messages::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.4); border-radius: 3px; }
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.4);
+  border-radius: 3px;
+}
 
 .chat-msg {
-  display: flex; gap: 0.6rem;
+  display: flex;
+  gap: 0.6rem;
   max-width: 90%;
   animation: msgIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -740,20 +1035,31 @@ body::after {
   from { opacity: 0; transform: translateY(8px) scale(0.95); }
   to   { opacity: 1; transform: none; }
 }
-.chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
-.chat-msg.bot { align-self: flex-start; }
+.chat-msg.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.chat-msg.bot {
+  align-self: flex-start;
+}
 
 .chat-msg-avatar {
-  width: 34px; height: 34px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.1rem;
   flex-shrink: 0;
   margin-top: 2px;
   overflow: hidden;
 }
 .chat-msg-avatar img {
-  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 .chat-msg.user .chat-msg-avatar {
   background: linear-gradient(135deg, var(--gold-bright), var(--gold));
@@ -767,7 +1073,8 @@ body::after {
 .chat-msg-bubble {
   padding: 0.7rem 1rem;
   border-radius: 16px;
-  font-size: 0.92rem; line-height: 1.75;
+  font-size: 0.92rem;
+  line-height: 1.75;
   word-wrap: break-word;
   position: relative;
 }
@@ -784,13 +1091,16 @@ body::after {
   border-bottom-left-radius: 4px;
 }
 .chat-msg-time {
-  display: block; font-size: 0.7rem;
+  display: block;
+  font-size: 0.7rem;
   color: var(--text-muted);
-  margin-top: 0.3rem; opacity: 0.7;
+  margin-top: 0.3rem;
+  opacity: 0.7;
 }
 
 .typing-indicator {
-  display: flex; gap: 4px;
+  display: flex;
+  gap: 4px;
   padding: 0.7rem 1rem;
   background: rgba(168, 85, 247, 0.12);
   border: 1px solid rgba(168, 85, 247, 0.25);
@@ -799,7 +1109,8 @@ body::after {
   width: fit-content;
 }
 .typing-indicator span {
-  width: 8px; height: 8px;
+  width: 8px;
+  height: 8px;
   background: var(--purple-bright);
   border-radius: 50%;
   animation: typingBounce 1.4s infinite;
@@ -812,7 +1123,8 @@ body::after {
 }
 
 .chat-input-form {
-  display: flex; gap: 0.6rem;
+  display: flex;
+  gap: 0.6rem;
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid rgba(255,255,255,0.06);
@@ -824,7 +1136,8 @@ body::after {
   border-radius: 12px;
   padding: 0.8rem 1rem;
   color: var(--text);
-  font-family: inherit; font-size: 0.95rem;
+  font-family: inherit;
+  font-size: 0.95rem;
   transition: all 0.25s;
 }
 .chat-input-form input:focus {
@@ -840,7 +1153,9 @@ body::after {
   border: none;
   border-radius: 12px;
   color: #1a1400;
-  font-family: inherit; font-weight: 700; font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: all 0.25s;
   animation: irisShift 4s ease infinite;
@@ -850,17 +1165,23 @@ body::after {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
 }
-.chat-input-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+.chat-input-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
 .twin-actions {
-  display: flex; gap: 0.6rem; flex-wrap: wrap;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid rgba(255,255,255,0.06);
 }
 
 .twin-history {
-  max-height: 200px; overflow-y: auto;
+  max-height: 200px;
+  overflow-y: auto;
   padding-top: 0.5rem;
 }
 .history-item {
@@ -868,41 +1189,223 @@ body::after {
   border-radius: 10px;
   padding: 0.65rem 0.9rem;
   margin-bottom: 0.5rem;
-  font-size: 0.85rem; color: var(--silver);
+  font-size: 0.85rem;
+  color: var(--silver);
   border-right: 3px solid var(--purple);
   animation: fadeIn 0.3s ease;
 }
 .history-item time {
-  display: block; color: var(--text-muted);
-  font-size: 0.7rem; margin-bottom: 0.25rem;
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  margin-bottom: 0.25rem;
 }
 
-/* ===== ADMIN PANEL ===== */
-.admin-page { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+/* ═══ 🧠 BRAIN PANEL (NEW v2) ═══ */
+.brain-panel {
+  background: rgba(16, 16, 32, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 18px;
+  padding: 1.2rem;
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+.brain-panel::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg,
+    transparent 0%,
+    rgba(168, 85, 247, 0.08) 25%,
+    transparent 50%,
+    rgba(6, 182, 212, 0.08) 75%,
+    transparent 100%);
+  animation: brainGlow 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes brainGlow {
+  to { transform: rotate(360deg); }
+}
+.brain-panel > * {
+  position: relative;
+  z-index: 1;
+}
+.brain-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--purple-bright);
+  margin-bottom: 0.9rem;
+}
+.brain-icon {
+  font-size: 1.4rem;
+  filter: drop-shadow(0 0 8px var(--purple));
+  animation: brainPulse 2s ease-in-out infinite;
+}
+@keyframes brainPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+.brain-size {
+  margin-right: auto;
+  background: var(--iris);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  font-size: 0.9rem;
+  animation: irisShift 4s ease infinite;
+}
+.brain-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.brain-stat {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 0.55rem 0.4rem;
+  text-align: center;
+  transition: all 0.25s;
+}
+.brain-stat:hover {
+  background: rgba(168, 85, 247, 0.08);
+  border-color: rgba(168, 85, 247, 0.3);
+  transform: translateY(-2px);
+}
+.brain-stat-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+.brain-stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+.brain-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-height: 160px;
+  overflow-y: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.brain-cloud::-webkit-scrollbar { width: 4px; }
+.brain-cloud::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.4);
+  border-radius: 2px;
+}
+.brain-word {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  color: var(--purple-bright);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: default;
+  line-height: 1.4;
+}
+.brain-word:hover {
+  transform: scale(1.12) translateY(-2px);
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+.brain-word[data-count="2"] {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.3);
+  color: var(--cyan-bright);
+}
+.brain-word[data-count="3"] {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: rgba(212, 175, 55, 0.35);
+  color: var(--gold-bright);
+}
+.brain-word[data-count="4"] {
+  background: rgba(236, 72, 153, 0.15);
+  border-color: rgba(236, 72, 153, 0.4);
+  color: var(--pink-bright);
+}
+.brain-word[data-count="5"],
+.brain-word[data-count="6"] {
+  background: var(--iris);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-color: var(--gold-bright);
+  font-weight: 700;
+  animation: irisShift 4s ease infinite;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+}
+
+/* ═══ ADMIN PANEL ═══ */
+.admin-page {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
 .admin-header {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 .admin-header h1 {
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   background: var(--iris);
   background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text;
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: irisShift 5s ease infinite;
 }
 .admin-tabs {
-  display: flex; gap: 0.4rem; margin-bottom: 2rem;
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
   background: rgba(255,255,255,0.04);
-  padding: 0.4rem; border-radius: 14px;
+  padding: 0.4rem;
+  border-radius: 14px;
   flex-wrap: wrap;
 }
 .admin-tab {
-  padding: 0.7rem 1.3rem; border: none; background: transparent;
-  color: var(--text-muted); font-family: inherit; font-weight: 600;
-  border-radius: 10px; cursor: pointer; transition: all 0.25s; font-size: 0.9rem;
+  padding: 0.7rem 1.3rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-size: 0.9rem;
 }
-.admin-tab:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+.admin-tab:hover {
+  color: var(--text);
+  background: rgba(255,255,255,0.06);
+}
 .admin-tab.active {
   background: var(--iris);
   background-size: 200% 100%;
@@ -914,8 +1417,10 @@ body::after {
 .admin-section { animation: fadeIn 0.35s ease; }
 
 .admin-stats-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 1rem; margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 .admin-stat {
   background: rgba(16, 16, 32, 0.5);
@@ -923,19 +1428,30 @@ body::after {
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
-  padding: 1.4rem 1.2rem; text-align: center;
+  padding: 1.4rem 1.2rem;
+  text-align: center;
   transition: all 0.3s;
 }
-.admin-stat:hover { transform: translateY(-3px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2); }
+.admin-stat:hover {
+  transform: translateY(-3px);
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+}
 .admin-stat-value {
-  font-size: 2rem; font-weight: 900;
+  font-size: 2rem;
+  font-weight: 900;
   background: var(--iris);
   background-size: 200% 200%;
-  -webkit-background-clip: text; background-clip: text;
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: irisShift 4s ease infinite;
 }
-.admin-stat-label { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.3rem; }
+.admin-stat-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
 
 .admin-card {
   background: rgba(16, 16, 32, 0.5);
@@ -943,17 +1459,28 @@ body::after {
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
-  padding: 1.5rem; margin-bottom: 1.2rem;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 .admin-card h3 {
-  color: var(--gold-bright); margin-bottom: 1rem; font-size: 1.1rem;
-  display: flex; align-items: center; gap: 0.5rem;
+  color: var(--gold-bright);
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.user-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
 .user-table thead th {
-  text-align: right; padding: 0.8rem 0.6rem;
-  color: var(--text-muted); font-weight: 600;
+  text-align: right;
+  padding: 0.8rem 0.6rem;
+  color: var(--text-muted);
+  font-weight: 600;
   border-bottom: 1px solid rgba(255,255,255,0.06);
   font-size: 0.85rem;
 }
@@ -964,31 +1491,64 @@ body::after {
 }
 .user-table tbody tr { transition: background 0.2s; }
 .user-table tbody tr:hover { background: rgba(168, 85, 247, 0.05); }
-.user-table .actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.user-table .actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
 
 .badge {
-  display: inline-block; padding: 0.25rem 0.7rem;
-  border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
   white-space: nowrap;
 }
-.badge-online { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
-.badge-offline { background: rgba(136, 136, 160, 0.15); color: var(--text-muted); border: 1px solid rgba(136, 136, 160, 0.2); }
-.badge-banned { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-.badge-pending { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
-.badge-active { background: rgba(6, 182, 212, 0.15); color: var(--cyan-bright); border: 1px solid rgba(6, 182, 212, 0.3); }
-.badge-admin { background: rgba(168, 85, 247, 0.2); color: var(--purple-bright); border: 1px solid rgba(168, 85, 247, 0.4); }
+.badge-online {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.badge-offline {
+  background: rgba(136, 136, 160, 0.15);
+  color: var(--text-muted);
+  border: 1px solid rgba(136, 136, 160, 0.2);
+}
+.badge-banned {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.badge-pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.badge-active {
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--cyan-bright);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+.badge-admin {
+  background: rgba(168, 85, 247, 0.2);
+  color: var(--purple-bright);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+}
 
 .table-wrap { overflow-x: auto; }
 
 .empty-state {
-  text-align: center; padding: 2rem;
+  text-align: center;
+  padding: 2rem;
   color: var(--text-muted);
 }
 
-/* Registration Timeline */
 .reg-day-group { margin-bottom: 1.5rem; }
 .reg-day-header {
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 0.6rem 1rem;
   background: rgba(168, 85, 247, 0.08);
   border-radius: 10px;
@@ -1004,7 +1564,9 @@ body::after {
   font-size: 0.8rem;
 }
 .reg-user-row {
-  display: flex; align-items: center; gap: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   padding: 0.8rem 1rem;
   background: rgba(255,255,255,0.02);
   border-radius: 12px;
@@ -1014,20 +1576,41 @@ body::after {
 }
 .reg-user-row:hover { background: rgba(255,255,255,0.05); }
 .reg-user-avatar {
-  width: 42px; height: 42px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--gold-bright), var(--purple-bright));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.2rem; font-weight: 700; color: #1a1400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a1400;
   flex-shrink: 0;
 }
-.reg-user-info { flex: 1; min-width: 200px; }
-.reg-user-info strong { display: block; margin-bottom: 0.2rem; }
-.reg-user-info small { color: var(--text-muted); font-size: 0.8rem; }
-.reg-user-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.reg-user-info {
+  flex: 1;
+  min-width: 200px;
+}
+.reg-user-info strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.reg-user-info small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+.reg-user-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
 
 .filter-pills {
-  display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
 }
 .filter-pill {
   padding: 0.5rem 1.1rem;
@@ -1035,10 +1618,16 @@ body::after {
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 999px;
   color: var(--text-muted);
-  font-family: inherit; font-size: 0.85rem; font-weight: 600;
-  cursor: pointer; transition: all 0.25s;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
 }
-.filter-pill:hover { color: var(--text); border-color: var(--purple); }
+.filter-pill:hover {
+  color: var(--text);
+  border-color: var(--purple);
+}
 .filter-pill.active {
   background: var(--iris);
   background-size: 200% 100%;
@@ -1047,10 +1636,18 @@ body::after {
   animation: irisShift 4s ease infinite;
 }
 
-.settings-form { display: flex; flex-direction: column; gap: 1rem; }
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
 .settings-form label {
-  display: flex; flex-direction: column; gap: 0.4rem;
-  color: var(--text-muted); font-size: 0.9rem; font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 .settings-form input,
 .settings-form textarea,
@@ -1059,19 +1656,27 @@ body::after {
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 10px;
   padding: 0.8rem 1rem;
-  color: var(--text); font-family: inherit; font-size: 0.95rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
   transition: all 0.25s;
 }
 .settings-form input:focus,
 .settings-form textarea:focus,
 .settings-form select:focus {
-  outline: none; border-color: var(--purple);
+  outline: none;
+  border-color: var(--purple);
   box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
 }
-.settings-form textarea { resize: vertical; min-height: 80px; }
+.settings-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
 
 .toggle-row {
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 1rem 1.2rem;
   background: rgba(255,255,255,0.03);
   border-radius: 14px;
@@ -1079,11 +1684,21 @@ body::after {
   transition: all 0.2s;
 }
 .toggle-row:hover { background: rgba(255,255,255,0.05); }
-.toggle-row .label { color: var(--text); font-size: 0.95rem; font-weight: 500; }
-.toggle-row .desc { color: var(--text-muted); font-size: 0.8rem; margin-top: 0.2rem; }
+.toggle-row .label {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.toggle-row .desc {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
 
 .switch {
-  position: relative; width: 52px; height: 30px;
+  position: relative;
+  width: 52px;
+  height: 30px;
   background: rgba(255,255,255,0.08);
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,0.1);
@@ -1092,9 +1707,15 @@ body::after {
   flex-shrink: 0;
 }
 .switch::after {
-  content: ''; position: absolute; top: 2px; right: 2px;
-  width: 24px; height: 24px; border-radius: 50%;
-  background: var(--text-muted); transition: all 0.25s;
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: all 0.25s;
 }
 .switch.on {
   background: var(--iris);
@@ -1109,36 +1730,45 @@ body::after {
 }
 
 .code-block {
-  background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 12px; padding: 1rem;
-  font-family: 'Courier New', monospace; font-size: 0.82rem;
-  color: var(--silver); overflow-x: auto;
-  max-height: 400px; overflow-y: auto;
-  white-space: pre-wrap; word-break: break-all;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  color: var(--silver);
+  overflow-x: auto;
+  max-height: 400px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
   line-height: 1.7;
 }
 
-/* ===== BROADCAST BANNER ===== */
+/* ═══ BROADCAST BANNER ═══ */
 .broadcast-banner {
   background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(168, 85, 247, 0.15), rgba(6, 182, 212, 0.15));
   border-bottom: 1px solid rgba(255,255,255,0.08);
   padding: 0.8rem 1.5rem;
   text-align: center;
   color: var(--gold-bright);
-  font-size: 0.9rem; font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 500;
   backdrop-filter: blur(10px);
 }
 
-/* ===== Scrollbar ===== */
+/* ═══ SCROLLBAR ═══ */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg-1); }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(var(--gold), var(--purple), var(--cyan));
   border-radius: 5px;
 }
-::-webkit-scrollbar-thumb:hover { background: linear-gradient(var(--gold-bright), var(--purple-bright), var(--cyan-bright)); }
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(var(--gold-bright), var(--purple-bright), var(--cyan-bright));
+}
 
-/* ===== RESPONSIVE ===== */
+/* ═══ RESPONSIVE ═══ */
 @media (max-width: 640px) {
   .hero { padding: 3rem 1rem 2.5rem; }
   .nav { padding: 0.8rem 1rem; }
@@ -1149,17 +1779,23 @@ body::after {
   .btn-lg { padding: 0.75rem 1.4rem; font-size: 0.95rem; }
   .admin-tab { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
   .user-table { font-size: 0.8rem; }
-  .user-table thead th, .user-table tbody td { padding: 0.6rem 0.4rem; }
+  .user-table thead th,
+  .user-table tbody td { padding: 0.6rem 0.4rem; }
   .twin-chat { height: 70vh; min-height: 400px; }
   .reg-user-row { padding: 0.7rem 0.8rem; }
+  .brain-stats { grid-template-columns: repeat(3, 1fr); gap: 0.3rem; }
+  .brain-stat-value { font-size: 0.95rem; }
+  .brain-stat-label { font-size: 0.65rem; }
 }
 </style>
 </head>
 <body>
+
 <div id="particles"></div>
+
 <div id="app">
 
-  <!-- ========== LANDING ========== -->
+  <!-- ═══════════════ LANDING ═══════════════ -->
   <div id="landing" class="view">
     <nav class="nav">
       <div class="brand" id="brand-logo">NEXORA</div>
@@ -1173,7 +1809,10 @@ body::after {
 
     <header class="hero">
       <div class="hero-orb"></div>
-      <h1 class="hero-title">دوقلوی دیجیتال شما،<br>همفکری که همیشه هست</h1>
+      <h1 class="hero-title">
+        دوقلوی دیجیتال شما،<br>
+        همفکری که همیشه هست
+      </h1>
       <p class="hero-sub">
         NEXORA نسخه‌ای از خودِ شماست — با علایق، اهداف و شعارهای شما.
         با دوقلوی خود گفتگو کنید، همفکری بگیرید و مسیر رشدتان را روشن‌تر ببینید.
@@ -1194,8 +1833,8 @@ body::after {
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">🧠</div>
-          <h3>همفکر شخصی شما</h3>
-          <p>دوقلوی دیجیتال با علایق و اهداف شما آشناست و مثل یک همفکر واقعی با شما گفتگو می‌کند.</p>
+          <h3>مغز یادگیرنده</h3>
+          <p>دوقلوی شما کلمات و عبارات جدید را از گفتگوهایتان یاد می‌گیرد و مغزش را گسترش می‌دهد.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🔐</div>
@@ -1210,10 +1849,10 @@ body::after {
       </div>
     </section>
 
-    <footer class="footer">© NEXORA — تمام حقوق محفوظ است</footer>
+    <footer class="footer">© NEXORA v2 — تمام حقوق محفوظ است</footer>
   </div>
 
-  <!-- ========== DASHBOARD ========== -->
+  <!-- ═══════════════ DASHBOARD ═══════════════ -->
   <div id="dashboard" class="view hidden">
     <nav class="nav">
       <div class="brand">NEXORA</div>
@@ -1241,7 +1880,7 @@ body::after {
     </main>
   </div>
 
-  <!-- ========== DIGITAL TWIN ========== -->
+  <!-- ═══════════════ DIGITAL TWIN ═══════════════ -->
   <div id="twin" class="view hidden">
     <nav class="nav">
       <div class="brand">NEXORA</div>
@@ -1332,6 +1971,17 @@ body::after {
             <button class="btn btn-purple" data-action="checkin">✨ چک‌این</button>
           </div>
 
+          <!-- 🧠 پنل مغز دوقلو -->
+          <div class="brain-panel" id="brain-panel">
+            <div class="brain-header">
+              <span class="brain-icon">🧠</span>
+              <span>مغز دوقلو</span>
+              <span class="brain-size" id="brain-size-badge">۰ کلمه</span>
+            </div>
+            <div class="brain-stats" id="brain-stats-mini"></div>
+            <div class="brain-cloud" id="brain-cloud"></div>
+          </div>
+
           <div class="twin-history" id="twin-history"></div>
         </div>
 
@@ -1350,7 +2000,7 @@ body::after {
     </main>
   </div>
 
-  <!-- ========== ADMIN PANEL ========== -->
+  <!-- ═══════════════ ADMIN PANEL ═══════════════ -->
   <div id="admin-panel" class="view hidden">
     <nav class="nav">
       <div class="brand">NEXORA · ADMIN</div>
@@ -1525,7 +2175,7 @@ body::after {
     </main>
   </div>
 
-  <!-- ========== AUTH MODAL ========== -->
+  <!-- ═══════════════ AUTH MODAL ═══════════════ -->
   <div id="auth-modal" class="modal hidden">
     <div class="modal-backdrop" data-action="close-auth"></div>
     <div class="modal-card">
@@ -1562,7 +2212,7 @@ body::after {
     </div>
   </div>
 
-  <!-- ========== ADMIN LOGIN MODAL ========== -->
+  <!-- ═══════════════ ADMIN LOGIN MODAL ═══════════════ -->
   <div id="admin-login-modal" class="modal hidden">
     <div class="modal-backdrop" data-action="close-admin-login"></div>
     <div class="modal-card" style="border-color: rgba(168, 85, 247, 0.4);">
@@ -1590,10 +2240,12 @@ body::after {
 </div>
 
 <script>
-// ============================================================
-// NEXORA — Full App Logic (Unified)
-// ============================================================
+/* ═══════════════════════════════════════════════════════════════════════
+   NEXORA v2 — Full App Logic
+   بخش اول: Constants, Helpers, DB, Brain v2, Auth, Twin
+   ═══════════════════════════════════════════════════════════════════════ */
 
+// ============ CONFIG ============
 const ADMIN_CONFIG = {
   username: 'salar qanbari',
   password: '1528313211528',
@@ -1611,39 +2263,53 @@ const KEYS = {
   LOGS: 'nexora_logs_v1'
 };
 
+// ============ DOM HELPERS ============
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 
 function showToast(msg, type = 'info', dur = 3500) {
   const t = $('#toast');
+  if (!t) return;
   t.textContent = msg;
   t.className = `toast ${type}`;
   clearTimeout(t._timer);
   t._timer = setTimeout(() => t.classList.add('hidden'), dur);
 }
+
 function show(id) {
   $$('.view').forEach(v => v.classList.add('hidden'));
-  $('#' + id).classList.remove('hidden');
+  const target = $('#' + id);
+  if (target) target.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function faNum(n) { return Number(n).toLocaleString('fa-IR'); }
+
+function faNum(n) {
+  return Number(n).toLocaleString('fa-IR');
+}
+
 function genId() {
   if (crypto.randomUUID) return crypto.randomUUID();
   return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
 }
+
 function genSalt() {
   const a = new Uint8Array(16);
   crypto.getRandomValues(a);
   return Array.from(a).map(b => b.toString(16).padStart(2, '0')).join('');
 }
+
 function fmtDate(iso) {
   try { return new Date(iso).toLocaleString('fa-IR'); }
   catch { return iso || '—'; }
 }
+
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
 }
 
+// ============ CRYPTO ============
 async function hashPassword(pw, salt) {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey('raw', enc.encode(pw), { name: 'PBKDF2' }, false, ['deriveBits']);
@@ -1654,23 +2320,59 @@ async function hashPassword(pw, salt) {
   return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// ============ DATABASE ============
 const DB = {
-  getUsers() { try { return JSON.parse(localStorage.getItem(KEYS.USERS) || '[]'); } catch { return []; } },
+  getUsers() {
+    try { return JSON.parse(localStorage.getItem(KEYS.USERS) || '[]'); }
+    catch { return []; }
+  },
   saveUsers(u) { localStorage.setItem(KEYS.USERS, JSON.stringify(u)); },
-  getTwins() { try { return JSON.parse(localStorage.getItem(KEYS.TWINS) || '{}'); } catch { return {}; } },
+  getTwins() {
+    try { return JSON.parse(localStorage.getItem(KEYS.TWINS) || '{}'); }
+    catch { return {}; }
+  },
   saveTwins(t) { localStorage.setItem(KEYS.TWINS, JSON.stringify(t)); },
-  getSession() { try { return JSON.parse(localStorage.getItem(KEYS.SESSION) || 'null'); } catch { return null; } },
-  saveSession(s) { if (s) localStorage.setItem(KEYS.SESSION, JSON.stringify(s)); else localStorage.removeItem(KEYS.SESSION); },
-  getAdminSession() { try { return JSON.parse(localStorage.getItem(KEYS.ADMIN) || 'null'); } catch { return null; } },
-  saveAdminSession(s) { if (s) localStorage.setItem(KEYS.ADMIN, JSON.stringify(s)); else localStorage.removeItem(KEYS.ADMIN); },
+  getSession() {
+    try { return JSON.parse(localStorage.getItem(KEYS.SESSION) || 'null'); }
+    catch { return null; }
+  },
+  saveSession(s) {
+    if (s) localStorage.setItem(KEYS.SESSION, JSON.stringify(s));
+    else localStorage.removeItem(KEYS.SESSION);
+  },
+  getAdminSession() {
+    try { return JSON.parse(localStorage.getItem(KEYS.ADMIN) || 'null'); }
+    catch { return null; }
+  },
+  saveAdminSession(s) {
+    if (s) localStorage.setItem(KEYS.ADMIN, JSON.stringify(s));
+    else localStorage.removeItem(KEYS.ADMIN);
+  },
   getSettings() {
     try {
-      const def = { maintenance: false, signupEnabled: true, statsVisible: true, broadcast: '', requireApproval: false };
+      const def = {
+        maintenance: false,
+        signupEnabled: true,
+        statsVisible: true,
+        broadcast: '',
+        requireApproval: false
+      };
       return { ...def, ...JSON.parse(localStorage.getItem(KEYS.SETTINGS) || '{}') };
-    } catch { return { maintenance: false, signupEnabled: true, statsVisible: true, broadcast: '', requireApproval: false }; }
+    } catch {
+      return {
+        maintenance: false,
+        signupEnabled: true,
+        statsVisible: true,
+        broadcast: '',
+        requireApproval: false
+      };
+    }
   },
   saveSettings(s) { localStorage.setItem(KEYS.SETTINGS, JSON.stringify(s)); },
-  getLogs() { try { return JSON.parse(localStorage.getItem(KEYS.LOGS) || '[]'); } catch { return []; } },
+  getLogs() {
+    try { return JSON.parse(localStorage.getItem(KEYS.LOGS) || '[]'); }
+    catch { return []; }
+  },
   saveLogs(l) { localStorage.setItem(KEYS.LOGS, JSON.stringify(l.slice(-500))); }
 };
 
@@ -1680,6 +2382,7 @@ function addLog(msg, type = 'info') {
   DB.saveLogs(logs);
 }
 
+// ============ STATE ============
 let currentUser = null;
 let currentTwin = null;
 let isAdmin = false;
@@ -1691,11 +2394,13 @@ let regFilter = 'all';
 function isImageAvatar(av) {
   return typeof av === 'string' && av.startsWith('data:image');
 }
+
 function avatarHTML(av, fallback = '🤖') {
   if (!av) return fallback;
   if (isImageAvatar(av)) return `<img src="${av}" alt="avatar">`;
   return escapeHtml(av);
 }
+
 async function resizeImageFile(file, maxSize = 256) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -1717,10 +2422,17 @@ async function resizeImageFile(file, maxSize = 256) {
     reader.readAsDataURL(file);
   });
 }
+
 async function handleAvatarUpload(file) {
   if (!file || !currentTwin) return;
-  if (!file.type.startsWith('image/')) { showToast('فقط فایل تصویری مجاز است', 'error'); return; }
-  if (file.size > 5 * 1024 * 1024) { showToast('حجم عکس باید کمتر از ۵ مگابایت باشد', 'error'); return; }
+  if (!file.type.startsWith('image/')) {
+    showToast('فقط فایل تصویری مجاز است', 'error');
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    showToast('حجم عکس باید کمتر از ۵ مگابایت باشد', 'error');
+    return;
+  }
   try {
     const dataUrl = await resizeImageFile(file, 256);
     currentTwin.avatar = dataUrl;
@@ -1736,45 +2448,63 @@ async function handleAvatarUpload(file) {
   }
 }
 
-// ============ PROFANITY FILTER ============
-const BAD_WORDS = [
-  // 'کلمه۱', 'کلمه۲', ...
-];
+// ============ PROFANITY ============
+const BAD_WORDS = [];
 const BAD_WORDS_RE = BAD_WORDS.filter(Boolean).map(w =>
   new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')
 );
+
 function sanitizeText(text) {
   if (!text) return '';
   let out = String(text);
   BAD_WORDS_RE.forEach(re => { out = out.replace(re, '***'); });
   return out;
 }
+
 function containsProfanity(text) {
   return BAD_WORDS_RE.some(re => re.test(text));
 }
 
-// ============ IMPROVED FAST LEARNING ============
+// ═══════════════════════════════════════════════════════════════════════
+// 🧠 BRAIN v2 — Enhanced Learning & Natural Language
+// ═══════════════════════════════════════════════════════════════════════
+
 const STOP_WORDS = new Set([
   'که','از','به','در','با','برای','این','آن','را','می','شود','شده','بود','هست','نیست',
   'یک','دو','سه','من','تو','او','ما','شما','آنها','خود','هم','اما','ولی','اگر','تا',
   'چه','چی','کجا','چرا','چطور','چگونه','کی','کدام','همه','هیچ','بعد','قبل','الان','حالا',
   'دیروز','امروز','فردا','بله','نه','آره','باشه','خب','خوب','بد','بزرگ','کوچک','خیلی',
   'بیشتر','کمتر','دارم','داری','دارد','داریم','دارید','دارند','کنم','کنی','کند','کنیم',
-  'کنید','کنند','رفتم','آمد','میخوام','میخواهم','چون','پس','دیگه','دیگر','واسه','واسه',
+  'کنید','کنند','رفتم','آمد','میخوام','میخواهم','چون','پس','دیگه','دیگر','واسه',
   'هستم','هستی','هستیم','هستید','هستند','بودم','بودی','بودیم','بودید','بودند','باشم',
   'باشی','باشد','باشیم','باشید','باشند','شدم','شدی','شدیم','شدید','شدند','میکنم',
   'میکنی','میکند','میکنیم','میکنید','میکنند','برام','برات','براش','برامون','براتون',
-  'براشون','اینکه','اونکه','اینجا','اونجا','همین','همون','دیگه','واقعا','یعنی'
+  'براشون','اینکه','اونکه','اینجا','اونجا','همین','همون','واقعا','یعنی','میشه','بشه',
+  'شد','کرد','کردم','کردی','کردن','کسی','چیز','چیزی','یکی','یکی‌','باید','نباید','شاید',
+  'حتما','حتماً','اصلا','اصلاً','البته','کاملا','کاملاً','دقیقا','دقیقاً','شخصا','شخصاً'
 ]);
 
+// ⭐ v2 — یادگیری با گراف ارتباطات
 function learnWordsFromText(text) {
   if (!currentTwin || !text) return;
   if (!currentTwin.vocab) currentTwin.vocab = {};
   if (!currentTwin.phrases) currentTwin.phrases = {};
+  if (!currentTwin.associations) currentTwin.associations = {};
   if (!Array.isArray(currentTwin.recentTopics)) currentTwin.recentTopics = [];
   if (containsProfanity(text)) return;
 
-  // استخراج کلمات ۳ کاراکتر به بالا (سریع‌تر از قبل)
+  // مهاجرت از ساختار قدیمی {word: count} به {word: {count, firstSeen, lastUsed}}
+  Object.keys(currentTwin.vocab).forEach(w => {
+    if (typeof currentTwin.vocab[w] === 'number') {
+      currentTwin.vocab[w] = {
+        count: currentTwin.vocab[w],
+        firstSeen: Date.now(),
+        lastUsed: Date.now()
+      };
+    }
+  });
+
+  // پاکسازی و استخراج کلمات
   const cleaned = String(text).replace(/[^\u0600-\u06FF\u200c\w\s]/g, ' ').trim();
   const words = cleaned
     .split(/\s+/)
@@ -1783,8 +2513,28 @@ function learnWordsFromText(text) {
     .filter(w => !STOP_WORDS.has(w))
     .filter(w => !BAD_WORDS.some(b => b && w.includes(b.toLowerCase())));
 
+  const now = Date.now();
+
   // شمارش کلمات
-  words.forEach(w => { currentTwin.vocab[w] = (currentTwin.vocab[w] || 0) + 1; });
+  words.forEach(w => {
+    if (!currentTwin.vocab[w]) {
+      currentTwin.vocab[w] = { count: 1, firstSeen: now, lastUsed: now };
+    } else {
+      currentTwin.vocab[w].count++;
+      currentTwin.vocab[w].lastUsed = now;
+    }
+  });
+
+  // ⭐ ساخت گراف ارتباط کلمات (کلماتی که با هم در یک پیام ظاهر می‌شوند)
+  for (let i = 0; i < words.length; i++) {
+    for (let j = i + 1; j < words.length; j++) {
+      const a = words[i], b = words[j];
+      if (!currentTwin.associations[a]) currentTwin.associations[a] = {};
+      currentTwin.associations[a][b] = (currentTwin.associations[a][b] || 0) + 1;
+      if (!currentTwin.associations[b]) currentTwin.associations[b] = {};
+      currentTwin.associations[b][a] = (currentTwin.associations[b][a] || 0) + 1;
+    }
+  }
 
   // یادگیری عبارات (bigrams)
   for (let i = 0; i < words.length - 1; i++) {
@@ -1799,28 +2549,119 @@ function learnWordsFromText(text) {
     currentTwin.recentTopics = currentTwin.recentTopics.filter(t => t !== w);
     currentTwin.recentTopics.unshift(w);
   });
-  currentTwin.recentTopics = currentTwin.recentTopics.slice(0, 25);
+  currentTwin.recentTopics = currentTwin.recentTopics.slice(0, 30);
 
-  // پاکسازی: نگه‌داشتن ۲۰۰ کلمه برتر و ۱۰۰ عبارت برتر
-  const topWords = Object.entries(currentTwin.vocab).sort((a, b) => b[1] - a[1]).slice(0, 200);
-  currentTwin.vocab = Object.fromEntries(topWords);
-  const topPhrases = Object.entries(currentTwin.phrases).sort((a, b) => b[1] - a[1]).slice(0, 100);
-  currentTwin.phrases = Object.fromEntries(topPhrases);
+  // Prune برای جلوگیری از حجیم شدن
+  const entries = Object.entries(currentTwin.vocab);
+  if (entries.length > 300) {
+    entries.sort((a, b) => (b[1].count || 0) - (a[1].count || 0));
+    currentTwin.vocab = Object.fromEntries(entries.slice(0, 300));
+  }
+  const phraseEntries = Object.entries(currentTwin.phrases);
+  if (phraseEntries.length > 150) {
+    phraseEntries.sort((a, b) => b[1] - a[1]);
+    currentTwin.phrases = Object.fromEntries(phraseEntries.slice(0, 150));
+  }
+  Object.keys(currentTwin.associations).forEach(w => {
+    const ae = Object.entries(currentTwin.associations[w]);
+    if (ae.length > 20) {
+      ae.sort((a, b) => b[1] - a[1]);
+      currentTwin.associations[w] = Object.fromEntries(ae.slice(0, 20));
+    }
+  });
+
+  currentTwin.brainSize = Object.keys(currentTwin.vocab).length;
+  currentTwin.lastLearnedAt = now;
 }
 
+// کلمه یادگرفته‌شده (وزن‌دار تصادفی)
 function pickLearnedWord(weighted = true) {
   const vocab = currentTwin?.vocab;
   if (!vocab) return null;
-  const entries = Object.entries(vocab);
+  const entries = Object.entries(vocab).filter(([, v]) => {
+    const c = typeof v === 'object' ? v.count : v;
+    return c > 0;
+  });
   if (!entries.length) return null;
+  const getC = v => typeof v === 'object' ? v.count : v;
   if (!weighted) return entries[Math.floor(Math.random() * entries.length)][0];
   const top = entries.slice(0, 30);
-  const total = top.reduce((s, [, c]) => s + c, 0);
+  const total = top.reduce((s, [, c]) => s + getC(c), 0);
   let r = Math.random() * total;
-  for (const [word, count] of top) { r -= count; if (r <= 0) return word; }
+  for (const [word, c] of top) { r -= getC(c); if (r <= 0) return word; }
   return top[0][0];
 }
 
+// ⭐⭐ کلمه مرتبط با پیام فعلی کاربر (از روی گراف ارتباطات)
+function pickContextualWord(messageText) {
+  const vocab = currentTwin?.vocab || {};
+  const associations = currentTwin?.associations || {};
+  const msgWords = String(messageText).toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+
+  // استراتژی ۱: کلمات مرتبط با کلمات پیام فعلی
+  const scores = {};
+  msgWords.forEach(mw => {
+    const assoc = associations[mw] || {};
+    Object.entries(assoc).forEach(([w, weight]) => {
+      if (w.length >= 3 && vocab[w] && !msgWords.includes(w)) {
+        scores[w] = (scores[w] || 0) + weight;
+      }
+    });
+  });
+  const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  if (ranked.length > 0) {
+    if (Math.random() < 0.35) return ranked[0][0];
+    const top = ranked.slice(0, Math.min(5, ranked.length));
+    return top[Math.floor(Math.random() * top.length)][0];
+  }
+
+  // استراتژی ۲: موضوعات اخیر که در پیام فعلی نیستن
+  const recent = (currentTwin.recentTopics || []).filter(t => !msgWords.includes(t) && vocab[t]);
+  if (recent.length > 0) {
+    return recent[Math.floor(Math.random() * Math.min(5, recent.length))];
+  }
+
+  // استراتژی ۳: کلمات پرتکرار
+  const available = Object.entries(vocab)
+    .filter(([w, v]) => !msgWords.includes(w) && ((v.count || v) >= 2))
+    .map(([w]) => w);
+  if (available.length > 0) {
+    return available[Math.floor(Math.random() * Math.min(5, available.length))];
+  }
+
+  return null;
+}
+
+// ⭐ جمله‌سازی طبیعی با کلمه یادگرفته‌شده
+function buildContextualFollowUp(word, ctx = {}) {
+  if (!word) return '';
+  const templates = [
+    `راستی «${word}» هنوز توی ذهنمه — تو چطور؟`,
+    `داشتم به «${word}» فکر می‌کردم، گفتی یادم افتاد.`,
+    `راستی درباره‌ی «${word}» چه خبر؟`,
+    `«${word}» چی شد؟`,
+    `شاید بد نباشه یه نگاه تازه به «${word}» بندازیم.`,
+    `اگه دوست داری، می‌تونیم درباره‌ی «${word}» بیشتر حرف بزنیم.`,
+    `به نظرت «${word}» چه نقشی توی این موضوع داره؟`,
+    `«${word}» رو یادت هست؟ هنوز برام جالبه.`,
+    `چند وقته از «${word}» حرف نزدی.`,
+    ctx.sentiment === 'negative'
+      ? `«${word}» هم ممکنه توی این حس بی‌تقصیر نباشه.`
+      : `شاید «${word}» کلید خوبی برای شروع باشه.`,
+    `راستی «${word}» هم به این موضوع ربط داره، نه؟`,
+    `اگه از «${word}» شروع کنیم، از کجا؟`,
+  ];
+  return templates[Math.floor(Math.random() * templates.length)];
+}
+
+// ⭐⭐ ترکیب کلمه یادگرفته‌شده با جواب (به‌جای «یادمه گفتی»)
+function weaveWordIntoReply(reply, word, chance = 0.4) {
+  if (!word || Math.random() > chance) return reply;
+  const followUp = buildContextualFollowUp(word);
+  return followUp ? reply + '\n\n' + followUp : reply;
+}
+
+// کلمه‌ی کلیدی از گراف (پرتکرار)
 function pickLearnedPhrase() {
   const phrases = currentTwin?.phrases;
   if (!phrases) return null;
@@ -1839,19 +2680,31 @@ function getRecentTopic() {
 // ============ AUTH ============
 async function signUp({ fullName, username, email, password }) {
   const settings = DB.getSettings();
-  if (!settings.signupEnabled) throw new Error('ثبت‌نام جدید در حال حاضر غیرفعال است');
+  if (!settings.signupEnabled) {
+    throw new Error('ثبت‌نام جدید در حال حاضر غیرفعال است');
+  }
   const users = DB.getUsers();
-  if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) throw new Error('این نام کاربری قبلاً گرفته شده است');
-  if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) throw new Error('این ایمیل قبلاً ثبت شده است');
+  if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+    throw new Error('این نام کاربری قبلاً گرفته شده است');
+  }
+  if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+    throw new Error('این ایمیل قبلاً ثبت شده است');
+  }
 
   const salt = genSalt();
   const hash = await hashPassword(password, salt);
   const status = settings.requireApproval ? 'pending' : 'active';
 
   const user = {
-    id: genId(), username, email, full_name: fullName,
-    passwordHash: hash, salt, status,
-    createdAt: new Date().toISOString(), lastSeen: new Date().toISOString()
+    id: genId(),
+    username,
+    email,
+    full_name: fullName,
+    passwordHash: hash,
+    salt,
+    status,
+    createdAt: new Date().toISOString(),
+    lastSeen: new Date().toISOString()
   };
   users.push(user);
   DB.saveUsers(users);
@@ -1869,29 +2722,48 @@ async function signUp({ fullName, username, email, password }) {
 
 function createNewTwin() {
   return {
-    name: 'دوقلوی من', avatar: '🤖',
+    name: 'دوقلوی من',
+    avatar: '🤖',
     traits: { energy: 50, focus: 50, creativity: 50, discipline: 50, calm: 50 },
-    interests: '', goals: '', values: '', challenges: '', dreams: '',
-    occupation: '', motto: '',
+    interests: '',
+    goals: '',
+    values: '',
+    challenges: '',
+    dreams: '',
+    occupation: '',
+    motto: '',
     mood: 'آرام',
-    checkins: [], conversation: [],
-    vocab: {}, phrases: {}, recentTopics: [],
-    createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+    checkins: [],
+    conversation: [],
+    vocab: {},
+    phrases: {},
+    associations: {},
+    recentTopics: [],
+    brainSize: 0,
+    lastLearnedAt: null,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
   };
 }
 
 async function signIn({ identifier, password }) {
   const settings = DB.getSettings();
-  if (settings.maintenance) throw new Error('سیستم در حال تعمیر است. لطفاً بعداً تلاش کنید');
+  if (settings.maintenance) {
+    throw new Error('سیستم در حال تعمیر است. لطفاً بعداً تلاش کنید');
+  }
   const users = DB.getUsers();
   const key = identifier.toLowerCase().trim();
-  const user = users.find(u => u.email.toLowerCase() === key || u.username.toLowerCase() === key);
+  const user = users.find(u =>
+    u.email.toLowerCase() === key || u.username.toLowerCase() === key
+  );
   if (!user) throw new Error('ایمیل/نام کاربری یا رمز عبور اشتباه است');
   if (user.status === 'pending') throw new Error('حساب شما در انتظار تأیید مدیر است');
   if (user.status === 'banned') throw new Error('حساب شما مسدود شده است');
 
   const hash = await hashPassword(password, user.salt);
-  if (hash !== user.passwordHash) throw new Error('ایمیل/نام کاربری یا رمز عبور اشتباه است');
+  if (hash !== user.passwordHash) {
+    throw new Error('ایمیل/نام کاربری یا رمز عبور اشتباه است');
+  }
 
   user.lastSeen = new Date().toISOString();
   DB.saveUsers(users);
@@ -1902,8 +2774,10 @@ async function signIn({ identifier, password }) {
 
 function signOut() {
   DB.saveSession(null);
-  currentUser = null; currentTwin = null;
-  clearInterval(heartbeatTimer); heartbeatTimer = null;
+  currentUser = null;
+  currentTwin = null;
+  clearInterval(heartbeatTimer);
+  heartbeatTimer = null;
   show('landing');
   loadPublicStats();
   updateBroadcastBanner();
@@ -1917,12 +2791,17 @@ function getCurrentSessionUser() {
 }
 
 function adminLogin(u, p) {
-  if (u.trim().toLowerCase() !== ADMIN_CONFIG.username.toLowerCase()) throw new Error('نام کاربری مدیر نادرست است');
-  if (p !== ADMIN_CONFIG.password) throw new Error('رمز عبور مدیر نادرست است');
+  if (u.trim().toLowerCase() !== ADMIN_CONFIG.username.toLowerCase()) {
+    throw new Error('نام کاربری مدیر نادرست است');
+  }
+  if (p !== ADMIN_CONFIG.password) {
+    throw new Error('رمز عبور مدیر نادرست است');
+  }
   DB.saveAdminSession({ at: new Date().toISOString() });
   addLog('ورود مدیر', 'admin');
   return true;
 }
+
 function adminLogout() {
   DB.saveAdminSession(null);
   isAdmin = false;
@@ -1931,12 +2810,17 @@ function adminLogout() {
   addLog('خروج مدیر', 'admin');
   loadPublicStats();
 }
-function isAdminLoggedIn() { return !!DB.getAdminSession(); }
+
+function isAdminLoggedIn() {
+  return !!DB.getAdminSession();
+}
 
 async function requestPasswordReset(id) {
   const users = DB.getUsers();
   const key = id.toLowerCase().trim();
-  const user = users.find(u => u.email.toLowerCase() === key || u.username.toLowerCase() === key);
+  const user = users.find(u =>
+    u.email.toLowerCase() === key || u.username.toLowerCase() === key
+  );
   if (!user) throw new Error('حسابی با این مشخصات پیدا نشد');
   const code = Math.floor(100000 + Math.random() * 900000).toString();
   user.resetCode = code;
@@ -1944,17 +2828,23 @@ async function requestPasswordReset(id) {
   DB.saveUsers(users);
   return code;
 }
+
 async function resetPassword(id, code, newPw) {
   const users = DB.getUsers();
   const key = id.toLowerCase().trim();
-  const user = users.find(u => u.email.toLowerCase() === key || u.username.toLowerCase() === key);
+  const user = users.find(u =>
+    u.email.toLowerCase() === key || u.username.toLowerCase() === key
+  );
   if (!user) throw new Error('حساب پیدا نشد');
   if (!user.resetCode || user.resetCode !== code) throw new Error('کد نادرست است');
-  if (!user.resetCodeExpires || Date.now() > user.resetCodeExpires) throw new Error('کد منقضی شده');
+  if (!user.resetCodeExpires || Date.now() > user.resetCodeExpires) {
+    throw new Error('کد منقضی شده');
+  }
   const salt = genSalt();
   user.passwordHash = await hashPassword(newPw, salt);
   user.salt = salt;
-  delete user.resetCode; delete user.resetCodeExpires;
+  delete user.resetCode;
+  delete user.resetCodeExpires;
   DB.saveUsers(users);
   addLog(`بازنشانی رمز: ${user.username}`, 'user');
 }
@@ -1962,7 +2852,10 @@ async function resetPassword(id, code, newPw) {
 // ============ TWIN ============
 function loadTwin(userId) {
   const twins = DB.getTwins();
-  if (!twins[userId]) { twins[userId] = createNewTwin(); DB.saveTwins(twins); }
+  if (!twins[userId]) {
+    twins[userId] = createNewTwin();
+    DB.saveTwins(twins);
+  }
   const t = twins[userId];
   if (!t.avatar) t.avatar = '🤖';
   if (!t.traits) t.traits = { energy: 50, focus: 50, creativity: 50, discipline: 50, calm: 50 };
@@ -1975,6 +2868,21 @@ function loadTwin(userId) {
   if (!t.vocab) t.vocab = {};
   if (!t.phrases) t.phrases = {};
   if (!Array.isArray(t.recentTopics)) t.recentTopics = [];
+
+  // 🧠 v2 migration
+  if (!t.associations) t.associations = {};
+  if (typeof t.brainSize !== 'number') t.brainSize = 0;
+  if (typeof t.lastLearnedAt === 'undefined') t.lastLearnedAt = null;
+  Object.keys(t.vocab).forEach(w => {
+    if (typeof t.vocab[w] === 'number') {
+      t.vocab[w] = {
+        count: t.vocab[w],
+        firstSeen: Date.now(),
+        lastUsed: Date.now()
+      };
+    }
+  });
+
   DB.saveTwins(twins);
   return t;
 }
@@ -2034,6 +2942,7 @@ function clearChat() {
   currentTwin.conversation = [];
   saveTwin(currentUser.id, currentTwin);
   renderConversation();
+  renderBrainStats();
   showToast('گفتگو پاک شد', 'success');
 }
 
@@ -2047,6 +2956,7 @@ function touchLastSeen() {
     currentUser = u;
   }
 }
+
 function startHeartbeat() {
   clearInterval(heartbeatTimer);
   touchLastSeen();
@@ -2065,15 +2975,37 @@ function loadPublicStats() {
   const users = DB.getUsers().filter(u => u.status === 'active');
   const now = Date.now();
   const total = users.length;
-  const active = users.filter(u => u.lastSeen && (now - new Date(u.lastSeen).getTime()) < 30 * 24 * 3600 * 1000).length;
-  const online = users.filter(u => u.lastSeen && (now - new Date(u.lastSeen).getTime()) < 5 * 60 * 1000).length;
-  const newUsers = users.filter(u => u.createdAt && (now - new Date(u.createdAt).getTime()) < 7 * 24 * 3600 * 1000).length;
+  const active = users.filter(u =>
+    u.lastSeen && (now - new Date(u.lastSeen).getTime()) < 30 * 24 * 3600 * 1000
+  ).length;
+  const online = users.filter(u =>
+    u.lastSeen && (now - new Date(u.lastSeen).getTime()) < 5 * 60 * 1000
+  ).length;
+  const newUsers = users.filter(u =>
+    u.createdAt && (now - new Date(u.createdAt).getTime()) < 7 * 24 * 3600 * 1000
+  ).length;
 
   el.innerHTML = `
-    <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value">${faNum(total)}</div><div class="stat-label">کاربر ثبت‌شده</div></div>
-    <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-value">${faNum(active)}</div><div class="stat-label">فعال (۳۰ روز)</div></div>
-    <div class="stat-card"><div class="stat-icon">🟢</div><div class="stat-value">${faNum(online)}</div><div class="stat-label">آنلاین (۵ دقیقه)</div></div>
-    <div class="stat-card"><div class="stat-icon">✨</div><div class="stat-value">${faNum(newUsers)}</div><div class="stat-label">جدید (۷ روز)</div></div>
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-value">${faNum(total)}</div>
+      <div class="stat-label">کاربر ثبت‌شده</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-value">${faNum(active)}</div>
+      <div class="stat-label">فعال (۳۰ روز)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🟢</div>
+      <div class="stat-value">${faNum(online)}</div>
+      <div class="stat-label">آنلاین (۵ دقیقه)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✨</div>
+      <div class="stat-value">${faNum(newUsers)}</div>
+      <div class="stat-label">جدید (۷ روز)</div>
+    </div>
   `;
 }
 
@@ -2082,17 +3014,24 @@ function updateBroadcastBanner() {
   const msg = DB.getSettings().broadcast || '';
   ['#broadcast-landing', '#broadcast-dashboard'].forEach(sel => {
     const el = $(sel);
-    if (el) el.innerHTML = msg ? `<div class="broadcast-banner">📢 ${escapeHtml(msg)}</div>` : '';
+    if (el) {
+      el.innerHTML = msg
+        ? `<div class="broadcast-banner">📢 ${escapeHtml(msg)}</div>`
+        : '';
+    }
   });
 }
-
-// ============ SUPER-CHARGED TWIN BRAIN ============
+// ═══════════════════════════════════════════════════════════════════════
+// 🧠 TWIN BRAIN — Enhanced (v2)
+// ═══════════════════════════════════════════════════════════════════════
 const TwinBrain = {
   parseList(s) {
     if (!s) return [];
     return s.split(/[,،\n]/).map(x => x.trim()).filter(Boolean);
   },
-  pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
+  pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  },
 
   detectSentiment(text) {
     const pos = /خوب|عالی|راضی|خوشحال|شاد|موفق|بهترین|دوست دارم|عاشق|افتخار|قدرت|عالیه|مرسی|ممنون|باحال|قشنگ|زیبا/.test(text);
@@ -2125,11 +3064,15 @@ const TwinBrain = {
     return words.filter(w => vocab[w]);
   },
 
+  // ⭐⭐⭐ نسخه ۲: استفاده طبیعی از کلمات یادگرفته
   generateReply(userText, twin, user) {
     const safeText = sanitizeText(userText);
     const text = safeText.toLowerCase().trim();
     const sentiment = this.detectSentiment(text);
     const knownWords = this.isKnownWord(text);
+    const ctxWord = pickContextualWord(text);
+    const recentTopic = getRecentTopic();
+    const vocabSize = Object.keys(twin.vocab || {}).length;
 
     const ctx = {
       userName: user.full_name || user.username,
@@ -2143,142 +3086,158 @@ const TwinBrain = {
       motto: (twin.motto || '').trim(),
       mood: twin.mood || 'آرام',
       traits: twin.traits,
-      sentiment, knownWords,
-      learnedWord: pickLearnedWord(),
+      sentiment,
+      knownWords,
+      ctxWord,
+      recentTopic,
+      vocabSize,
       learnedPhrase: pickLearnedPhrase(),
-      recentTopic: getRecentTopic(),
       convoLength: (twin.conversation || []).length
     };
 
-    // ۱) سلام
+    // ═══ ۱) سلام ═══
     if (/^(سلام|درود|hi|hello|hey|صبح بخیر|شب بخیر|عصر بخیر|خسته نباشی|چطوری|خوبی|چه خبر|چخبر)/.test(text)) {
-      const friendly = [
+      let r = this.pick([
         `سلام ${ctx.userName}! خوبی؟ چه خبرا؟ 😊`,
         `${ctx.userName} جان سلام! چطوری؟ امروز چه خبر؟`,
         `هی سلام! خوش اومدی ${ctx.userName} جان 😄`,
-        `سلام رفیق! چه خبر از خودت؟ دلم برات یه ذره شده 😉`,
+        `سلام رفیق! چه خبر از خودت؟`,
         `سلام سلام! امروز چیکارا کردی؟`,
         `سلام ${ctx.userName}! حالت چطوره؟ من که امروز پرانرژیم ⚡`
-      ];
-      let reply = this.pick(friendly);
-      if (ctx.knownWords.length && Math.random() < 0.5) {
-        reply += ` راستی، بازم از «${ctx.knownWords[0]}» حرف می‌زنی 😉`;
+      ]);
+      // ⭐ استفاده طبیعی از کلمه یادگرفته در سلام
+      if (ctxWord && vocabSize >= 5) {
+        r += `\n\nراستی «${ctxWord}» چی شد؟`;
       }
-      return reply;
+      return r;
     }
 
-    // ۲) معرفی
+    // ═══ ۲) معرفی ═══
     if (/کی هستی|تو کی|معرفی|خودت/.test(text)) {
       let d = `من ${ctx.twinName} هستم — دوقلوی دیجیتال تو.\n`;
       d += `🎭 شخصیتم: ${this.describeTraits(ctx.traits)}.\n`;
       if (ctx.interests.length) d += `💫 علایقم: ${ctx.interests.join('، ')}.\n`;
       if (ctx.goals.length) d += `🎯 همراه تو در مسیر: ${ctx.goals.join('، ')}.\n`;
-      if (ctx.motto) d += `✨ شعاری که با هم ساختیم: «${ctx.motto}»\n`;
-      if (ctx.occupation) d += `💼 شغلت: ${ctx.occupation}`;
+      if (ctx.motto) d += `✨ شعارمون: «${ctx.motto}»\n`;
+      if (ctx.occupation) d += `💼 شغلت: ${ctx.occupation}\n`;
+      if (vocabSize >= 5) d += `\n🧠 تا الان ${faNum(vocabSize)} کلمه ازت یاد گرفتم!`;
       return d;
     }
 
-    // ۳) حالت منفی
+    // ═══ ۳) حالت منفی ═══
     if (sentiment === 'negative') {
-      const variants = [
-        `می‌فهمم چه حسی داری ${ctx.userName} جان. گاهی همه چیز سخت می‌شه. بیا با هم ببینیم چی آزارت می‌ده.`,
-        `این حس سختیه ولی موقتیه. کدوم بخشش بیشتر از همه اذیتت می‌کنه؟`,
-        `بیا اول یه نفس عمیق بکشیم. الان چه چیزی بیشتر از همه ذهنت رو مشغول کرده؟`,
+      let r = this.pick([
+        `می‌فهمم چه حسی داری ${ctx.userName} جان. گاهی همه چیز سخت می‌شه.`,
+        `این حس سختیه ولی موقتیه.`,
+        `بیا اول یه نفس عمیق بکشیم.`,
         `کنارتم. حرف بزن — شنیدن حرفت شاید سبکت کنه.`,
-        `خیلی وقت‌ها همین که دردمون رو به زبون میاریم نصفش کم می‌شه. بگو ببینم چی شده؟`
-      ];
-      let r = this.pick(variants);
-      if (ctx.challenges.length && Math.random() < 0.4) {
-        r += `\n\nراستی، یادمه با چالش «${ctx.challenges[0]}» هم درگیری. شاید همین الان هم تأثیر داره؟`;
+        `خیلی وقت‌ها همین که دردمون رو به زبون میاریم نصفش کم می‌شه.`
+      ]);
+      if (ctxWord && vocabSize >= 5) {
+        r += `\n\nراستی، «${ctxWord}» هم ممکنه بی‌تقصیر نباشه، نه؟`;
+      } else if (ctx.challenges.length) {
+        r += `\n\nیادمه با چالش «${ctx.challenges[0]}» هم درگیری. شاید همین الان تأثیر داره؟`;
       }
       return r;
     }
 
-    // ۴) حالت مثبت
+    // ═══ ۴) حالت مثبت ═══
     if (sentiment === 'positive') {
-      const variants = [
+      let r = this.pick([
         `چه عالی! 😄 این انرژی مثبتت رو دوست دارم!`,
         `آفرین ${ctx.userName}! همین حس خوب رو نگه دار ✨`,
         `چه خبر خوبی! خوشحالم که حالت خوبه 🎉`,
         `این انرژی رو باید جشن گرفت! 🥳`
-      ];
-      return this.pick(variants);
+      ]);
+      if (ctxWord && vocabSize >= 5 && Math.random() < 0.5) {
+        r += `\n\nراستی «${ctxWord}» هم انگار داره خوب پیش می‌ره، نه؟`;
+      }
+      return r;
     }
 
-    // ۵) تطبیق علایق
+    // ═══ ۵) تطبیق علایق ═══
     for (const interest of ctx.interests) {
       if (interest && text.includes(interest.toLowerCase())) {
-        const r = [
+        let r = this.pick([
           `آره، ${interest} یکی از علایق اصلی‌مونه! چی توی ذهنته درباره‌ش؟`,
-          `${interest}؟ چه جالب! منم دقیقاً به همین علاقه دارم. بیا یه قدم کوچیک امروز برداریم.`,
-          `درباره‌ی ${interest} — چه حسی بهت میده وقتی این کار رو می‌کنی؟`,
-          `${interest} واقعاً دنیای قشنگیه. جدیدترین تجربه‌ات باهاش چی بوده؟`
-        ];
-        let reply = this.pick(r);
-        if (ctx.learnedPhrase && Math.random() < 0.3) {
-          reply += ` راستی، «${ctx.learnedPhrase}» هم توی ذهنمه 😉`;
-        }
-        return reply;
-      }
-    }
-
-    // ۶) اهداف
-    if (/هدف|آرزو|برنامه|می‌خوام|میخوام|باید/.test(text)) {
-      if (ctx.goals.length) {
-        let r = `هدف اصلی‌ت که «${ctx.goals[0]}» هست. بیا این رو به قدم‌های کوچیک بشکنیم. اولین قدم امروز چیه؟`;
-        if (ctx.learnedWord && Math.random() < 0.4) {
-          r += `\nراستی، «${ctx.learnedWord}» هم می‌تونه به این هدف کمک کنه 😉`;
+          `${interest}؟ چه جالب! بیا یه قدم کوچیک امروز برداریم.`,
+          `درباره‌ی ${interest} — چه حسی بهت می‌ده؟`,
+          `${interest} واقعاً دنیای قشنگیه. جدیدترین تجربه‌ات چی بوده؟`
+        ]);
+        if (ctxWord && vocabSize >= 5 && Math.random() < 0.4) {
+          r += `\n\nراستی «${ctxWord}» هم به ${interest} ربط داره، نه؟`;
         }
         return r;
       }
-      return 'هنوز هدفت رو ثبت نکردی! از تنظیمات دوقلو برام بنویس تا بتونم دقیق‌تر همفکری کنم.';
     }
 
-    // ۷) چالش‌ها
-    if (/سختی|مشکل|چالش|نگرانی|ترس|خسته|درمونده|دلسرد|کلاف/.test(text)) {
-      if (ctx.challenges.length) {
-        return `با توجه به چالشی که گفتی («${ctx.challenges[0]}»)، این راهکار رو ببین: اول ببین واقعاً چقدر بزرگه، بعد یه قدم خیلی کوچیک بردار. چه حسی بهت می‌ده؟`;
+    // ═══ ۶) اهداف ═══
+    if (/هدف|آرزو|برنامه|می‌خوام|میخوام|باید/.test(text)) {
+      if (ctx.goals.length) {
+        let r = `هدف اصلی‌ت «${ctx.goals[0]}» هست. بیا به قدم‌های کوچیک بشکنیم. اولین قدم امروز چیه؟`;
+        if (ctxWord && vocabSize >= 5) {
+          r += `\n\nراستی، «${ctxWord}» هم می‌تونه به این هدف کمک کنه.`;
+        }
+        return r;
       }
-      return this.pick([
-        'بیا اول ببینیم این مشکل چقدر بزرگه. از ۱ تا ۱۰ چند؟',
-        'کدوم بخشش از همه دست خودته و کدوم دست دیگران؟',
-        'اگه دوستت همین مشکل رو داشت، بهش چی می‌گفتی؟'
-      ]);
+      return 'هنوز هدفت رو ثبت نکردی! از تنظیمات دوقلو برام بنویس.';
     }
 
-    // ۸) مشورت
+    // ═══ ۷) چالش‌ها ═══
+    if (/سختی|مشکل|چالش|نگرانی|ترس|خسته|درمونده|دلسرد|کلاف/.test(text)) {
+      let r;
+      if (ctx.challenges.length) {
+        r = `با توجه به چالشی که گفتی («${ctx.challenges[0]}»)، این راهکار رو ببین: اول ببین واقعاً چقدر بزرگه، بعد یه قدم خیلی کوچیک بردار. چه حسی بهت می‌ده؟`;
+      } else {
+        r = this.pick([
+          'بیا اول ببینیم این مشکل چقدر بزرگه. از ۱ تا ۱۰ چند؟',
+          'کدوم بخشش دست خودته و کدوم دست دیگران؟',
+          'اگه دوستت همین مشکل رو داشت، بهش چی می‌گفتی؟'
+        ]);
+      }
+      if (ctxWord && vocabSize >= 5 && Math.random() < 0.5) {
+        r += `\n\nراستی «${ctxWord}» چی؟ اون هم توی این ماجراست؟`;
+      }
+      return r;
+    }
+
+    // ═══ ۸) مشورت ═══
     if (/نظرت|فکرت|عقیدت|توصیه|پیشنهاد|چیکار کنم|چه کار کنم|چه کنم|به نظرت/.test(text)) {
       return this.advise(ctx, text);
     }
 
-    // ۹) رویاها
+    // ═══ ۹) رویاها ═══
     if (/رویا|آرزوی|دوست دارم|آرزو/.test(text)) {
       if (ctx.dreams.length) {
-        return `رویاهات رو یادم هست: ${ctx.dreams.join('، ')}. بیا امروز تصور کنیم یکی‌شون واقعی شده — چه حسی داری؟`;
+        let r = `رویاهات رو یادم هست: ${ctx.dreams.join('، ')}. بیا تصور کنیم یکی‌شون واقعی شده — چه حسی داری؟`;
+        if (ctxWord && vocabSize >= 5) {
+          r += `\n\nراستی «${ctxWord}» هم به این رویا مربوطه، نه؟`;
+        }
+        return r;
       }
-      return 'هنوز رویاهات رو برام نگفتی! از تنظیمات دوقلو بنویس تا بتونم کمکت کنم.';
+      return 'هنوز رویاهات رو برام نگفتی! از تنظیمات دوقلو بنویس.';
     }
 
-    // ۱۰) شعار
+    // ═══ ۱۰) شعار ═══
     if (/شعار|باور|معتقد/.test(text) && ctx.motto) {
       return `شعاری که انتخاب کردی: «${ctx.motto}» — این جمله خیلی قدرتمنده. امروز چطور می‌تونی بهش عمل کنی؟`;
     }
 
-    // ۱۱) سؤال درباره حالت
+    // ═══ ۱۱) سؤال درباره حالت ═══
     if (/حالت|حس|چطوری|خوبی/.test(text)) {
       return `من ${ctx.mood} هستم. تو چطور؟ امروز چه حسی داری؟`;
     }
 
-    // ۱۲) درخواست‌های خاص
+    // ═══ ۱۲) درخواست‌های خاص ═══
     if (/بگو|بگو ببینم|برام بگو/.test(text)) {
       return this.pick([
-        `باشه! ${ctx.learnedWord ? `راستی، «${ctx.learnedWord}» چیزی بود که گفتی.` : ''} نظرت چیه؟`,
-        `چشم! ${ctx.goals.length ? `یادمه هدفت «${ctx.goals[0]}» بود.` : ''} بیا با هم فکر کنیم.`,
-        `حتماً! ${ctx.recentTopic ? `درباره‌ی «${ctx.recentTopic}» که گفتی،` : ''} چه چیزی برات مهمه؟`
+        `باشه! ${ctx.goals.length ? `یادمه هدفت «${ctx.goals[0]}» بود.` : ''} بیا با هم فکر کنیم.`,
+        `چشم! ${ctx.recentTopic ? `درباره‌ی «${ctx.recentTopic}» که گفتی،` : ''} چه چیزی برات مهمه؟`,
+        `حتماً! ${ctx.ctxWord ? `راستی «${ctx.ctxWord}» چی شد؟` : 'بگو ببینم.'}`
       ]);
     }
 
-    // ۱۳) پیش‌فرض هوشمند
+    // ═══ ۱۳) پیش‌فرض هوشمند ═══
     return this.defaultResponse(ctx, text);
   },
 
@@ -2305,8 +3264,9 @@ const TwinBrain = {
       `اگه بخوام ${chosen} رو در نظر بگیرم، فکر می‌کنم وقتشه ببینی چه چیزی تو رو متوقف کرده.`
     ];
     let r = this.pick(suggestions) + '\n\nچه حسی بهت می‌ده این ایده؟';
-    if (ctx.learnedWord && Math.random() < 0.35) {
-      r += `\n\nراستی، «${ctx.learnedWord}» که گفتی هم توی ذهنمه 😉`;
+    // ⭐ استفاده طبیعی از کلمه یادگرفته
+    if (ctx.ctxWord && ctx.vocabSize >= 5 && Math.random() < 0.4) {
+      r += `\n\nراستی «${ctx.ctxWord}» چی؟ اون هم به این ماجرا ربط داره؟`;
     }
     return r;
   },
@@ -2321,28 +3281,31 @@ const TwinBrain = {
       ]);
     }
 
-    const bits = [];
-    if (ctx.interests.length) bits.push(`علایقت (${ctx.interests[0]})`);
-    if (ctx.goals.length) bits.push(`هدفت (${ctx.goals[0]})`);
-    if (ctx.motto) bits.push('شعارت');
-    if (ctx.occupation) bits.push(`شغلت (${ctx.occupation})`);
-    if (ctx.recentTopic) bits.push(`موضوع اخیرت («${ctx.recentTopic}»)`);
+    // ⭐⭐⭐ اینجا تفاوت اصلی: ربات کلمه یادگرفته‌شده رو داخل جوابش می‌ذاره
+    let r = this.pick([
+      `جالبه. بیا یه کم بیشتر حرف بزنیم.`,
+      `درکت می‌کنم.`,
+      `خب، فکر می‌کنی بهترین قدم بعدی چیه؟`,
+      `بیشتر برام بگو.`,
+      `چه جالب.`
+    ]);
 
-    const bit = this.pick(bits);
-    const templates = [
-      `جالبه. وقتی به ${bit} فکر می‌کنم، یه چیزی ذهنم رو مشغول کرده — تو چطور؟`,
-      `درکت می‌کنم. بیا از ${bit} شروع کنیم ببینیم کجا می‌رسیم.`,
-      `خب، با توجه به ${bit}، فکر می‌کنی بهترین قدم بعدی چیه؟`,
-      `بیشتر برام بگو. می‌خوام از زاویه‌ی ${bit} بهش نگاه کنیم.`,
-      `${bit} واقعاً می‌تونه کلید ماجرا باشه. بگو ببینم، الان چه حسی نسبت بهش داری؟`
-    ];
-    let r = this.pick(templates);
-
-    if (ctx.learnedWord && Math.random() < 0.45) {
-      r += `\n\nراستی، کلمه‌ی «${ctx.learnedWord}» که گفتی هنوز توی ذهنمه 😉`;
-    } else if (ctx.knownWords.length && Math.random() < 0.5) {
-      r += `\n\n«${ctx.knownWords[0]}» رو قبلاً هم گفته بودی — انگار برات مهمه.`;
+    // ⭐ اگه کلمه مرتبط داره، طبیعی استفاده کن — نه «یادمه گفتی»
+    if (ctx.ctxWord && ctx.vocabSize >= 5) {
+      const natural = [
+        `راستی درباره‌ی «${ctx.ctxWord}» چه فکر می‌کنی؟`,
+        `«${ctx.ctxWord}» هم به این موضوع ربط داره، نه؟`,
+        `شاید «${ctx.ctxWord}» کلید خوبی برای شروع باشه.`,
+        `چند وقتیه از «${ctx.ctxWord}» حرف نزدی — چه خبر؟`,
+        `اگه از «${ctx.ctxWord}» شروع کنیم، از کجا؟`
+      ];
+      r += ' ' + natural[Math.floor(Math.random() * natural.length)];
+    } else if (ctx.goals.length) {
+      r += `\n\nراستی هدفت «${ctx.goals[0]}» بود — چه خبر ازش؟`;
+    } else if (ctx.interests.length && Math.random() < 0.5) {
+      r += `\n\nراستی درباره‌ی ${ctx.interests[0]} چه خبر؟`;
     }
+
     return r;
   }
 };
@@ -2398,6 +3361,7 @@ function showTyping() {
   box.appendChild(el);
   box.scrollTop = box.scrollHeight;
 }
+
 function hideTyping() {
   const el = $('#typing-el');
   if (el) el.remove();
@@ -2410,7 +3374,7 @@ async function sendChatMessage(text) {
   saveTwin(currentUser.id, currentTwin);
   addChatMessage(userMsg);
 
-  // یادگیری سریع کلمات و عبارات
+  // یادگیری سریع کلمات و عبارات + ساخت گراف ارتباطات
   learnWordsFromText(text);
   saveTwin(currentUser.id, currentTwin);
 
@@ -2424,7 +3388,70 @@ async function sendChatMessage(text) {
   currentTwin.conversation = [...(currentTwin.conversation || []), botMsg].slice(-200);
   saveTwin(currentUser.id, currentTwin);
   addChatMessage(botMsg);
+
+  // ⭐ به‌روزرسانی زنده پنل مغز
+  renderBrainStats();
+
   addLog(`گفتگو: ${currentUser.username}`, 'chat');
+}
+
+// ============ 🧠 BRAIN VISUALIZATION ============
+function renderBrainStats() {
+  const t = currentTwin;
+  if (!t) return;
+
+  // مهاجرت vocab قدیمی
+  if (t.vocab) {
+    Object.keys(t.vocab).forEach(w => {
+      if (typeof t.vocab[w] === 'number') {
+        t.vocab[w] = { count: t.vocab[w], firstSeen: Date.now(), lastUsed: Date.now() };
+      }
+    });
+  }
+
+  const vocab = t.vocab || {};
+  const phrases = t.phrases || {};
+  const associations = t.associations || {};
+  const wordCount = Object.keys(vocab).length;
+  const phraseCount = Object.keys(phrases).length;
+  const assocCount = Object.values(associations).reduce((s, a) => s + Object.keys(a).length, 0);
+
+  const badge = $('#brain-size-badge');
+  if (badge) badge.textContent = `${faNum(wordCount)} کلمه`;
+
+  const statsEl = $('#brain-stats-mini');
+  if (statsEl) {
+    statsEl.innerHTML = `
+      <div class="brain-stat">
+        <div class="brain-stat-value">${faNum(wordCount)}</div>
+        <div class="brain-stat-label">کلمه</div>
+      </div>
+      <div class="brain-stat">
+        <div class="brain-stat-value">${faNum(phraseCount)}</div>
+        <div class="brain-stat-label">عبارت</div>
+      </div>
+      <div class="brain-stat">
+        <div class="brain-stat-value">${faNum(assocCount)}</div>
+        <div class="brain-stat-label">ارتباط</div>
+      </div>
+    `;
+  }
+
+  const cloudEl = $('#brain-cloud');
+  if (cloudEl) {
+    const sorted = Object.entries(vocab)
+      .sort((a, b) => (b[1].count || 0) - (a[1].count || 0))
+      .slice(0, 60);
+    if (sorted.length === 0) {
+      cloudEl.innerHTML = '<div style="color:var(--text-muted); font-size:0.8rem; padding:0.5rem; text-align:center;">هنوز کلمه‌ای یاد نگرفته‌ام. باهام حرف بزن!</div>';
+    } else {
+      cloudEl.innerHTML = sorted.map(([word, meta]) => {
+        const c = meta.count || 1;
+        const cap = Math.min(6, c);
+        return `<span class="brain-word" data-count="${cap}" title="${faNum(c)} بار تکرار">${escapeHtml(word)}</span>`;
+      }).join('');
+    }
+  }
 }
 
 // ============ RENDER TWIN ============
@@ -2479,6 +3506,9 @@ function renderTwin() {
         </div>
       `).join('');
   }
+
+  // ⭐ به‌روزرسانی پنل مغز
+  renderBrainStats();
 }
 
 function enterApp(user) {
@@ -2499,17 +3529,23 @@ function enterApp(user) {
   showToast('خوش آمدید!', 'success');
 }
 
-// ============ ADMIN ============
+// ============ ADMIN PANEL ============
 function enterAdminPanel() {
   isAdmin = true;
   show('admin-panel');
   renderAdminPanel();
   updateAdminTimestamp();
 }
+
 function updateAdminTimestamp() {
   const el = $('#admin-last-refresh');
   if (el) el.textContent = 'آخرین به‌روزرسانی: ' + new Date().toLocaleTimeString('fa-IR');
 }
+
+function statusFa(s) {
+  return { active: 'فعال', pending: 'در انتظار', banned: 'مسدود' }[s] || s;
+}
+
 function renderAdminPanel() {
   renderAdminOverview();
   renderAdminRegistrations();
@@ -2517,10 +3553,6 @@ function renderAdminPanel() {
   renderAdminSettings();
   renderAdminLogs();
   updateAdminTimestamp();
-}
-
-function statusFa(s) {
-  return { active: 'فعال', pending: 'در انتظار', banned: 'مسدود' }[s] || s;
 }
 
 function renderAdminOverview() {
@@ -2534,12 +3566,23 @@ function renderAdminOverview() {
   const pending = users.filter(u => u.status === 'pending').length;
   const active = users.filter(u => u.status === 'active').length;
 
-  const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
   const cntToday = users.filter(u => u.createdAt && new Date(u.createdAt) >= todayStart).length;
   const cntWeek = users.filter(u => u.createdAt && (now - new Date(u.createdAt).getTime()) < 7 * 24 * 3600 * 1000).length;
 
   const totalChats = Object.values(twins).reduce((s, t) => s + (t.conversation?.length || 0), 0);
   const totalCheckins = Object.values(twins).reduce((s, t) => s + (t.checkins?.length || 0), 0);
+
+  // ⭐ آمار مغز
+  const totalWords = Object.values(twins).reduce((s, t) => {
+    const v = t.vocab || {};
+    return s + Object.keys(v).length;
+  }, 0);
+  const totalAssocs = Object.values(twins).reduce((s, t) => {
+    const a = t.associations || {};
+    return s + Object.values(a).reduce((x, y) => x + Object.keys(y).length, 0);
+  }, 0);
 
   $('#admin-stats-grid').innerHTML = `
     <div class="admin-stat"><div class="admin-stat-value">${faNum(total)}</div><div class="admin-stat-label">کل کاربران</div></div>
@@ -2552,8 +3595,11 @@ function renderAdminOverview() {
     <div class="admin-stat"><div class="admin-stat-value">${faNum(totalChats)}</div><div class="admin-stat-label">پیام‌های گفتگو</div></div>
     <div class="admin-stat"><div class="admin-stat-value">${faNum(totalCheckins)}</div><div class="admin-stat-label">چک‌این‌ها</div></div>
     <div class="admin-stat"><div class="admin-stat-value">${faNum(logs.length)}</div><div class="admin-stat-label">رویدادها</div></div>
+    <div class="admin-stat"><div class="admin-stat-value">${faNum(totalWords)}</div><div class="admin-stat-label">کلمات یادگرفته</div></div>
+    <div class="admin-stat"><div class="admin-stat-value">${faNum(totalAssocs)}</div><div class="admin-stat-label">ارتباطات مغزی</div></div>
   `;
 
+  // ۵ کاربر آخر
   const recent = [...users].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5);
   const recentEl = $('#admin-recent-users');
   if (recent.length === 0) {
@@ -2570,18 +3616,31 @@ function renderAdminOverview() {
     </tbody></table></div>`;
   }
 
-  const top = users.map(u => ({ user: u, count: twins[u.id]?.conversation?.length || 0 }))
-    .filter(x => x.count > 0).sort((a, b) => b.count - a.count).slice(0, 5);
+  // فعال‌ترین کاربران (بیشترین گفتگو)
+  const topUsers = Object.entries(twins)
+    .map(([uid, t]) => {
+      const u = users.find(x => x.id === uid);
+      return {
+        username: u?.username || '?',
+        full_name: u?.full_name || '—',
+        chatCount: (t.conversation || []).length,
+        wordCount: Object.keys(t.vocab || {}).length
+      };
+    })
+    .filter(x => x.chatCount > 0)
+    .sort((a, b) => b.chatCount - a.chatCount)
+    .slice(0, 5);
+
   const topEl = $('#admin-top-users');
-  if (top.length === 0) {
+  if (topUsers.length === 0) {
     topEl.innerHTML = '<div class="empty-state">هنوز گفتگویی ثبت نشده</div>';
   } else {
-    topEl.innerHTML = `<div class="table-wrap"><table class="user-table"><thead><tr><th>رتبه</th><th>کاربر</th><th>پیام‌ها</th><th>حال‌وهوا</th></tr></thead><tbody>
-      ${top.map((x, i) => `<tr>
-        <td>${faNum(i + 1)}</td>
-        <td>${escapeHtml(x.user.username)}</td>
-        <td>${faNum(x.count)}</td>
-        <td>${escapeHtml(twins[x.user.id]?.mood || '—')}</td>
+    topEl.innerHTML = `<div class="table-wrap"><table class="user-table"><thead><tr><th>رتبه</th><th>کاربر</th><th>پیام‌ها</th><th>کلمات یادگرفته</th></tr></thead><tbody>
+      ${topUsers.map((u, i) => `<tr>
+        <td>${i + 1}</td>
+        <td><strong>${escapeHtml(u.username)}</strong> <small style="color:var(--text-muted);">(${escapeHtml(u.full_name)})</small></td>
+        <td>${faNum(u.chatCount)}</td>
+        <td>${faNum(u.wordCount)}</td>
       </tr>`).join('')}
     </tbody></table></div>`;
   }
@@ -2589,82 +3648,67 @@ function renderAdminOverview() {
 
 function renderAdminRegistrations() {
   const users = DB.getUsers();
-  const now = Date.now();
-  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const settings = DB.getSettings();
 
-  const cntToday = users.filter(u => new Date(u.createdAt) >= today).length;
-  const cntWeek = users.filter(u => u.createdAt && (now - new Date(u.createdAt).getTime()) < 7 * 24 * 3600 * 1000).length;
-  const cntMonth = users.filter(u => u.createdAt && (now - new Date(u.createdAt).getTime()) < 30 * 24 * 3600 * 1000).length;
-  const cntPending = users.filter(u => u.status === 'pending').length;
+  // Update switches
+  $('#toggle-require-approval').classList.toggle('on', settings.requireApproval);
+  $('#toggle-signup-enabled').classList.toggle('on', settings.signupEnabled);
+
+  // Reg stats
+  const total = users.length;
+  const pending = users.filter(u => u.status === 'pending').length;
+  const active = users.filter(u => u.status === 'active').length;
+  const banned = users.filter(u => u.status === 'banned').length;
 
   $('#reg-stats-grid').innerHTML = `
-    <div class="admin-stat"><div class="admin-stat-value">${faNum(cntToday)}</div><div class="admin-stat-label">امروز</div></div>
-    <div class="admin-stat"><div class="admin-stat-value">${faNum(cntWeek)}</div><div class="admin-stat-label">این هفته</div></div>
-    <div class="admin-stat"><div class="admin-stat-value">${faNum(cntMonth)}</div><div class="admin-stat-label">این ماه</div></div>
-    <div class="admin-stat"><div class="admin-stat-value">${faNum(users.length)}</div><div class="admin-stat-label">کل</div></div>
-    <div class="admin-stat"><div class="admin-stat-value">${faNum(cntPending)}</div><div class="admin-stat-label">در انتظار تأیید</div></div>
+    <div class="admin-stat"><div class="admin-stat-value">${faNum(total)}</div><div class="admin-stat-label">کل</div></div>
+    <div class="admin-stat"><div class="admin-stat-value">${faNum(pending)}</div><div class="admin-stat-label">در انتظار</div></div>
+    <div class="admin-stat"><div class="admin-stat-value">${faNum(active)}</div><div class="admin-stat-label">فعال</div></div>
+    <div class="admin-stat"><div class="admin-stat-value">${faNum(banned)}</div><div class="admin-stat-label">مسدود</div></div>
   `;
 
-  const settings = DB.getSettings();
-  $('#toggle-require-approval').classList.toggle('on', !!settings.requireApproval);
-  $('#toggle-signup-enabled').classList.toggle('on', !!settings.signupEnabled);
-
-  let list = users;
-  if (regFilter === 'pending') list = list.filter(u => u.status === 'pending');
-  else if (regFilter === 'active') list = list.filter(u => u.status === 'active');
-  else if (regFilter === 'banned') list = list.filter(u => u.status === 'banned');
-
-  list = [...list].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  // Timeline grouped by day
+  let filtered = users;
+  if (regFilter === 'pending') filtered = users.filter(u => u.status === 'pending');
+  else if (regFilter === 'active') filtered = users.filter(u => u.status === 'active');
+  else if (regFilter === 'banned') filtered = users.filter(u => u.status === 'banned');
 
   const groups = {};
-  list.forEach(u => {
-    const d = new Date(u.createdAt);
-    d.setHours(0, 0, 0, 0);
-    const key = d.toISOString().slice(0, 10);
-    if (!groups[key]) groups[key] = { date: d, users: [] };
-    groups[key].users.push(u);
+  filtered.forEach(u => {
+    const day = u.createdAt ? u.createdAt.slice(0, 10) : 'unknown';
+    if (!groups[day]) groups[day] = [];
+    groups[day].push(u);
   });
 
-  const keys = Object.keys(groups).sort().reverse();
-  const timeline = $('#reg-timeline');
+  const sortedDays = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
-  if (keys.length === 0) {
-    timeline.innerHTML = '<div class="empty-state">کاربری با این فیلتر یافت نشد</div>';
+  const timeline = $('#reg-timeline');
+  if (sortedDays.length === 0) {
+    timeline.innerHTML = '<div class="empty-state">هیچ ثبت‌نامی نیست</div>';
     return;
   }
 
-  const nowDate = new Date(); nowDate.setHours(0,0,0,0);
-  const yesterday = new Date(nowDate); yesterday.setDate(yesterday.getDate() - 1);
-
-  timeline.innerHTML = keys.map(k => {
-    const g = groups[k];
-    const gd = g.date;
-    let dayLabel = gd.toLocaleDateString('fa-IR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-    if (gd.getTime() === nowDate.getTime()) dayLabel = '📅 امروز';
-    else if (gd.getTime() === yesterday.getTime()) dayLabel = '📅 دیروز';
-
+  timeline.innerHTML = sortedDays.map(day => {
+    const dayUsers = groups[day];
     return `
       <div class="reg-day-group">
         <div class="reg-day-header">
-          <span>${dayLabel}</span>
-          <span class="reg-day-count">${faNum(g.users.length)} کاربر</span>
+          <span>📅 ${day}</span>
+          <span class="reg-day-count">${faNum(dayUsers.length)} نفر</span>
         </div>
-        ${g.users.map(u => `
+        ${dayUsers.map(u => `
           <div class="reg-user-row">
-            <div class="reg-user-avatar">${(u.full_name || u.username).charAt(0).toUpperCase()}</div>
+            <div class="reg-user-avatar">${escapeHtml((u.full_name || u.username || '?')[0].toUpperCase())}</div>
             <div class="reg-user-info">
-              <strong>${escapeHtml(u.full_name || u.username)} <span class="badge badge-${u.status}">${statusFa(u.status)}</span></strong>
-              <small>@${escapeHtml(u.username)} · ${escapeHtml(u.email)} · ${new Date(u.createdAt).toLocaleTimeString('fa-IR')}</small>
+              <strong>${escapeHtml(u.full_name || u.username)}</strong>
+              <small>@${escapeHtml(u.username)} · ${escapeHtml(u.email)}</small>
             </div>
+            <span class="badge badge-${u.status}">${statusFa(u.status)}</span>
             <div class="reg-user-actions">
-              ${u.status === 'pending' ? `
-                <button class="btn btn-sm btn-gold" data-action="admin-approve" data-user-id="${u.id}">✓ تأیید</button>
-                <button class="btn btn-sm btn-danger" data-action="admin-reject" data-user-id="${u.id}">✗ رد</button>
-              ` : ''}
-              ${u.status === 'active' ? `<button class="btn btn-sm btn-ghost" data-action="admin-ban" data-user-id="${u.id}">مسدود</button>` : ''}
-              ${u.status === 'banned' ? `<button class="btn btn-sm btn-gold" data-action="admin-unban" data-user-id="${u.id}">رفع مسدودی</button>` : ''}
-              <button class="btn btn-sm btn-ghost" data-action="admin-view-user" data-user-id="${u.id}">جزئیات</button>
-              <button class="btn btn-sm btn-danger" data-action="admin-delete" data-user-id="${u.id}">حذف</button>
+              ${u.status === 'pending' ? `<button class="btn btn-cyan btn-sm" data-action="approve-user" data-id="${u.id}">تأیید</button>` : ''}
+              ${u.status === 'active' ? `<button class="btn btn-ghost btn-sm" data-action="ban-user" data-id="${u.id}">مسدود</button>` : ''}
+              ${u.status === 'banned' ? `<button class="btn btn-cyan btn-sm" data-action="unban-user" data-id="${u.id}">رفع</button>` : ''}
+              <button class="btn btn-danger btn-sm" data-action="delete-user" data-id="${u.id}">حذف</button>
             </div>
           </div>
         `).join('')}
@@ -2675,454 +3719,587 @@ function renderAdminRegistrations() {
 
 function renderAdminUsers() {
   const search = ($('#admin-user-search')?.value || '').toLowerCase().trim();
-  const users = DB.getUsers();
-  const now = Date.now();
-  let list = [...users];
+  let users = DB.getUsers();
   if (search) {
-    list = list.filter(u =>
+    users = users.filter(u =>
       u.username.toLowerCase().includes(search) ||
       u.email.toLowerCase().includes(search) ||
       (u.full_name || '').toLowerCase().includes(search)
     );
   }
-  list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  users.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
   const tbody = $('#admin-users-tbody');
-  if (list.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" class="empty-state">کاربری یافت نشد</td></tr>`;
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-state">کاربری یافت نشد</td></tr>';
     return;
   }
-  tbody.innerHTML = list.map(u => {
-    const isOnline = u.lastSeen && (now - new Date(u.lastSeen).getTime()) < 5 * 60 * 1000;
-    return `<tr>
+
+  tbody.innerHTML = users.map(u => `
+    <tr>
       <td><strong>${escapeHtml(u.username)}</strong></td>
       <td>${escapeHtml(u.full_name || '—')}</td>
       <td>${escapeHtml(u.email)}</td>
-      <td>
-        <span class="badge badge-${u.status}">${statusFa(u.status)}</span>
-        ${isOnline && u.status === 'active' ? '<span class="badge badge-online">آنلاین</span>' : ''}
-      </td>
+      <td><span class="badge badge-${u.status}">${statusFa(u.status)}</span></td>
       <td>${fmtDate(u.createdAt)}</td>
-      <td>
-        <div class="actions">
-          <button class="btn btn-sm btn-ghost" data-action="admin-view-user" data-user-id="${u.id}">جزئیات</button>
-          ${u.status === 'pending' ? `<button class="btn btn-sm btn-gold" data-action="admin-approve" data-user-id="${u.id}">تأیید</button>` : ''}
-          ${u.status === 'active' ? `<button class="btn btn-sm btn-ghost" data-action="admin-ban" data-user-id="${u.id}">مسدود</button>` : ''}
-          ${u.status === 'banned' ? `<button class="btn btn-sm btn-gold" data-action="admin-unban" data-user-id="${u.id}">رفع مسدودی</button>` : ''}
-          <button class="btn btn-sm btn-danger" data-action="admin-delete" data-user-id="${u.id}">حذف</button>
-        </div>
+      <td class="actions">
+        ${u.status === 'pending' ? `<button class="btn btn-cyan btn-sm" data-action="approve-user" data-id="${u.id}">تأیید</button>` : ''}
+        ${u.status === 'active' ? `<button class="btn btn-ghost btn-sm" data-action="ban-user" data-id="${u.id}">مسدود</button>` : ''}
+        ${u.status === 'banned' ? `<button class="btn btn-cyan btn-sm" data-action="unban-user" data-id="${u.id}">رفع</button>` : ''}
+        <button class="btn btn-danger btn-sm" data-action="delete-user" data-id="${u.id}">حذف</button>
       </td>
-    </tr>`;
-  }).join('');
+    </tr>
+  `).join('');
 }
 
 function renderAdminSettings() {
   const s = DB.getSettings();
-  const tm = $('#toggle-maintenance'); if (tm) tm.classList.toggle('on', !!s.maintenance);
-  const ts = $('#toggle-stats'); if (ts) ts.classList.toggle('on', !!s.statsVisible);
-  const bm = $('#broadcast-message'); if (bm) bm.value = s.broadcast || '';
+  $('#toggle-maintenance').classList.toggle('on', s.maintenance);
+  $('#toggle-stats').classList.toggle('on', s.statsVisible);
+  $('#broadcast-message').value = s.broadcast || '';
 }
 
 function renderAdminLogs() {
   const logs = DB.getLogs();
   const el = $('#admin-logs-content');
-  if (!el) return;
-  if (logs.length === 0) { el.textContent = 'هنوز لاگی ثبت نشده'; return; }
-  el.innerHTML = [...logs].reverse().map(l => {
-    const time = new Date(l.at).toLocaleString('fa-IR');
-    return `[${time}] (${l.type}) ${escapeHtml(l.message)}`;
-  }).join('\n');
+  if (logs.length === 0) {
+    el.textContent = 'هیچ لاگی نیست';
+    return;
+  }
+  el.textContent = [...logs].reverse().map(l =>
+    `[${fmtDate(l.at)}] [${l.type}] ${l.message}`
+  ).join('\n');
 }
 
-// ============ ADMIN ACTIONS ============
-function adminApproveUser(userId) {
+// ═══ Admin Actions ═══
+function userAction(action, userId) {
   const users = DB.getUsers();
-  const u = users.find(x => x.id === userId); if (!u) return;
-  u.status = 'active';
-  DB.saveUsers(users);
-  addLog(`تأیید کاربر: ${u.username}`, 'admin');
+  const u = users.find(x => x.id === userId);
+  if (!u) return;
+
+  if (action === 'approve') {
+    u.status = 'active';
+    DB.saveUsers(users);
+    addLog(`تأیید کاربر: ${u.username}`, 'admin');
+    showToast('کاربر تأیید شد', 'success');
+  } else if (action === 'ban') {
+    u.status = 'banned';
+    DB.saveUsers(users);
+    addLog(`مسدود کردن کاربر: ${u.username}`, 'admin');
+    showToast('کاربر مسدود شد', 'success');
+  } else if (action === 'unban') {
+    u.status = 'active';
+    DB.saveUsers(users);
+    addLog(`رفع مسدودی: ${u.username}`, 'admin');
+    showToast('مسدودی برداشته شد', 'success');
+  } else if (action === 'delete') {
+    if (!confirm(`کاربر ${u.username} حذف شود؟`)) return;
+    DB.saveUsers(users.filter(x => x.id !== userId));
+    const twins = DB.getTwins();
+    delete twins[userId];
+    DB.saveTwins(twins);
+    addLog(`حذف کاربر: ${u.username}`, 'admin');
+    showToast('کاربر حذف شد', 'success');
+  }
+
   renderAdminPanel();
-  loadPublicStats();
-  showToast(`کاربر ${u.username} تأیید شد ✓`, 'success');
-}
-function adminRejectUser(userId) {
-  if (!confirm('این کاربر رد و حذف شود؟')) return;
-  adminDeleteUser(userId);
-}
-function adminBanUser(userId) {
-  const users = DB.getUsers();
-  const u = users.find(x => x.id === userId); if (!u) return;
-  u.status = 'banned';
-  DB.saveUsers(users);
-  addLog(`مسدودسازی: ${u.username}`, 'admin');
-  renderAdminPanel();
-  loadPublicStats();
-  showToast(`کاربر ${u.username} مسدود شد`, 'success');
-}
-function adminUnbanUser(userId) {
-  const users = DB.getUsers();
-  const u = users.find(x => x.id === userId); if (!u) return;
-  u.status = 'active';
-  DB.saveUsers(users);
-  addLog(`رفع مسدودی: ${u.username}`, 'admin');
-  renderAdminPanel();
-  loadPublicStats();
-  showToast(`مسدودی ${u.username} برداشته شد`, 'success');
-}
-function adminDeleteUser(userId) {
-  const users = DB.getUsers();
-  const u = users.find(x => x.id === userId); if (!u) return;
-  if (!confirm(`حذف کامل کاربر ${u.username}؟ برگشت‌پذیر نیست.`)) return;
-  DB.saveUsers(users.filter(x => x.id !== userId));
-  const twins = DB.getTwins(); delete twins[userId]; DB.saveTwins(twins);
-  addLog(`حذف کاربر: ${u.username}`, 'admin');
-  renderAdminPanel();
-  loadPublicStats();
-  showToast('کاربر حذف شد', 'success');
-}
-function adminViewUser(userId) {
-  const users = DB.getUsers();
-  const u = users.find(x => x.id === userId); if (!u) return;
-  const twin = DB.getTwins()[userId];
-  alert(
-    `👤 نام کاربری: ${u.username}\n` +
-    `📝 نام: ${u.full_name || '—'}\n` +
-    `📧 ایمیل: ${u.email}\n` +
-    `📊 وضعیت: ${statusFa(u.status)}\n` +
-    `📅 عضویت: ${fmtDate(u.createdAt)}\n` +
-    `🕐 آخرین بازدید: ${fmtDate(u.lastSeen)}\n\n` +
-    `🌌 دوقلو:\n` +
-    `  نام: ${twin?.name || '—'}\n` +
-    `  حال‌وهوا: ${twin?.mood || '—'}\n` +
-    `  پیام‌ها: ${twin?.conversation?.length || 0}\n` +
-    `  چک‌این‌ها: ${twin?.checkins?.length || 0}\n` +
-    `  کلمات آموخته: ${Object.keys(twin?.vocab || {}).length}\n` +
-    `  عبارات آموخته: ${Object.keys(twin?.phrases || {}).length}\n` +
-    `  علایق: ${twin?.interests || '—'}\n` +
-    `  اهداف: ${twin?.goals || '—'}`
-  );
 }
 
-function toggleSetting(key) {
+function toggleSetting(key, el) {
   const s = DB.getSettings();
   s[key] = !s[key];
   DB.saveSettings(s);
-  addLog(`تنظیم ${key}: ${s[key] ? 'فعال' : 'غیرفعال'}`, 'admin');
-  renderAdminSettings();
-  renderAdminRegistrations();
-  if (key === 'statsVisible') loadPublicStats();
-  updateBroadcastBanner();
-  showToast(`${key} ${s[key] ? 'فعال شد' : 'غیرفعال شد'}`, 'success');
+  el.classList.toggle('on', s[key]);
+  addLog(`تنظیم ${key} = ${s[key] ? 'فعال' : 'غیرفعال'}`, 'admin');
+
+  if (key === 'statsVisible') {
+    loadPublicStats();
+  }
+  showToast('تنظیم ذخیره شد', 'success');
 }
+
 function saveBroadcast() {
   const msg = $('#broadcast-message').value.trim();
-  const s = DB.getSettings(); s.broadcast = msg; DB.saveSettings(s);
+  const s = DB.getSettings();
+  s.broadcast = msg;
+  DB.saveSettings(s);
   updateBroadcastBanner();
-  addLog('به‌روزرسانی پیام سراسری', 'admin');
-  showToast('پیام سراسری ذخیره شد 📢', 'success');
+  addLog('پیام سراسری ذخیره شد', 'admin');
+  showToast('پیام ذخیره و نمایش داده شد', 'success');
 }
+
 function clearBroadcast() {
-  const s = DB.getSettings(); s.broadcast = ''; DB.saveSettings(s);
-  $('#broadcast-message').value = '';
+  const s = DB.getSettings();
+  s.broadcast = '';
+  DB.saveSettings(s);
   updateBroadcastBanner();
+  $('#broadcast-message').value = '';
   showToast('پیام پاک شد', 'success');
 }
+
 function exportData() {
   const data = {
+    version: '2.0',
     exportedAt: new Date().toISOString(),
-    users: DB.getUsers(), twins: DB.getTwins(),
-    settings: DB.getSettings(), logs: DB.getLogs()
+    users: DB.getUsers(),
+    twins: DB.getTwins(),
+    settings: DB.getSettings(),
+    logs: DB.getLogs()
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `nexora-backup-${new Date().toISOString().slice(0,10)}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
+  a.download = `nexora-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
   URL.revokeObjectURL(url);
-  showToast('فایل دانلود شد 💾', 'success');
   addLog('خروجی داده‌ها', 'admin');
+  showToast('فایل دانلود شد', 'success');
 }
+
 async function copyData() {
-  const data = { users: DB.getUsers(), twins: DB.getTwins(), settings: DB.getSettings() };
+  const data = {
+    version: '2.0',
+    exportedAt: new Date().toISOString(),
+    users: DB.getUsers(),
+    twins: DB.getTwins(),
+    settings: DB.getSettings(),
+    logs: DB.getLogs()
+  };
   try {
     await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
-    showToast('داده‌ها در کلیپ‌بورد کپی شد', 'success');
-  } catch { showToast('خطا در کپی', 'error'); }
+    showToast('داده‌ها کپی شد', 'success');
+  } catch (e) {
+    showToast('خطا در کپی', 'error');
+  }
 }
+
 function importData() {
-  const text = $('#import-data').value.trim();
-  if (!text) { showToast('محتوا را وارد کنید', 'error'); return; }
-  if (!confirm('تمام داده‌های فعلی جایگزین می‌شوند. مطمئنید؟')) return;
+  const txt = $('#import-data').value.trim();
+  if (!txt) {
+    showToast('محتوای JSON را وارد کنید', 'error');
+    return;
+  }
+  if (!confirm('تمام داده‌های فعلی جایگزین می‌شوند. مطمئن هستید؟')) return;
   try {
-    const data = JSON.parse(text);
+    const data = JSON.parse(txt);
     if (data.users) DB.saveUsers(data.users);
     if (data.twins) DB.saveTwins(data.twins);
     if (data.settings) DB.saveSettings(data.settings);
-    addLog('بازیابی داده', 'admin');
+    if (data.logs) DB.saveLogs(data.logs);
+    addLog('بازیابی داده‌ها', 'admin');
     renderAdminPanel();
-    loadPublicStats();
-    showToast('داده‌ها با موفقیت بازیابی شدند ✓', 'success');
-  } catch { showToast('فایل JSON نامعتبر است', 'error'); }
+    showToast('داده‌ها بازیابی شد', 'success');
+  } catch (e) {
+    showToast('JSON نامعتبر', 'error');
+  }
 }
+
 function wipeAllData() {
-  if (!confirm('⚠️ هشدار: تمام کاربران و دوقلوها حذف می‌شوند. ادامه؟')) return;
-  if (!confirm('مطمئن هستید؟ این عمل برگشت‌پذیر نیست!')) return;
-  [KEYS.USERS, KEYS.TWINS, KEYS.SETTINGS, KEYS.LOGS, KEYS.SESSION].forEach(k => localStorage.removeItem(k));
-  DB.saveAdminSession({ at: new Date().toISOString() });
-  addLog('حذف کامل داده‌ها', 'admin');
+  if (!confirm('⚠️ تمام داده‌ها حذف می‌شوند. مطمئنید؟')) return;
+  if (!confirm('دوباره تأیید: این عمل قابل بازگشت نیست!')) return;
+  localStorage.removeItem(KEYS.USERS);
+  localStorage.removeItem(KEYS.TWINS);
+  localStorage.removeItem(KEYS.SETTINGS);
+  localStorage.removeItem(KEYS.LOGS);
+  addLog('همه داده‌ها پاک شد', 'admin');
   renderAdminPanel();
-  loadPublicStats();
-  showToast('همه داده‌ها حذف شدند', 'success');
+  showToast('همه داده‌ها پاک شد', 'success');
 }
+
 function clearLogs() {
   DB.saveLogs([]);
   renderAdminLogs();
-  showToast('لاگ‌ها پاک شدند', 'success');
+  showToast('لاگ‌ها پاک شد', 'success');
 }
 
-// ============ AUTH UI ============
-function switchAuthTab(tabName) {
-  $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
-  $('#login-form').classList.toggle('hidden', tabName !== 'login');
-  $('#signup-form').classList.toggle('hidden', tabName !== 'signup');
+// ============ MODALS & NAV ============
+function openAuthModal(tab) {
+  $('#auth-modal').classList.remove('hidden');
+  switchAuthTab(tab || 'login');
 }
-async function handleForgotPassword() {
-  const identifier = prompt('ایمیل یا نام کاربری خود را وارد کنید:');
-  if (!identifier) return;
+
+function closeAuthModal() {
+  $('#auth-modal').classList.add('hidden');
+}
+
+function switchAuthTab(tab) {
+  $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  $('#login-form').classList.toggle('hidden', tab !== 'login');
+  $('#signup-form').classList.toggle('hidden', tab !== 'signup');
+}
+
+function openAdminLogin() {
+  $('#admin-login-modal').classList.remove('hidden');
+}
+
+function closeAdminLogin() {
+  $('#admin-login-modal').classList.add('hidden');
+}
+
+function goTwin() {
+  if (!currentTwin) return;
+  show('twin');
+  renderTwin();
+  renderConversation();
+  addLog(`ورود به دوقلو: ${currentUser.username}`, 'twin');
+}
+
+function goDashboard() {
+  if (!currentUser) return;
+  show('dashboard');
+  startHeartbeat();
+}
+
+function handleForgot() {
+  const id = prompt('ایمیل یا نام کاربری خود را وارد کنید:');
+  if (!id) return;
+  requestPasswordReset(id).then(code => {
+    alert(`کد بازیابی شما: ${code}\n(این کد ۱۰ دقیقه اعتبار دارد)`);
+    const inputCode = prompt('کد را وارد کنید:');
+    if (!inputCode) return;
+    const newPw = prompt('رمز جدید (حداقل ۶ کاراکتر):');
+    if (!newPw || newPw.length < 6) {
+      showToast('رمز باید حداقل ۶ کاراکتر باشد', 'error');
+      return;
+    }
+    resetPassword(id, inputCode, newPw).then(() => {
+      showToast('رمز با موفقیت تغییر کرد', 'success');
+    }).catch(err => {
+      showToast(err.message, 'error');
+    });
+  }).catch(err => {
+    showToast(err.message, 'error');
+  });
+}
+
+// ============ FORMS ============
+async function handleLoginSubmit(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
   try {
-    const code = await requestPasswordReset(identifier);
-    const newPw = prompt(`کد بازیابی: ${code}\n\nرمز عبور جدید (حداقل ۶ کاراکتر):`);
-    if (!newPw || newPw.length < 6) { showToast('رمز باید حداقل ۶ کاراکتر باشد', 'error'); return; }
-    await resetPassword(identifier, code, newPw);
-    showToast('رمز با موفقیت تغییر کرد. حالا وارد شوید', 'success');
-  } catch (err) { showToast(err.message, 'error'); }
+    const u = await signIn({
+      identifier: fd.get('identifier'),
+      password: fd.get('password')
+    });
+    closeAuthModal();
+    e.target.reset();
+    enterApp(u);
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+  btn.disabled = false;
 }
 
-// ============ PARTICLES & MOUSE ============
-function initParticles() {
-  const c = $('#particles'); if (!c) return;
-  for (let i = 0; i < 25; i++) {
+async function handleSignupSubmit(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  try {
+    const u = await signUp({
+      fullName: fd.get('full_name'),
+      username: fd.get('username'),
+      email: fd.get('email'),
+      password: fd.get('password')
+    });
+    closeAuthModal();
+    e.target.reset();
+    if (u.status === 'pending') {
+      showToast('ثبت‌نام شد! منتظر تأیید مدیر باشید', 'success');
+    } else {
+      enterApp(u);
+    }
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+  btn.disabled = false;
+}
+
+async function handleAdminLoginSubmit(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  try {
+    adminLogin(fd.get('username'), fd.get('password'));
+    closeAdminLogin();
+    e.target.reset();
+    enterAdminPanel();
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+  btn.disabled = false;
+}
+
+async function handleChatSubmit(e) {
+  e.preventDefault();
+  const input = $('#chat-input');
+  const btn = $('#chat-send');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  btn.disabled = true;
+  try {
+    await sendChatMessage(text);
+  } catch (err) {
+    showToast(err.message || 'خطا در ارسال', 'error');
+  }
+  btn.disabled = false;
+  input.focus();
+}
+
+// ============ PARTICLES ============
+function createParticles() {
+  const el = $('#particles');
+  if (!el) return;
+  for (let i = 0; i < 20; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
-    const size = 2 + Math.random() * 4;
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
     p.style.left = Math.random() * 100 + '%';
-    p.style.animationDuration = (12 + Math.random() * 20) + 's';
-    p.style.animationDelay = (Math.random() * 20) + 's';
-    const hue = Math.floor(Math.random() * 360);
-    p.style.background = `linear-gradient(135deg, hsl(${hue},80%,60%), hsl(${(hue+60)%360},80%,60%))`;
-    p.style.color = `hsl(${hue},80%,60%)`;
-    c.appendChild(p);
+    p.style.width = p.style.height = (Math.random() * 6 + 3) + 'px';
+    p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    el.appendChild(p);
   }
 }
-function initMouseEffect() {
-  document.addEventListener('mousemove', (e) => {
-    document.documentElement.style.setProperty('--mx', e.clientX + 'px');
-    document.documentElement.style.setProperty('--my', e.clientY + 'px');
-  });
-}
 
-// ============ EVENT BINDING ============
-let _eventsBound = false;
-function bindEvents() {
-  if (_eventsBound) return;
-  _eventsBound = true;
-
-  document.addEventListener('click', (e) => {
-    const actionEl = e.target.closest('[data-action]');
-    if (!actionEl) return;
-    const action = actionEl.dataset.action;
-    const userId = actionEl.dataset.userId;
-
-    switch (action) {
-      case 'open-auth': {
-        $('#auth-modal').classList.remove('hidden');
-        switchAuthTab(actionEl.dataset.tab || 'login');
-        break;
-      }
-      case 'close-auth': $('#auth-modal').classList.add('hidden'); break;
-      case 'close-admin-login': $('#admin-login-modal').classList.add('hidden'); break;
-      case 'forgot': handleForgotPassword(); break;
-      case 'logout': signOut(); break;
-      case 'admin-logout': adminLogout(); break;
-      case 'go-twin': renderTwin(); renderConversation(); show('twin'); break;
-      case 'go-dashboard': show('dashboard'); break;
-      case 'save-twin': saveTwinForm(); break;
-      case 'checkin': addCheckin(); break;
-      case 'clear-chat': clearChat(); break;
-      case 'admin-refresh-users': renderAdminUsers(); showToast('به‌روزرسانی شد', 'success'); break;
-      case 'admin-approve': adminApproveUser(userId); break;
-      case 'admin-reject': adminRejectUser(userId); break;
-      case 'admin-ban': adminBanUser(userId); break;
-      case 'admin-unban': adminUnbanUser(userId); break;
-      case 'admin-delete': adminDeleteUser(userId); break;
-      case 'admin-view-user': adminViewUser(userId); break;
-      case 'toggle-require-approval': toggleSetting('requireApproval'); break;
-      case 'toggle-signup-enabled': toggleSetting('signupEnabled'); break;
-      case 'toggle-maintenance': toggleSetting('maintenance'); break;
-      case 'toggle-stats': toggleSetting('statsVisible'); break;
-      case 'save-broadcast': saveBroadcast(); break;
-      case 'clear-broadcast': clearBroadcast(); break;
-      case 'export-data': exportData(); break;
-      case 'copy-data': copyData(); break;
-      case 'import-data': importData(); break;
-      case 'wipe-all-data': wipeAllData(); break;
-      case 'clear-logs': clearLogs(); break;
-    }
-  });
-
-  $$('.auth-tab').forEach(tab => {
-    tab.addEventListener('click', () => switchAuthTab(tab.dataset.tab));
-  });
-
-  $('#login-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    try {
-      const user = await signIn({ identifier: fd.get('identifier'), password: fd.get('password') });
-      $('#auth-modal').classList.add('hidden');
-      e.target.reset();
-      enterApp(user);
-    } catch (err) { showToast(err.message, 'error'); }
-  });
-
-  $('#signup-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    try {
-      const user = await signUp({
-        fullName: fd.get('full_name'), username: fd.get('username'),
-        email: fd.get('email'), password: fd.get('password')
-      });
-      $('#auth-modal').classList.add('hidden');
-      e.target.reset();
-      loadPublicStats();
-      if (user.status === 'pending') {
-        showToast('ثبت‌نام انجام شد. حساب در انتظار تأیید مدیر است', 'success', 5000);
-      } else { enterApp(user); }
-    } catch (err) { showToast(err.message, 'error'); }
-  });
-
-  $('#admin-login-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    try {
-      adminLogin(fd.get('username'), fd.get('password'));
-      $('#admin-login-modal').classList.add('hidden');
-      e.target.reset();
-      enterAdminPanel();
-    } catch (err) { showToast(err.message, 'error'); }
-  });
-
-  $$('.admin-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      $$('.admin-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      $$('.admin-section').forEach(s => s.classList.add('hidden'));
-      const target = $('#admin-' + tab.dataset.adminTab);
-      if (target) target.classList.remove('hidden');
-    });
-  });
-
-  $$('#reg-filter-pills .filter-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      $$('#reg-filter-pills .filter-pill').forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      regFilter = pill.dataset.filter;
-      renderAdminRegistrations();
-    });
-  });
-
-  $('#chat-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const input = $('#chat-input');
-    const text = input.value.trim();
-    if (!text) return;
-    input.value = '';
-    await sendChatMessage(text);
-  });
-
-  let logoClicks = [];
-  const logo = $('#brand-logo');
-  if (logo) {
-    logo.addEventListener('click', () => {
-      const now = Date.now();
-      logoClicks = logoClicks.filter(t => now - t < ADMIN_CONFIG.logoClickWindowMs);
-      logoClicks.push(now);
-      if (logoClicks.length >= ADMIN_CONFIG.logoClicksNeeded) {
-        logoClicks = [];
-        if (isAdminLoggedIn()) enterAdminPanel();
-        else $('#admin-login-modal').classList.remove('hidden');
-      }
-    });
+// ============ EVENT HANDLERS ============
+function handleGlobalClick(e) {
+  // Filter pills
+  const pill = e.target.closest('.filter-pill');
+  if (pill) {
+    regFilter = pill.dataset.filter;
+    $$('.filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+    renderAdminRegistrations();
+    return;
   }
 
-  $$('.avatar-option').forEach(opt => {
-    opt.addEventListener('click', (e) => {
-      if (opt.id === 'avatar-upload-btn') return;
-      if (e.target.closest('input[type=file]')) return;
-      if (!currentTwin) return;
-      currentTwin.avatar = opt.dataset.avatar;
-      saveTwin(currentUser.id, currentTwin);
-      renderTwin();
-      showToast('آواتار تغییر کرد', 'success');
+  // Admin tabs
+  const adminTab = e.target.closest('.admin-tab');
+  if (adminTab) {
+    const target = adminTab.dataset.adminTab;
+    $$('.admin-tab').forEach(t => t.classList.toggle('active', t === adminTab));
+    ['overview', 'registrations', 'users', 'settings', 'data', 'logs'].forEach(t => {
+      const el = $('#admin-' + t);
+      if (el) el.classList.toggle('hidden', t !== target);
     });
-  });
+    return;
+  }
 
-  document.addEventListener('change', async (e) => {
-    if (e.target.id === 'avatar-upload-input') {
-      const file = e.target.files[0];
-      if (file) await handleAvatarUpload(file);
-    }
-  });
+  // Auth tabs
+  const authTab = e.target.closest('.auth-tab');
+  if (authTab) {
+    switchAuthTab(authTab.dataset.tab);
+    return;
+  }
 
+  // Avatar option
+  const avatarOpt = e.target.closest('.avatar-option');
+  if (avatarOpt && avatarOpt.id !== 'avatar-upload-btn' && avatarOpt.dataset.avatar && currentTwin) {
+    currentTwin.avatar = avatarOpt.dataset.avatar;
+    saveTwin(currentUser.id, currentTwin);
+    renderTwin();
+    showToast('آواتار تغییر کرد ✨', 'success');
+    return;
+  }
+
+  // Data actions
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+
+  switch (action) {
+    case 'open-auth':
+      openAuthModal(el.dataset.tab || 'login');
+      break;
+    case 'close-auth':
+      closeAuthModal();
+      break;
+    case 'forgot':
+      handleForgot();
+      break;
+    case 'logout':
+      signOut();
+      break;
+    case 'go-twin':
+      goTwin();
+      break;
+    case 'go-dashboard':
+      goDashboard();
+      break;
+    case 'save-twin':
+      saveTwinForm();
+      break;
+    case 'checkin':
+      addCheckin();
+      break;
+    case 'clear-chat':
+      clearChat();
+      break;
+    case 'close-admin-login':
+      closeAdminLogin();
+      break;
+    case 'admin-logout':
+      adminLogout();
+      break;
+    case 'admin-refresh-users':
+      renderAdminUsers();
+      showToast('لیست به‌روزرسانی شد', 'success');
+      break;
+    case 'toggle-require-approval':
+      toggleSetting('requireApproval', el);
+      break;
+    case 'toggle-signup-enabled':
+      toggleSetting('signupEnabled', el);
+      break;
+    case 'toggle-maintenance':
+      toggleSetting('maintenance', el);
+      break;
+    case 'toggle-stats':
+      toggleSetting('statsVisible', el);
+      break;
+    case 'save-broadcast':
+      saveBroadcast();
+      break;
+    case 'clear-broadcast':
+      clearBroadcast();
+      break;
+    case 'export-data':
+      exportData();
+      break;
+    case 'copy-data':
+      copyData();
+      break;
+    case 'import-data':
+      importData();
+      break;
+    case 'wipe-all-data':
+      wipeAllData();
+      break;
+    case 'clear-logs':
+      clearLogs();
+      break;
+    case 'approve-user':
+      userAction('approve', el.dataset.id);
+      break;
+    case 'ban-user':
+      userAction('ban', el.dataset.id);
+      break;
+    case 'unban-user':
+      userAction('unban', el.dataset.id);
+      break;
+    case 'delete-user':
+      userAction('delete', el.dataset.id);
+      break;
+  }
+}
+
+function setupTraitSliders() {
   ['energy', 'focus', 'creativity', 'discipline', 'calm'].forEach(trait => {
     const el = $('#trait-' + trait);
-    if (el) {
-      el.addEventListener('input', () => {
-        if (!currentTwin) return;
-        currentTwin.traits[trait] = +el.value;
-      });
-    }
+    if (!el) return;
+    el.addEventListener('input', () => {
+      if (!currentTwin) return;
+      currentTwin.traits[trait] = +el.value;
+      const t = currentTwin.traits;
+      const avg = (t.energy + t.focus + t.creativity + t.discipline + t.calm) / 5;
+      const orb = $('.twin-orb');
+      if (orb) orb.style.filter = `brightness(${0.85 + (avg / 100) * 0.35})`;
+    });
   });
-
-  const searchInput = $('#admin-user-search');
-  if (searchInput) searchInput.addEventListener('input', renderAdminUsers);
 }
 
 // ============ INIT ============
-let _initialized = false;
-function init() {
-  if (_initialized) return;
-  _initialized = true;
-
-  initParticles();
-  initMouseEffect();
-  bindEvents();
-  loadPublicStats();
-  updateBroadcastBanner();
-
-  statsTimer = setInterval(() => {
-    if (!$('#landing').classList.contains('hidden')) loadPublicStats();
-  }, 20000);
-
-  const user = getCurrentSessionUser();
-  if (user) {
-    if (user.status === 'active') {
-      enterApp(user);
-    } else if (user.status === 'pending') {
-      showToast('حساب شما در انتظار تأیید مدیر است', 'info');
+(function init() {
+  // Load session
+  const u = getCurrentSessionUser();
+  if (u) {
+    if (DB.getSettings().maintenance) {
       show('landing');
-    } else if (user.status === 'banned') {
-      DB.saveSession(null);
-      showToast('حساب شما مسدود شده است', 'error');
+      loadPublicStats();
+      updateBroadcastBanner();
+      showToast('سیستم در حال تعمیر است', 'error');
+    } else {
+      enterApp(u);
     }
+  } else {
+    show('landing');
+    loadPublicStats();
+    updateBroadcastBanner();
   }
-}
 
-document.addEventListener('DOMContentLoaded', init);
-if (document.readyState !== 'loading') init();
+  // Auto-refresh stats
+  statsTimer = setInterval(() => {
+    const landing = $('#landing');
+    if (landing && !landing.classList.contains('hidden')) {
+      loadPublicStats();
+    }
+  }, 30000);
+
+  // Particles
+  createParticles();
+
+  // Cursor tracker
+  document.addEventListener('mousemove', e => {
+    document.documentElement.style.setProperty('--mx', (e.clientX / window.innerWidth * 100) + '%');
+    document.documentElement.style.setProperty('--my', (e.clientY / window.innerHeight * 100) + '%');
+  });
+
+  // Logo clicks → admin login
+  let logoClicks = 0;
+  let logoClickTimer = null;
+  const logo = $('#brand-logo');
+  if (logo) {
+    logo.addEventListener('click', () => {
+      logoClicks++;
+      clearTimeout(logoClickTimer);
+      logoClickTimer = setTimeout(() => { logoClicks = 0; }, ADMIN_CONFIG.logoClickWindowMs);
+      if (logoClicks >= ADMIN_CONFIG.logoClicksNeeded) {
+        logoClicks = 0;
+        openAdminLogin();
+      }
+    });
+  }
+
+  // Global click handler
+  document.addEventListener('click', handleGlobalClick);
+
+  // Forms
+  const loginForm = $('#login-form');
+  if (loginForm) loginForm.addEventListener('submit', handleLoginSubmit);
+  const signupForm = $('#signup-form');
+  if (signupForm) signupForm.addEventListener('submit', handleSignupSubmit);
+  const adminForm = $('#admin-login-form');
+  if (adminForm) adminForm.addEventListener('submit', handleAdminLoginSubmit);
+  const chatForm = $('#chat-form');
+  if (chatForm) chatForm.addEventListener('submit', handleChatSubmit);
+
+  // Admin search
+  const searchInput = $('#admin-user-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => renderAdminUsers());
+  }
+
+  // Avatar upload delegation
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'avatar-upload-input') {
+      const file = e.target.files[0];
+      if (file) handleAvatarUpload(file);
+    }
+  });
+
+  // Trait sliders
+  setupTraitSliders();
+
+  // Check admin session
+  if (isAdminLoggedIn()) {
+    // Don't auto-enter admin, but note it
+    addLog('نشست مدیر فعال است', 'admin');
+  }
+})();
 </script>
 </body>
 </html>
