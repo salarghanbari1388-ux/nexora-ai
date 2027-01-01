@@ -3,1467 +3,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA v2 — دوقلوی دیجیتال شما</title>
+<title>NEXORA v3.1 — دوقلوی دیجیتال شما</title>
 <style>
-/* ═══════════════════════════════════════════════════════════════
-   NEXORA v2 — Core Styles
-   ═══════════════════════════════════════════════════════════════ */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --bg-0: #050508;
-  --bg-1: #0a0a14;
-  --bg-2: #101020;
-  --bg-3: #18182c;
-  --border-soft: rgba(255,255,255,0.06);
-  --gold: #d4af37;
-  --gold-bright: #f4d03f;
-  --purple: #a855f7;
-  --purple-bright: #c084fc;
-  --cyan: #06b6d4;
-  --cyan-bright: #22d3ee;
-  --pink: #ec4899;
-  --pink-bright: #f472b6;
-  --silver: #c0c0c0;
-  --text: #ececf5;
-  --text-muted: #8888a0;
-  --success: #22c55e;
-  --danger: #ef4444;
-  --warn: #f59e0b;
-  --iris: linear-gradient(135deg, #d4af37, #a855f7, #06b6d4, #ec4899, #d4af37);
-}
-
-html, body {
-  background: var(--bg-0);
-  color: var(--text);
-  font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(168, 85, 247, 0.25), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 90% 40%, rgba(212, 175, 55, 0.14), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 5% 70%, rgba(6, 182, 212, 0.14), transparent 55%),
-    radial-gradient(ellipse 50% 30% at 70% 90%, rgba(236, 72, 153, 0.10), transparent 55%),
-    var(--bg-0);
-  background-attachment: fixed;
-  z-index: -2;
-  animation: auroraDrift 22s ease-in-out infinite alternate;
-}
-@keyframes auroraDrift {
-  0%   { filter: hue-rotate(0deg) brightness(1); }
-  50%  { filter: hue-rotate(15deg) brightness(1.05); }
-  100% { filter: hue-rotate(-10deg) brightness(1); }
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(168, 85, 247, 0.10), transparent 60%);
-  z-index: -1;
-  transition: background 0.2s;
-}
-
-#particles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-.particle {
-  position: absolute;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), var(--purple), var(--cyan));
-  opacity: 0.5;
-  animation: floatParticle linear infinite;
-  filter: blur(1px);
-  box-shadow: 0 0 8px currentColor;
-}
-@keyframes floatParticle {
-  0%   { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
-  10%  { opacity: 0.6; }
-  90%  { opacity: 0.6; }
-  100% { transform: translateY(-100px) translateX(40px) rotate(360deg); opacity: 0; }
-}
-
-#app { min-height: 100vh; position: relative; z-index: 1; }
-.view { min-height: 100vh; animation: fadeIn 0.5s ease; }
-.hidden { display: none !important; }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
-}
-
-/* ═══ NAV ═══ */
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.5rem;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  background: rgba(5, 5, 8, 0.55);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.brand {
-  font-weight: 900;
-  font-size: 1.5rem;
-  letter-spacing: 0.14em;
-  background: var(--iris);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: irisShift 6s ease infinite;
-  cursor: pointer;
-  user-select: none;
-  padding: 4px 8px;
-  border-radius: 8px;
-  transition: transform 0.2s;
-}
-.brand:hover { transform: scale(1.04); }
-@keyframes irisShift {
-  0%, 100% { background-position: 0% 50%; }
-  50%      { background-position: 100% 50%; }
-}
-.nav-actions { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
-
-/* ═══ BUTTONS ═══ */
-.btn {
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.65rem 1.4rem;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  white-space: nowrap;
-  position: relative;
-  overflow: hidden;
-}
-.btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
-  transform: translateX(-100%);
-  transition: transform 0.6s;
-}
-.btn:hover::before { transform: translateX(100%); }
-.btn:active { transform: scale(0.97); }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.85rem; border-radius: 9px; }
-.btn-gold {
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-  color: #1a1400;
-  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255,255,255,0.3);
-}
-.btn-gold:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.55), inset 0 1px 0 rgba(255,255,255,0.4);
-}
-.btn-purple {
-  background: linear-gradient(135deg, var(--purple-bright), var(--purple));
-  color: white;
-  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.5), inset 0 1px 0 rgba(255,255,255,0.2);
-}
-.btn-purple:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(168, 85, 247, 0.6);
-}
-.btn-cyan {
-  background: linear-gradient(135deg, var(--cyan-bright), var(--cyan));
-  color: #001a20;
-  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
-}
-.btn-cyan:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.55);
-}
-.btn-ghost {
-  background: rgba(255,255,255,0.04);
-  color: var(--text);
-  border: 1px solid rgba(255,255,255,0.1);
-  backdrop-filter: blur(10px);
-}
-.btn-ghost:hover {
-  background: rgba(255,255,255,0.08);
-  border-color: var(--purple);
-  color: var(--purple-bright);
-}
-.btn-outline {
-  background: transparent;
-  color: var(--gold-bright);
-  border: 1px solid var(--gold);
-}
-.btn-outline:hover { background: rgba(212, 175, 55, 0.12); transform: translateY(-2px); }
-.btn-danger {
-  background: linear-gradient(135deg, #f87171, #ef4444);
-  color: white;
-  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
-}
-.btn-danger:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.55);
-}
-.btn-lg { padding: 0.95rem 2.2rem; font-size: 1.05rem; }
-
-/* ═══ GLASS CARD ═══ */
-.glass {
-  background: rgba(16, 16, 32, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  position: relative;
-  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: var(--iris);
-  background-size: 200% 200%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s;
-  animation: irisShift 4s ease infinite;
-  pointer-events: none;
-}
-.glass:hover::before { opacity: 0.8; }
-.glass:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2), 0 0 0 1px rgba(255,255,255,0.06);
-}
-
-/* ═══ HERO ═══ */
-.hero { text-align: center; padding: 5rem 1.5rem 4rem; position: relative; }
-
-.hero-orb {
-  width: 200px;
-  height: 200px;
-  margin: 0 auto 2.5rem;
-  position: relative;
-  animation: orbFloat 4s ease-in-out infinite;
-}
-.hero-orb::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--gold-bright), var(--purple), var(--cyan), var(--pink), var(--gold-bright));
-  animation: orbSpin 8s linear infinite;
-  filter: blur(4px) saturate(1.5);
-}
-.hero-orb::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), transparent 55%), var(--bg-0);
-  box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.5), 0 0 80px rgba(168, 85, 247, 0.6);
-  animation: orbPulse 3s ease-in-out infinite;
-}
-@keyframes orbSpin { to { transform: rotate(360deg); } }
-@keyframes orbFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes orbPulse {
-  0%, 100% { box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.5), 0 0 80px rgba(168, 85, 247, 0.6); }
-  50%      { box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.6), 0 0 120px rgba(212, 175, 55, 0.5); }
-}
-
-.hero-title {
-  font-size: clamp(2rem, 5.5vw, 3.5rem);
-  font-weight: 900;
-  line-height: 1.25;
-  margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, #fff 5%, var(--gold-bright) 30%, var(--purple-bright) 55%, var(--cyan-bright) 80%, var(--pink-bright));
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: irisShift 8s ease infinite;
-}
-.hero-sub {
-  max-width: 640px;
-  margin: 0 auto 2.5rem;
-  color: var(--text-muted);
-  font-size: 1.15rem;
-  line-height: 1.85;
-}
-.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-
-/* ═══ SECTION TITLE ═══ */
-.section-title {
-  text-align: center;
-  font-size: 1.8rem;
-  font-weight: 800;
-  margin-bottom: 2.5rem;
-  position: relative;
-  display: inline-block;
-  width: 100%;
-}
-.section-title::after {
-  content: '';
-  display: block;
-  width: 80px;
-  height: 3px;
-  margin: 0.8rem auto 0;
-  background: var(--iris);
-  background-size: 200% 100%;
-  border-radius: 3px;
-  animation: irisShift 4s ease infinite;
-}
-
-/* ═══ STATS / FEATURES ═══ */
-.stats-section, .features-section { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem; }
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.2rem; }
-.stat-card {
-  background: rgba(16, 16, 32, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 1.8rem 1.2rem;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.stat-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--iris);
-  background-size: 200% 200%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  padding: 1px;
-  opacity: 0;
-  transition: opacity 0.4s;
-  animation: irisShift 4s ease infinite;
-  border-radius: inherit;
-  pointer-events: none;
-}
-.stat-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3); }
-.stat-card:hover::before { opacity: 1; }
-.stat-icon { font-size: 2rem; margin-bottom: 0.6rem; filter: drop-shadow(0 0 10px currentColor); }
-.stat-value {
-  font-size: 2.6rem;
-  font-weight: 900;
-  background: var(--iris);
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: irisShift 4s ease infinite;
-  line-height: 1.1;
-}
-.stat-label { margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
-
-.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
-.feature-card {
-  background: rgba(16, 16, 32, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 1.8rem;
-  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.feature-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(168, 85, 247, 0.4);
-  box-shadow: 0 15px 50px rgba(168, 85, 247, 0.25);
-}
-.feature-icon { font-size: 2.2rem; margin-bottom: 1rem; filter: drop-shadow(0 0 8px currentColor); }
-.feature-card h3 {
-  margin-bottom: 0.7rem;
-  font-size: 1.15rem;
-  background: var(--iris);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: irisShift 6s ease infinite;
-}
-.feature-card p { color: var(--text-muted); line-height: 1.75; font-size: 0.95rem; }
-
-.footer {
-  text-align: center;
-  padding: 2.5rem 1rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--border-soft);
-  margin-top: 2rem;
-}
-
-/* ═══ MODAL ═══ */
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-.modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-.modal-card {
-  position: relative;
-  background: rgba(16, 16, 32, 0.85);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
-  padding: 2rem;
-  width: 100%;
-  max-width: 440px;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: 0 30px 90px rgba(0,0,0,0.8), 0 0 60px rgba(168, 85, 247, 0.2);
-  animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(30px) scale(0.94); }
-  to   { opacity: 1; transform: none; }
-}
-.modal-close {
-  position: absolute;
-  top: 0.9rem;
-  left: 0.9rem;
-  background: rgba(255,255,255,0.05);
-  border: none;
-  color: var(--text-muted);
-  font-size: 1.3rem;
-  cursor: pointer;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.modal-close:hover { background: rgba(255,255,255,0.12); color: var(--text); transform: rotate(90deg); }
-
-.auth-tabs {
-  display: flex;
-  gap: 0.4rem;
-  margin-bottom: 1.5rem;
-  background: rgba(255,255,255,0.04);
-  padding: 0.4rem;
-  border-radius: 14px;
-}
-.auth-tab {
-  flex: 1;
-  padding: 0.75rem;
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-weight: 600;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.25s;
-  font-size: 0.95rem;
-}
-.auth-tab.active {
-  background: var(--iris);
-  background-size: 200% 100%;
-  color: #1a1400;
-  animation: irisShift 4s ease infinite;
-  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
-}
-
-.auth-form { display: flex; flex-direction: column; gap: 1rem; }
-.auth-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-.auth-form input, .auth-form textarea {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 10px;
-  padding: 0.8rem 1rem;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 1rem;
-  transition: all 0.25s;
-}
-.auth-form input:focus, .auth-form textarea:focus {
-  outline: none;
-  border-color: var(--purple);
-  background: rgba(168, 85, 247, 0.05);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
-}
-.link-btn {
-  background: transparent;
-  border: none;
-  color: var(--cyan-bright);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.9rem;
-  text-align: center;
-  padding: 0.3rem;
-}
-.link-btn:hover { text-decoration: underline; }
-
-/* ═══ TOAST ═══ */
-.toast {
-  position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(16, 16, 32, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--purple);
-  color: var(--text);
-  padding: 1rem 1.8rem;
-  border-radius: 14px;
-  box-shadow: 0 10px 50px rgba(0,0,0,0.7), 0 0 30px rgba(168, 85, 247, 0.3);
-  z-index: 300;
-  animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-  font-weight: 500;
-  max-width: 90vw;
-  text-align: center;
-}
-@keyframes toastIn {
-  from { opacity: 0; transform: translate(-50%, 30px) scale(0.9); }
-  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
-}
-.toast.error { border-color: var(--danger); box-shadow: 0 10px 50px rgba(0,0,0,0.7), 0 0 30px rgba(239, 68, 68, 0.4); }
-.toast.success { border-color: var(--success); box-shadow: 0 10px 50px rgba(0,0,0,0.7), 0 0 30px rgba(34, 197, 94, 0.4); }
-
-/* ═══ DASHBOARD ═══ */
-.dashboard { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
-.dashboard h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 0.5rem; }
-.muted { color: var(--text-muted); margin-bottom: 2.5rem; }
-.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-.dash-card {
-  background: rgba(16, 16, 32, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 2rem;
-  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.dash-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(168, 85, 247, 0.4);
-  box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2);
-}
-.dash-card h3 {
-  margin-bottom: 1rem;
-  font-size: 1.25rem;
-  background: var(--iris);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: irisShift 5s ease infinite;
-}
-.dash-card p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.75; }
-
-.account-info { color: var(--silver); font-size: 0.95rem; line-height: 2; }
-.account-info strong { color: var(--gold-bright); font-weight: 600; }
-
-.user-chip {
-  padding: 0.4rem 0.9rem;
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  color: var(--gold-bright);
-  font-weight: 500;
-  backdrop-filter: blur(10px);
-}
-.admin-chip {
-  padding: 0.4rem 0.9rem;
-  background: var(--iris);
-  background-size: 200% 100%;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  color: white;
-  font-weight: 700;
-  animation: irisShift 4s ease infinite;
-}
-
-/* ═══ TWIN PAGE ═══ */
-.twin-page { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-
-.twin-hero { text-align: center; margin-bottom: 2rem; padding: 2rem 1rem; }
-.twin-orb {
-  width: 180px;
-  height: 180px;
-  margin: 0 auto 1.5rem;
-  position: relative;
-  animation: orbFloat 4s ease-in-out infinite;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.twin-orb::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--gold-bright), var(--purple), var(--cyan), var(--pink), var(--gold-bright));
-  animation: orbSpin 6s linear infinite;
-  filter: blur(3px) saturate(1.6);
-  transition: all 0.5s;
-}
-.twin-orb::after {
-  content: '';
-  position: absolute;
-  inset: 12px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 55%), var(--bg-1);
-  box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.5), 0 0 60px rgba(168, 85, 247, 0.5);
-  animation: orbPulse 3s ease-in-out infinite;
-}
-.twin-avatar-big {
-  position: relative;
-  z-index: 2;
-  font-size: 4rem;
-  filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));
-  width: 100px;
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  overflow: hidden;
-}
-.twin-avatar-big img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.twin-name {
-  font-size: 1.7rem;
-  font-weight: 800;
-  background: var(--iris);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: irisShift 5s ease infinite;
-  margin-bottom: 0.6rem;
-}
-.twin-mood {
-  display: inline-block;
-  padding: 0.4rem 1.2rem;
-  background: rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  border-radius: 999px;
-  font-size: 0.9rem;
-  color: var(--purple-bright);
-  backdrop-filter: blur(10px);
-}
-
-.twin-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; align-items: start; }
-@media (max-width: 900px) { .twin-layout { grid-template-columns: 1fr; } }
-
-.twin-settings {
-  background: rgba(16, 16, 32, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 22px;
-  padding: 1.5rem;
-  max-height: 82vh;
-  overflow-y: auto;
-}
-.twin-settings h3 {
-  font-size: 1.05rem;
-  color: var(--gold-bright);
-  margin: 1.2rem 0 0.8rem 0;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.twin-settings h3:first-child { margin-top: 0; }
-
-.avatar-picker { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.avatar-option {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: rgba(255,255,255,0.04);
-  border: 2px solid transparent;
-  cursor: pointer;
-  font-size: 1.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  position: relative;
-  overflow: hidden;
-}
-.avatar-option:hover {
-  border-color: var(--purple);
-  transform: scale(1.15) rotate(-5deg);
-  background: rgba(168, 85, 247, 0.1);
-}
-.avatar-option.active {
-  border-color: var(--gold-bright);
-  background: rgba(212, 175, 55, 0.15);
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
-  transform: scale(1.08);
-}
-.avatar-option.avatar-upload {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(6, 182, 212, 0.15));
-  border: 1px dashed rgba(168, 85, 247, 0.5);
-}
-.avatar-option.avatar-upload.active {
-  border-style: solid;
-  border-color: var(--gold-bright);
-  background: rgba(212, 175, 55, 0.15);
-}
-.avatar-option img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
-
-.traits { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
-.traits label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-.traits input[type="range"] {
-  width: 100%;
-  -webkit-appearance: none;
-  appearance: none;
-  height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(to left, var(--gold-bright), var(--purple-bright), var(--cyan-bright));
-  outline: none;
-  cursor: pointer;
-}
-.traits input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff, var(--gold-bright));
-  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), 0 0 12px rgba(212, 175, 55, 0.6);
-  cursor: pointer;
-  transition: transform 0.15s;
-}
-.traits input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
-.traits input[type="range"]::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff, var(--gold-bright));
-  border: none;
-  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), 0 0 12px rgba(212, 175, 55, 0.6);
-  cursor: pointer;
-}
-
-.field-twin {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-.field-twin input, .field-twin textarea {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 10px;
-  padding: 0.7rem 0.9rem;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.9rem;
-  transition: all 0.25s;
-  resize: vertical;
-}
-.field-twin input:focus, .field-twin textarea:focus {
-  outline: none;
-  border-color: var(--purple);
-  background: rgba(168, 85, 247, 0.05);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12);
-}
-.field-twin input::placeholder, .field-twin textarea::placeholder { color: rgba(136, 136, 160, 0.5); }
-
-.twin-chat {
-  background: rgba(16, 16, 32, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 22px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  height: 82vh;
-  min-height: 500px;
-}
-.chat-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.chat-header h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
-.chat-header .status-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--success);
-  border-radius: 50%;
-  box-shadow: 0 0 8px var(--success);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse { 50% { opacity: 0.4; } }
-
-.chat-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0.5rem 0.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  scroll-behavior: smooth;
-}
-.chat-messages::-webkit-scrollbar { width: 6px; }
-.chat-messages::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.4); border-radius: 3px; }
-
-.chat-msg {
-  display: flex;
-  gap: 0.6rem;
-  max-width: 90%;
-  animation: msgIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@keyframes msgIn {
-  from { opacity: 0; transform: translateY(8px) scale(0.95); }
-  to   { opacity: 1; transform: none; }
-}
-.chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
-.chat-msg.bot { align-self: flex-start; }
-
-.chat-msg-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-  margin-top: 2px;
-  overflow: hidden;
-}
-.chat-msg-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.chat-msg.user .chat-msg-avatar {
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
-}
-.chat-msg.bot .chat-msg-avatar {
-  background: linear-gradient(135deg, var(--purple-bright), var(--cyan-bright));
-  box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
-}
-
-.chat-msg-bubble {
-  padding: 0.7rem 1rem;
-  border-radius: 16px;
-  font-size: 0.92rem;
-  line-height: 1.75;
-  word-wrap: break-word;
-  position: relative;
-  white-space: pre-wrap;
-}
-.chat-msg.user .chat-msg-bubble {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  color: var(--text);
-  border-bottom-right-radius: 4px;
-}
-.chat-msg.bot .chat-msg-bubble {
-  background: rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.25);
-  color: var(--text);
-  border-bottom-left-radius: 4px;
-}
-.chat-msg-time { display: block; font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem; opacity: 0.7; }
-
-.typing-indicator {
-  display: flex;
-  gap: 4px;
-  padding: 0.7rem 1rem;
-  background: rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.25);
-  border-radius: 16px;
-  border-bottom-left-radius: 4px;
-  width: fit-content;
-}
-.typing-indicator span {
-  width: 8px;
-  height: 8px;
-  background: var(--purple-bright);
-  border-radius: 50%;
-  animation: typingBounce 1.4s infinite;
-}
-.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
-.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
-@keyframes typingBounce {
-  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
-  30%           { transform: translateY(-8px); opacity: 1; }
-}
-
-.chat-input-form {
-  display: flex;
-  gap: 0.6rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255,255,255,0.06);
-}
-.chat-input-form input {
-  flex: 1;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 12px;
-  padding: 0.8rem 1rem;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.95rem;
-  transition: all 0.25s;
-}
-.chat-input-form input:focus {
-  outline: none;
-  border-color: var(--purple);
-  background: rgba(168, 85, 247, 0.05);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12);
-}
-.chat-input-form button {
-  padding: 0.8rem 1.3rem;
-  background: var(--iris);
-  background-size: 200% 100%;
-  border: none;
-  border-radius: 12px;
-  color: #1a1400;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.25s;
-  animation: irisShift 4s ease infinite;
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3);
-}
-.chat-input-form button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4); }
-.chat-input-form button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-.twin-actions {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255,255,255,0.06);
-}
-
-.twin-history { max-height: 200px; overflow-y: auto; padding-top: 0.5rem; }
-.history-item {
-  background: rgba(255,255,255,0.03);
-  border-radius: 10px;
-  padding: 0.65rem 0.9rem;
-  margin-bottom: 0.5rem;
-  font-size: 0.85rem;
-  color: var(--silver);
-  border-right: 3px solid var(--purple);
-  animation: fadeIn 0.3s ease;
-}
-.history-item time { display: block; color: var(--text-muted); font-size: 0.7rem; margin-bottom: 0.25rem; }
-
-/* ═══ 🧠 BRAIN PANEL ═══ */
-.brain-panel {
-  background: rgba(16, 16, 32, 0.55);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(168, 85, 247, 0.25);
-  border-radius: 18px;
-  padding: 1.2rem;
-  margin-top: 1rem;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.35s ease;
-}
-.brain-panel::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -50%;
-  width: 200%;
-  height: 200%;
-  background: conic-gradient(from 0deg,
-    transparent 0%,
-    rgba(168, 85, 247, 0.08) 25%,
-    transparent 50%,
-    rgba(6, 182, 212, 0.08) 75%,
-    transparent 100%);
-  animation: brainGlow 8s linear infinite;
-  pointer-events: none;
-  z-index: 0;
-}
-@keyframes brainGlow { to { transform: rotate(360deg); } }
-.brain-panel > * { position: relative; z-index: 1; }
-.brain-header {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--purple-bright);
-  margin-bottom: 0.9rem;
-}
-.brain-icon { font-size: 1.4rem; filter: drop-shadow(0 0 8px var(--purple)); animation: brainPulse 2s ease-in-out infinite; }
-@keyframes brainPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-.brain-size {
-  margin-right: auto;
-  background: var(--iris);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 900;
-  font-size: 0.9rem;
-  animation: irisShift 4s ease infinite;
-}
-.brain-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.9rem; }
-.brain-stat {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 10px;
-  padding: 0.55rem 0.4rem;
-  text-align: center;
-  transition: all 0.25s;
-}
-.brain-stat:hover {
-  background: rgba(168, 85, 247, 0.08);
-  border-color: rgba(168, 85, 247, 0.3);
-  transform: translateY(-2px);
-}
-.brain-stat-value { font-size: 1.15rem; font-weight: 800; color: var(--gold-bright); line-height: 1.2; }
-.brain-stat-label { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.15rem; }
-.brain-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  max-height: 160px;
-  overflow-y: auto;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgba(255,255,255,0.06);
-}
-.brain-cloud::-webkit-scrollbar { width: 4px; }
-.brain-cloud::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.4); border-radius: 2px; }
-.brain-word {
-  display: inline-block;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  background: rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.25);
-  color: var(--purple-bright);
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-  cursor: default;
-  line-height: 1.4;
-}
-.brain-word:hover {
-  transform: scale(1.12) translateY(-2px);
-  background: rgba(212, 175, 55, 0.2);
-  border-color: var(--gold-bright);
-  color: var(--gold-bright);
-  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
-}
-.brain-word[data-count="2"] { background: rgba(6, 182, 212, 0.12); border-color: rgba(6, 182, 212, 0.3); color: var(--cyan-bright); }
-.brain-word[data-count="3"] { background: rgba(212, 175, 55, 0.15); border-color: rgba(212, 175, 55, 0.35); color: var(--gold-bright); }
-.brain-word[data-count="4"] { background: rgba(236, 72, 153, 0.15); border-color: rgba(236, 72, 153, 0.4); color: var(--pink-bright); }
-.brain-word[data-count="5"], .brain-word[data-count="6"] {
-  background: var(--iris);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  border-color: var(--gold-bright);
-  font-weight: 700;
-  animation: irisShift 4s ease infinite;
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
-}
-
-/* ═══ ADMIN PANEL ═══ */
-.admin-page { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
-.admin-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.admin-header h1 {
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  background: var(--iris);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: irisShift 5s ease infinite;
-}
-.admin-tabs {
-  display: flex;
-  gap: 0.4rem;
-  margin-bottom: 2rem;
-  background: rgba(255,255,255,0.04);
-  padding: 0.4rem;
-  border-radius: 14px;
-  flex-wrap: wrap;
-}
-.admin-tab {
-  padding: 0.7rem 1.3rem;
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-weight: 600;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.25s;
-  font-size: 0.9rem;
-}
-.admin-tab:hover { color: var(--text); background: rgba(255,255,255,0.06); }
-.admin-tab.active {
-  background: var(--iris);
-  background-size: 200% 100%;
-  color: #1a1400;
-  animation: irisShift 4s ease infinite;
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3);
-}
-
-.admin-section { animation: fadeIn 0.35s ease; }
-
-.admin-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-.admin-stat {
-  background: rgba(16, 16, 32, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 1.4rem 1.2rem;
-  text-align: center;
-  transition: all 0.3s;
-}
-.admin-stat:hover {
-  transform: translateY(-3px);
-  border-color: rgba(168, 85, 247, 0.4);
-  box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
-}
-.admin-stat-value {
-  font-size: 2rem;
-  font-weight: 900;
-  background: var(--iris);
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: irisShift 4s ease infinite;
-}
-.admin-stat-label { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.3rem; }
-
-.admin-card {
-  background: rgba(16, 16, 32, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 1.5rem;
-  margin-bottom: 1.2rem;
-}
-.admin-card h3 {
-  color: var(--gold-bright);
-  margin-bottom: 1rem;
-  font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.user-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.user-table thead th {
-  text-align: right;
-  padding: 0.8rem 0.6rem;
-  color: var(--text-muted);
-  font-weight: 600;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-  font-size: 0.85rem;
-}
-.user-table tbody td {
-  padding: 0.9rem 0.6rem;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-  color: var(--text);
-}
-.user-table tbody tr { transition: background 0.2s; }
-.user-table tbody tr:hover { background: rgba(168, 85, 247, 0.05); }
-.user-table .actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-
-.badge {
-  display: inline-block;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.badge-online { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
-.badge-offline { background: rgba(136, 136, 160, 0.15); color: var(--text-muted); border: 1px solid rgba(136, 136, 160, 0.2); }
-.badge-banned { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-.badge-pending { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
-.badge-active { background: rgba(6, 182, 212, 0.15); color: var(--cyan-bright); border: 1px solid rgba(6, 182, 212, 0.3); }
-.badge-admin { background: rgba(168, 85, 247, 0.2); color: var(--purple-bright); border: 1px solid rgba(168, 85, 247, 0.4); }
-
-.table-wrap { overflow-x: auto; }
-.empty-state { text-align: center; padding: 2rem; color: var(--text-muted); }
-
-.reg-day-group { margin-bottom: 1.5rem; }
-.reg-day-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.6rem 1rem;
-  background: rgba(168, 85, 247, 0.08);
-  border-radius: 10px;
-  margin-bottom: 0.8rem;
-  font-weight: 600;
-  color: var(--purple-bright);
-  font-size: 0.95rem;
-}
-.reg-day-count { background: rgba(168, 85, 247, 0.2); padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; }
-.reg-user-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.8rem 1rem;
-  background: rgba(255,255,255,0.02);
-  border-radius: 12px;
-  margin-bottom: 0.5rem;
-  transition: all 0.2s;
-  flex-wrap: wrap;
-}
-.reg-user-row:hover { background: rgba(255,255,255,0.05); }
-.reg-user-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold-bright), var(--purple-bright));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #1a1400;
-  flex-shrink: 0;
-}
-.reg-user-info { flex: 1; min-width: 200px; }
-.reg-user-info strong { display: block; margin-bottom: 0.2rem; }
-.reg-user-info small { color: var(--text-muted); font-size: 0.8rem; }
-.reg-user-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-
-.filter-pills { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-.filter-pill {
-  padding: 0.5rem 1.1rem;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 999px;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s;
-}
-.filter-pill:hover { color: var(--text); border-color: var(--purple); }
-.filter-pill.active {
-  background: var(--iris);
-  background-size: 200% 100%;
-  border-color: transparent;
-  color: #1a1400;
-  animation: irisShift 4s ease infinite;
-}
-
-.settings-form { display: flex; flex-direction: column; gap: 1rem; }
-.settings-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-.settings-form input, .settings-form textarea, .settings-form select {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 10px;
-  padding: 0.8rem 1rem;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.95rem;
-  transition: all 0.25s;
-}
-.settings-form input:focus, .settings-form textarea:focus, .settings-form select:focus {
-  outline: none;
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
-}
-.settings-form textarea { resize: vertical; min-height: 80px; }
-
-.toggle-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.2rem;
-  background: rgba(255,255,255,0.03);
-  border-radius: 14px;
-  margin-bottom: 0.7rem;
-  transition: all 0.2s;
-}
-.toggle-row:hover { background: rgba(255,255,255,0.05); }
-.toggle-row .label { color: var(--text); font-size: 0.95rem; font-weight: 500; }
-.toggle-row .desc { color: var(--text-muted); font-size: 0.8rem; margin-top: 0.2rem; }
-
-.switch {
-  position: relative;
-  width: 52px;
-  height: 30px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.1);
-  cursor: pointer;
-  transition: all 0.25s;
-  flex-shrink: 0;
-}
-.switch::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--text-muted);
-  transition: all 0.25s;
-}
-.switch.on {
-  background: var(--iris);
-  background-size: 200% 100%;
-  border-color: transparent;
-  animation: irisShift 4s ease infinite;
-  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
-}
-.switch.on::after { right: calc(100% - 26px); background: #1a1400; }
-
-.code-block {
-  background: rgba(0,0,0,0.4);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 12px;
-  padding: 1rem;
-  font-family: 'Courier New', monospace;
-  font-size: 0.82rem;
-  color: var(--silver);
-  overflow-x: auto;
-  max-height: 400px;
-  overflow-y: auto;
-  white-space: pre-wrap;
-  word-break: break-all;
-  line-height: 1.7;
-}
-
-/* ═══ BROADCAST BANNER ═══ */
-.broadcast-banner {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(168, 85, 247, 0.15), rgba(6, 182, 212, 0.15));
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  padding: 0.8rem 1.5rem;
-  text-align: center;
-  color: var(--gold-bright);
-  font-size: 0.9rem;
-  font-weight: 500;
-  backdrop-filter: blur(10px);
-}
-
-/* ═══ SCROLLBAR ═══ */
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--bg-1); }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--gold), var(--purple), var(--cyan));
-  border-radius: 5px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(var(--gold-bright), var(--purple-bright), var(--cyan-bright));
-}
-
-/* ═══ RESPONSIVE ═══ */
-@media (max-width: 640px) {
-  .hero { padding: 3rem 1rem 2.5rem; }
-  .nav { padding: 0.8rem 1rem; }
-  .hero-orb { width: 140px; height: 140px; }
-  .twin-orb { width: 140px; height: 140px; }
-  .twin-avatar-big { font-size: 3rem; width: 80px; height: 80px; }
-  .btn { padding: 0.55rem 1.1rem; font-size: 0.9rem; }
-  .btn-lg { padding: 0.75rem 1.4rem; font-size: 0.95rem; }
-  .admin-tab { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
-  .user-table { font-size: 0.8rem; }
-  .user-table thead th, .user-table tbody td { padding: 0.6rem 0.4rem; }
-  .twin-chat { height: 70vh; min-height: 400px; }
-  .reg-user-row { padding: 0.7rem 0.8rem; }
-  .brain-stats { grid-template-columns: repeat(3, 1fr); gap: 0.3rem; }
-  .brain-stat-value { font-size: 0.95rem; }
-  .brain-stat-label { font-size: 0.65rem; }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg-0:#050508;--bg-1:#0a0a14;--bg-2:#101020;--bg-3:#18182c;--border-soft:rgba(255,255,255,0.06);--gold:#d4af37;--gold-bright:#f4d03f;--purple:#a855f7;--purple-bright:#c084fc;--cyan:#06b6d4;--cyan-bright:#22d3ee;--pink:#ec4899;--pink-bright:#f472b6;--silver:#c0c0c0;--text:#ececf5;--text-muted:#8888a0;--success:#22c55e;--danger:#ef4444;--warn:#f59e0b;--iris:linear-gradient(135deg,#d4af37,#a855f7,#06b6d4,#ec4899,#d4af37)}
+html,body{background:var(--bg-0);color:var(--text);font-family:'Vazirmatn','Tahoma','Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 90% 60% at 50% -10%,rgba(168,85,247,0.25),transparent 60%),radial-gradient(ellipse 70% 50% at 90% 40%,rgba(212,175,55,0.14),transparent 55%),radial-gradient(ellipse 60% 40% at 5% 70%,rgba(6,182,212,0.14),transparent 55%),radial-gradient(ellipse 50% 30% at 70% 90%,rgba(236,72,153,0.10),transparent 55%),var(--bg-0);background-attachment:fixed;z-index:-2;animation:auroraDrift 22s ease-in-out infinite alternate}
+@keyframes auroraDrift{0%{filter:hue-rotate(0deg) brightness(1)}50%{filter:hue-rotate(15deg) brightness(1.05)}100%{filter:hue-rotate(-10deg) brightness(1)}}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(168,85,247,0.10),transparent 60%);z-index:-1;transition:background 0.2s}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--purple),var(--cyan));opacity:0.5;animation:floatParticle linear infinite;filter:blur(1px);box-shadow:0 0 8px currentColor}
+@keyframes floatParticle{0%{transform:translateY(100vh) translateX(0) rotate(0deg);opacity:0}10%{opacity:0.6}90%{opacity:0.6}100%{transform:translateY(-100px) translateX(40px) rotate(360deg);opacity:0}}
+#app{min-height:100vh;position:relative;z-index:1}
+.view{min-height:100vh;animation:fadeIn 0.5s ease}
+.hidden{display:none !important}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;position:sticky;top:0;z-index:50;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);background:rgba(5,5,8,0.55);border-bottom:1px solid rgba(255,255,255,0.06)}
+.brand{font-weight:900;font-size:1.5rem;letter-spacing:0.14em;background:var(--iris);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:irisShift 6s ease infinite;cursor:pointer;user-select:none;padding:4px 8px;border-radius:8px;transition:transform 0.2s}
+.brand:hover{transform:scale(1.04)}
+@keyframes irisShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.nav-actions{display:flex;gap:0.7rem;align-items:center;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:0.95rem;font-weight:600;padding:0.65rem 1.4rem;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;white-space:nowrap;position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,0.25) 50%,transparent 70%);transform:translateX(-100%);transition:transform 0.6s}
+.btn:hover::before{transform:translateX(100%)}
+.btn:active{transform:scale(0.97)}
+.btn:disabled{opacity:0.6;cursor:not-allowed}
+.btn-sm{padding:0.45rem 0.9rem;font-size:0.85rem;border-radius:9px}
+.btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#1a1400;box-shadow:0 4px 20px rgba(212,175,55,0.4),inset 0 1px 0 rgba(255,255,255,0.3)}
+.btn-gold:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,175,55,0.55),inset 0 1px 0 rgba(255,255,255,0.4)}
+.btn-purple{background:linear-gradient(135deg,var(--purple-bright),var(--purple));color:white;box-shadow:0 4px 20px rgba(168,85,247,0.5),inset 0 1px 0 rgba(255,255,255,0.2)}
+.btn-purple:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(168,85,247,0.6)}
+.btn-cyan{background:linear-gradient(135deg,var(--cyan-bright),var(--cyan));color:#001a20;box-shadow:0 4px 20px rgba(6,182,212,0.4)}
+.btn-cyan:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(6,182,212,0.55)}
+.btn-ghost{background:rgba(255,255,255,0.04);color:var(--text);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,0.08);border-color:var(--purple);color:var(--purple-bright)}
+.btn-outline{background:transparent;color:var(--gold-bright);border:1px solid var(--gold)}
+.btn-outline:hover{background:rgba(212,175,55,0.12);transform:translateY(-2px)}
+.btn-danger{background:linear-gradient(135deg,#f87171,#ef4444);color:white;box-shadow:0 4px 20px rgba(239,68,68,0.4)}
+.btn-danger:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(239,68,68,0.55)}
+.btn-lg{padding:0.95rem 2.2rem;font-size:1.05rem}
+.glass{background:rgba(16,16,32,0.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.08);border-radius:20px;position:relative;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1)}
+.hero{text-align:center;padding:5rem 1.5rem 4rem;position:relative}
+.hero-orb{width:200px;height:200px;margin:0 auto 2.5rem;position:relative;animation:orbFloat 4s ease-in-out infinite}
+.hero-orb::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--gold-bright),var(--purple),var(--cyan),var(--pink),var(--gold-bright));animation:orbSpin 8s linear infinite;filter:blur(4px) saturate(1.5)}
+.hero-orb::after{content:'';position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.5),transparent 55%),var(--bg-0);box-shadow:inset 0 0 30px rgba(168,85,247,0.5),0 0 80px rgba(168,85,247,0.6);animation:orbPulse 3s ease-in-out infinite}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes orbPulse{0%,100%{box-shadow:inset 0 0 30px rgba(168,85,247,0.5),0 0 80px rgba(168,85,247,0.6)}50%{box-shadow:inset 0 0 50px rgba(212,175,55,0.6),0 0 120px rgba(212,175,55,0.5)}}
+.hero-title{font-size:clamp(2rem,5.5vw,3.5rem);font-weight:900;line-height:1.25;margin-bottom:1.5rem;background:linear-gradient(135deg,#fff 5%,var(--gold-bright) 30%,var(--purple-bright) 55%,var(--cyan-bright) 80%,var(--pink-bright));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:irisShift 8s ease infinite}
+.hero-sub{max-width:640px;margin:0 auto 2.5rem;color:var(--text-muted);font-size:1.15rem;line-height:1.85}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.section-title{text-align:center;font-size:1.8rem;font-weight:800;margin-bottom:2.5rem;position:relative;display:inline-block;width:100%}
+.section-title::after{content:'';display:block;width:80px;height:3px;margin:0.8rem auto 0;background:var(--iris);background-size:200% 100%;border-radius:3px;animation:irisShift 4s ease infinite}
+.stats-section,.features-section{max-width:1200px;margin:0 auto;padding:3rem 1.5rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem}
+.stat-card{background:rgba(16,16,32,0.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:1.8rem 1.2rem;text-align:center;position:relative;overflow:hidden;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1)}
+.stat-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 20px 60px rgba(168,85,247,0.3)}
+.stat-icon{font-size:2rem;margin-bottom:0.6rem;filter:drop-shadow(0 0 10px currentColor)}
+.stat-value{font-size:2.6rem;font-weight:900;background:var(--iris);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:irisShift 4s ease infinite;line-height:1.1}
+.stat-label{margin-top:0.5rem;color:var(--text-muted);font-size:0.9rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.feature-card{background:rgba(16,16,32,0.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:1.8rem;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1)}
+.feature-card:hover{transform:translateY(-5px);border-color:rgba(168,85,247,0.4);box-shadow:0 15px 50px rgba(168,85,247,0.25)}
+.feature-icon{font-size:2.2rem;margin-bottom:1rem;filter:drop-shadow(0 0 8px currentColor)}
+.feature-card h3{margin-bottom:0.7rem;font-size:1.15rem;background:var(--iris);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:irisShift 6s ease infinite}
+.feature-card p{color:var(--text-muted);line-height:1.75;font-size:0.95rem}
+.footer{text-align:center;padding:2.5rem 1rem;color:var(--text-muted);font-size:0.85rem;border-top:1px solid var(--border-soft);margin-top:2rem}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.modal-card{position:relative;background:rgba(16,16,32,0.85);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:2rem;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;box-shadow:0 30px 90px rgba(0,0,0,0.8),0 0 60px rgba(168,85,247,0.2);animation:modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px) scale(0.94)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:0.9rem;left:0.9rem;background:rgba(255,255,255,0.05);border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;width:36px;height:36px;border-radius:50%;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:rgba(255,255,255,0.12);color:var(--text);transform:rotate(90deg)}
+.auth-tabs{display:flex;gap:0.4rem;margin-bottom:1.5rem;background:rgba(255,255,255,0.04);padding:0.4rem;border-radius:14px}
+.auth-tab{flex:1;padding:0.75rem;border:none;background:transparent;color:var(--text-muted);font-family:inherit;font-weight:600;border-radius:10px;cursor:pointer;transition:all 0.25s;font-size:0.95rem}
+.auth-tab.active{background:var(--iris);background-size:200% 100%;color:#1a1400;animation:irisShift 4s ease infinite;box-shadow:0 4px 16px rgba(212,175,55,0.3)}
+.auth-form{display:flex;flex-direction:column;gap:1rem}
+.auth-form label{display:flex;flex-direction:column;gap:0.4rem;color:var(--text-muted);font-size:0.9rem;font-weight:500}
+.auth-form input,.auth-form textarea{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:0.8rem 1rem;color:var(--text);font-family:inherit;font-size:1rem;transition:all 0.25s}
+.auth-form input:focus,.auth-form textarea:focus{outline:none;border-color:var(--purple);background:rgba(168,85,247,0.05);box-shadow:0 0 0 3px rgba(168,85,247,0.15)}
+.link-btn{background:transparent;border:none;color:var(--cyan-bright);cursor:pointer;font-family:inherit;font-size:0.9rem;text-align:center;padding:0.3rem}
+.link-btn:hover{text-decoration:underline}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:rgba(16,16,32,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--purple);color:var(--text);padding:1rem 1.8rem;border-radius:14px;box-shadow:0 10px 50px rgba(0,0,0,0.7),0 0 30px rgba(168,85,247,0.3);z-index:300;animation:toastIn 0.35s cubic-bezier(0.34,1.56,0.64,1);font-weight:500;max-width:90vw;text-align:center}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,30px) scale(0.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.toast.error{border-color:var(--danger);box-shadow:0 10px 50px rgba(0,0,0,0.7),0 0 30px rgba(239,68,68,0.4)}
+.toast.success{border-color:var(--success);box-shadow:0 10px 50px rgba(0,0,0,0.7),0 0 30px rgba(34,197,94,0.4)}
+.dashboard{max-width:1100px;margin:0 auto;padding:3rem 1.5rem}
+.dashboard h1{font-size:clamp(1.5rem,4vw,2rem);margin-bottom:0.5rem}
+.muted{color:var(--text-muted);margin-bottom:2.5rem}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.dash-card{background:rgba(16,16,32,0.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:2rem;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1)}
+.dash-card:hover{transform:translateY(-4px);border-color:rgba(168,85,247,0.4);box-shadow:0 20px 60px rgba(168,85,247,0.2)}
+.dash-card h3{margin-bottom:1rem;font-size:1.25rem;background:var(--iris);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:irisShift 5s ease infinite}
+.dash-card p{color:var(--text-muted);margin-bottom:1.5rem;line-height:1.75}
+.account-info{color:var(--silver);font-size:0.95rem;line-height:2}
+.account-info strong{color:var(--gold-bright);font-weight:600}
+.user-chip{padding:0.4rem 0.9rem;background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.3);border-radius:999px;font-size:0.85rem;color:var(--gold-bright);font-weight:500;backdrop-filter:blur(10px)}
+.admin-chip{padding:0.4rem 0.9rem;background:var(--iris);background-size:200% 100%;border-radius:999px;font-size:0.85rem;color:white;font-weight:700;animation:irisShift 4s ease infinite}
+.twin-page{max-width:1400px;margin:0 auto;padding:2rem 1.5rem 3rem}
+.twin-hero{text-align:center;margin-bottom:2rem;padding:2rem 1rem}
+.twin-orb{width:180px;height:180px;margin:0 auto 1.5rem;position:relative;animation:orbFloat 4s ease-in-out infinite;display:flex;align-items:center;justify-content:center}
+.twin-orb::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--gold-bright),var(--purple),var(--cyan),var(--pink),var(--gold-bright));animation:orbSpin 6s linear infinite;filter:blur(3px) saturate(1.6);transition:all 0.5s}
+.twin-orb::after{content:'';position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.4),transparent 55%),var(--bg-1);box-shadow:inset 0 0 30px rgba(168,85,247,0.5),0 0 60px rgba(168,85,247,0.5);animation:orbPulse 3s ease-in-out infinite}
+.twin-avatar-big{position:relative;z-index:2;font-size:4rem;filter:drop-shadow(0 0 20px rgba(255,255,255,0.5));width:100px;height:100px;display:flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden}
+.twin-avatar-big img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.twin-name{font-size:1.7rem;font-weight:800;background:var(--iris);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:irisShift 5s ease infinite;margin-bottom:0.6rem}
+.twin-mood{display:inline-block;padding:0.4rem 1.2rem;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3);border-radius:999px;font-size:0.9rem;color:var(--purple-bright);backdrop-filter:blur(10px)}
+.twin-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:1.5rem;align-items:start}
+@media (max-width:900px){.twin-layout{grid-template-columns:1fr}}
+.twin-settings{background:rgba(16,16,32,0.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:1.5rem;max-height:82vh;overflow-y:auto}
+.twin-settings h3{font-size:1.05rem;color:var(--gold-bright);margin:1.2rem 0 0.8rem 0;padding-bottom:0.4rem;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:0.5rem}
+.twin-settings h3:first-child{margin-top:0}
+.avatar-picker{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.avatar-option{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,0.04);border:2px solid transparent;cursor:pointer;font-size:1.6rem;display:flex;align-items:center;justify-content:center;transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
+.avatar-option:hover{border-color:var(--purple);transform:scale(1.15) rotate(-5deg);background:rgba(168,85,247,0.1)}
+.avatar-option.active{border-color:var(--gold-bright);background:rgba(212,175,55,0.15);box-shadow:0 0 20px rgba(212,175,55,0.4);transform:scale(1.08)}
+.avatar-option.avatar-upload{background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(6,182,212,0.15));border:1px dashed rgba(168,85,247,0.5)}
+.avatar-option.avatar-upload.active{border-style:solid;border-color:var(--gold-bright);background:rgba(212,175,55,0.15)}
+.avatar-option img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.traits{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.5rem}
+.traits label{display:flex;flex-direction:column;gap:0.5rem;color:var(--text-muted);font-size:0.85rem;font-weight:500}
+.traits input[type="range"]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:linear-gradient(to left,var(--gold-bright),var(--purple-bright),var(--cyan-bright));outline:none;cursor:pointer}
+.traits input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--gold-bright));box-shadow:0 0 0 4px rgba(212,175,55,0.25),0 0 12px rgba(212,175,55,0.6);cursor:pointer;transition:transform 0.15s}
+.traits input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.traits input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--gold-bright));border:none;box-shadow:0 0 0 4px rgba(212,175,55,0.25),0 0 12px rgba(212,175,55,0.6);cursor:pointer}
+.field-twin{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem;color:var(--text-muted);font-size:0.85rem;font-weight:500}
+.field-twin input,.field-twin textarea{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.7rem 0.9rem;color:var(--text);font-family:inherit;font-size:0.9rem;transition:all 0.25s;resize:vertical}
+.field-twin input:focus,.field-twin textarea:focus{outline:none;border-color:var(--purple);background:rgba(168,85,247,0.05);box-shadow:0 0 0 3px rgba(168,85,247,0.12)}
+.field-twin input::placeholder,.field-twin textarea::placeholder{color:rgba(136,136,160,0.5)}
+.twin-chat{background:rgba(16,16,32,0.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:1.5rem;display:flex;flex-direction:column;height:82vh;min-height:500px}
+.chat-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:0.8rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+.chat-header h3{font-size:1.05rem;display:flex;align-items:center;gap:0.5rem}
+.chat-header .status-dot{width:8px;height:8px;background:var(--success);border-radius:50%;box-shadow:0 0 8px var(--success);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:0.4}}
+.chat-messages{flex:1;overflow-y:auto;padding:0.5rem 0.25rem;display:flex;flex-direction:column;gap:0.8rem;scroll-behavior:smooth}
+.chat-messages::-webkit-scrollbar{width:6px}
+.chat-messages::-webkit-scrollbar-thumb{background:rgba(168,85,247,0.4);border-radius:3px}
+.chat-msg{display:flex;gap:0.6rem;max-width:90%;animation:msgIn 0.3s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(0.95)}to{opacity:1;transform:none}}
+.chat-msg.user{align-self:flex-end;flex-direction:row-reverse}
+.chat-msg.bot{align-self:flex-start}
+.chat-msg-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;margin-top:2px;overflow:hidden}
+.chat-msg-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.chat-msg.user .chat-msg-avatar{background:linear-gradient(135deg,var(--gold-bright),var(--gold));box-shadow:0 0 12px rgba(212,175,55,0.4)}
+.chat-msg.bot .chat-msg-avatar{background:linear-gradient(135deg,var(--purple-bright),var(--cyan-bright));box-shadow:0 0 12px rgba(168,85,247,0.4)}
+.chat-msg-bubble{padding:0.7rem 1rem;border-radius:16px;font-size:0.92rem;line-height:1.75;word-wrap:break-word;position:relative;white-space:pre-wrap}
+.chat-msg.user .chat-msg-bubble{background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(212,175,55,0.1));border:1px solid rgba(212,175,55,0.3);color:var(--text);border-bottom-right-radius:4px}
+.chat-msg.bot .chat-msg-bubble{background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:var(--text);border-bottom-left-radius:4px}
+.chat-msg-time{display:block;font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem;opacity:0.7}
+.typing-indicator{display:flex;gap:4px;padding:0.7rem 1rem;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);border-radius:16px;border-bottom-left-radius:4px;width:fit-content}
+.typing-indicator span{width:8px;height:8px;background:var(--purple-bright);border-radius:50%;animation:typingBounce 1.4s infinite}
+.typing-indicator span:nth-child(2){animation-delay:0.2s}
+.typing-indicator span:nth-child(3){animation-delay:0.4s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:0.5}30%{transform:translateY(-8px);opacity:1}}
+.chat-input-form{display:flex;gap:0.6rem;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.06)}
+.chat-input-form input{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:0.8rem 1rem;color:var(--text);font-family:inherit;font-size:0.95rem;transition:all 0.25s}
+.chat-input-form input:focus{outline:none;border-color:var(--purple);background:rgba(168,85,247,0.05);box-shadow:0 0 0 3px rgba(168,85,247,0.12)}
+.chat-input-form button{padding:0.8rem 1.3rem;background:var(--iris);background-size:200% 100%;border:none;border-radius:12px;color:#1a1400;font-family:inherit;font-weight:700;font-size:0.9rem;cursor:pointer;transition:all 0.25s;animation:irisShift 4s ease infinite;box-shadow:0 4px 16px rgba(168,85,247,0.3)}
+.chat-input-form button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(168,85,247,0.4)}
+.chat-input-form button:disabled{opacity:0.6;cursor:not-allowed}
+.twin-actions{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.06)}
+.twin-history{max-height:200px;overflow-y:auto;padding-top:0.5rem}
+.history-item{background:rgba(255,255,255,0.03);border-radius:10px;padding:0.65rem 0.9rem;margin-bottom:0.5rem;font-size:0.85rem;color:var(--silver);border-right:3px solid var(--purple);animation:fadeIn 0.3s ease}
+.history-item time{display:block;color:var(--text-muted);font-size:0.7rem;margin-bottom:0.25rem}
+.brain-panel{background:rgba(16,16,32,0.55);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(168,85,247,0.25);border-radius:18px;padding:1.2rem;margin-top:1rem;position:relative;overflow:hidden;transition:all 0.35s ease}
+.brain-panel::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent 0%,rgba(168,85,247,0.08) 25%,transparent 50%,rgba(6,182,212,0.08) 75%,transparent 100%);animation:brainGlow 8s linear infinite;pointer-events:none;z-index:0}
+@keyframes brainGlow{to{transform:rotate(360deg)}}
+.brain-panel>*{position:relative;z-index:1}
+.brain-header{display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;font-weight:700;color:var(--purple-bright);margin-bottom:0.9rem}
+.brain-icon{font-size:1.4rem;filter:drop-shadow(0 0 8px var(--purple));animation:brainPulse 2s ease-in-out infinite}
+@keyframes brainPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.brain-size{margin-right:auto;background:var(--iris);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;font-size:0.9rem;animation:irisShift 4s ease infinite}
+.brain-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-bottom:0.9rem}
+.brain-stat{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:0.55rem 0.4rem;text-align:center;transition:all 0.25s}
+.brain-stat:hover{background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.3);transform:translateY(-2px)}
+.brain-stat-value{font-size:1.15rem;font-weight:800;color:var(--gold-bright);line-height:1.2}
+.brain-stat-label{font-size:0.7rem;color:var(--text-muted);margin-top:0.15rem}
+.brain-cloud{display:flex;flex-wrap:wrap;gap:0.35rem;max-height:160px;overflow-y:auto;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.06)}
+.brain-cloud::-webkit-scrollbar{width:4px}
+.brain-cloud::-webkit-scrollbar-thumb{background:rgba(168,85,247,0.4);border-radius:2px}
+.brain-word{display:inline-block;padding:0.25rem 0.6rem;border-radius:999px;font-size:0.75rem;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:var(--purple-bright);transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);cursor:default;line-height:1.4}
+.brain-word:hover{transform:scale(1.12) translateY(-2px);background:rgba(212,175,55,0.2);border-color:var(--gold-bright);color:var(--gold-bright);box-shadow:0 4px 12px rgba(212,175,55,0.3)}
+.brain-word[data-count="2"]{background:rgba(6,182,212,0.12);border-color:rgba(6,182,212,0.3);color:var(--cyan-bright)}
+.brain-word[data-count="3"]{background:rgba(212,175,55,0.15);border-color:rgba(212,175,55,0.35);color:var(--gold-bright)}
+.brain-word[data-count="4"]{background:rgba(236,72,153,0.15);border-color:rgba(236,72,153,0.4);color:var(--pink-bright)}
+.brain-word[data-count="5"],.brain-word[data-count="6"]{background:var(--iris);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;border-color:var(--gold-bright);font-weight:700;animation:irisShift 4s ease infinite;box-shadow:0 0 12px rgba(212,175,55,0.25)}
+.admin-page{max-width:1300px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.admin-header h1{font-size:clamp(1.4rem,3vw,1.9rem);background:var(--iris);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:irisShift 5s ease infinite}
+.admin-tabs{display:flex;gap:0.4rem;margin-bottom:2rem;background:rgba(255,255,255,0.04);padding:0.4rem;border-radius:14px;flex-wrap:wrap}
+.admin-tab{padding:0.7rem 1.3rem;border:none;background:transparent;color:var(--text-muted);font-family:inherit;font-weight:600;border-radius:10px;cursor:pointer;transition:all 0.25s;font-size:0.9rem}
+.admin-tab:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+.admin-tab.active{background:var(--iris);background-size:200% 100%;color:#1a1400;animation:irisShift 4s ease infinite;box-shadow:0 4px 16px rgba(168,85,247,0.3)}
+.admin-section{animation:fadeIn 0.35s ease}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.admin-stat{background:rgba(16,16,32,0.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:1.4rem 1.2rem;text-align:center;transition:all 0.3s}
+.admin-stat:hover{transform:translateY(-3px);border-color:rgba(168,85,247,0.4);box-shadow:0 10px 30px rgba(168,85,247,0.2)}
+.admin-stat-value{font-size:2rem;font-weight:900;background:var(--iris);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:irisShift 4s ease infinite}
+.admin-stat-label{color:var(--text-muted);font-size:0.85rem;margin-top:0.3rem}
+.admin-card{background:rgba(16,16,32,0.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:1.5rem;margin-bottom:1.2rem}
+.admin-card h3{color:var(--gold-bright);margin-bottom:1rem;font-size:1.1rem;display:flex;align-items:center;gap:0.5rem}
+.user-table{width:100%;border-collapse:collapse;font-size:0.9rem}
+.user-table thead th{text-align:right;padding:0.8rem 0.6rem;color:var(--text-muted);font-weight:600;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.85rem}
+.user-table tbody td{padding:0.9rem 0.6rem;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text)}
+.user-table tbody tr{transition:background 0.2s}
+.user-table tbody tr:hover{background:rgba(168,85,247,0.05)}
+.user-table .actions{display:flex;gap:0.4rem;flex-wrap:wrap}
+.badge{display:inline-block;padding:0.25rem 0.7rem;border-radius:999px;font-size:0.75rem;font-weight:600;white-space:nowrap}
+.badge-online{background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid rgba(34,197,94,0.3)}
+.badge-offline{background:rgba(136,136,160,0.15);color:var(--text-muted);border:1px solid rgba(136,136,160,0.2)}
+.badge-banned{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3)}
+.badge-pending{background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.3)}
+.badge-active{background:rgba(6,182,212,0.15);color:var(--cyan-bright);border:1px solid rgba(6,182,212,0.3)}
+.badge-admin{background:rgba(168,85,247,0.2);color:var(--purple-bright);border:1px solid rgba(168,85,247,0.4)}
+.table-wrap{overflow-x:auto}
+.empty-state{text-align:center;padding:2rem;color:var(--text-muted)}
+.reg-day-group{margin-bottom:1.5rem}
+.reg-day-header{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 1rem;background:rgba(168,85,247,0.08);border-radius:10px;margin-bottom:0.8rem;font-weight:600;color:var(--purple-bright);font-size:0.95rem}
+.reg-day-count{background:rgba(168,85,247,0.2);padding:0.15rem 0.6rem;border-radius:999px;font-size:0.8rem}
+.reg-user-row{display:flex;align-items:center;gap:1rem;padding:0.8rem 1rem;background:rgba(255,255,255,0.02);border-radius:12px;margin-bottom:0.5rem;transition:all 0.2s;flex-wrap:wrap}
+.reg-user-row:hover{background:rgba(255,255,255,0.05)}
+.reg-user-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold-bright),var(--purple-bright));display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:#1a1400;flex-shrink:0}
+.reg-user-info{flex:1;min-width:200px}
+.reg-user-info strong{display:block;margin-bottom:0.2rem}
+.reg-user-info small{color:var(--text-muted);font-size:0.8rem}
+.reg-user-actions{display:flex;gap:0.4rem;flex-wrap:wrap}
+.filter-pills{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.filter-pill{padding:0.5rem 1.1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:999px;color:var(--text-muted);font-family:inherit;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.25s}
+.filter-pill:hover{color:var(--text);border-color:var(--purple)}
+.filter-pill.active{background:var(--iris);background-size:200% 100%;border-color:transparent;color:#1a1400;animation:irisShift 4s ease infinite}
+.settings-form{display:flex;flex-direction:column;gap:1rem}
+.settings-form label{display:flex;flex-direction:column;gap:0.4rem;color:var(--text-muted);font-size:0.9rem;font-weight:500}
+.settings-form input,.settings-form textarea,.settings-form select{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:0.8rem 1rem;color:var(--text);font-family:inherit;font-size:0.95rem;transition:all 0.25s}
+.settings-form input:focus,.settings-form textarea:focus,.settings-form select:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,0.15)}
+.settings-form textarea{resize:vertical;min-height:80px}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;background:rgba(255,255,255,0.03);border-radius:14px;margin-bottom:0.7rem;transition:all 0.2s}
+.toggle-row:hover{background:rgba(255,255,255,0.05)}
+.toggle-row .label{color:var(--text);font-size:0.95rem;font-weight:500}
+.toggle-row .desc{color:var(--text-muted);font-size:0.8rem;margin-top:0.2rem}
+.switch{position:relative;width:52px;height:30px;background:rgba(255,255,255,0.08);border-radius:999px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;transition:all 0.25s;flex-shrink:0}
+.switch::after{content:'';position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;background:var(--text-muted);transition:all 0.25s}
+.switch.on{background:var(--iris);background-size:200% 100%;border-color:transparent;animation:irisShift 4s ease infinite;box-shadow:0 0 15px rgba(168,85,247,0.4)}
+.switch.on::after{right:calc(100% - 26px);background:#1a1400}
+.code-block{background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1rem;font-family:'Courier New',monospace;font-size:0.82rem;color:var(--silver);overflow-x:auto;max-height:400px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;line-height:1.7}
+.broadcast-banner{background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(168,85,247,0.15),rgba(6,182,212,0.15));border-bottom:1px solid rgba(255,255,255,0.08);padding:0.8rem 1.5rem;text-align:center;color:var(--gold-bright);font-size:0.9rem;font-weight:500;backdrop-filter:blur(10px)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg-1)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--purple),var(--cyan));border-radius:5px}
+@media (max-width:640px){
+.hero{padding:3rem 1rem 2.5rem}
+.nav{padding:0.8rem 1rem}
+.hero-orb{width:140px;height:140px}
+.twin-orb{width:140px;height:140px}
+.twin-avatar-big{font-size:3rem;width:80px;height:80px}
+.btn{padding:0.55rem 1.1rem;font-size:0.9rem}
+.btn-lg{padding:0.75rem 1.4rem;font-size:0.95rem}
+.admin-tab{padding:0.5rem 0.8rem;font-size:0.8rem}
+.user-table{font-size:0.8rem}
+.user-table thead th,.user-table tbody td{padding:0.6rem 0.4rem}
+.twin-chat{height:70vh;min-height:400px}
+.reg-user-row{padding:0.7rem 0.8rem}
+.brain-stats{grid-template-columns:repeat(3,1fr);gap:0.3rem}
+.brain-stat-value{font-size:0.95rem}
+.brain-stat-label{font-size:0.65rem}
 }
 </style>
 </head>
 <body>
 
 <div id="particles"></div>
-
 <div id="app">
 
-  <!-- ═══════════════ LANDING ═══════════════ -->
   <div id="landing" class="view">
     <nav class="nav">
       <div class="brand" id="brand-logo">NEXORA</div>
@@ -1472,55 +282,31 @@ body::after {
         <button class="btn btn-gold" data-action="open-auth" data-tab="signup">ثبت‌نام</button>
       </div>
     </nav>
-
     <div id="broadcast-landing"></div>
-
     <header class="hero">
       <div class="hero-orb"></div>
-      <h1 class="hero-title">
-        دوقلوی دیجیتال شما،<br>
-        همفکری که همیشه هست
-      </h1>
-      <p class="hero-sub">
-        NEXORA نسخه‌ای از خودِ شماست — با علایق، اهداف و شعارهای شما.
-        با دوقلوی خود گفتگو کنید، همفکری بگیرید و مسیر رشدتان را روشن‌تر ببینید.
-      </p>
+      <h1 class="hero-title">دوقلوی دیجیتال شما،<br>همفکری که همیشه هست</h1>
+      <p class="hero-sub">NEXORA نسخه‌ای از خودِ شماست — با علایق، اهداف و شعارهای شما. با دوقلوی خود گفتگو کنید، همفکری بگیرید و مسیر رشدتان را روشن‌تر ببینید.</p>
       <div class="hero-actions">
         <button class="btn btn-gold btn-lg" data-action="open-auth" data-tab="signup">شروع کنید</button>
         <button class="btn btn-outline btn-lg" data-action="open-auth" data-tab="login">ورود به حساب</button>
       </div>
     </header>
-
     <section class="stats-section">
       <h2 class="section-title">آمار زنده NEXORA</h2>
       <div class="stats-grid" id="public-stats"></div>
     </section>
-
     <section class="features-section">
       <h2 class="section-title">چرا NEXORA؟</h2>
       <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🧠</div>
-          <h3>مغز یادگیرنده</h3>
-          <p>دوقلوی شما کلمات و عبارات جدید را از گفتگوهایتان یاد می‌گیرد و مغزش را گسترش می‌دهد.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🔐</div>
-          <h3>امنیت واقعی</h3>
-          <p>رمز عبور با PBKDF2 + Salt هش می‌شود. داده‌های شما کاملاً روی دستگاه خودتان می‌ماند.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">✨</div>
-          <h3>تم یگانه</h3>
-          <p>تجربه بصری خیره‌کننده با شفق متحرک، گلاس‌مورفیسم و افکت‌های نئون — کاملاً بومی و سریع.</p>
-        </div>
+        <div class="feature-card"><div class="feature-icon">🧠</div><h3>مغز یادگیرنده</h3><p>دوقلوی شما کلمات و عبارات جدید را از گفتگوهایتان یاد می‌گیرد و مغزش را گسترش می‌دهد.</p></div>
+        <div class="feature-card"><div class="feature-icon">🔐</div><h3>امنیت واقعی</h3><p>رمز عبور با PBKDF2 + Salt هش می‌شود. داده‌های شما کاملاً روی دستگاه خودتان می‌ماند.</p></div>
+        <div class="feature-card"><div class="feature-icon">✨</div><h3>تم یگانه</h3><p>تجربه بصری خیره‌کننده با شفق متحرک، گلاس‌مورفیسم و افکت‌های نئون.</p></div>
       </div>
     </section>
-
-    <footer class="footer">© NEXORA v2 — تمام حقوق محفوظ است</footer>
+    <footer class="footer">© NEXORA v3.1 — تمام حقوق محفوظ است</footer>
   </div>
 
-  <!-- ═══════════════ DASHBOARD ═══════════════ -->
   <div id="dashboard" class="view hidden">
     <nav class="nav">
       <div class="brand">NEXORA</div>
@@ -1548,7 +334,6 @@ body::after {
     </main>
   </div>
 
-  <!-- ═══════════════ DIGITAL TWIN ═══════════════ -->
   <div id="twin" class="view hidden">
     <nav class="nav">
       <div class="brand">NEXORA</div>
@@ -1558,20 +343,14 @@ body::after {
     </nav>
     <main class="twin-page">
       <div class="twin-hero">
-        <div class="twin-orb">
-          <div class="twin-avatar-big" id="twin-avatar-big">🤖</div>
-        </div>
+        <div class="twin-orb"><div class="twin-avatar-big" id="twin-avatar-big">🤖</div></div>
         <div class="twin-name" id="twin-name">دوقلوی من</div>
         <div class="twin-mood" id="twin-mood">حال‌وهوا: آرام</div>
       </div>
-
       <div class="twin-layout">
         <div class="twin-settings">
           <h3>✨ هویت</h3>
-          <div class="field-twin">
-            <label>نام دوقلو</label>
-            <input type="text" id="twin-name-input" placeholder="مثلاً: نووا">
-          </div>
+          <div class="field-twin"><label>نام دوقلو</label><input type="text" id="twin-name-input" placeholder="مثلاً: نووا"></div>
           <div class="field-twin">
             <label>آواتار</label>
             <div class="avatar-picker" id="avatar-picker">
@@ -1585,13 +364,9 @@ body::after {
               <div class="avatar-option" data-avatar="🌙">🌙</div>
               <div class="avatar-option" data-avatar="⚡">⚡</div>
               <div class="avatar-option" data-avatar="🔥">🔥</div>
-              <label class="avatar-option avatar-upload" id="avatar-upload-btn" title="آپلود عکس از گالری">
-                📷
-                <input type="file" id="avatar-upload-input" accept="image/*">
-              </label>
+              <label class="avatar-option avatar-upload" id="avatar-upload-btn" title="آپلود عکس">📷<input type="file" id="avatar-upload-input" accept="image/*"></label>
             </div>
           </div>
-
           <h3>🎭 شخصیت</h3>
           <div class="traits">
             <label>انرژی <input type="range" id="trait-energy" min="0" max="100" value="50"></label>
@@ -1600,45 +375,19 @@ body::after {
             <label>نظم <input type="range" id="trait-discipline" min="0" max="100" value="50"></label>
             <label>آرامش <input type="range" id="trait-calm" min="0" max="100" value="50"></label>
           </div>
-
           <h3>📖 درباره من</h3>
-          <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 0.8rem; line-height: 1.6;">
-            این اطلاعات به دوقلوی شما کمک می‌کند شما را بهتر بشناسد و همفکری دقیق‌تری بدهد.
-          </p>
-          <div class="field-twin">
-            <label>علایق (با کاما جدا کنید)</label>
-            <textarea id="twin-interests" rows="2" placeholder="مثلاً: موسیقی، برنامه‌نویسی، کتاب، ورزش"></textarea>
-          </div>
-          <div class="field-twin">
-            <label>اهداف</label>
-            <textarea id="twin-goals" rows="2" placeholder="مثلاً: یادگیری زبان جدید، راه‌اندازی کسب‌وکار"></textarea>
-          </div>
-          <div class="field-twin">
-            <label>ارزش‌ها (چه چیزهایی برایتان مهم است)</label>
-            <textarea id="twin-values" rows="2" placeholder="مثلاً: صداقت، خانواده، خلاقیت، استقلال"></textarea>
-          </div>
-          <div class="field-twin">
-            <label>چالش‌ها (با چه سختی‌هایی روبرو هستید)</label>
-            <textarea id="twin-challenges" rows="2" placeholder="مثلاً: مدیریت زمان، اعتماد به نفس"></textarea>
-          </div>
-          <div class="field-twin">
-            <label>رویاها</label>
-            <textarea id="twin-dreams" rows="2" placeholder="مثلاً: سفر به دور دنیا، نوشتن یک کتاب"></textarea>
-          </div>
-          <div class="field-twin">
-            <label>شغل / رشته</label>
-            <input type="text" id="twin-occupation" placeholder="مثلاً: دانشجو، برنامه‌نویس، هنرمند">
-          </div>
-          <div class="field-twin">
-            <label>شعار زندگی</label>
-            <input type="text" id="twin-motto" placeholder="مثلاً: هر روز یک قدم به جلو">
-          </div>
-
+          <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:0.8rem;line-height:1.6;">این اطلاعات به دوقلوی شما کمک می‌کند شما را بهتر بشناسد و همفکری دقیق‌تری بدهد.</p>
+          <div class="field-twin"><label>علایق (با کاما جدا کنید)</label><textarea id="twin-interests" rows="2" placeholder="مثلاً: موسیقی، برنامه‌نویسی، کتاب، ورزش"></textarea></div>
+          <div class="field-twin"><label>اهداف</label><textarea id="twin-goals" rows="2" placeholder="مثلاً: یادگیری زبان جدید، راه‌اندازی کسب‌وکار"></textarea></div>
+          <div class="field-twin"><label>ارزش‌ها</label><textarea id="twin-values" rows="2" placeholder="مثلاً: صداقت، خانواده، خلاقیت، استقلال"></textarea></div>
+          <div class="field-twin"><label>چالش‌ها</label><textarea id="twin-challenges" rows="2" placeholder="مثلاً: مدیریت زمان، اعتماد به نفس"></textarea></div>
+          <div class="field-twin"><label>رویاها</label><textarea id="twin-dreams" rows="2" placeholder="مثلاً: سفر به دور دنیا، نوشتن یک کتاب"></textarea></div>
+          <div class="field-twin"><label>شغل / رشته</label><input type="text" id="twin-occupation" placeholder="مثلاً: دانشجو، برنامه‌نویس، هنرمند"></div>
+          <div class="field-twin"><label>شعار زندگی</label><input type="text" id="twin-motto" placeholder="مثلاً: هر روز یک قدم به جلو"></div>
           <div class="twin-actions">
             <button class="btn btn-gold" data-action="save-twin" style="flex:1">💾 ذخیره اطلاعات</button>
             <button class="btn btn-purple" data-action="checkin">✨ چک‌این</button>
           </div>
-
           <div class="brain-panel" id="brain-panel">
             <div class="brain-header">
               <span class="brain-icon">🧠</span>
@@ -1648,10 +397,8 @@ body::after {
             <div class="brain-stats" id="brain-stats-mini"></div>
             <div class="brain-cloud" id="brain-cloud"></div>
           </div>
-
           <div class="twin-history" id="twin-history"></div>
         </div>
-
         <div class="twin-chat">
           <div class="chat-header">
             <h3><span class="status-dot"></span> گفتگو با دوقلو</h3>
@@ -1667,7 +414,6 @@ body::after {
     </main>
   </div>
 
-  <!-- ═══════════════ ADMIN PANEL ═══════════════ -->
   <div id="admin-panel" class="view hidden">
     <nav class="nav">
       <div class="brand">NEXORA · ADMIN</div>
@@ -1676,13 +422,11 @@ body::after {
         <button class="btn btn-ghost" data-action="admin-logout">خروج مدیر</button>
       </div>
     </nav>
-
     <main class="admin-page">
       <div class="admin-header">
         <h1>پنل مدیریت NEXORA</h1>
-        <div style="color: var(--text-muted); font-size: 0.9rem;" id="admin-last-refresh"></div>
+        <div style="color:var(--text-muted);font-size:0.9rem;" id="admin-last-refresh"></div>
       </div>
-
       <div class="admin-tabs">
         <button class="admin-tab active" data-admin-tab="overview">📊 آمار کلی</button>
         <button class="admin-tab" data-admin-tab="registrations">📝 ثبت‌نام‌ها</button>
@@ -1691,40 +435,24 @@ body::after {
         <button class="admin-tab" data-admin-tab="data">💾 داده‌ها</button>
         <button class="admin-tab" data-admin-tab="logs">📋 لاگ</button>
       </div>
-
       <section class="admin-section" id="admin-overview">
         <div class="admin-stats-grid" id="admin-stats-grid"></div>
-        <div class="admin-card">
-          <h3>📊 کاربران جدید (۵ نفر آخر)</h3>
-          <div id="admin-recent-users"></div>
-        </div>
-        <div class="admin-card">
-          <h3>🏆 فعال‌ترین کاربران (بیشترین گفتگو با دوقلو)</h3>
-          <div id="admin-top-users"></div>
-        </div>
+        <div class="admin-card"><h3>📊 کاربران جدید (۵ نفر آخر)</h3><div id="admin-recent-users"></div></div>
+        <div class="admin-card"><h3>🏆 فعال‌ترین کاربران</h3><div id="admin-top-users"></div></div>
       </section>
-
       <section class="admin-section hidden" id="admin-registrations">
         <div class="admin-stats-grid" id="reg-stats-grid"></div>
-
         <div class="admin-card">
           <h3>⚙️ کنترل ثبت‌نام</h3>
           <div class="toggle-row">
-            <div>
-              <div class="label">نیاز به تأیید مدیر</div>
-              <div class="desc">اگر فعال باشد، کاربران جدید باید ابتدا توسط مدیر تأیید شوند</div>
-            </div>
+            <div><div class="label">نیاز به تأیید مدیر</div><div class="desc">اگر فعال باشد، کاربران جدید باید ابتدا توسط مدیر تأیید شوند</div></div>
             <div class="switch" id="toggle-require-approval" data-action="toggle-require-approval"></div>
           </div>
           <div class="toggle-row">
-            <div>
-              <div class="label">اجازه ثبت‌نام جدید</div>
-              <div class="desc">اگر خاموش باشد، هیچ کاربر جدیدی نمی‌تواند ثبت‌نام کند</div>
-            </div>
+            <div><div class="label">اجازه ثبت‌نام جدید</div><div class="desc">اگر خاموش باشد، هیچ کاربر جدیدی نمی‌تواند ثبت‌نام کند</div></div>
             <div class="switch on" id="toggle-signup-enabled" data-action="toggle-signup-enabled"></div>
           </div>
         </div>
-
         <div class="admin-card">
           <h3>📝 لیست ثبت‌نام‌ها</h3>
           <div class="filter-pills" id="reg-filter-pills">
@@ -1736,113 +464,77 @@ body::after {
           <div id="reg-timeline"></div>
         </div>
       </section>
-
       <section class="admin-section hidden" id="admin-users">
         <div class="admin-card">
           <h3>👥 مدیریت کاربران</h3>
-          <div style="display: flex; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap;">
-            <input type="text" id="admin-user-search" placeholder="جستجو: نام کاربری، ایمیل یا نام..."
-              style="flex: 1; min-width: 200px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 0.7rem 0.9rem; color: var(--text); font-family: inherit; font-size: 0.9rem;">
+          <div style="display:flex;gap:0.6rem;margin-bottom:1rem;flex-wrap:wrap;">
+            <input type="text" id="admin-user-search" placeholder="جستجو: نام کاربری، ایمیل یا نام..." style="flex:1;min-width:200px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:0.7rem 0.9rem;color:var(--text);font-family:inherit;font-size:0.9rem;">
             <button class="btn btn-ghost btn-sm" data-action="admin-refresh-users">به‌روزرسانی</button>
           </div>
           <div class="table-wrap">
             <table class="user-table">
-              <thead>
-                <tr>
-                  <th>نام کاربری</th>
-                  <th>نام</th>
-                  <th>ایمیل</th>
-                  <th>وضعیت</th>
-                  <th>عضویت</th>
-                  <th>عملیات</th>
-                </tr>
-              </thead>
+              <thead><tr><th>نام کاربری</th><th>نام</th><th>ایمیل</th><th>وضعیت</th><th>عضویت</th><th>عملیات</th></tr></thead>
               <tbody id="admin-users-tbody"></tbody>
             </table>
           </div>
         </div>
       </section>
-
       <section class="admin-section hidden" id="admin-settings">
         <div class="admin-card">
           <h3>⚙️ تنظیمات کلی سیستم</h3>
           <div class="toggle-row">
-            <div>
-              <div class="label">حالت تعمیر</div>
-              <div class="desc">ورود همه کاربران مسدود می‌شود</div>
-            </div>
+            <div><div class="label">حالت تعمیر</div><div class="desc">ورود همه کاربران مسدود می‌شود</div></div>
             <div class="switch" id="toggle-maintenance" data-action="toggle-maintenance"></div>
           </div>
           <div class="toggle-row">
-            <div>
-              <div class="label">نمایش آمار عمومی</div>
-              <div class="desc">نمایش آمار کاربران در صفحه اصلی</div>
-            </div>
+            <div><div class="label">نمایش آمار عمومی</div><div class="desc">نمایش آمار کاربران در صفحه اصلی</div></div>
             <div class="switch on" id="toggle-stats" data-action="toggle-stats"></div>
           </div>
         </div>
-
         <div class="admin-card">
           <h3>📢 پیام سراسری</h3>
           <div class="settings-form">
-            <label>پیام به همه کاربران
-              <textarea id="broadcast-message" placeholder="مثلاً: نسخه جدید NEXORA منتشر شد!"></textarea>
-            </label>
-            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <label>پیام به همه کاربران<textarea id="broadcast-message" placeholder="مثلاً: نسخه جدید NEXORA منتشر شد!"></textarea></label>
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
               <button class="btn btn-gold" data-action="save-broadcast">ذخیره و نمایش</button>
               <button class="btn btn-ghost" data-action="clear-broadcast">پاک کردن</button>
             </div>
           </div>
         </div>
       </section>
-
       <section class="admin-section hidden" id="admin-data">
         <div class="admin-card">
           <h3>💾 خروجی داده‌ها</h3>
-          <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">
-            نسخه پشتیبان کامل از تمام اطلاعات (کاربران، دوقلوها، تنظیمات)
-          </p>
-          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <p style="color:var(--text-muted);margin-bottom:1rem;font-size:0.9rem;">نسخه پشتیبان کامل از تمام اطلاعات</p>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
             <button class="btn btn-gold" data-action="export-data">دانلود فایل</button>
             <button class="btn btn-ghost" data-action="copy-data">کپی در کلیپ‌بورد</button>
           </div>
         </div>
-
         <div class="admin-card">
           <h3>📥 بازیابی از فایل</h3>
-          <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">
-            ⚠️ این عمل تمام داده‌های فعلی را جایگزین می‌کند
-          </p>
+          <p style="color:var(--text-muted);margin-bottom:1rem;font-size:0.9rem;">⚠️ این عمل تمام داده‌های فعلی را جایگزین می‌کند</p>
           <div class="settings-form">
-            <label>محتوای JSON را اینجا بچسبانید
-              <textarea id="import-data" placeholder='{"users":[...],"twins":{...}}' rows="6"></textarea>
-            </label>
+            <label>محتوای JSON را اینجا بچسبانید<textarea id="import-data" placeholder='{"users":[...],"twins":{...}}' rows="6"></textarea></label>
             <button class="btn btn-danger" data-action="import-data">بازیابی</button>
           </div>
         </div>
-
         <div class="admin-card">
           <h3>🗑️ حذف کامل داده‌ها</h3>
-          <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">
-            ⚠️ هشدار جدی: تمام کاربران و دوقلوها حذف می‌شوند
-          </p>
+          <p style="color:var(--text-muted);margin-bottom:1rem;font-size:0.9rem;">⚠️ هشدار جدی: تمام کاربران و دوقلوها حذف می‌شوند</p>
           <button class="btn btn-danger" data-action="wipe-all-data">حذف کامل همه داده‌ها</button>
         </div>
       </section>
-
       <section class="admin-section hidden" id="admin-logs">
         <div class="admin-card">
           <h3>📋 لاگ فعالیت‌های سیستم</h3>
-          <div style="margin-bottom: 1rem;">
-            <button class="btn btn-ghost btn-sm" data-action="clear-logs">پاک کردن لاگ‌ها</button>
-          </div>
+          <div style="margin-bottom:1rem;"><button class="btn btn-ghost btn-sm" data-action="clear-logs">پاک کردن لاگ‌ها</button></div>
           <div id="admin-logs-content" class="code-block"></div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ═══════════════ AUTH MODAL ═══════════════ -->
   <div id="auth-modal" class="modal hidden">
     <div class="modal-backdrop" data-action="close-auth"></div>
     <div class="modal-card">
@@ -1852,52 +544,33 @@ body::after {
         <button class="auth-tab" data-tab="signup">ثبت‌نام</button>
       </div>
       <form id="login-form" class="auth-form">
-        <label>ایمیل یا نام کاربری
-          <input type="text" name="identifier" required autocomplete="username">
-        </label>
-        <label>رمز عبور
-          <input type="password" name="password" required minlength="6" autocomplete="current-password">
-        </label>
+        <label>ایمیل یا نام کاربری<input type="text" name="identifier" required autocomplete="username"></label>
+        <label>رمز عبور<input type="password" name="password" required minlength="6" autocomplete="current-password"></label>
         <button class="btn btn-gold" type="submit">ورود</button>
         <button class="link-btn" type="button" data-action="forgot">رمز عبور را فراموش کرده‌اید؟</button>
       </form>
       <form id="signup-form" class="auth-form hidden">
-        <label>نام و نام خانوادگی
-          <input type="text" name="full_name" required minlength="2">
-        </label>
-        <label>نام کاربری
-          <input type="text" name="username" required pattern="[a-zA-Z0-9_]{3,20}" title="فقط حروف انگلیسی، عدد و _ (۳ تا ۲۰ کاراکتر)">
-        </label>
-        <label>ایمیل
-          <input type="email" name="email" required autocomplete="email">
-        </label>
-        <label>رمز عبور
-          <input type="password" name="password" required minlength="6" autocomplete="new-password">
-        </label>
+        <label>نام و نام خانوادگی<input type="text" name="full_name" required minlength="2"></label>
+        <label>نام کاربری<input type="text" name="username" required pattern="[a-zA-Z0-9_]{3,20}" title="فقط حروف انگلیسی، عدد و _ (۳ تا ۲۰ کاراکتر)"></label>
+        <label>ایمیل<input type="email" name="email" required autocomplete="email"></label>
+        <label>رمز عبور<input type="password" name="password" required minlength="6" autocomplete="new-password"></label>
         <button class="btn btn-gold" type="submit">ثبت‌نام</button>
       </form>
     </div>
   </div>
 
-  <!-- ═══════════════ ADMIN LOGIN MODAL ═══════════════ -->
   <div id="admin-login-modal" class="modal hidden">
     <div class="modal-backdrop" data-action="close-admin-login"></div>
-    <div class="modal-card" style="border-color: rgba(168, 85, 247, 0.4);">
+    <div class="modal-card" style="border-color:rgba(168,85,247,0.4);">
       <button class="modal-close" data-action="close-admin-login">✕</button>
-      <div style="text-align: center; margin-bottom: 1.5rem;">
-        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔐</div>
-        <h2 style="color: var(--purple-bright); font-size: 1.2rem;">ورود مدیر سیستم</h2>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">
-          این بخش فقط برای مدیران NEXORA است
-        </p>
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <div style="font-size:2.5rem;margin-bottom:0.5rem;">🔐</div>
+        <h2 style="color:var(--purple-bright);font-size:1.2rem;">ورود مدیر سیستم</h2>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.5rem;">این بخش فقط برای مدیران NEXORA است</p>
       </div>
       <form id="admin-login-form" class="auth-form">
-        <label>نام کاربری مدیر
-          <input type="text" name="username" required autocomplete="off">
-        </label>
-        <label>رمز عبور
-          <input type="password" name="password" required autocomplete="off">
-        </label>
+        <label>نام کاربری مدیر<input type="text" name="username" required autocomplete="off"></label>
+        <label>رمز عبور<input type="password" name="password" required autocomplete="off"></label>
         <button class="btn btn-purple" type="submit">ورود به پنل مدیریت</button>
       </form>
     </div>
@@ -1907,12 +580,10 @@ body::after {
 </div>
 
 <script>
-/* ═══════════════════════════════════════════════════════════════════════
-   NEXORA v2 — Full App Logic
-   بخش ۱ از ۳: CONFIG + Helpers + DB + Brain Helpers
-   ═══════════════════════════════════════════════════════════════════════ */
+// ═══════════════════════════════════════════════════════════════════════
+// NEXORA v3.1 — CONFIG + Helpers + DB + Brain Helpers (FIXED)
+// ═══════════════════════════════════════════════════════════════════════
 
-// ============ CONFIG ============
 const ADMIN_CONFIG = {
   username: 'salar qanbari',
   password: '1528313211528',
@@ -1930,7 +601,6 @@ const KEYS = {
   LOGS: 'nexora_logs_v1'
 };
 
-// ============ DOM HELPERS ============
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 
@@ -1950,96 +620,44 @@ function show(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function faNum(n) {
-  return Number(n).toLocaleString('fa-IR');
-}
-
-function genId() {
-  if (crypto.randomUUID) return crypto.randomUUID();
-  return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
-}
-
+function faNum(n) { return Number(n).toLocaleString('fa-IR'); }
+function genId() { return crypto.randomUUID ? crypto.randomUUID() : 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10); }
 function genSalt() {
   const a = new Uint8Array(16);
   crypto.getRandomValues(a);
   return Array.from(a).map(b => b.toString(16).padStart(2, '0')).join('');
 }
-
-function fmtDate(iso) {
-  try { return new Date(iso).toLocaleString('fa-IR'); }
-  catch { return iso || '—'; }
-}
-
+function fmtDate(iso) { try { return new Date(iso).toLocaleString('fa-IR'); } catch { return iso || '—'; } }
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// ============ CRYPTO ============
 async function hashPassword(pw, salt) {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey('raw', enc.encode(pw), { name: 'PBKDF2' }, false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash: 'SHA-256' },
-    key, 256
-  );
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash: 'SHA-256' }, key, 256);
   return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// ============ DATABASE ============
 const DB = {
-  getUsers() {
-    try { return JSON.parse(localStorage.getItem(KEYS.USERS) || '[]'); }
-    catch { return []; }
-  },
+  getUsers() { try { return JSON.parse(localStorage.getItem(KEYS.USERS) || '[]'); } catch { return []; } },
   saveUsers(u) { localStorage.setItem(KEYS.USERS, JSON.stringify(u)); },
-  getTwins() {
-    try { return JSON.parse(localStorage.getItem(KEYS.TWINS) || '{}'); }
-    catch { return {}; }
-  },
+  getTwins() { try { return JSON.parse(localStorage.getItem(KEYS.TWINS) || '{}'); } catch { return {}; } },
   saveTwins(t) { localStorage.setItem(KEYS.TWINS, JSON.stringify(t)); },
-  getSession() {
-    try { return JSON.parse(localStorage.getItem(KEYS.SESSION) || 'null'); }
-    catch { return null; }
-  },
-  saveSession(s) {
-    if (s) localStorage.setItem(KEYS.SESSION, JSON.stringify(s));
-    else localStorage.removeItem(KEYS.SESSION);
-  },
-  getAdminSession() {
-    try { return JSON.parse(localStorage.getItem(KEYS.ADMIN) || 'null'); }
-    catch { return null; }
-  },
-  saveAdminSession(s) {
-    if (s) localStorage.setItem(KEYS.ADMIN, JSON.stringify(s));
-    else localStorage.removeItem(KEYS.ADMIN);
-  },
+  getSession() { try { return JSON.parse(localStorage.getItem(KEYS.SESSION) || 'null'); } catch { return null; } },
+  saveSession(s) { if (s) localStorage.setItem(KEYS.SESSION, JSON.stringify(s)); else localStorage.removeItem(KEYS.SESSION); },
+  getAdminSession() { try { return JSON.parse(localStorage.getItem(KEYS.ADMIN) || 'null'); } catch { return null; } },
+  saveAdminSession(s) { if (s) localStorage.setItem(KEYS.ADMIN, JSON.stringify(s)); else localStorage.removeItem(KEYS.ADMIN); },
   getSettings() {
     try {
-      const def = {
-        maintenance: false,
-        signupEnabled: true,
-        statsVisible: true,
-        broadcast: '',
-        requireApproval: false
-      };
+      const def = { maintenance: false, signupEnabled: true, statsVisible: true, broadcast: '', requireApproval: false };
       return { ...def, ...JSON.parse(localStorage.getItem(KEYS.SETTINGS) || '{}') };
     } catch {
-      return {
-        maintenance: false,
-        signupEnabled: true,
-        statsVisible: true,
-        broadcast: '',
-        requireApproval: false
-      };
+      return { maintenance: false, signupEnabled: true, statsVisible: true, broadcast: '', requireApproval: false };
     }
   },
   saveSettings(s) { localStorage.setItem(KEYS.SETTINGS, JSON.stringify(s)); },
-  getLogs() {
-    try { return JSON.parse(localStorage.getItem(KEYS.LOGS) || '[]'); }
-    catch { return []; }
-  },
+  getLogs() { try { return JSON.parse(localStorage.getItem(KEYS.LOGS) || '[]'); } catch { return []; } },
   saveLogs(l) { localStorage.setItem(KEYS.LOGS, JSON.stringify(l.slice(-500))); }
 };
 
@@ -2049,7 +667,6 @@ function addLog(msg, type = 'info') {
   DB.saveLogs(logs);
 }
 
-// ============ STATE ============
 let currentUser = null;
 let currentTwin = null;
 let isAdmin = false;
@@ -2059,11 +676,7 @@ let regFilter = 'all';
 let brandClickCount = 0;
 let brandClickTimer = null;
 
-// ============ AVATAR HELPERS ============
-function isImageAvatar(av) {
-  return typeof av === 'string' && av.startsWith('data:image');
-}
-
+function isImageAvatar(av) { return typeof av === 'string' && av.startsWith('data:image'); }
 function avatarHTML(av, fallback = '🤖') {
   if (!av) return fallback;
   if (isImageAvatar(av)) return `<img src="${av}" alt="avatar">`;
@@ -2094,14 +707,8 @@ async function resizeImageFile(file, maxSize = 256) {
 
 async function handleAvatarUpload(file) {
   if (!file || !currentTwin) return;
-  if (!file.type.startsWith('image/')) {
-    showToast('فقط فایل تصویری مجاز است', 'error');
-    return;
-  }
-  if (file.size > 5 * 1024 * 1024) {
-    showToast('حجم عکس باید کمتر از ۵ مگابایت باشد', 'error');
-    return;
-  }
+  if (!file.type.startsWith('image/')) { showToast('فقط فایل تصویری مجاز است', 'error'); return; }
+  if (file.size > 5 * 1024 * 1024) { showToast('حجم عکس باید کمتر از ۵ مگابایت باشد', 'error'); return; }
   try {
     const dataUrl = await resizeImageFile(file, 256);
     currentTwin.avatar = dataUrl;
@@ -2117,48 +724,60 @@ async function handleAvatarUpload(file) {
   }
 }
 
-// ============ PROFANITY ============
 const BAD_WORDS = [];
-const BAD_WORDS_RE = BAD_WORDS.filter(Boolean).map(w =>
-  new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')
-);
-
+const BAD_WORDS_RE = BAD_WORDS.filter(Boolean).map(w => new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'));
 function sanitizeText(text) {
   if (!text) return '';
   let out = String(text);
   BAD_WORDS_RE.forEach(re => { out = out.replace(re, '***'); });
   return out;
 }
-
-function containsProfanity(text) {
-  return BAD_WORDS_RE.some(re => re.test(text));
-}
+function containsProfanity(text) { return BAD_WORDS_RE.some(re => re.test(text)); }
 
 // ═══════════════════════════════════════════════════════════════════════
-// 🧠 BRAIN HELPERS — توابع یادگیری و بازیابی
+// 🔧 v3.1 — STOP_WORDS گسترش‌یافته + NEVER_LEARN (FIX: «اره»)
 // ═══════════════════════════════════════════════════════════════════════
 
 const STOP_WORDS = new Set([
-  'که','از','به','در','با','برای','این','آن','را','می','شود','شده','بود','هست','نیست',
-  'یک','دو','سه','من','تو','او','ما','شما','آنها','خود','هم','اما','ولی','اگر','تا',
-  'چه','چی','کجا','چرا','چطور','چگونه','کی','کدام','همه','هیچ','بعد','قبل','الان','حالا',
-  'دیروز','امروز','فردا','بله','نه','آره','باشه','خب','خوب','بد','بزرگ','کوچک','خیلی',
-  'بیشتر','کمتر','دارم','داری','دارد','داریم','دارید','دارند','کنم','کنی','کند','کنیم',
-  'کنید','کنند','رفتم','آمد','میخوام','میخواهم','چون','پس','دیگه','دیگر','واسه',
-  'هستم','هستی','هستیم','هستید','هستند','بودم','بودی','بودیم','بودید','بودند','باشم',
-  'باشی','باشد','باشیم','باشید','باشند','شدم','شدی','شدیم','شدید','شدند','میکنم',
-  'میکنی','میکند','میکنیم','میکنید','میکنند','برام','برات','براش','برامون','براتون',
-  'براشون','اینکه','اونکه','اینجا','اونجا','همین','همون','واقعا','یعنی','میشه','بشه',
-  'شد','کرد','کردم','کردی','کردن','کسی','چیز','چیزی','یکی','یکی‌','باید','نباید','شاید',
-  'حتما','حتماً','اصلا','اصلاً','البته','کاملا','کاملاً','دقیقا','دقیقاً','شخصا','شخصاً',
-  'اینو','اونو','اینکه','اینا','اونا','چیه','چیست','بگو','بگی','بگم','بگه','بخوام',
-  'بخوای','بخواد','داشتم','داشتی','داشت','داشتیم','داشتید','داشتند','میتونم','میتونی',
-  'میتونه','میتونیم','میتونید','میتونن','نمیتونم','نمیتونی','نمیتونه','بذار','بزار',
-  'بذارم','بذاری','بذاره','اینکه','همش','همشو','حتی','فقط','تازه','هنوز','دوباره',
-  'خیلیا','خودم','خودت','خودش','خودمون','خودتون','خودشون','فعلا','فعلاً','حالا','الان'
+  // حروف اضافه و ربط
+  'که','از','به','در','با','برای','این','آن','را','می','بر','بی','بعد','قبل','تا','و','یا','اما','ولی','اگر','چون','پس','هم','نیز','حتی','فقط','تنها','مگر','بلکه','لیکن','آیا','رو','روش','روتون','روشون','روما','توو','داخل','بیرون','بالا','پایین','جلو','عقب','راست','چپ','زیر','زیرش',
+  // ضمایر
+  'من','تو','او','ما','شما','آنها','اینا','اونا','خود','خودم','خودت','خودش','خودمون','خودتون','خودشون','همش','همشو','همه','هیچ','هیچی','کسی','چیز','چیزی','یکی','یکی‌','اینها','اونها',
+  // ضمایر متصل
+  'بهت','بهم','بهش','بهمون','بهتون','بهشون','ازت','ازش','ازتون','ازشون','ازما','برام','برات','براش','برامون','براتون','براشون',
+  // افعال ربطی
+  'است','هست','نیست','هستن','هستند','نیستن','نیستند','هستم','هستی','هستیم','هستید','بود','بودم','بودی','بودیم','بودید','بودند','شدم','شدی','شد','شدیم','شدید','شدند','باشم','باشی','باشد','باشیم','باشید','باشند','باشه','باشن','بشه','بشن','نباشه','میشه','نمیشه','میشود','نمیشود',
+  // افعال کمکی
+  'کنم','کنی','کند','کنیم','کنید','کنند','کن','بکنم','بکنی','بکن','بکنیم','بکنید','بکنند','کردم','کردی','کرد','کردیم','کردید','کردند','میکنم','میکنی','میکند','میکنیم','میکنید','میکنند','میکردم','میکردی','میکرد',
+  // رفتن/آمدن
+  'رفتم','رفت','رفتی','رفتیم','رفتید','رفتند','میرم','میری','میره','میریم','میرید','میرن','برم','بری','بره','بریم','برید','برن','آمد','آمدم','آمدی','آمدیم','آمدید','آمدند','بیام','بیای','بیاد','بیایم','بیاید','بیان',
+  // داشتن/خواستن
+  'دارم','داری','دارد','داریم','دارید','دارند','داشتم','داشتی','داشت','داشتیم','داشتید','داشتند','ندارم','نداری','ندارد','نداریم','ندارید','ندارند','میخوام','میخواهم','میخوای','میخواهی','میخواد','میخوایم','میخواید','میخوان','بخوام','بخوای','بخواد','بخوایم','بخواید','بخوان','نمیخوام','نمیخوای','نمیخواد',
+  // مدال
+  'باید','نباید','شاید','حتما','حتماً','میتونم','میتونی','میتونه','میتونیم','میتونید','میتونن','نمیتونم','نمیتونی','نمیتونه','نمیتونیم','نمیتونید','نمیتونن',
+  // پرسشی
+  'چه','چی','چیه','چیست','کجا','چرا','چطور','چگونه','چقدر','چقد','چند','کِی','کی','کدام','کدوم','مگه','نکنه','چندتا',
+  // زمان
+  'الان','حالا','الانم','دیروز','امروز','فردا','امروزه','اینروزا','اینروزها','دیشب','امشب','هفته','ماه','سال','روز','شب','صبح','ظهر','عصر','بعدازظهر','بعداز','قبل‌از','فرداشب','پریروز','پس‌فردا',
+  // کمیت
+  'یک','یه','دو','سه','چهار','پنج','شش','هفت','هشت','نه','ده','بیشتر','کمتر','خیلی','بسیار','زیاد','کم','یه‌کم','یکم','کمی','بعضی','بسیاری','اندکی','کلی',
+  // تایید/رد ⭐ FIX: «اره» و مشتقات
+  'بله','نه','آره','اره','خیر','باشه','خب','خوب','بد','بده','خوبه','بدک','اوکی','ok','Ok','OK','yes','no','Yes','No','اه','اها','آها',
+  // صوت‌ها
+  'اوه','هوم','ای','هی','آهای','اِ','آی','وا','وای','اهای','آخه','اخه','دیگه','دیگر','واسه','واس','بهر','بهره',
+  // قیدها
+  'اصلا','اصلاً','کاملا','کاملاً','دقیقا','دقیقاً','شخصا','شخصاً','واقعا','واقعاً','یعنی','تازه','هنوز','دوباره','بازم','باز','اصولا','اصولاً','معمولا','معمولاً','قطعا','قطعاً','راستش','راستی','خلاصه','درکل','کلا','کلاً','تقریبا','تقریباً','حدودا','حدوداً',
+  // ترکیبی
+  'اینکه','اونکه','اینو','اونو','بعدا','بعدشم','قبلش','اولش','آخرش','همین','همون','همینکه','همونکه','اینجا','اونجا','همچین','همچون',
+  // اسم عام ⭐ FIX: «جزو»، «حزو»، «شامل»
+  'مهم','جزو','حزو','جزوه','شامل','شامله','مثل','مانند','قبیل','جور','جوری','قسمت','بخش','بخشی','مورد','حالت','وضع','وضعیت','شرایط','مسئله','موضوع','بحث','مطلب','نکته','نکات',
+  // عدد ترتیبی
+  'اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم','دهم','اولی','دومی','سومی',
 ]);
 
-// ⭐ یادگیری با گراف ارتباطات
+// ⭐ کلماتی که هرگز یاد گرفته نمی‌شوند
+const NEVER_LEARN_RE = /^(?:اره|آره|بله|نه|خیر|باشه|اوه|آها|هوم|ای|هی|خب|خوب|بد|است|هست|نیست|بود|شد|کرد|رفت|آمد|دارم|داری|دارد|هستم|هستی|هستن|هستند|نیستن|نیستند|مهم|جزو|حزو|جزوه|شامل|شامله|مثل|مانند|هدف|اهداف|برنامه|نقشه|آرزو|رویا|آرزوها|اهدافم|رویام|برنامه‌ام|هدفام|رویاهام|دوست|عزیز|جان|داداش|آبجی|رفیق|مامان|بابا|مامانم|بابام|اوکی|اوکیی|آخه|اخه|دیگه|واسه|راستی|راستش|یعنی)$/i;
+
 function learnWordsFromText(text) {
   if (!currentTwin || !text) return;
   if (!currentTwin.vocab) currentTwin.vocab = {};
@@ -2167,7 +786,6 @@ function learnWordsFromText(text) {
   if (!Array.isArray(currentTwin.recentTopics)) currentTwin.recentTopics = [];
   if (containsProfanity(text)) return;
 
-  // مهاجرت
   Object.keys(currentTwin.vocab).forEach(w => {
     if (typeof currentTwin.vocab[w] === 'number') {
       currentTwin.vocab[w] = { count: currentTwin.vocab[w], firstSeen: Date.now(), lastUsed: Date.now() };
@@ -2180,11 +798,11 @@ function learnWordsFromText(text) {
     .map(w => w.trim().toLowerCase())
     .filter(w => w.length >= 3 && w.length <= 25)
     .filter(w => !STOP_WORDS.has(w))
-    .filter(w => !BAD_WORDS.some(b => b && w.includes(b.toLowerCase())));
+    .filter(w => !BAD_WORDS.some(b => b && w.includes(b.toLowerCase())))
+    .filter(w => !NEVER_LEARN_RE.test(w));
 
   const now = Date.now();
 
-  // شمارش کلمات
   words.forEach(w => {
     if (!currentTwin.vocab[w]) {
       currentTwin.vocab[w] = { count: 1, firstSeen: now, lastUsed: now };
@@ -2194,7 +812,6 @@ function learnWordsFromText(text) {
     }
   });
 
-  // گراف ارتباط کلمات
   for (let i = 0; i < words.length; i++) {
     for (let j = i + 1; j < words.length; j++) {
       const a = words[i], b = words[j];
@@ -2205,7 +822,6 @@ function learnWordsFromText(text) {
     }
   }
 
-  // یادگیری عبارات
   for (let i = 0; i < words.length - 1; i++) {
     const bg = words[i] + ' ' + words[i + 1];
     if (bg.length >= 6 && bg.length <= 40) {
@@ -2213,14 +829,12 @@ function learnWordsFromText(text) {
     }
   }
 
-  // موضوعات اخیر
   words.slice(0, 6).forEach(w => {
     currentTwin.recentTopics = currentTwin.recentTopics.filter(t => t !== w);
     currentTwin.recentTopics.unshift(w);
   });
   currentTwin.recentTopics = currentTwin.recentTopics.slice(0, 30);
 
-  // Prune
   const entries = Object.entries(currentTwin.vocab);
   if (entries.length > 400) {
     entries.sort((a, b) => (b[1].count || 0) - (a[1].count || 0));
@@ -2248,32 +862,42 @@ function pickLearnedWord(weighted = true) {
   if (!vocab) return null;
   const entries = Object.entries(vocab).filter(([, v]) => {
     const c = typeof v === 'object' ? v.count : v;
-    return c > 0;
+    return c > 0 && !STOP_WORDS.has(_w) && !NEVER_LEARN_RE.test(_w);
+  }.bind(null));
+  // fallback ساده
+  const good = Object.entries(vocab).filter(([w, v]) => {
+    const c = typeof v === 'object' ? v.count : v;
+    return c > 0 && w.length >= 4 && !STOP_WORDS.has(w) && !NEVER_LEARN_RE.test(w);
   });
-  if (!entries.length) return null;
+  if (!good.length) return null;
   const getC = v => typeof v === 'object' ? v.count : v;
-  if (!weighted) return entries[Math.floor(Math.random() * entries.length)][0];
-  const top = entries.slice(0, 30);
+  if (!weighted) return good[Math.floor(Math.random() * good.length)][0];
+  const top = good.slice(0, 30);
   const total = top.reduce((s, [, c]) => s + getC(c), 0);
   let r = Math.random() * total;
   for (const [word, c] of top) { r -= getC(c); if (r <= 0) return word; }
   return top[0][0];
 }
 
-// ⭐ کلمه مرتبط با پیام فعلی از گراف ارتباطات
 function pickContextualWord(messageText) {
   const vocab = currentTwin?.vocab || {};
   const associations = currentTwin?.associations || {};
   const msgWords = String(messageText).toLowerCase().split(/\s+/).filter(w => w.length >= 3);
 
-  // استراتژی ۱: کلمات مرتبط با کلمات پیام فعلی
+  const isUseful = (w) => {
+    if (!w || w.length < 4) return false;
+    if (STOP_WORDS.has(w)) return false;
+    if (NEVER_LEARN_RE.test(w)) return false;
+    if (!vocab[w]) return false;
+    const c = typeof vocab[w] === 'object' ? vocab[w].count : vocab[w];
+    return c >= 1;
+  };
+
   const scores = {};
   msgWords.forEach(mw => {
     const assoc = associations[mw] || {};
     Object.entries(assoc).forEach(([w, weight]) => {
-      if (w.length >= 3 && vocab[w] && !msgWords.includes(w)) {
-        scores[w] = (scores[w] || 0) + weight;
-      }
+      if (isUseful(w) && !msgWords.includes(w)) scores[w] = (scores[w] || 0) + weight;
     });
   });
   const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
@@ -2283,24 +907,20 @@ function pickContextualWord(messageText) {
     return top[Math.floor(Math.random() * top.length)][0];
   }
 
-  // استراتژی ۲: موضوعات اخیر
-  const recent = (currentTwin.recentTopics || []).filter(t => !msgWords.includes(t) && vocab[t]);
-  if (recent.length > 0) {
-    return recent[Math.floor(Math.random() * Math.min(5, recent.length))];
-  }
+  const recent = (currentTwin.recentTopics || []).filter(t => !msgWords.includes(t) && isUseful(t));
+  if (recent.length > 0) return recent[Math.floor(Math.random() * Math.min(5, recent.length))];
 
-  // استراتژی ۳: پرتکرار
   const available = Object.entries(vocab)
-    .filter(([w, v]) => !msgWords.includes(w) && ((v.count || v) >= 2))
+    .filter(([w, v]) => {
+      const c = typeof v === 'object' ? v.count : v;
+      return !msgWords.includes(w) && c >= 2 && isUseful(w);
+    })
     .map(([w]) => w);
-  if (available.length > 0) {
-    return available[Math.floor(Math.random() * Math.min(5, available.length))];
-  }
+  if (available.length > 0) return available[Math.floor(Math.random() * Math.min(5, available.length))];
 
   return null;
 }
 
-// جمله‌سازی با کلمه یادگرفته
 function buildContextualFollowUp(word, ctx = {}) {
   if (!word) return '';
   const templates = [
@@ -2313,16 +933,13 @@ function buildContextualFollowUp(word, ctx = {}) {
     `به نظرت «${word}» چه نقشی توی این موضوع داره؟`,
     `«${word}» رو یادت هست؟ هنوز برام جالبه.`,
     `چند وقته از «${word}» حرف نزدی.`,
-    ctx.sentiment === 'negative'
-      ? `«${word}» هم ممکنه توی این حس بی‌تقصیر نباشه.`
-      : `شاید «${word}» کلید خوبی برای شروع باشه.`,
+    ctx.sentiment === 'negative' ? `«${word}» هم ممکنه توی این حس بی‌تقصیر نباشه.` : `شاید «${word}» کلید خوبی برای شروع باشه.`,
     `راستی «${word}» هم به این موضوع ربط داره، نه؟`,
     `اگه از «${word}» شروع کنیم، از کجا؟`,
   ];
   return templates[Math.floor(Math.random() * templates.length)];
 }
 
-// ترکیب کلمه یادگرفته با جواب
 function weaveWordIntoReply(reply, word, chance = 0.4) {
   if (!word || Math.random() > chance) return reply;
   const followUp = buildContextualFollowUp(word);
@@ -2344,18 +961,14 @@ function getRecentTopic() {
   return r[Math.floor(Math.random() * Math.min(r.length, 8))];
 }
 
-// ⭐ سیستم ضدتکرار
 function pickSmart(arr, key, keepLast) {
   if (!Array.isArray(arr) || arr.length === 0) return '';
   if (!currentTwin) return arr[Math.floor(Math.random() * arr.length)];
-
   keepLast = keepLast || 3;
   if (!currentTwin._recent) currentTwin._recent = {};
   const recent = currentTwin._recent[key] || [];
-
   const available = arr.filter((_, i) => !recent.includes(i));
   let picked, pickedIdx;
-
   if (available.length === 0) {
     currentTwin._recent[key] = [];
     pickedIdx = Math.floor(Math.random() * arr.length);
@@ -2364,24 +977,98 @@ function pickSmart(arr, key, keepLast) {
     picked = available[Math.floor(Math.random() * available.length)];
     pickedIdx = arr.indexOf(picked);
   }
-
   currentTwin._recent[key] = [...recent, pickedIdx].slice(-keepLast);
   return picked;
 }
 
-// ═══════════════════════════════════════════════════════════════════════
 // پایان بخش ۱ — ادامه در بخش ۲
-// ═══════════════════════════════════════════════════════════════════════// ═══════════════════════════════════════════════════════════════════════
-// 🧠 TWIN BRAIN v3 — موتور پاسخ‌دهی طبیعی (رفع تکرار)
+</script>// ═══════════════════════════════════════════════════════════════════════
+// 🔧 Hotfix بخش ۱ — pickLearnedWord بدون خطای _w
+// ═══════════════════════════════════════════════════════════════════════
+function pickLearnedWord(weighted = true) {
+  const vocab = currentTwin?.vocab;
+  if (!vocab) return null;
+
+  const good = Object.entries(vocab).filter(([w, v]) => {
+    const c = typeof v === 'object' ? v.count : v;
+    if (!c || c <= 0) return false;
+    if (w.length < 4) return false;
+    if (STOP_WORDS.has(w)) return false;
+    if (NEVER_LEARN_RE.test(w)) return false;
+    return true;
+  });
+  if (!good.length) return null;
+
+  const getC = v => typeof v === 'object' ? v.count : v;
+  if (!weighted) {
+    return good[Math.floor(Math.random() * good.length)][0];
+  }
+  const top = good.slice(0, 30);
+  const total = top.reduce((s, [, c]) => s + getC(c), 0);
+  let r = Math.random() * total;
+  for (const [word, c] of top) {
+    r -= getC(c);
+    if (r <= 0) return word;
+  }
+  return top[0][0];
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// 🧠 TWIN BRAIN v3.1 — موتور پاسخ‌دهی (رفع سوال تکراری + پارس هدف)
 // ═══════════════════════════════════════════════════════════════════════
 
 const QUESTION_START = /^(چطور|چگونه|چرا|چی|چیه|کجا|کی|آیا|میشه|می‌شه|باید|چقد|چقدر)/;
 const CMD_START = /^(بگو|بنویس|بذار|بزار|بکن|بشو|بیا|برو|بساز|بنداز)/;
 
 const TwinBrain = {
+  // ─── پارس هوشمند لیست‌ها (اهداف، علایق، چالش‌ها...) ───
   parseList(s) {
     if (!s) return [];
-    return s.split(/[,،\n]/).map(x => x.trim()).filter(Boolean);
+    let str = String(s).trim();
+    if (!str) return [];
+
+    // جدا کردن بر اساس کاما، خط جدید، «و» تنها، «جزو/حزو/شامل/از جمله»
+    let parts = str.split(
+      /[,،\n؛;]|(?:\s+و\s+)|(?:\s+(?:جزو|حزو|جزوه|شامل|شامله|از\s+جمله|مثل|مانند)\s+)/i
+    );
+
+    parts = parts.map(p => {
+      let x = p.trim();
+      // حذف حروف ربط و شروع‌کننده‌ها از ابتدای عبارت
+      x = x.replace(/^(?:و|یا|که|جزو|حزو|جزوه|شامل|شامله|از\s+جمله|مثل|مانند|مثلا|مثلاً)\s+/i, '');
+      x = x.replace(/^(?:من\s+)?(?:میخوام|می‌خوام|میخواهم|قصد\s+دارم|دوست\s+دارم|دارم\s+که|باید)\s+(?:که\s+)?/i, '');
+      // حذف افعال ربطی و پایانی از انتهای عبارت
+      x = x.replace(/\s+(?:جزو|حزو)\s+(?:اهداف|هدف|علایق|چالش‌ها|ارزش‌ها|رویاها)\s*(?:مهم)?\s*(?:من)?\s*(?:است|هست|هستن|هستند|نیست|بود|باشه|بشه)?$/i, '');
+      x = x.replace(/\s+(?:از\s+)?(?:اهداف|هدف|علایق|چالش‌ها|ارزش‌ها|رویاها)\s+(?:مهم|اصلی)?\s*(?:من)?\s*(?:است|هست|هستن|هستند|نیست|نیستن|بود|بودن|باشه|بشه|می‌باشد|میباشد)?$/i, '');
+      x = x.replace(/\s*(?:است|هست|هستن|هستند|نیست|نیستن|نیستند|بود|بودن|باشه|بشه|باشن|می‌باشد|میباشد|خواهد\s+بود|دارم|داریم|هستش|هستشون)$/i, '');
+      // حذف نقطه/علامت اضافه
+      x = x.replace(/[.!؟?]+$/g, '').trim();
+      return x;
+    });
+
+    // فیلتر کلمات عمومی و خیلی کوتاه/بلند
+    const GENERIC = /^(?:اهداف|هدف|اهدافم|هدفام|برنامه|برنامه‌ام|نقشه|رویا|رویاها|رویام|رویاهام|آرزو|آرزوها|آرزوم|چالش|چالش‌ها|چالشام|ارزش|ارزش‌ها|ارزشام|علاقه|علایق|علایقم|مهم|اصلی|کلی|زیاد|خیلی|همه)$/i;
+
+    parts = parts.filter(p => {
+      if (!p) return false;
+      if (p.length < 2) return false;
+      if (p.length > 60) return false;
+      if (GENERIC.test(p)) return false;
+      if (STOP_WORDS.has(p.toLowerCase())) return false;
+      return true;
+    });
+
+    // حذف تکراری‌ها (case-insensitive)
+    const seen = new Set();
+    const out = [];
+    for (const p of parts) {
+      const k = p.toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        out.push(p);
+      }
+    }
+    return out;
   },
 
   pick(arr) {
@@ -2434,33 +1121,34 @@ const TwinBrain = {
     return words.filter(w => vocab[w]);
   },
 
-  // ─── سازنده پاسخ ───
+  // ─── سازنده پاسخ (تضمین حداکثر ۱ سؤال) ───
   buildReply({ opening, body, question, word, extra, useWordChance }) {
     const parts = [];
     if (opening) parts.push(opening);
     if (body) parts.push(body);
     if (extra) parts.push(extra);
 
-    let text = parts.join(' ');
+    let text = parts.join(' ').trim();
 
+    // کلمه یادگرفته — فقط جمله‌ی خبری (بدون علامت سؤال) تا سوال تکراری نشود
     const vocabSize = currentTwin ? Object.keys(currentTwin.vocab || {}).length : 0;
     const wChance = typeof useWordChance === 'number' ? useWordChance : 0.35;
     if (word && vocabSize >= 5 && Math.random() < wChance) {
       const tpls = [
-        `راستی «${word}» هم به این موضوع مربوطه، نه؟`,
-        `داشتم به «${word}» فکر می‌کردم — چه خبر ازش؟`,
-        `«${word}» یادم افتاد وقتی حرفت رو شنیدم.`,
-        `راستی «${word}» چی شد؟`,
-        `به نظرت «${word}» چه نقشی توی این ماجرا داره؟`,
-        `«${word}» هنوز توی ذهنمه — تو چطور؟`,
-        `شاید بد نباشه یه نگاه تازه به «${word}» بندازیم.`,
+        `راستی «${word}» هم هنوز توی ذهنمه.`,
+        `داشتم به «${word}» هم فکر می‌کردم.`,
+        `«${word}» هم برام جالبه.`,
+        `راستی یاد «${word}» هم افتادم.`,
+        `شاید بد نباشه بعداً یه نگاه تازه به «${word}» بندازیم.`,
         `چند وقته از «${word}» حرف نزدی.`,
+        `«${word}» هنوز توی خاطرم مونده.`,
+        `«${word}» هم به این موضوع ربط داره.`,
       ];
       text += '\n\n' + this.pick(tpls);
     }
 
     if (question) text += ' ' + question;
-    return text;
+    return text.trim();
   },
 
   // ═══════════════════════════════════════════════════════
@@ -2496,7 +1184,7 @@ const TwinBrain = {
       convoLength: (twin.conversation || []).length,
     };
 
-    // پیام خالی
+    // ═══ ۰) پیام خالی ═══
     if (!text) {
       return this.smart([
         'چیزی ننوشتی!',
@@ -2506,7 +1194,19 @@ const TwinBrain = {
       ], 'empty');
     }
 
-    // ۱) سلام
+    // ═══ ۰.۵) تایید کوتاه (خب، باشه، اوکی، آره، بله) ═══
+    if (/^(خب|خُب|باشه|اوکی|ok|حله|حتما|آره|اره|بله|درسته|صحیح|ایول|مرحبا)[\s!.,؟?]*$/i.test(text)) {
+      return this.smart([
+        'خب، ادامه بده. چی توی ذهنته؟',
+        'باشه. حالا بگو ببینم قدم بعدی چیه.',
+        'اوکی! من گوشم با توئه.',
+        'آفرین. همینطور ادامه بده.',
+        'درسته. خب، بعدش چی؟',
+        'حله! حالا بریم سراغ اصل مطلب.',
+      ], 'ack-short');
+    }
+
+    // ═══ ۱) سلام ═══
     if (/^(سلام|درود|سلا|hi|hello|hey|صبح بخیر|شب بخیر|عصر بخیر|خسته نباشی|چطوری|خوبی|چه خبر|چخبر|چه‌خبر)/.test(text)) {
       const greetings = [
         `سلام ${ctx.userName}! خوبی؟ چه خبرا؟ 😊`,
@@ -2538,24 +1238,25 @@ const TwinBrain = {
       if (twin.mood === 'خسته') {
         r += '\n\nشنیدم حالت خوب نیست. یه استراحت کوچیک به خودت بده.';
       } else if (twin.mood === 'درخشان') {
-        r += '\n\nامروز که پرانرژی‌ای! بیا از این انرژی استفاده کنیم.';
+        r += '\n\nامروز که پرانرژیهستی، بیا از این انرژی استفاده کنیم.';
       } else if (twin.mood === 'آرام') {
         r += '\n\nامروز یه روز آرومه. وقت خوبیه برای فکر کردن.';
       }
 
+      // کلمه یادگرفته — خبری (بدون سوال اضافه)
       if (ctxWord && vocabSize >= 5 && Math.random() < 0.4) {
         const wordTpls = [
-          `راستی «${ctxWord}» چی شد؟`,
+          `راستی «${ctxWord}» هم هنوز توی ذهنمه.`,
           `داشتم به «${ctxWord}» فکر می‌کردم.`,
-          `«${ctxWord}» یادم افتاد — چه خبر ازش؟`,
-          `راستی درباره‌ی «${ctxWord}» چه خبر؟`,
+          `راستی یاد «${ctxWord}» افتادم.`,
+          `«${ctxWord}» هم برام جالبه.`,
         ];
         r += '\n\n' + this.pick(wordTpls);
       }
       return r;
     }
 
-    // ۲) معرفی
+    // ═══ ۲) معرفی ═══
     if (/کی هستی|تو کی|معرفی|خودت|اسمت چیه|اسم تو/.test(text)) {
       let d = `من ${ctx.twinName} هستم — دوقلوی دیجیتال تو.\n`;
       d += `🎭 شخصیتم: ${this.describeTraits(ctx.traits)}.\n`;
@@ -2567,7 +1268,7 @@ const TwinBrain = {
       return d;
     }
 
-    // ۳) حالت منفی
+    // ═══ ۳) حالت منفی ═══
     if (sentiment === 'negative') {
       const openings = [
         `می‌فهمم چه حسی داری ${ctx.userName} جان.`,
@@ -2586,7 +1287,7 @@ const TwinBrain = {
         `یه روزایی هست که آدم فقط می‌خواد بشینه و گریه کنه. عادیه.`,
         `بیا به جای اینکه به همه‌چیز فکر کنیم، فقط یه قدم کوچیک برداریم.`,
         `این حس رو انکار نکن. بپذیرش. بعد ببین چه کاری می‌شه کرد.`,
-        `گاهی باید از خودمون بپرسیم: «چه چیزی دست منه؟» و همون رو درست کنیم.`,
+        `گاهی باید از خودمون بپرسیم چه چیزی دست منه، و همون رو درست کنیم.`,
         `حرف زدن درباره‌ش یه قدم بزرگه — همین که گفتی، خوبه.`,
         `سختی‌ها میان و می‌رن، ولی چیزی که می‌مونه تجربه‌ست.`,
         `می‌دونم گاهی هیچی سر جاش نیست. ولی داری تلاش می‌کنی، همین مهمه.`,
@@ -2594,9 +1295,9 @@ const TwinBrain = {
       let r = this.smart(openings, 'neg-open') + ' ' + this.smart(bodies, 'neg-body');
 
       if (ctx.challenges.length && Math.random() < 0.6) {
-        r += `\n\nیادمه با چالش «${ctx.challenges[0]}» هم درگیری. شاید همین الان تأثیر داره؟`;
+        r += `\n\nیادمه با چالش «${ctx.challenges[0]}» هم درگیری. شاید همین الان تأثیر داره.`;
       } else if (ctxWord && vocabSize >= 5 && Math.random() < 0.5) {
-        r += `\n\nراستی، «${ctxWord}» هم ممکنه بی‌تقصیر نباشه، نه؟`;
+        r += `\n\nراستی، «${ctxWord}» هم ممکنه بی‌تقصیر نباشه.`;
       }
 
       const questions = [
@@ -2607,11 +1308,11 @@ const TwinBrain = {
         'از کی این حس شروع شد؟',
         'می‌خوای با هم یه راه‌حل پیدا کنیم؟',
       ];
-      r += ' ' + this.smart(questions, 'neg-q');
+      r += '\n\n' + this.smart(questions, 'neg-q');
       return r;
     }
 
-    // ۴) حالت مثبت
+    // ═══ ۴) حالت مثبت ═══
     if (sentiment === 'positive') {
       const openings = [
         `چه عالی! 😄`, `آفرین ${ctx.userName}!`, `چه خبر خوبی!`,
@@ -2621,19 +1322,19 @@ const TwinBrain = {
         `وای، چه خبر خوبی!`, `اینو دوست دارم!`,
       ];
       const bodies = [
-        `این انرژی مثبتت رو دوست دارم!`,
+        `این انرژی مثبتت رو دوست دارم.`,
         `همین حس خوب رو نگه دار.`,
-        `انرژی مثبت مسری‌ست — بذار به بقیه هم برسه.`,
+        `انرژی مثبت مسریه و می‌تونه به بقیه هم برسه.`,
         `این حس قشنگ رو توی ذهنت ثبت کن.`,
         `روزت رو با همین روحیه ادامه بده.`,
         `این حس خوب، نتیجه‌ی تلاش خودته.`,
-        `چه خبر خوبی، خوشحال شدم!`,
+        `چه خبر خوبی، خوشحال شدم.`,
         `بهت افتخار می‌کنم.`,
       ];
       let r = this.smart(openings, 'pos-open') + ' ' + this.smart(bodies, 'pos-body');
 
       if (ctxWord && vocabSize >= 5 && Math.random() < 0.5) {
-        r += `\n\nراستی «${ctxWord}» هم انگار داره خوب پیش می‌ره، نه؟`;
+        r += `\n\nراستی «${ctxWord}» هم انگار داره خوب پیش می‌ره.`;
       }
 
       const questions = [
@@ -2643,57 +1344,104 @@ const TwinBrain = {
         'این حس رو با کسی شریک شدی؟',
         'چه چیزی بیشتر از همه خوشحالت کرد؟',
       ];
-      r += ' ' + this.smart(questions, 'pos-q');
+      r += '\n\n' + this.smart(questions, 'pos-q');
       return r;
     }
 
-    // ۵) تطبیق علایق
+    // ═══ ۵) تطبیق علایق ═══
     for (const interest of ctx.interests) {
       if (interest && text.includes(interest.toLowerCase())) {
         const openings = [
-          `آره، ${interest} یکی از علایق اصلی‌مونه!`,
+          `آره، ${interest} یکی از علایق اصلی‌مونه.`,
           `${interest}؟ چه جالب!`,
           `${interest} واقعاً دنیای قشنگیه.`,
-          `درباره‌ی ${interest} — چه حسی بهت می‌ده؟`,
           `${interest} یادم بود!`,
           `چه خوب که به ${interest} علاقه داری.`,
         ];
         const bodies = [
-          `چی توی ذهنته درباره‌ش؟`,
           `بیا یه قدم کوچیک امروز برداریم.`,
-          `جدیدترین تجربه‌ات چی بوده؟`,
           `از کجا شروعش کردی؟`,
-          `چه چیزی برات جذابه توش؟`,
           `چند وقته بهش علاقه داری؟`,
+          `جدیدترین تجربه‌ات چی بوده؟`,
+          `چه چیزی برات جذابه توش؟`,
         ];
         let r = this.smart(openings, `int-open-${interest}`) + ' ' + this.smart(bodies, `int-body-${interest}`);
 
         if (ctxWord && vocabSize >= 5 && Math.random() < 0.4) {
-          r += `\n\nراستی «${ctxWord}» هم به ${interest} ربط داره، نه؟`;
+          r += `\n\nراستی «${ctxWord}» هم به ${interest} ربط داره.`;
         }
         return r;
       }
     }
 
-    // ۶) اهداف
+    // ═══ ۶) نقشه / قدم‌ها (NEW — قبل از اهداف تا تکراری نشود) ═══
+    if (/(?:قدم\s*(?:اول|دوم|سوم|چهارم|پنجم|۱|۲|۳|1|2|3|بعدی|بعد))|مرحله\s*(?:اول|دوم|سوم|بعدی)|نقشه\s*راه|پلن\s+داری|مراحل\s+کار/.test(text) &&
+        /(?:میخوام|می‌خوام|میخواهم|باید|اول|دوم|قدم|مرحله)/.test(text)) {
+      const openings = [
+        `چه عالی که قدم‌هات رو مشخص کردی!`,
+        `این عالیه! وقتی قدم‌ها روشن باشن، مسیر راحت‌تر می‌شه.`,
+        `خیلی خوبه که از قبل نقشه داری.`,
+        `آفرین! این یعنی داری از حرف به عمل می‌رسی.`,
+        `قدم‌های مشخص، بهترین راه برای جلوگیری از سردرگمی‌ان.`,
+      ];
+      const bodies = [
+        `قدم‌های کوچیک و پیوسته، نتیجه‌ی بزرگ می‌سازن.`,
+        `مهم اینه که هر روز حتی ۱۰ دقیقه هم که شده بهش فکر کنی.`,
+        `به نظرم برای هر قدم یه زمان مشخص تعیین کن.`,
+        `اینکه اولویت‌بندی کردی، خودش نصف راهه.`,
+        `هر قدم رو که تموم کردی، یه تیک کوچیک به خودت بده.`,
+      ];
+      let r = this.smart(openings, 'step-open') + ' ' + this.smart(bodies, 'step-body');
+
+      if (ctxWord && vocabSize >= 5 && Math.random() < 0.35) {
+        r += `\n\nراستی «${ctxWord}» هم توی این نقشه جا داره.`;
+      }
+
+      const questions = [
+        `از کدوم قدم شروع می‌کنی امروز؟`,
+        `فکر می‌کنی کدوم قدم سخت‌تر باشه؟`,
+        `برای قدم اولت چه زمانی تعیین کردی؟`,
+        `دوست داری برات یه چک‌لیست کوچیک بسازیم؟`,
+      ];
+      r += '\n\n' + this.smart(questions, 'step-q');
+      return r;
+    }
+
+    // ═══ ۷) اهداف ═══
     if (/هدف|آرزو|برنامه|می‌خوام|میخوام|باید|قصد دارم|نیت|نقشه/.test(text)) {
-      if (ctx.goals.length) {
-        const goal = this.smart(ctx.goals, 'goal-pick');
-        let r = `هدف اصلی‌ت «${goal}» هست.`;
-        r += ' ' + this.smart([
-          `بیا به قدم‌های کوچیک بشکنیم.`,
-          `اولین قدم چیه؟`,
-          `از کجا شروع کردی تا حالا؟`,
-          `چه چیزی جلوت رو گرفته؟`,
-          `چه منابعی داری که به کارت بیاد؟`,
+      const goals = ctx.goals;
+      if (goals.length) {
+        let opening;
+        if (goals.length === 1) {
+          opening = `هدفت «${goals[0]}» هست.`;
+        } else if (goals.length === 2) {
+          opening = `دو تا هدف داری: «${goals[0]}» و «${goals[1]}».`;
+        } else {
+          const rest = goals.length - 2;
+          opening = `چند هدف داری؛ مثل «${goals[0]}»، «${goals[1]}» و ${faNum(rest)} تای دیگه.`;
+        }
+
+        // بدنه‌ها فقط خبری (بدون ؟)
+        const body = this.smart([
+          `بیا به قدم‌های کوچیک بشکنیمشون.`,
+          `بهترین راه اینه که از کوچیک‌ترین قدم شروع کنی.`,
+          `مهم اینه که پیوسته باشی، نه سریع.`,
+          `به نظرم اول ببین چه منابعی داری.`,
+          `گاهی یه نقشه‌ی ساده بیشتر از یه نقشه‌ی پیچیده جواب می‌ده.`,
         ], 'goal-body');
-        r += ' ' + this.smart([
-          `اولین قدم امروز چیه؟`,
-          `این هفته چه کاری می‌تونی بکنی براش؟`,
-          `دو قدم بعدی چیه؟`,
-          `چطور می‌فهمی داری پیش می‌ری؟`,
+
+        const question = this.smart([
+          `از کدوم شروع کردی تا حالا؟`,
+          `کدوم برات مهم‌تره؟`,
+          `اولین قدم امروزت برای کدومشه؟`,
+          `این هفته چه کاری می‌تونی براش بکنی؟`,
+          `چه چیزی جلوت رو گرفته؟`,
+          `دوست داری از کدومش شروع کنیم؟`,
         ], 'goal-q');
-        if (ctxWord && vocabSize >= 5 && Math.random() < 0.4) {
+
+        let r = opening + ' ' + body + '\n\n' + question;
+
+        if (ctxWord && vocabSize >= 5 && Math.random() < 0.35) {
           r += `\n\nراستی، «${ctxWord}» هم می‌تونه به این هدف کمک کنه.`;
         }
         return r;
@@ -2701,63 +1449,81 @@ const TwinBrain = {
       return 'هنوز هدفت رو ثبت نکردی! از تنظیمات دوقلو برام بنویس تا باهم براش برنامه بریزیم.';
     }
 
-    // ۷) چالش‌ها
+    // ═══ ۸) چالش‌ها ═══
     if (/سختی|مشکل|چالش|نگرانی|ترس|خسته|درمونده|دلسرد|کلاف|استرس|اضطراب|تشویش|دغدغه/.test(text)) {
-      let r;
+      let opening, question;
       if (ctx.challenges.length) {
-        const ch = this.pick(ctx.challenges);
-        r = `با توجه به چالشی که گفتی («${ch}»)، این راهکار رو ببین:`;
-        r += ' ' + this.smart([
+        const ch = this.smart(ctx.challenges, 'ch-pick');
+        opening = `با توجه به چالشی که گفتی («${ch}»)، این راهکار رو ببین: `;
+        opening += this.smart([
           `اول ببین واقعاً چقدر بزرگه، بعد یه قدم خیلی کوچیک بردار.`,
           `ببین کدوم قسمتش دست خودته و کدوم دست دیگران.`,
           `اگه دوستت همین مشکل رو داشت، بهش چی می‌گفتی؟`,
           `بزرگ‌ترین ترست چیه؟ بعد کوچیک‌ترین قدمت.`,
           `بیا سه تا راه حل ممکن رو با هم لیست کنیم.`,
         ], 'ch-body');
-        r += ' ' + this.smart([
-          'چه حسی بهت می‌ده؟',
-          'کدوم بخشش رو می‌تونی امروز شروع کنی؟',
-          'از ۱ تا ۱۰ چقدر مهمه؟',
+        question = this.smart([
+          `کدوم بخشش رو می‌تونی امروز شروع کنی؟`,
+          `از ۱ تا ۱۰ چقدر مهمه؟`,
+          `چه حسی بهت می‌ده؟`,
         ], 'ch-q');
       } else {
-        r = this.smart([
-          'بیا اول ببینیم این مشکل چقدر بزرگه. از ۱ تا ۱۰ چند؟',
-          'کدوم بخشش دست خودته و کدوم دست دیگران؟',
-          'اگه دوستت همین مشکل رو داشت، بهش چی می‌گفتی؟',
-          'بزرگ‌ترین ترست چیه؟ بعد کوچیک‌ترین قدمت.',
-          'بیا سه تا راه حل ممکن رو با هم لیست کنیم.',
-        ], 'ch-generic');
+        opening = this.smart([
+          `بیا اول ببینیم این مشکل چقدر بزرگه.`,
+          `بیا با هم یه نگاه تازه بهش بندازیم.`,
+          `بیا سه تا راه حل ممکن رو با هم لیست کنیم.`,
+        ], 'ch-open');
+        question = this.smart([
+          `از ۱ تا ۱۰ چقدر بزرگه؟`,
+          `کدوم بخشش دست خودته و کدوم دست دیگران؟`,
+          `اگه دوستت همین مشکل رو داشت، بهش چی می‌گفتی؟`,
+          `بزرگ‌ترین ترست چیه؟`,
+        ], 'ch-q');
       }
-      if (ctxWord && vocabSize >= 5 && Math.random() < 0.4) {
+      let r = opening + '\n\n' + question;
+      if (ctxWord && vocabSize >= 5 && Math.random() < 0.35) {
         r += `\n\nراستی «${ctxWord}» چی؟ اون هم توی این ماجراست؟`;
       }
       return r;
     }
 
-    // ۸) مشورت
+    // ═══ ۹) مشورت ═══
     if (/نظرت|فکرت|عقیدت|توصیه|پیشنهاد|چیکار کنم|چه کار کنم|چه کنم|به نظرت|باید چیکار|نظری داری/.test(text)) {
       return this.advise(ctx, text);
     }
 
-    // ۹) رویاها
+    // ═══ ۱۰) رویاها ═══
     if (/رویا|آرزوی|دوست دارم|آرزو|آرزومنده/.test(text)) {
       if (ctx.dreams.length) {
-        const dream = this.pick(ctx.dreams);
+        const dream = this.smart(ctx.dreams, 'dream-pick');
         return this.buildReply({
-          opening: this.smart(['رویاهات قشنگن.', 'این رویا ارزش دنبال کردن داره.', 'چه آرزوی قشنگی!', 'این رویا خیلی بزرگه.'], 'dream-open'),
+          opening: this.smart([
+            `رویاهات قشنگن.`,
+            `این رویا ارزش دنبال کردن داره.`,
+            `چه آرزوی قشنگی!`,
+            `این رویا خیلی بزرگه.`,
+          ], 'dream-open'),
           body: `«${dream}» — بیا یه قدم کوچیک به سمتش برداریم.`,
-          question: this.smart(['از کجا شروع کنیم؟', 'این هفته چه کاری می‌تونی بکنی براش؟', 'چی باعث شد این رویا رو داشته باشی؟'], 'dream-q'),
+          question: this.smart([
+            'از کجا شروع کنیم؟',
+            'این هفته چه کاری می‌تونی بکنی براش؟',
+            'چی باعث شد این رویا رو داشته باشی؟',
+          ], 'dream-q'),
           word: ctxWord,
         });
       }
       return 'هنوز رویاهات رو برام ننوشتی. از تنظیمات دوقلو اضافه‌شون کن تا باهم براشون برنامه بریزیم.';
     }
 
-    // ۱۰) شغل/رشته
+    // ═══ ۱۱) شغل/رشته ═══
     if (/شغل|کار|رشته|تحصیل|دانشگاه|درس|مدرسه|حرفه|پیشه/.test(text)) {
       if (ctx.occupation) {
         return this.buildReply({
-          opening: this.smart([`${ctx.occupation}؟ چه عالی!`, `پس ${ctx.occupation} هستی!`, `${ctx.occupation} — مسیر جالبیه.`], 'occ-open'),
+          opening: this.smart([
+            `${ctx.occupation}؟ چه عالی!`,
+            `پس ${ctx.occupation} هستی!`,
+            `${ctx.occupation} — مسیر جالبیه.`,
+          ], 'occ-open'),
           body: this.smart([
             'چی باعث شد این مسیر رو انتخاب کنی؟',
             'از کارت راضی هستی؟',
@@ -2770,10 +1536,10 @@ const TwinBrain = {
       return 'هنوز شغلت رو ثبت نکردی. از تنظیمات دوقلو اضافه‌ش کن تا باهم بیشتر حرف بزنیم.';
     }
 
-    // ۱۱) ارزش‌ها
+    // ═══ ۱۲) ارزش‌ها ═══
     if (/ارزش|مهم|اصول|باور|اعتقاد|اصل/.test(text)) {
       if (ctx.values.length) {
-        const val = this.pick(ctx.values);
+        const val = this.smart(ctx.values, 'val-pick');
         return this.buildReply({
           opening: `«${val}» یکی از ارزش‌های مهمته.`,
           body: this.smart([
@@ -2787,7 +1553,7 @@ const TwinBrain = {
       return 'ارزش‌هات رو هنوز ثبت نکردی. از تنظیمات دوقلو اضافه‌شون کن تا بیشتر حرف بزنیم.';
     }
 
-    // ۱۲) شعار
+    // ═══ ۱۳) شعار ═══
     if (/شعار|motto/.test(text)) {
       if (ctx.motto) {
         return `شعارمون «${ctx.motto}» هست. امروز چقدر بهش عمل کردی؟`;
@@ -2795,17 +1561,27 @@ const TwinBrain = {
       return 'یه شعار برام بنویس که هر روز یادم بیاری!';
     }
 
-    // ۱۳) چک‌این / حال
+    // ═══ ۱۴) چک‌این / حال ═══
     if (/حالم|حال من|چطوری|خوبم|بدم|بد نیست|معمولی|حال و هوا/.test(text)) {
       return this.buildReply({
-        opening: this.smart(['مرسی که پرسیدی.', 'خوبم، خودت چطوری؟', 'ممنون! من که خوبم.', 'به لطف تو خوبم.'], 'mood-open'),
+        opening: this.smart([
+          'مرسی که پرسیدی.',
+          'خوبم، خودت چطوری؟',
+          'ممنون! من که خوبم.',
+          'به لطف تو خوبم.',
+        ], 'mood-open'),
         body: `من امروز حالم ${ctx.mood}ه.`,
-        question: this.smart(['تو چطوری؟', 'حال و هوای امروزت چطوره؟', 'خودت چه حسی داری؟', 'امروز چطور بود برات؟'], 'mood-q'),
+        question: this.smart([
+          'تو چطوری؟',
+          'حال و هوای امروزت چطوره؟',
+          'خودت چه حسی داری؟',
+          'امروز چطور بود برات؟',
+        ], 'mood-q'),
         word: ctxWord,
       });
     }
 
-    // ۱۴) تشکر
+    // ═══ ۱۵) تشکر ═══
     if (/مرسی|ممنون|سپاس|دستت درد نکنه|لطف کردی|خسته نباشی/.test(text)) {
       return this.smart([
         'خواهش می‌کنم! کاری نکردم.',
@@ -2820,7 +1596,7 @@ const TwinBrain = {
       ], 'thanks');
     }
 
-    // ۱۵) خداحافظی
+    // ═══ ۱۶) خداحافظی ═══
     if (/خداحافظ|بای|خدافظ|فعلا|بعدا|می‌بینمت|خدانگهدار|بدرود/.test(text)) {
       return this.smart([
         `خداحافظ ${ctx.userName}! مراقب خودت باش 👋`,
@@ -2834,12 +1610,12 @@ const TwinBrain = {
       ], 'bye');
     }
 
-    // ۱۶) سوال
+    // ═══ ۱۷) سؤال ═══
     if (sentiment === 'question' || text.includes('?') || text.includes('؟') || QUESTION_START.test(text)) {
       return this.advise(ctx, text);
     }
 
-    // ۱۷) پیام‌های کوتاه
+    // ═══ ۱۸) پیام‌های کوتاه ═══
     if (text.length <= 3) {
       return this.smart([
         'بیشتر توضیح بده تا بهتر بفهمم.',
@@ -2850,7 +1626,7 @@ const TwinBrain = {
       ], 'short');
     }
 
-    // ۱۸) دستور
+    // ═══ ۱۹) دستور ═══
     if (CMD_START.test(text)) {
       return this.smart([
         'باشه، ولی اول بگو دقیقاً چی می‌خوای.',
@@ -2860,7 +1636,7 @@ const TwinBrain = {
       ], 'cmd');
     }
 
-    // ۱۹) عمومی — پاسخ ترکیبی
+    // ═══ ۲۰) عمومی — پاسخ ترکیبی (حداکثر ۱ سؤال) ═══
     const generalOpenings = [
       `این که گفتی برام جالبه.`,
       `داشتم به حرفت فکر می‌کردم.`,
@@ -2875,20 +1651,21 @@ const TwinBrain = {
       `یه نکته‌ی تازه توی حرفت بود.`,
       `خب، اینو باید یه کم بیشتر بازش کنیم.`,
     ];
+    // این بدنه‌ها همه خبری هستند (بدون ؟)
     const generalBodies = [
       `بیا یه کم عمیق‌تر بریم توش.`,
-      `به نظرت چه چیزی پشت این موضوعه؟`,
-      `اگه بخوایم از زاویه دیگه‌ای نگاه کنیم چی؟`,
-      `این موضوع چه تأثیری روی زندگیت داشته؟`,
-      `چی باعث شد به این فکر کنی؟`,
-      `آخرین باری که همچین حسی داشتی کِی بود؟`,
-      `اگه بخوای یه قدم عملی برداری، چی می‌تونی بکنی؟`,
-      `بیا ببینیم از کجا شروع کنیم.`,
+      `می‌تونیم از زاویه‌ی دیگه‌ای هم نگاهش کنیم.`,
+      `این موضوع می‌تونه روی خیلی چیزا تأثیر بذاره.`,
+      `گاهی فکر کردن به این‌جور چیزا مسیر رو روشن‌تر می‌کنه.`,
+      `بیا ببینیم از کجا می‌تونیم شروع کنیم.`,
+      `هر موضوعی که ذهن رو درگیر می‌کنه، یه پیام داره.`,
+      `بیا یه قدم عملی کوچیک براش پیدا کنیم.`,
+      `این‌جور فکر کردن‌ها معمولاً به یه بینش تازه می‌رسه.`,
     ];
     let r = this.smart(generalOpenings, 'gen-open') + ' ' + this.smart(generalBodies, 'gen-body');
 
-    if (ctxWord && vocabSize >= 5 && Math.random() < 0.4) {
-      r += `\n\nراستی «${ctxWord}» هم به این ربط داره، نه؟`;
+    if (ctxWord && vocabSize >= 5 && Math.random() < 0.35) {
+      r += `\n\nراستی «${ctxWord}» هم به این موضوع ربط داره.`;
     }
 
     const followUps = [
@@ -2898,7 +1675,7 @@ const TwinBrain = {
       'چه حسی بهت داد؟',
       'چی شد که اینطور شد؟',
     ];
-    r += ' ' + this.smart(followUps, 'gen-follow');
+    r += '\n\n' + this.smart(followUps, 'gen-follow');
 
     return r;
   },
@@ -2921,7 +1698,7 @@ const TwinBrain = {
       return this.smart([
         'چطور؟ بیا قدم به قدم بریم. اول: چی می‌خوای؟ دوم: چه موانعی هست؟ سوم: اولین قدم چیه؟',
         'راه‌های مختلفی هست. یکی‌ش اینه که از کوچیک‌ترین قدم شروع کنی.',
-        'بهترین راه اینه که اول هدف رو دقیق کنی، بعد یه نقشه ساده بکشی.',
+        'بهترین راه اینه که اول هدف رو دقیق کنی، بعد یه نقشه‌ی ساده بکشی.',
         'چند راه داری: اول خودت امتحان کن، بعد از دیگران بپرس، بعد مشورت کن.',
         'اول ببین دقیقاً چی می‌خوای. بعد ببین چه چیزی جلوت رو گرفته. بعد اولین قدم رو بردار.',
       ], 'adv-how');
@@ -2937,20 +1714,20 @@ const TwinBrain = {
     }
 
     const advices = [
-      `به نظرم اول ببین دقیقاً چی می‌خوای. بعد ببین چه موانعی هست. بعد اولین قدم رو بردار.`,
-      `پیشنهادم اینه: مشکل رو به تیکه‌های کوچیک بشکن. بعد یکی‌یکی حلشون کن.`,
+      `به نظرم اول ببین دقیقاً چی می‌خوای، بعد ببین چه موانعی هست و بعد اولین قدم رو بردار.`,
+      `پیشنهادم اینه: مشکل رو به تیکه‌های کوچیک بشکن، بعد یکی‌یکی حلشون کن.`,
       `من می‌گم اول یه نفس عمیق بکش، بعد با یه لیست ساده شروع کن.`,
       `به نظرم بهترین کار اینه که با یه نفر دیگه هم مشورت کنی.`,
-      `راستش تجربه‌ی خودم می‌گه: گاهی بهترین تصمیم، تصمیمیه که سریع‌تر گرفته بشه.`,
-      `به نظرم اولویت‌هات رو مشخص کن. بعد از بالا به پایین برو.`,
-      `به نظرم یه دفعه به کل ماجرا نگاه نکن. تیکه‌تیکه‌اش کن.`,
-      `پیشنهاد من اینه که از تجربه‌ی دیگران استفاده کنی.`,
+      `راستش تجربه‌ی خودم می‌گه گاهی بهترین تصمیم، تصمیمی‌ست که سریع‌تر گرفته بشه.`,
+      `به نظرم اولویت‌هات رو مشخص کن، بعد از بالا به پایین برو.`,
+      `به نظرم یه‌دفعه به کل ماجرا نگاه نکن، تیکه‌تیکه‌اش کن.`,
+      `پیشنهاد من اینه که از تجربه‌ی دیگران هم استفاده کنی.`,
     ];
 
     let r = this.smart(advices, 'advice');
 
-    if (ctx.ctxWord && Math.random() < 0.4) {
-      r += `\n\nراستی «${ctx.ctxWord}» چی؟ اون هم توی این تصمیم نقش داره؟`;
+    if (ctx.ctxWord && Math.random() < 0.35) {
+      r += `\n\nراستی «${ctx.ctxWord}» هم توی این تصمیم نقش داره.`;
     }
 
     return r;
@@ -3160,11 +1937,49 @@ function loadTwin(userId) {
   if (typeof t.brainSize !== 'number') t.brainSize = 0;
   if (typeof t.lastLearnedAt === 'undefined') t.lastLearnedAt = null;
 
+  // مهاجرت فرمت قدیمی vocab
   Object.keys(t.vocab).forEach(w => {
     if (typeof t.vocab[w] === 'number') {
       t.vocab[w] = { count: t.vocab[w], firstSeen: Date.now(), lastUsed: Date.now() };
     }
   });
+
+  // 🧹 پاک‌سازی واژگان آلوده (مثل «اره»، «حزو»، «جزو»، کلمات کوتاه)
+  Object.keys(t.vocab).forEach(w => {
+    if (
+      w.length < 3 ||
+      STOP_WORDS.has(w) ||
+      NEVER_LEARN_RE.test(w) ||
+      !t.vocab[w] ||
+      (typeof t.vocab[w] === 'object' && (!t.vocab[w].count || t.vocab[w].count <= 0))
+    ) {
+      delete t.vocab[w];
+    }
+  });
+
+  // پاک‌سازی associations از کلمات حذف‌شده
+  Object.keys(t.associations).forEach(w => {
+    if (!t.vocab[w]) {
+      delete t.associations[w];
+      return;
+    }
+    Object.keys(t.associations[w]).forEach(other => {
+      if (!t.vocab[other]) delete t.associations[w][other];
+    });
+  });
+
+  // پاک‌سازی recentTopics
+  t.recentTopics = t.recentTopics.filter(w => t.vocab[w]);
+
+  // پاک‌سازی phrases از عبارات تک‌کلمه‌ای/بیمعنی
+  Object.keys(t.phrases).forEach(p => {
+    const ws = p.split(/\s+/);
+    if (ws.every(w => STOP_WORDS.has(w) || NEVER_LEARN_RE.test(w))) {
+      delete t.phrases[p];
+    }
+  });
+
+  t.brainSize = Object.keys(t.vocab).length;
 
   DB.saveTwins(twins);
   return t;
@@ -3247,7 +2062,7 @@ function startHeartbeat() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// 📊 PUBLIC STATS
+// 📊 PUBLIC STATS + BROADCAST
 // ═══════════════════════════════════════════════════════════════════════
 
 function loadPublicStats() {
@@ -3295,10 +2110,6 @@ function loadPublicStats() {
   `;
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-// 📢 BROADCAST
-// ═══════════════════════════════════════════════════════════════════════
-
 function updateBroadcastBanner() {
   const msg = DB.getSettings().broadcast || '';
   ['#broadcast-landing', '#broadcast-dashboard'].forEach(sel => {
@@ -3309,17 +2120,12 @@ function updateBroadcastBanner() {
         : '';
     }
   });
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// پایان بخش ۲ — ادامه در بخش ۳
-// ═══════════════════════════════════════════════════════════════════════// ═══════════════════════════════════════════════════════════════════════
+}// ═══════════════════════════════════════════════════════════════════════
 // 🎨 RENDERING — Twin UI
 // ═══════════════════════════════════════════════════════════════════════
 
 function renderTwin() {
   if (!currentTwin) return;
-  // نام و آواتار
   const nameEl = $('#twin-name');
   if (nameEl) nameEl.textContent = currentTwin.name || 'دوقلوی من';
   const avatarBig = $('#twin-avatar-big');
@@ -3327,7 +2133,6 @@ function renderTwin() {
   const moodEl = $('#twin-mood');
   if (moodEl) moodEl.textContent = `حال‌وهوا: ${currentTwin.mood || 'آرام'}`;
 
-  // فرم‌ها
   const nameInput = $('#twin-name-input');
   if (nameInput) nameInput.value = currentTwin.name || '';
   const fields = {
@@ -3344,7 +2149,6 @@ function renderTwin() {
     if (el) el.value = currentTwin[key] || '';
   });
 
-  // Traits
   const traitMap = {
     '#trait-energy': 'energy',
     '#trait-focus': 'focus',
@@ -3357,16 +2161,12 @@ function renderTwin() {
     if (el) el.value = currentTwin.traits?.[key] ?? 50;
   });
 
-  // آواتار انتخاب‌شده
   const avatarPicker = $('#avatar-picker');
   if (avatarPicker) {
     avatarPicker.querySelectorAll('.avatar-option').forEach(opt => {
       opt.classList.remove('active');
       const av = opt.dataset.avatar;
       if (av && av === currentTwin.avatar) opt.classList.add('active');
-      // برای آواتار عکس
-      if (av === 'custom' && isImageAvatar(currentTwin.avatar)) opt.classList.add('active');
-      // آپدیت محتوای آپلود
       if (opt.classList.contains('avatar-upload')) {
         if (isImageAvatar(currentTwin.avatar)) {
           opt.innerHTML = `<img src="${currentTwin.avatar}" alt="avatar"><input type="file" id="avatar-upload-input" accept="image/*">`;
@@ -3374,7 +2174,6 @@ function renderTwin() {
         }
       }
     });
-    // re-bind upload
     const uploadInput = $('#avatar-upload-input');
     if (uploadInput) {
       uploadInput.addEventListener('change', e => {
@@ -3405,6 +2204,11 @@ function renderConversation() {
 function appendMessageToDOM(msg, animate = true) {
   const box = $('#chat-messages');
   if (!box) return;
+
+  // اگر پیام اول است و پیام «خالی» بود، حذفش کن
+  const emptyHint = box.querySelector('div[style*="text-align:center"]');
+  if (emptyHint) emptyHint.remove();
+
   const div = document.createElement('div');
   div.className = `chat-msg ${msg.from === 'user' ? 'user' : 'bot'}`;
   if (!animate) div.style.animation = 'none';
@@ -3413,7 +2217,9 @@ function appendMessageToDOM(msg, animate = true) {
     ? '👤'
     : avatarHTML(currentTwin?.avatar, '🤖');
 
-  const time = msg.at ? new Date(msg.at).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }) : '';
+  const time = msg.at
+    ? new Date(msg.at).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
+    : '';
 
   div.innerHTML = `
     <div class="chat-msg-avatar">${avatarContent}</div>
@@ -3433,6 +2239,7 @@ function scrollChatToBottom() {
 function showTypingIndicator() {
   const box = $('#chat-messages');
   if (!box) return null;
+  hideTypingIndicator();
   const div = document.createElement('div');
   div.className = 'chat-msg bot';
   div.id = 'typing-msg';
@@ -3462,7 +2269,15 @@ function renderBrainStats() {
   const phrases = currentTwin.phrases || {};
   const associations = currentTwin.associations || {};
 
-  const vocabCount = Object.keys(vocab).length;
+  // فیلتر نمایشی برای اطمینان صددرصدی
+  const cleanEntries = Object.entries(vocab).filter(([w, v]) => {
+    if (!w || w.length < 3) return false;
+    if (STOP_WORDS.has(w) || NEVER_LEARN_RE.test(w)) return false;
+    const c = typeof v === 'object' ? v.count : v;
+    return c > 0;
+  });
+
+  const vocabCount = cleanEntries.length;
   const phraseCount = Object.keys(phrases).length;
   const assocCount = Object.values(associations).reduce((s, a) => s + Object.keys(a).length, 0);
 
@@ -3489,7 +2304,7 @@ function renderBrainStats() {
 
   const cloud = $('#brain-cloud');
   if (cloud) {
-    const entries = Object.entries(vocab).sort((a, b) => (b[1].count || 0) - (a[1].count || 0));
+    const entries = cleanEntries.sort((a, b) => (b[1].count || 0) - (a[1].count || 0));
     if (!entries.length) {
       cloud.innerHTML = `<div style="width:100%;text-align:center;color:var(--text-muted);font-size:0.8rem;padding:0.5rem;">
         هنوز کلمه‌ای یاد نگرفتم. باهام حرف بزن!
@@ -3530,7 +2345,6 @@ function handleUserMessage(text) {
   const clean = sanitizeText(text).trim();
   if (!clean) return;
 
-  // ذخیره پیام کاربر
   const userMsg = { from: 'user', text: clean, at: new Date().toISOString() };
   currentTwin.conversation = [...(currentTwin.conversation || []), userMsg];
   appendMessageToDOM(userMsg);
@@ -3546,7 +2360,6 @@ function handleUserMessage(text) {
   if (input) input.disabled = true;
   if (sendBtn) sendBtn.disabled = true;
 
-  // تاخیر طبیعی بر اساس طول پیام
   const delay = 700 + Math.min(1800, clean.length * 25) + Math.random() * 400;
 
   setTimeout(() => {
@@ -3578,10 +2391,13 @@ function handleUserMessage(text) {
 // 🖥️ ADMIN PANEL RENDERING
 // ═══════════════════════════════════════════════════════════════════════
 
+function statusLabel(s) {
+  return s === 'active' ? 'فعال' : s === 'pending' ? 'در انتظار' : s === 'banned' ? 'مسدود' : s;
+}
+
 function renderAdminOverview() {
   const users = DB.getUsers();
   const twins = DB.getTwins();
-  const settings = DB.getSettings();
   const logs = DB.getLogs();
   const now = Date.now();
 
@@ -3607,7 +2423,6 @@ function renderAdminOverview() {
     `;
   }
 
-  // کاربران اخیر
   const recentBox = $('#admin-recent-users');
   if (recentBox) {
     const recent = [...users].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5);
@@ -3627,7 +2442,6 @@ function renderAdminOverview() {
     }
   }
 
-  // فعال‌ترین کاربران
   const topBox = $('#admin-top-users');
   if (topBox) {
     const ranked = users.map(u => {
@@ -3653,10 +2467,6 @@ function renderAdminOverview() {
   if (refreshEl) refreshEl.textContent = `آخرین به‌روزرسانی: ${fmtDate(new Date().toISOString())}`;
 }
 
-function statusLabel(s) {
-  return s === 'active' ? 'فعال' : s === 'pending' ? 'در انتظار' : s === 'banned' ? 'مسدود' : s;
-}
-
 function renderAdminRegistrations() {
   const users = DB.getUsers();
   const now = Date.now();
@@ -3677,14 +2487,12 @@ function renderAdminRegistrations() {
     `;
   }
 
-  // Toggle ها
   const settings = DB.getSettings();
   const reqToggle = $('#toggle-require-approval');
   if (reqToggle) reqToggle.classList.toggle('on', !!settings.requireApproval);
   const signToggle = $('#toggle-signup-enabled');
   if (signToggle) signToggle.classList.toggle('on', !!settings.signupEnabled);
 
-  // Timeline
   const box = $('#reg-timeline');
   if (!box) return;
 
@@ -3696,7 +2504,6 @@ function renderAdminRegistrations() {
     return;
   }
 
-  // گروه‌بندی بر اساس روز
   const groups = {};
   filtered.forEach(u => {
     const d = new Date(u.createdAt || Date.now());
@@ -3839,7 +2646,6 @@ function renderDashboard() {
 // 🎯 EVENT HANDLERS
 // ═══════════════════════════════════════════════════════════════════════
 
-// کلیدهای سراسری
 document.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
@@ -3979,7 +2785,6 @@ document.addEventListener('click', async (e) => {
   }
 });
 
-// مدیریت تب‌های auth
 document.addEventListener('click', (e) => {
   const tab = e.target.closest('.auth-tab');
   if (!tab) return;
@@ -3989,7 +2794,6 @@ document.addEventListener('click', (e) => {
   $('#signup-form')?.classList.toggle('hidden', t !== 'signup');
 });
 
-// مدیریت تب‌های ادمین
 document.addEventListener('click', (e) => {
   const tab = e.target.closest('.admin-tab');
   if (!tab) return;
@@ -4001,7 +2805,6 @@ document.addEventListener('click', (e) => {
   });
 });
 
-// فیلتر ثبت‌نام‌ها
 document.addEventListener('click', (e) => {
   const pill = e.target.closest('.filter-pill');
   if (!pill) return;
@@ -4010,11 +2813,10 @@ document.addEventListener('click', (e) => {
   renderAdminRegistrations();
 });
 
-// انتخاب آواتار
 document.addEventListener('click', (e) => {
   const opt = e.target.closest('.avatar-option');
   if (!opt || !currentTwin) return;
-  if (opt.classList.contains('avatar-upload')) return; // آپلود جدا
+  if (opt.classList.contains('avatar-upload')) return;
   const av = opt.dataset.avatar;
   if (!av) return;
   currentTwin.avatar = av;
@@ -4023,7 +2825,6 @@ document.addEventListener('click', (e) => {
   showToast('آواتار تغییر کرد ✨', 'success');
 });
 
-// فرم چت
 document.addEventListener('submit', (e) => {
   if (e.target.id === 'chat-form') {
     e.preventDefault();
@@ -4048,30 +2849,38 @@ document.addEventListener('submit', (e) => {
   }
 });
 
-// جستجوی کاربران ادمین
 document.addEventListener('input', (e) => {
   if (e.target.id === 'admin-user-search') {
     renderAdminUsers();
   }
 });
 
-// اسلایدرها
 document.addEventListener('input', (e) => {
   if (e.target.matches('input[type="range"][id^="trait-"]') && currentTwin) {
-    const map = { 'trait-energy': 'energy', 'trait-focus': 'focus', 'trait-creativity': 'creativity', 'trait-discipline': 'discipline', 'trait-calm': 'calm' };
+    const map = {
+      'trait-energy': 'energy',
+      'trait-focus': 'focus',
+      'trait-creativity': 'creativity',
+      'trait-discipline': 'discipline',
+      'trait-calm': 'calm'
+    };
     const key = map[e.target.id];
     if (key) currentTwin.traits[key] = +e.target.value;
   }
 });
 
-// کلیک لوگو برای ادمین
-$('#brand-logo')?.addEventListener('click', () => {
-  brandClickCount++;
-  clearTimeout(brandClickTimer);
-  brandClickTimer = setTimeout(() => { brandClickCount = 0; }, ADMIN_CONFIG.logoClickWindowMs);
-  if (brandClickCount >= ADMIN_CONFIG.logoClicksNeeded) {
-    brandClickCount = 0;
-    openAdminLogin();
+document.addEventListener('DOMContentLoaded', () => {
+  const logo = $('#brand-logo');
+  if (logo) {
+    logo.addEventListener('click', () => {
+      brandClickCount++;
+      clearTimeout(brandClickTimer);
+      brandClickTimer = setTimeout(() => { brandClickCount = 0; }, ADMIN_CONFIG.logoClickWindowMs);
+      if (brandClickCount >= ADMIN_CONFIG.logoClicksNeeded) {
+        brandClickCount = 0;
+        openAdminLogin();
+      }
+    });
   }
 });
 
@@ -4162,11 +2971,11 @@ async function handleForgotPassword() {
   try {
     const code = await requestPasswordReset(id);
     showToast(`کد بازیابی: ${code} (۱۰ دقیقه اعتبار)`, 'success', 15000);
-    const newPw = prompt('کد را وارد کنید:');
-    if (!newPw) return;
+    const enteredCode = prompt('کد را وارد کنید:');
+    if (!enteredCode) return;
     const pw = prompt('رمز جدید:');
     if (!pw) return;
-    await resetPassword(id, newPw, pw);
+    await resetPassword(id, enteredCode, pw);
     showToast('رمز با موفقیت تغییر کرد', 'success');
   } catch (err) {
     showToast(err.message, 'error');
@@ -4333,7 +3142,6 @@ function init() {
   loadPublicStats();
   updateBroadcastBanner();
 
-  // بررسی نشست فعال
   const session = DB.getSession();
   const adminSess = DB.getAdminSession();
 
@@ -4361,16 +3169,10 @@ function init() {
   show('landing');
 }
 
-// شروع
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// پایان بخش ۳ — پایان فایل
-// ═══════════════════════════════════════════════════════════════════════
-</script>
+}</script>
 </body>
 </html>
